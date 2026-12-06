@@ -2532,6 +2532,14 @@ body{background:#f4f7f5;color:#172923}
 .landing-demo-chat-panel form{display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:7px;padding:9px;border-top:1px solid #e7ebf3}
 .landing-demo-chat-panel form input{height:38px;border:1px solid #dde5f0;border-radius:10px;padding:0 10px;outline:none;font-size:10px}
 .landing-demo-chat-panel form button{border:0;border-radius:10px;background:#1769e0;color:#fff}
+.landing-demo-limit-popup{position:absolute;inset:0;z-index:20;display:none;place-items:center;padding:18px;background:rgba(7,18,43,.72);backdrop-filter:blur(7px)}
+.landing-demo-limit-popup.open{display:grid}
+.landing-demo-limit-card{width:min(100%,310px);padding:23px 19px;border:1px solid rgba(255,255,255,.8);border-radius:19px;background:linear-gradient(135deg,#fff,#f4f7ff);box-shadow:0 20px 60px rgba(5,20,55,.28);text-align:center}
+.landing-demo-limit-card>span{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 11px;border-radius:14px;background:linear-gradient(120deg,#C9C6FF,#FFC9E8,#FFF3B0,#C8F7D4);color:#17243b;font-size:20px;font-weight:950}
+.landing-demo-limit-card h3{margin:0 0 8px;color:#17243b;font-size:19px}
+.landing-demo-limit-card p{margin:0 0 15px;color:#596579;font-size:12px;line-height:1.6}
+.landing-demo-limit-card button{width:100%;min-height:42px;border:0;border-radius:11px;background:#111827;color:#fff;font-size:12px;font-weight:900;cursor:pointer}
+.landing-demo-limit-card small{display:block;margin-top:9px;color:#8a94a5;font-size:9px}
 @media(max-width:700px){
  .landing-demo-modal-panel{width:100%!important;height:100%!important;border-radius:0!important}
  .landing-demo-page{padding:12px 10px 18px}
@@ -9259,6 +9267,9 @@ html body #publicLanding .landing-hero-actions button[data-landing-demo] *{
    <header><button type="button" id="demoChatBack">←</button><i id="demoChatAvatar">AJ</i><div><b id="demoChatName">Asha J.</b><small>● Online</small></div><button type="button" data-close-chat>×</button></header>
    <div class="landing-demo-chat-body" id="landingDemoChatBody"><span>Today · DEMO CHAT</span><div class="demo-message incoming"><p>Hi! Welcome to the GenZBag community demo.</p><small>10:24</small></div><div class="demo-message outgoing"><p>Hello! How do I get started?</p><small>10:25</small></div><div class="demo-message incoming"><p>Create your account, review activation details, then choose an activity available to you.</p><small>10:25</small></div></div>
    <form id="landingDemoChatForm"><input id="landingDemoChatInput" maxlength="180" placeholder="Write a message..." autocomplete="off"><button type="submit">➤</button></form>
+   <div class="landing-demo-limit-popup" id="landingDemoLimitPopup" role="dialog" aria-modal="true" aria-labelledby="landingDemoLimitTitle">
+    <div class="landing-demo-limit-card"><span>G</span><h3 id="landingDemoLimitTitle">Enjoying GenZBag?</h3><p>You've reached the end of the 3-message demo. Create and activate your account to access the full GenZBag experience, including member activities and community features.</p><button type="button" data-landing-auth="signup">Create Account &amp; Activate →</button><small>Activation details are shown securely during sign-up.</small></div>
+   </div>
   </aside>
  </div>
 </div>
@@ -12504,6 +12515,7 @@ const landingDemoChatName=document.getElementById('landingDemoChatName');
 const landingDemoChatStatus=document.getElementById('landingDemoChatStatus');
 const landingDemoChatAvatar=document.getElementById('landingDemoChatAvatar');
 let demoReplyTimer=null;
+let demoVisitorMessageCount=0;
 
 function openLandingDemo(){
  if(!landingDemoModal)return;
@@ -12567,6 +12579,12 @@ document.querySelectorAll('[data-open-chat]').forEach(button=>button.addEventLis
  const person=button.closest('[data-demo-person]');
  if(demoChatName)demoChatName.textContent=name;
  if(demoChatAvatar)demoChatAvatar.textContent=person?.dataset.demoAvatar||name.slice(0,2).toUpperCase();
+ demoVisitorMessageCount=0;
+ document.getElementById('landingDemoLimitPopup')?.classList.remove('open');
+ const chatInput=document.getElementById('landingDemoChatInput');
+ const chatSend=document.querySelector('#landingDemoChatForm button[type="submit"]');
+ if(chatInput)chatInput.disabled=false;
+ if(chatSend)chatSend.disabled=false;
  demoChatPanel?.classList.add('open');
  landingDemoModal?.classList.add('chat-open');
  if(landingDemoChatBody)landingDemoChatBody.scrollTop=landingDemoChatBody.scrollHeight;
@@ -12602,7 +12620,8 @@ document.getElementById('landingDemoChatForm')?.addEventListener('submit',event=
  event.preventDefault();
  const input=document.getElementById('landingDemoChatInput');
  const text=input?.value.trim();
- if(!text)return;
+ if(!text||demoVisitorMessageCount>=3)return;
+ demoVisitorMessageCount++;
  addDemoMessage(text,'outgoing');
  input.value='';
  if(demoReplyTimer)window.clearTimeout(demoReplyTimer);
@@ -12614,7 +12633,13 @@ document.getElementById('landingDemoChatForm')?.addEventListener('submit',event=
  demoReplyTimer=window.setTimeout(()=>{
  typing.remove();
  addDemoMessage(getAutomaticReply(text),'incoming');
- },850);
+ if(demoVisitorMessageCount>=3){
+  document.getElementById('landingDemoLimitPopup')?.classList.add('open');
+  if(input)input.disabled=true;
+  const sendButton=document.querySelector('#landingDemoChatForm button[type="submit"]');
+  if(sendButton)sendButton.disabled=true;
+ }
+ },350);
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!landingDemoModal?.hidden)closeLandingDemo();});
 

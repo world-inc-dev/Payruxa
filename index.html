@@ -11412,6 +11412,26 @@ function markSessionAlive(session){if(!session)return;lastAuthenticatedAt=Date.n
 function hasRecentAuthGrace(){return !!lastAuthenticatedAt&&(Date.now()-lastAuthenticatedAt)<AUTH_GRACE_MS;}
 let memberSessionCheck=null,networkSessionRetryTimer=null;
 const waitForSessionRestore=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function isInvalidStoredSessionError(error){
+ const code=String(error?.code||'').toLowerCase();
+ const message=String(error?.message||error?.error_description||'').toLowerCase();
+ return ['refresh_token_not_found','session_not_found','invalid_refresh_token','refresh_token_already_used'].includes(code)
+  ||/invalid refresh token|refresh token not found|session not found/.test(message);
+}
+async function clearInvalidLocalSession(){
+ if(!supabaseClient)return;
+ intentionalSignOut=true;
+ currentMember=null;
+ window.__genzbagAuthenticatedUserId=null;
+ lastAuthenticatedAt=0;
+ try{sessionStorage.removeItem(LAST_AUTH_KEY);}catch(e){}
+ removeSessionNotice();
+ try{await supabaseClient.auth.signOut({scope:'local'});}catch(signOutError){console.warn('Local session cleanup:',signOutError);}
+ setAuthMode('login');
+ requireAuth();
+ showAuthMessage('Your saved sign-in session has expired. Please sign in again.','error');
+ window.setTimeout(()=>{intentionalSignOut=false;},0);
+}
 async function ensureMemberSession(){
  if(!supabaseClient)return null;
  if(memberSessionCheck)return memberSessionCheck;
@@ -11449,8 +11469,14 @@ async function ensureMemberSession(){
      markSessionAlive(refreshed.data.session);
      return currentMember;
     }
-    if(refreshed.error)console.warn('Session refresh:',refreshed.error);
-   }catch(refreshError){console.warn('Session refresh:',refreshError);}
+    if(refreshed.error){
+     console.warn('Session refresh:',refreshed.error);
+     if(isInvalidStoredSessionError(refreshed.error)){await clearInvalidLocalSession();return null;}
+    }
+   }catch(refreshError){
+    console.warn('Session refresh:',refreshError);
+    if(isInvalidStoredSessionError(refreshError)){await clearInvalidLocalSession();return null;}
+   }
   }
   return null; // Keep the cached dashboard visible during auth grace, but never issue authenticated data queries without a verified Supabase session.
  })();
@@ -11472,9 +11498,19 @@ function beginAuthGrace(){
  authGraceInterval=setInterval(async()=>{
   if(!navigator.onLine||authRecoveryInProgress)return;
   authRecoveryInProgress=true;
-  try{const {data,error}=await supabaseClient.auth.refreshSession();if(!error&&data?.session){currentMember=data.session.user;markSessionAlive(data.session);showDashboard();await initialiseMemberFeatures(data.session);await loadMemberNetwork();}}
-  catch(err){console.warn('Session recovery retry:',err);}
-  finally{authRecoveryInProgress=false;}
+  try{
+   const {data,error}=await supabaseClient.auth.refreshSession();
+   if(error){
+    console.warn('Session recovery retry:',error);
+    if(isInvalidStoredSessionError(error)){await clearInvalidLocalSession();return;}
+   }else if(data?.session){
+    currentMember=data.session.user;markSessionAlive(data.session);showDashboard();
+    await initialiseMemberFeatures(data.session);await loadMemberNetwork();
+   }
+  }catch(err){
+   console.warn('Session recovery retry:',err);
+   if(isInvalidStoredSessionError(err)){await clearInvalidLocalSession();return;}
+  }finally{authRecoveryInProgress=false;}
  },15000);
  return true;
 }
@@ -11496,6 +11532,7 @@ async function retryMemberSession(event){
   if(dashboardReady)void startDashboardDataLoads(data.session);
  }catch(error){
   console.warn('Manual session recovery:',error);
+  if(isInvalidStoredSessionError(error)){await clearInvalidLocalSession();return;}
   showSessionNotice('Reconnect failed. Check your connection and try again.');
   const reconnect=document.querySelector('[data-session-reconnect]');
   if(reconnect){reconnect.disabled=false;reconnect.textContent='Try again';}
@@ -14226,6 +14263,7 @@ if(supabaseClient){
           try{
             const refreshed=await supabaseClient.auth.refreshSession();
             if(!refreshed.error&&refreshed.data?.session){currentMember=refreshed.data.session.user;markSessionAlive(refreshed.data.session);const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(refreshed.data.session);}
+            else if(isInvalidStoredSessionError(refreshed.error)){await clearInvalidLocalSession();}
             else if(!beginAuthGrace()){currentMember=null;renderNetwork(0,0);initialiseMemberFeatures(null);setAuthMode('login');requireAuth();}
           }catch(e){if(!beginAuthGrace()){currentMember=null;setAuthMode('login');requireAuth();}}
           finally{authRecoveryInProgress=false;}
@@ -14237,8 +14275,12 @@ if(supabaseClient){
     try{
       const {data,error}=await supabaseClient.auth.refreshSession();
       if(!error&&data?.session){currentMember=data.session.user;markSessionAlive(data.session);const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(data.session);}
+      else if(isInvalidStoredSessionError(error)){await clearInvalidLocalSession();}
       else if(hasRecentAuthGrace())beginAuthGrace();
-    }catch(e){console.warn('Online session recovery:',e);}
+    }catch(e){
+      console.warn('Online session recovery:',e);
+      if(isInvalidStoredSessionError(e))await clearInvalidLocalSession();
+    }
   });
   window.addEventListener('offline',()=>{updateOfflineScreen();if(currentMember?.id&&!intentionalSignOut)beginAuthGrace();});
 

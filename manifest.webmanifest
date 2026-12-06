@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "GenZBag — A Home of Digital Income",
-  "short_name": "GenZBag",
-  "description": "Access your GenZBag account, referrals and digital activities.",
+  "name": "Payruxa — Digital Activities & Marketplace",
+  "short_name": "Payruxa",
+  "description": "Access your Payruxa account, activities and marketplace.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -20,7 +20,7 @@
   ],
   "icons": [
     {
-      "src": "./app-icon.svg?v=9",
+      "src": "./app-icon.svg?v=12",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

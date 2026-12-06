@@ -18392,7 +18392,11 @@ html body #genzActivationGate #genzActivationTitle{
       });
       else if(record.type==='characterData'){
         const p=record.target.parentElement;
-        if(p && !p.closest('script,style,noscript,textarea')) record.target.nodeValue=replaceBrand(record.target.nodeValue);
+        if(p && !p.closest('script,style,noscript,textarea')){
+          const current=record.target.nodeValue;
+          const next=replaceBrand(current);
+          if(next!==current) record.target.nodeValue=next;
+        }
       }
       else if(record.type==='attributes') update(record.target);
     })).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['alt','title','aria-label','placeholder','content','aria-description']});

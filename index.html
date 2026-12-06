@@ -8918,6 +8918,39 @@ html body #genzActivationGate #genzActivationFxNote[hidden]{display:none!importa
  html body #genzActivationGate .genz-fast-instructions{padding:13px!important}
 }
 </style>
+
+<style id="genzbag-demo-cta-visibility-fix-v1">
+/* Keep the interactive demo entry point visible even when decorative landing previews are disabled. */
+html body #publicLanding .landing-hero-actions button[data-landing-demo]{
+  display:inline-flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  z-index:5!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:51px!important;
+  padding:0 21px!important;
+  border:1px solid #263650!important;
+  border-radius:12px!important;
+  background:#263650!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1.2!important;
+  cursor:pointer!important;
+}
+html body #publicLanding .landing-hero-actions button[data-landing-demo] *{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+@media(max-width:700px){
+ html body #publicLanding .landing-hero-actions button[data-landing-demo]{
+  display:flex!important;width:100%!important;min-height:48px!important;
+ }
+}
+</style>
+
 </head>
 
 <body>

@@ -6,27 +6,27 @@
 <meta name="theme-color" content="#0A2A6B">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://pihesnxftmrzmsoikvfz.supabase.co">
-<meta name="description" content="GenZBag — A Home of Digital Income. Access your account, referrals and digital activities.">
+<meta name="description" content="Payruxa — Your digital activities and marketplace, together in one place.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="GenZBag">
-<meta property="og:title" content="GenZBag | A Home of Digital Income">
-<meta property="og:description" content="Your account, referrals and digital activities — all in one place. Join the GenZBag community.">
+<meta property="og:site_name" content="Payruxa">
+<meta property="og:title" content="Payruxa | Digital Activities & Marketplace">
+<meta property="og:description" content="Explore digital activities, community opportunities and the Payruxa marketplace.">
 <meta property="og:url" content="https://world-inc-dev.github.io/GenZBag/">
-<meta property="og:image" content="https://world-inc-dev.github.io/GenZBag/genzbag-social-preview.jpg">
+<meta property="og:image" content="https://world-inc-dev.github.io/GenZBag/payruxa-social-preview.svg">
 <meta property="og:image:secure_url" content="https://world-inc-dev.github.io/GenZBag/genzbag-social-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="315">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GenZBag | A Home of Digital Income">
-<meta name="twitter:description" content="Your account, referrals and digital activities — all in one place.">
+<meta name="twitter:title" content="Payruxa | Digital Activities & Marketplace">
+<meta name="twitter:description" content="Explore digital activities, community opportunities and the Payruxa marketplace.">
 <meta name="twitter:image" content="https://world-inc-dev.github.io/GenZBag/genzbag-social-preview.jpg">
 <title>GenZBag | A Home of Digital Income</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="GenZBag">
-<link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=11">
+<meta name="apple-mobile-web-app-title" content="Payruxa">
+<link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=12">
 <link rel="apple-touch-icon" href="./app-icon.svg?v=11">
 <style>
 :root {
@@ -58,7 +58,7 @@ body {
 }
 
 html.genz-app-booting:before {
-  content:"Opening GenZBag…";
+  content:"Opening Payruxa…";
   position:fixed;
   inset:0;
   z-index:1000000;
@@ -18308,5 +18308,57 @@ html body #genzActivationGate #genzActivationTitle{
 }
 </style>
 
+<script id="payruxa-brand-runtime">
+(function(){
+  const replaceBrand = value => String(value)
+    .replace(/GenZBag/g,'Payruxa')
+    .replace(/GENZBAG/g,'PAYRUXA')
+    .replace(/genzbag@admin/g,'payruxa@admin');
+  function update(root){
+    if(!root) return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    let node;
+    while((node=walker.nextNode())){
+      const parent=node.parentElement;
+      if(parent && !parent.closest('script,style,noscript,textarea')) {
+        const next=replaceBrand(node.nodeValue);
+        if(next!==node.nodeValue) node.nodeValue=next;
+      }
+    }
+    if(root.nodeType===1){
+      for(const attr of ['alt','title','aria-label','placeholder','content','aria-description']){
+        if(root.hasAttribute(attr)){
+          const old=root.getAttribute(attr), next=replaceBrand(old);
+          if(next!==old) root.setAttribute(attr,next);
+        }
+      }
+    }
+    if(root.querySelectorAll) root.querySelectorAll('[alt],[title],[aria-label],[placeholder],[content],[aria-description]').forEach(el=>{
+      for(const attr of ['alt','title','aria-label','placeholder','content','aria-description']){
+        if(el.hasAttribute(attr)){
+          const old=el.getAttribute(attr), next=replaceBrand(old);
+          if(next!==old) el.setAttribute(attr,next);
+        }
+      }
+    });
+  }
+  function start(){
+    update(document.body);
+    new MutationObserver(records=>records.forEach(record=>{
+      if(record.type==='childList') record.addedNodes.forEach(node=>{
+        if(node.nodeType===1) update(node);
+        else if(node.nodeType===3 && node.parentElement && !node.parentElement.closest('script,style,noscript,textarea')) node.nodeValue=replaceBrand(node.nodeValue);
+      });
+      else if(record.type==='characterData'){
+        const p=record.target.parentElement;
+        if(p && !p.closest('script,style,noscript,textarea')) record.target.nodeValue=replaceBrand(record.target.nodeValue);
+      }
+      else if(record.type==='attributes') update(record.target);
+    })).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['alt','title','aria-label','placeholder','content','aria-description']});
+    document.title=replaceBrand(document.title);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+</script>
 </body>
 </html>

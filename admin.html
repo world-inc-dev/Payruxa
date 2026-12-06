@@ -587,8 +587,8 @@ th{background:rgba(232,229,255,.72)!important;color:#443b83!important}td{color:#
 <section class="login-wrap" id="loginView">
  <main class="login-terminal" aria-label="GenZBag secure administrator terminal">
   <div class="boot-brand-stage" id="bootBrandStage">
-   <div class="boot-brand-mark" aria-hidden="true"><div class="boot-mark-orbit"></div><div class="boot-mark-core"><span>G</span><span>B</span></div><div class="boot-mark-code">01001001<br>10100110<br>00110101<br>11001010</div></div>
-   <div class="boot-brand-name">GENZBAG</div>
+   <div class="boot-brand-mark" aria-hidden="true"><img class="boot-mark-static" src="./app-icon.svg?v=12" alt="" width="180" height="180"></div>
+   <div class="boot-brand-name">PAYRUXA</div>
    <div class="boot-brand-caption">SECURE ADMINISTRATION SYSTEM</div>
    <div class="boot-brand-status" id="bootBrandStatus">WORKSPACE STANDBY · AWAITING OPERATOR</div>
    <button class="boot-start-button" id="startBootSequence" type="button">ACTIVATE ADMIN WORKSPACE <span>[ SOUND ON ]</span></button>
@@ -1599,6 +1599,45 @@ footer :is(p,span,small,strong,a),.side-footer :is(p,span,small,strong,a),.termi
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
 })();
 </script>
+
+<style id="payruxa-admin-static-welcome-v1">
+/* Static Payruxa welcome identity: no orbit, pulse, or animated logo. */
+.admin-login-mode .boot-brand-stage{
+ background:
+  radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.82),transparent 48%),
+  linear-gradient(120deg,#C9C6FF 0%,#FFC9E8 35%,#FFF3B0 70%,#C8F7D4 100%)!important;
+ color:#171717!important;
+}
+.admin-login-mode .boot-brand-stage:before{opacity:.12;background-image:linear-gradient(rgba(60,55,90,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(60,55,90,.10) 1px,transparent 1px)!important}
+.admin-login-mode .boot-brand-mark{
+ width:clamp(132px,22vw,190px)!important;
+ aspect-ratio:1!important;
+ margin:0 auto 22px!important;
+ padding:13px!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ border-radius:34px!important;
+ background:rgba(255,255,255,.62)!important;
+ box-shadow:0 18px 42px rgba(54,48,94,.13),inset 0 1px 0 rgba(255,255,255,.95)!important;
+ backdrop-filter:blur(16px) saturate(140%)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(140%)!important;
+}
+.admin-login-mode .boot-mark-static{display:block;width:100%;height:100%;object-fit:contain;animation:none!important;filter:drop-shadow(0 7px 12px rgba(37,39,72,.13))}
+.admin-login-mode .boot-brand-name{color:#171717!important;text-shadow:none!important;letter-spacing:.34em!important}
+.admin-login-mode .boot-brand-caption{color:#454257!important}
+.admin-login-mode .boot-brand-status{color:#39364d!important}
+.admin-login-mode .boot-start-button{
+ border:1px solid rgba(255,255,255,.95)!important;
+ border-radius:14px!important;
+ background:rgba(255,255,255,.78)!important;
+ color:#202033!important;
+ box-shadow:0 8px 22px rgba(50,45,80,.10)!important;
+}
+.admin-login-mode .boot-start-button span{color:#5a5870!important}
+.admin-login-mode .boot-start-button:hover{background:rgba(255,255,255,.96)!important;border-color:#fff!important}
+.admin-login-mode .boot-simulation-notice{color:#535064!important}
+@media(prefers-reduced-transparency:reduce){.admin-login-mode .boot-brand-mark{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.92)!important}}
+</style>
+
 </body>
 </html>
 <!-- Pages deployment refresh: 2026-11-26 -->

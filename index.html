@@ -18436,6 +18436,8 @@ html,body{height:auto!important;min-height:100%!important;max-height:none!import
 body.public-landing{height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important}
 html body #publicLanding,
 html body #publicLanding.public-landing{position:relative!important;display:block!important;width:100%!important;height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;contain:none!important;transform:none!important;visibility:visible!important}
+/* Respect JavaScript visibility state: authenticated members must not see the public landing. */
+html body #publicLanding[hidden]{display:none!important;visibility:hidden!important}
 html body #publicLanding .landing-main{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
 html body #publicLanding .landing-main>section,
 html body #publicLanding .landing-footer{height:auto!important;max-height:none!important;overflow:visible!important;visibility:visible!important}

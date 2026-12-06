@@ -10660,6 +10660,7 @@ function startDashboardDataLoads(session){
 async function showDashboard(){
  if(dashboardEntryPromise)return dashboardEntryPromise;
  dashboardEntryPromise=(async()=>{
+  const member=currentMember;
   const dashboard=document.getElementById('dashboard');
   if(dashboard)dashboard.hidden=true;
   if(publicLanding)publicLanding.hidden=true;
@@ -10667,11 +10668,34 @@ async function showDashboard(){
   removeSessionNotice();
   authGate.classList.add('hidden');
   let ready=false;
-  if(currentMember?.app_metadata?.role==='admin'){
+  if(member?.app_metadata?.role==='admin'){
    hideActivationGate();
    ready=true;
-  }else ready=await refreshActivationGate();
+  }else if(member?.id){
+   /* A realtime activation refresh can supersede the first check while login is completing.
+      Retry once for the same member so a verified account is not stranded on the public screen. */
+   ready=await refreshActivationGate();
+   if(!ready&&currentMember?.id===member.id){
+    await Promise.resolve();
+    ready=await refreshActivationGate();
+   }
+   /* Final authoritative read: activation status is the access gate, not cached UI state. */
+   if(!ready&&currentMember?.id===member.id){
+    try{
+     const {data,error}=await supabaseClient.from('activation_payment_submissions')
+      .select('status,admin_note,created_at,reviewed_at,activated_at,package_code,amount,currency,payment_method,payment_reference,payment_provider,provider_transaction_id')
+      .eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
+     if(!error&&String(data?.status||'').toLowerCase()==='verified'){
+      renderActivationGate(data,null,'');
+      renderAccountActivationStatus(data,null,'');
+      ready=true;
+     }else if(error)console.warn('Final activation access check:',error.message);
+    }catch(error){console.warn('Final activation access check:',error);}
+   }
+  }
+  if(currentMember?.id!==member?.id&&member?.id)return false;
   if(dashboard)dashboard.hidden=!ready;
+  if(publicLanding)publicLanding.hidden=!!ready||!!member?.id;
   setPublicShellInert(!ready);
   document.documentElement.classList.remove('genz-app-booting');
   return ready;

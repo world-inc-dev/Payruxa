@@ -17733,7 +17733,7 @@ html body #dashboard .balance-card strong{display:block!important;margin:0!impor
 #publicLanding .landing-section-heading{text-align:left!important;margin-left:0!important}
 #publicLanding .landing-section-heading p{max-width:680px!important}
 #publicLanding .landing-header{padding-top:env(safe-area-inset-top)!important}
-#publicLanding.public-landing{height:100vh;height:100dvh;min-height:0;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}
+#publicLanding.public-landing{height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;overflow-x:visible!important;-webkit-overflow-scrolling:auto!important}
 @media(max-width:700px){
  #publicLanding .landing-main{padding-inline:18px!important}
  #publicLanding .landing-hero{padding:34px 0 42px!important}
@@ -18401,5 +18401,17 @@ html body #genzActivationGate #genzActivationTitle{
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
 })();
 </script>
+
+<style id="payruxa-public-landing-final-layout-guard">
+/* Final override: public landing content must use the document scroll, not a nested viewport. */
+html,body{height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important}
+body.public-landing{height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important}
+html body #publicLanding,
+html body #publicLanding.public-landing{position:relative!important;display:block!important;width:100%!important;height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;contain:none!important;transform:none!important;visibility:visible!important}
+html body #publicLanding .landing-main{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+html body #publicLanding .landing-main>section,
+html body #publicLanding .landing-footer{height:auto!important;max-height:none!important;overflow:visible!important;visibility:visible!important}
+</style>
+
 </body>
 </html>

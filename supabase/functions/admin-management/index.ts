@@ -239,7 +239,7 @@ Deno.serve(async (req: Request) => {
       const phone = String(body.phone || "").trim();
       const uplineId = body.upline_id ? String(body.upline_id) : null;
       if (!/^[0-9a-f-]{36}$/i.test(userId) || !/^[a-z0-9_]{3,30}$/.test(username) ||
-          !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || phone.length > 32 ||
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.length > 32 ||
           (uplineId && !/^[0-9a-f-]{36}$/i.test(uplineId))) {
         return json({ error: "Enter a valid username, email address, phone number and upline." }, 400);
       }

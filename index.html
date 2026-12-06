@@ -8959,6 +8959,47 @@ html body #publicLanding .landing-hero-actions button[data-landing-demo] *{
 }
 </style>
 
+
+<style id="payruxa-public-landing-scroll-repair-v1">
+/* Keep the public landing page in normal document flow.
+   Avoid a viewport-height nested scroll container hiding lower sections. */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body.public-landing {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow: visible !important;
+}
+#publicLanding.public-landing,
+html body #publicLanding {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  contain: none !important;
+  transform: none !important;
+}
+#publicLanding > .landing-header,
+#publicLanding > .landing-main,
+#publicLanding .landing-main > section,
+#publicLanding .landing-footer {
+  position: relative !important;
+  visibility: visible !important;
+  max-height: none !important;
+}
+#publicLanding .landing-main {
+  height: auto !important;
+  overflow: visible !important;
+}
+</style>
 </head>
 
 <body>

@@ -1,10 +1,10 @@
-const CACHE_NAME = 'genzbag-shell-v54';
+const CACHE_NAME = 'payruxa-shell-v55';
 const BASE_URL = new URL('./', self.location.href);
 const SHELL_URLS = [
   BASE_URL.href,
   new URL('index.html', BASE_URL).href,
   new URL('manifest.webmanifest', BASE_URL).href,
-  new URL('app-icon.svg?v=6', BASE_URL).href
+  new URL('app-icon.svg?v=12', BASE_URL).href
 ];
 
 self.addEventListener('install', event => {
@@ -38,7 +38,7 @@ self.addEventListener('fetch', event => {
       if (response && response.ok) {
         const cache = await caches.open(CACHE_NAME);
         await cache.put(request, response.clone()).catch(error => {
-          console.warn('[GenZBag] Cache write failed.', error);
+          console.warn('[Payruxa] Cache write failed.', error);
         });
       }
       return response;

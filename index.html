@@ -13549,14 +13549,15 @@ async function loadActivities(){
   return;
  }
  activityListEl.innerHTML='<div class="activity-empty">Loading published activities…</div>';
+ // Load only a bounded page of activity data. The ad-status RPC is optional and
+ // must never hold the TikTok/YouTube task list hostage.
  const controller=new AbortController();
- const requestTimer=setTimeout(()=>controller.abort(),12000);
- let results;
+ const requestTimer=setTimeout(()=>controller.abort(),10000);
+ let tasksRes,subsRes;
  try{
-  results=await Promise.all([
-   supabaseClient.from('tasks').select('id,title,description,category,instructions,reward_amount,currency,content_url,image_url,status,starts_at,ends_at,created_at').eq('status','published').order('created_at',{ascending:false}).abortSignal(controller.signal),
-   supabaseClient.from('task_submissions').select('id,task_id,status,review_note,submitted_at').eq('user_id',member.id).order('submitted_at',{ascending:false}).abortSignal(controller.signal),
-   supabaseClient.rpc('get_sponsored_ad_view_statuses').abortSignal(controller.signal)
+  [tasksRes,subsRes]=await Promise.all([
+   supabaseClient.from('tasks').select('id,title,description,category,instructions,reward_amount,currency,content_url,image_url,status,starts_at,ends_at,created_at').eq('status','published').order('created_at',{ascending:false}).limit(50).abortSignal(controller.signal),
+   supabaseClient.from('task_submissions').select('id,task_id,status,review_note,submitted_at').eq('user_id',member.id).order('submitted_at',{ascending:false}).limit(100).abortSignal(controller.signal)
   ]);
  }catch(activityError){
   if(loadSequence!==activityLoadSequence)return;
@@ -13565,16 +13566,23 @@ async function loadActivities(){
   return;
  }finally{clearTimeout(requestTimer);}
  if(loadSequence!==activityLoadSequence)return;
- const [tasksRes,subsRes,adStatusRes]=results;
- if(tasksRes.error){console.error('Activity load:',tasksRes.error);setActivityMessage(tasksRes.error.message.includes('activated')?'Your account must be activated before accessing activities.':'Activities could not load. Check your activation and try again.');return;}
+ if(tasksRes.error){console.error('Activity load:',tasksRes.error);setActivityMessage(String(tasksRes.error.message||'').toLowerCase().includes('activated')?'Your account must be activated before accessing activities.':'Activities could not load. Check your activation and try again.');return;}
  if(subsRes.error){console.warn('Submission history:',subsRes.error);}
  activityRows=(tasksRes.data||[]).filter(t=>(!t.starts_at||new Date(t.starts_at)<=new Date())&&(!t.ends_at||new Date(t.ends_at)>new Date()));
  activitySubmissionMap={};
- activityAdCompleted=new Set(adStatusRes.error?[]:(adStatusRes.data?.completed_task_ids||[]).map(String));
- activityAdViewed=new Set(adStatusRes.error?[]:(adStatusRes.data?.viewed_task_ids||[]).map(String));
- activityDailyVideoCount=Number(adStatusRes.data?.video_claims_today||0);
+ activityAdCompleted=new Set();activityAdViewed=new Set();activityDailyVideoCount=0;
  (subsRes.data||[]).forEach(s=>{if(!activitySubmissionMap[s.task_id]||new Date(s.submitted_at)>new Date(activitySubmissionMap[s.task_id].submitted_at))activitySubmissionMap[s.task_id]=s;});
- updateVideoPlatformIntro();updateDailyVideoLimit();renderActivities();
+ updateVideoPlatformIntro();updateDailyVideoLimit();
+ try{renderActivities();}catch(renderError){console.error('Activity rendering failed:',renderError);setActivityMessage('Activities could not be displayed. Your dashboard is still available; please retry.');return;}
+ // Fetch ad/video completion metadata in the background with its own short timeout.
+ const adController=new AbortController(),adTimer=setTimeout(()=>adController.abort(),5000);
+ supabaseClient.rpc('get_sponsored_ad_view_statuses').abortSignal(adController.signal).then(adStatusRes=>{
+  if(loadSequence!==activityLoadSequence||adStatusRes.error)return;
+  activityAdCompleted=new Set((adStatusRes.data?.completed_task_ids||[]).map(String));
+  activityAdViewed=new Set((adStatusRes.data?.viewed_task_ids||[]).map(String));
+  activityDailyVideoCount=Number(adStatusRes.data?.video_claims_today||0);
+  updateDailyVideoLimit();renderActivities();
+ }).catch(adError=>console.warn('Optional activity status request failed:',adError)).finally(()=>clearTimeout(adTimer));
 }
 activityFiltersEl.addEventListener('click',e=>{
  const b=e.target.closest('[data-filter]');if(!b)return;

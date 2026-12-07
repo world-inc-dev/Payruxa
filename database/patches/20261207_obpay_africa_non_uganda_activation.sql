@@ -213,6 +213,13 @@ values
 on conflict (country_code) do nothing;
 
 
+-- Keep the pricing base and its FX source alongside the local-currency quote for auditability.
+alter table public.activation_payment_quotes
+  add column if not exists pricing_base_amount numeric(20,6),
+  add column if not exists pricing_base_currency text,
+  add column if not exists pricing_base_fx_rate numeric(20,10),
+  add column if not exists pricing_base_fx_as_of timestamptz;
+
 -- Extend only the shared quote/attempt records to carry local currencies.
 -- Activation submissions remain UGX-denominated internal accounting records.
 alter table public.activation_payment_quotes

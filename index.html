@@ -11619,15 +11619,31 @@ async function ensureMemberSession(){
   }
   if(currentMember?.id){
    try{
-    const verified=await supabaseClient.auth.getUser();
-    if(!verified.error&&verified.data?.user?.id===currentMember.id){
-     currentMember=verified.data.user;
-     lastAuthenticatedAt=Date.now();
-     try{sessionStorage.setItem(LAST_AUTH_KEY,String(lastAuthenticatedAt));}catch(e){}
+    // Never accept a verified cached user unless the Supabase client itself
+    // has restored a bearer session. getUser() can verify a user independently
+    // while subsequent PostgREST calls still go out with the anon role.
+    const stored=await supabaseClient.auth.getSession();
+    const storedSession=stored.data?.session;
+    if(storedSession?.user?.id===currentMember.id&&storedSession.access_token&&storedSession.refresh_token){
+     const restored=await supabaseClient.auth.setSession({
+      access_token:storedSession.access_token,
+      refresh_token:storedSession.refresh_token
+     });
+     if(!restored.error&&restored.data?.session?.user?.id===currentMember.id){
+      currentMember=restored.data.session.user;
+      markSessionAlive(restored.data.session);
+      return currentMember;
+     }
+     if(restored.error)console.warn('Fallback data-session restoration:',restored.error);
+    }
+    const refreshed=await supabaseClient.auth.refreshSession();
+    if(!refreshed.error&&refreshed.data?.session?.user?.id===currentMember.id){
+     currentMember=refreshed.data.session.user;
+     markSessionAlive(refreshed.data.session);
      return currentMember;
     }
-    if(verified.error)console.warn('Current member verification:',verified.error);
-   }catch(verifyError){console.warn('Current member verification:',verifyError);}
+    if(refreshed.error)console.warn('Fallback authenticated session refresh:',refreshed.error);
+   }catch(verifyError){console.warn('Current member session restoration:',verifyError);}
   }
   if(navigator.onLine){
    try{

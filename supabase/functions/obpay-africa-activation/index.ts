@@ -1,5 +1,10 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.110.0";
+import {
+  isAfricaCountryCode,
+  isAfricaCountryCurrency,
+  liveCollectionCountries,
+} from "./country.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "https://world-inc-dev.github.io",
@@ -11,8 +16,7 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 });
 const isUuid = (value: string) => /^[0-9a-f-]{36}$/i.test(value);
 const enabledCollectionCountries = () => new Set(
-  (Deno.env.get("OBPAY_LIVE_COLLECTION_COUNTRIES") || "")
-    .split(",").map(value => value.trim().toUpperCase()).filter(value => /^[A-Z]{2}$/.test(value)),
+  liveCollectionCountries(Deno.env.get("OBPAY_LIVE_COLLECTION_COUNTRIES")),
 );
 
 async function fxToUgx(currency: string) {
@@ -100,6 +104,9 @@ Deno.serve(async (req: Request) => {
       return json({ error: countryCode === "UG"
         ? "Uganda uses its existing protected payment checkout."
         : "A valid non-Uganda country code is required." }, 403);
+    }
+    if (!isAfricaCountryCode(countryCode)) {
+      return json({ error: "This country is not supported by the Africa Mobile Money rollout." }, 403);
     }
 
     if (action === "dispatch_emails") {
@@ -207,6 +214,10 @@ Deno.serve(async (req: Request) => {
       .eq("country_code", countryCode).maybeSingle();
     if (configError) return json({ error: "Country payment settings could not be loaded." }, 503);
     if (!config) return json({ error: "ObPay is not configured for your country yet." }, 404);
+    if (!isAfricaCountryCurrency(countryCode, config.currency)) {
+      console.error("Africa country currency configuration does not match the rollout map:", countryCode);
+      return json({ error: "Country payment configuration is invalid. Contact support." }, 503);
+    }
 
     const { data: price, error: priceError } = await admin.from("obpay_africa_activation_prices")
       .select("package_code,fee_amount,commission_l1_ugx,commission_l2_ugx,commission_l3_ugx")

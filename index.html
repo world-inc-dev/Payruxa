@@ -10915,13 +10915,13 @@ function renderActivationChannels(){
  const networkSelect=document.getElementById('genzActivationNetworkSelect');
  if(networkSelect){
   const previous=networkSelect.value;
+  const availableOptions=options.filter(option=>option.enabled);
   networkSelect.replaceChildren(new Option(isUganda?'Select MTN or Airtel':'Select Mobile Money',''));
-  options.forEach(option=>{
+  availableOptions.forEach(option=>{
    const entry=new Option(option.title,option.payment_method);
-   entry.disabled=!option.enabled;
    networkSelect.add(entry);
   });
-  networkSelect.value=options.some(option=>option.payment_method===previous&&option.enabled)?previous:'';
+  networkSelect.value=availableOptions.some(option=>option.payment_method===previous)?previous:'';
  }
  options.filter(option=>option.enabled).forEach(option=>{
   const button=document.createElement('button');

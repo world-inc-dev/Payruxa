@@ -52,28 +52,29 @@ Build a reusable adapter for non-Uganda African countries, then enable each coun
 No production database, Edge Function, payment setting, secret, or Uganda configuration is changed by this planning branch.
 
 
-## Development implementation status — 7 December 2026
+## Merged implementation and production boundary — 7 December 2026
 
-Implemented on `feat/obpay-africa-expansion` and opened as draft PR #53:
+The original Africa implementation was merged into `main` by PR #53 at commit
+`259a21dafcf022344aac4dcf54017f3975c79c37`. A follow-up review branch adds:
 
-- New `obpay-africa-activation` Edge Function: authenticated options, server-priced one-use quotes, ObPay collection, status checks and member-owned activation email dispatch.
-- New `obpay-africa-webhook` Edge Function: HMAC-SHA256 signature verification, ObPay transaction-status re-check and Africa-only activation finalization.
-- New `obpay-africa-admin` Edge Function: admin-role-only list/save API for country pricing, UGX referral commissions and live capability settings. Enabling activation collection requires explicit merchant-live confirmation. Member withdrawals are handled separately through the existing administrator review and manual-payment workflow.
-- New SQL migration: country settings/pricing tables, candidate country metadata, strict non-Uganda attempt RPC, local-currency quote/attempt support, and an Africa-only finalization RPC.
-- Member activation UI routes country code `UG` to the existing `activation-checkout`; non-Uganda profiles route to the new function. Uganda network selection remains MTN/Airtel; other configured countries show the generic Mobile Money option.
-- CI Deno type-check, application JavaScript syntax check and admin portal checks passed on the latest PR head.
+- Exact `AF-OBP-<32 uppercase hex>` reference validation, HMAC signature tests, and exact matching of ObPay's status, amount, currency, type and reference before processing.
+- An explicit server-side allowlist of the 12 candidate country/currency pairs. Unsupported countries and mismatched currencies fail closed; an empty provider allowlist enables no collections.
+- A compatibility correction retaining `international` in the shared activation-attempt country-group constraint.
+- A read-only database verification query at `../database/diagnostics/20261207_obpay_africa_verify.sql`. It reports the Africa rows, disabled collection/payout settings, Uganda exclusion, RPC grants/RLS and the installed shared constraint. It does not modify data or schema.
+
+The merged frontend routes only Uganda to `activation-checkout` and keeps the existing Uganda MTN/Airtel UI. Supported non-Uganda profiles use the Africa function, which displays a Mobile Money option only when both the country setting and server-side provider allowlist permit it. The Africa webhook is public at the platform gateway (`verify_jwt = false`) and performs its own HMAC verification; checkout and admin retain JWT verification and enforce user/admin authorization in-function.
+
+The project owner reports that the Africa migration was applied manually, all 12 rows exist, and `collection_enabled` is false for every row. This work has not connected to the project database to independently verify that report. Do not rerun the migration. Run the read-only verification query and review every result before any production change. The migration source now preserves `international`; because it was already applied, the verification result must be checked for whether the installed constraint includes it. If not, prepare and review a narrowly scoped corrective migration separately rather than rerunning the original.
 
 ## Remaining before production
 
-- The draft PR is not merged. No Supabase migration or Edge Function has been deployed.
-- The admin API and administrator dashboard country settings tab are implemented.
-- The migration calculates local fees from the regional base prices (East Africa UGX 19,500; other Africa UGX 20,500; international USD 10 when configured) and seeds L1/L2/L3 commissions of UGX 10,000 / 4,000 / 2,000 for all 12 African candidate countries. No country is enabled for live collection.
-- Every country remains disabled for activation collections until ObPay confirms that the merchant account has the relevant live currency/network permissions.
-- Automatic payouts are not part of the requirement. Member withdrawals use the existing admin-controlled workflow: review, approve/reject, administrator sends funds manually, then records the completed payment and transaction reference. No ObPay payout endpoint is required.
-- Tanzania's supplied TZS guide is recorded, but the merchant's live TZS collection/payout permission still needs confirmation.
-- End-to-end tests with ObPay live transactions and controlled amounts are still required after deployment approval.
+- Review and merge the hardening branch/PR.
+- Obtain written merchant confirmation for each exact country, currency, and mobile-money network. Do not populate `OBPAY_LIVE_COLLECTION_COUNTRIES` before that approval and a controlled authorized test.
+- Run the read-only database verification query and investigate any failed check. Do not modify Uganda records or enable countries.
+- Production Edge Function deployment, production secrets/settings changes, database corrections, and live payment tests are not part of this code work. They require authorization by the adult responsible for the merchant account.
+- Automatic card payments and payouts are outside this phase. Member withdrawals remain under the existing administrator review/manual-payment workflow.
 
-**Safety boundary:** Do not deploy or merge this branch as production-ready until the remaining items above are resolved. Uganda's live checkout and webhook functions are not modified or redeployed by this branch.
+Uganda's `activation-checkout` and `obpay-webhook` implementations were not changed or redeployed.
 
 
 ## Regional pricing implementation update

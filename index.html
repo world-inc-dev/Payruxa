@@ -9000,6 +9000,33 @@ html body #publicLanding {
   overflow: visible !important;
 }
 </style>
+
+<style id="payruxa-withdraw-sidebar-performance-fix-v1">
+/* Prevent the long Withdraw submenu from triggering expensive full-sidebar glass repaints. */
+html body #sidebar{
+  background:rgba(244,246,251,.96)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body #sidebar .nav-link,
+html body #sidebar .nav-dropdown-toggle,
+html body #sidebar .nav-link:hover,
+html body #sidebar .nav-dropdown-toggle:hover{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important;
+}
+html body #withdrawSubmenu{
+  max-height:min(52vh,420px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  scrollbar-gutter:stable;
+}
+html body #withdrawSubmenu .nav-link{
+  min-height:36px!important;
+  box-sizing:border-box!important;
+}
+</style>
 </head>
 
 <body>

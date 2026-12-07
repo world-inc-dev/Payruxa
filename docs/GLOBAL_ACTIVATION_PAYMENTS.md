@@ -22,16 +22,21 @@ Checkout requires all corresponding country, provider, and route gates to be ena
 
 The server derives country and currency from the authenticated profile and database settings. It does not accept a client-selected country, price, provider, or network as authoritative. Quote and attempt rows snapshot the selected route. Provider status is independently fetched and must match reference, collection type, payment method, amount, and currency before activation. Duplicate processing is idempotent.
 
-## Provider details still required
+## Provider confirmation and remaining requirements
 
-Before any global ObPay route can be configured:
+ObPay correspondence supplied for this release confirms that card transactions use `payment_method: "card"` and must have `status: "successful"` with matching reference, amount, and currency. It also confirms the verification sequence: validate the raw webhook signature, independently fetch the transaction, and process each reference only once. The implementation enforces these checks and does not use a webhook event name to identify the payment method. Crypto is not a supported method and is rejected.
 
-1. Retain the merchant's written country/currency/network approvals and record a reference for each enabled country and route.
-2. Obtain and validate ObPay's real card-create response, including the hosted-checkout URL field and exact `payment_method` value.
-3. Obtain ObPay's confirmed card webhook event name and signed event sample. Until configured, the webhook event allowlist is empty and card webhook events fail closed.
-4. Confirm the ObPay mobile-money request field used to select a provider network. The global provider row intentionally leaves `mobile_network_parameter` unset.
-5. Confirm the exact hosted checkout hostname(s), then configure only those hosts.
-6. Conduct separately authorized, non-production integration tests. Do not mark a production route live-tested without approval for the test transaction.
+ObPay has not yet supplied the real completed-card transaction sample or confirmed the exact location of `payment_method` in the transaction response. The confirmed card webhook event name and signed sample are also pending. Therefore no card route should be enabled yet; the event allowlist and hosted-checkout host list remain unconfigured.
+
+Before enabling a card route:
+
+1. Retain written merchant approval for its country/currency and record a non-secret approval reference.
+2. Verify the real `POST /api/public/v1/services/cards` response and `GET /api/public/v1/transactions/{reference}` sample, including the field paths for reference, status, payment method, amount, and currency.
+3. Obtain the confirmed webhook event name and signed event sample. The configured event is an allowlist, not a payment-method discriminator.
+4. Confirm the exact hosted checkout hostname(s), then allow only those hosts.
+5. Conduct separately authorized, non-production integration tests and record the evidence before marking the route live-tested.
+
+Mobile Money routes additionally require written market/network approval, the provider network code, and ObPay's confirmed request-field name for selecting a network. The global provider row intentionally leaves `mobile_network_parameter` unset.
 
 Required Supabase secret names are `OBPAY_SECRET_KEY` and `OBPAY_WEBHOOK_SECRET`; this document does not include secret values. Existing Uganda and Africa integrations continue to use their existing configuration.
 

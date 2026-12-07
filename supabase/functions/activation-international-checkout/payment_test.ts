@@ -71,6 +71,10 @@ Deno.test("transaction verification requires matching method, reference, amount,
       { ...valid, payment_method: "mobile_money" },
       expected,
     ) ||
+    matchesConfiguredTransaction(
+      { ...valid, payment_method: "crypto" },
+      expected,
+    ) ||
     matchesConfiguredTransaction({ ...valid, status: "success" }, expected) ||
     matchesConfiguredTransaction({ ...valid, type: "payout" }, expected)
   ) {
@@ -128,10 +132,15 @@ Deno.test("card webhook processing requires a configured event and valid raw-bod
     '"payment_method":"card"',
     '"payment_method":"bank_transfer"',
   );
+  const crypto = rawBody.replace(
+    '"payment_method":"card"',
+    '"payment_method":"crypto"',
+  );
   if (
     parseGlobalWebhook(malformed, ["card.collection.success"]).kind !==
-      "invalid"
+      "invalid" ||
+    parseGlobalWebhook(crypto, ["card.collection.success"]).kind !== "invalid"
   ) {
-    throw new Error("A card event with the wrong payment method was accepted.");
+    throw new Error("An unsupported payment method was accepted.");
   }
 });

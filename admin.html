@@ -1443,10 +1443,10 @@ async function loadAfricaPayments(){
   africaCountryRows=Array.isArray(result.countries)?result.countries.filter(x=>x.country_code!=='UG'):[];
   africaPriceRows=Array.isArray(result.prices)?result.prices:[];
   $('africaCountry').innerHTML='<option value="">Choose a country</option>'+africaCountryRows.map(x=>'<option value="'+esc(x.country_code)+'">'+esc(x.country_name)+' · '+esc(x.currency)+'</option>').join('');
-  $('africaPaymentsTable').innerHTML=table(['Country','Currency','Regional base','UGX commissions (L1 / L2 / L3)','Collections','Merchant confirmation'],africaCountryRows.map(x=>{
+  $('africaPaymentsTable').innerHTML=table(['Country','Currency','Regional base','UGX commissions (L1 / L2 / L3)','Provider allowlist','Collections','Merchant confirmation'],africaCountryRows.map(x=>{
    const p=africaPriceRows.find(y=>y.country_code===x.country_code)||{};
    const base=x.pricing_region==='east_africa'?'UGX 19,500':x.pricing_region==='international'?'USD 10':'UGX 20,500';
-   return '<tr><td><strong>'+esc(x.country_name)+'</strong><small>'+esc(x.country_code)+'</small></td><td>'+esc(x.currency)+'</td><td>'+base+' equivalent</td><td>'+[p.commission_l1_ugx,p.commission_l2_ugx,p.commission_l3_ugx].map(v=>esc(Number(v||0).toLocaleString())).join(' / ')+'</td><td>'+(x.collection_enabled?status('enabled'):status('disabled'))+'</td><td>'+(x.merchant_live_confirmed?'Confirmed':'Not confirmed')+'</td></tr>';
+   return '<tr><td><strong>'+esc(x.country_name)+'</strong><small>'+esc(x.country_code)+'</small></td><td>'+esc(x.currency)+'</td><td>'+base+' equivalent</td><td>'+[p.commission_l1_ugx,p.commission_l2_ugx,p.commission_l3_ugx].map(v=>esc(Number(v||0).toLocaleString())).join(' / ')+'</td><td>'+(x.provider_live_collection_allowed?status('authorized'):status('not authorized'))+'</td><td>'+(x.collection_enabled&&x.provider_live_collection_allowed?status('enabled'):status('disabled'))+'</td><td>'+(x.merchant_live_confirmed?'Confirmed':'Not confirmed')+'</td></tr>';
   }));
   setMsg('africaPaymentsStatus','Loaded '+africaCountryRows.length+' countries. All collections remain disabled unless explicitly enabled after merchant verification.');
  }catch(error){setMsg('africaPaymentsStatus','Could not load country settings: '+error.message,true);$('africaPaymentsTable').textContent='Country settings unavailable.';throw error;}

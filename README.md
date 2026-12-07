@@ -23,7 +23,9 @@ GenZBag is a mobile-first activities and rewards platform built for Uganda, Nige
   - `activation-checkout` — issues server-priced activation options and one-use payment quotes, starts ObPay collections and checks transaction status.
   - `wallet-topup` — starts authenticated member wallet collections and credits only verified net amounts after confirmed ObPay fees.
   - `withdrawal-payout` — submits eligible withdrawal requests and contains an idempotent payout path that stays disabled until the merchant fee mode is confirmed.
-  - `obpay-webhook` — verifies signed ObPay event notifications and delegates exact payment matching, wallet crediting and payout completion to service-role-only database functions.
+  - `obpay-webhook` — verifies signed ObPay event notifications and delegates existing Uganda and other established payment processing to service-role-only database functions.
+  - `obpay-africa-activation` — separate, disabled-by-default non-Uganda activation checkout using country-specific local currency and UGX internal accounting.
+  - `obpay-africa-webhook` — verifies signed callbacks for the isolated non-Uganda activation route.
   - `admin-management` — verifies the trusted administrator claim and performs privileged management actions.
 - Browser code must contain only the Supabase publishable/anon key. Never commit a service-role key, password, OTP, mobile-money PIN or other secret.
 

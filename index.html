@@ -10562,7 +10562,7 @@ window.addEventListener('online',()=>{
  updateOfflineScreen();
  if(navigator.onLine)window.setTimeout(()=>{if(navigator.onLine)window.location.reload();},350);
 });
-const supabaseClient=window.__genzbagClient||(window.__genzbagClient=window.supabase?.createClient('https://pihesnxftmrzmsoikvfz.supabase.co','sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}})||null);
+const supabaseClient=window.__genzbagClient||(window.__genzbagClient=window.supabase?.createClient('https://pihesnxftmrzmsoikvfz.supabase.co','sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'payruxa-member-auth-v1'}})||null);
 const AUTH_GRACE_MS=300000,LAST_AUTH_KEY='genzbag:last-authenticated-at';let lastAuthenticatedAt=(()=>{try{return Number(sessionStorage.getItem(LAST_AUTH_KEY)||0);}catch(e){return 0;}})(),authGraceTimer=null,authGraceInterval=null,intentionalSignOut=false,authRecoveryInProgress=false;
 const authGate=document.getElementById('authGate'),authForm=document.getElementById('authForm'),authMessage=document.getElementById('authMessage'),authSubmit=document.getElementById('authSubmit'),publicLanding=document.getElementById('publicLanding');
 let authMode='login';

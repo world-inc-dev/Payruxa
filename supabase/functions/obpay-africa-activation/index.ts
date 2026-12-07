@@ -34,7 +34,7 @@ async function fxToUgx(currency: string) {
   } finally { clearTimeout(timeout); }
 }
 
-async function regionalActivationPrice(countryCode: string, region: string, currency: string) {
+async function regionalActivationPrice(region: string, currency: string) {
   const localFx = await fxToUgx(currency);
   let baseUgx: number;
   if (region === "east_africa") baseUgx = 19500;
@@ -190,7 +190,7 @@ Deno.serve(async (req: Request) => {
       if (action === "quote" && config.collection_enabled !== true) return json({ error: "Mobile Money activation is not enabled for this country." }, 403);
       if (action === "quote" && (String(body?.package_code || "").toLowerCase() !== "activation" ||
           String(body?.payment_method || "") !== "mobile_money")) return json({ error: "Select a valid activation package and payment method." }, 400);
-      const regional = await regionalActivationPrice(countryCode, String(config.pricing_region || ""), config.currency);
+      const regional = await regionalActivationPrice(String(config.pricing_region || ""), config.currency);
       const amount = regional.amount;
       const accountingAmount = regional.accountingAmountUgx;
       const commissions = Number(price.commission_l1_ugx) + Number(price.commission_l2_ugx) + Number(price.commission_l3_ugx);

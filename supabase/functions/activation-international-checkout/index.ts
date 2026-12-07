@@ -263,8 +263,7 @@ async function proxyAfrica(
   return json({ ...result, checkout_mode: "africa" }, status);
 }
 
-async function getAfricaOptionsWithCard(
-  body: any,
+async function getAfricaOptions(
   serviceUrl: string,
   serviceKey: string,
   token: string,
@@ -1358,8 +1357,7 @@ Deno.serve(async (req: Request) => {
     }
     if (africaCountry) {
       if (action === "get_options") {
-        return await getAfricaOptionsWithCard(
-          body,
+        return await getAfricaOptions(
           serviceUrl,
           serviceKey,
           token,

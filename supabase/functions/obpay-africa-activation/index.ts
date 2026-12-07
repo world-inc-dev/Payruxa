@@ -151,16 +151,27 @@ Deno.serve(async (req: Request) => {
     }
 
     if (action === "check") {
-      const secret = Deno.env.get("OBPAY_SECRET_KEY");
-      if (!secret) return json({ error: "Payment verification is temporarily unavailable." }, 503);
       const { data: attempt, error } = await admin.from("activation_payment_attempts")
-        .select("transaction_reference,expected_amount,currency,status,package_code,country_code,country_group")
+        .select("transaction_reference,expected_amount,currency,status,package_code,payment_method,country_code,country_group")
         .eq("user_id", caller.id).eq("country_code", countryCode).eq("country_group", "africa")
         .order("created_at", { ascending: false }).limit(1).maybeSingle();
       if (error) return json({ error: "Payment status could not be loaded." }, 503);
       if (!attempt) return json({ ok: true, status: "not_in_progress" });
-      if (attempt.status === "completed") return json({ ok: true, status: "verified", reference: attempt.transaction_reference });
-      if (["failed", "expired", "disputed"].includes(attempt.status)) return json({ ok: true, status: attempt.status, reference: attempt.transaction_reference });
+      const attemptDetails = {
+        reference: attempt.transaction_reference,
+        package_code: attempt.package_code,
+        amount: Number(attempt.expected_amount),
+        currency: attempt.currency,
+        payment_method: attempt.payment_method,
+      };
+      if (attempt.status === "completed") return json({ ok: true, status: "verified", ...attemptDetails });
+      if (["failed", "expired"].includes(attempt.status)) return json({ ok: true, status: "failed", ...attemptDetails });
+      if (attempt.status === "disputed") return json({ ok: true, status: "disputed", ...attemptDetails });
+      if (!["initiating", "pending", "processing"].includes(attempt.status)) {
+        return json({ ok: true, status: "not_in_progress" });
+      }
+      const secret = Deno.env.get("OBPAY_SECRET_KEY");
+      if (!secret) return json({ ok: true, status: attempt.status, pending: true, verification_unavailable: true, ...attemptDetails });
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 8000);
       let response: Response, result: any;
@@ -170,25 +181,25 @@ Deno.serve(async (req: Request) => {
         });
         result = await response.json().catch(() => ({}));
       } catch {
-        return json({ ok: true, status: attempt.status, pending: true, reference: attempt.transaction_reference });
+        return json({ ok: true, status: attempt.status, pending: true, ...attemptDetails });
       } finally { clearTimeout(timeout); }
       if (!response.ok || result?.success !== true || !result?.data ||
           result.data.reference !== attempt.transaction_reference ||
           result.data.type !== "collection") {
-        return json({ ok: true, status: attempt.status, pending: true, reference: attempt.transaction_reference });
+        return json({ ok: true, status: attempt.status, pending: true, ...attemptDetails });
       }
       const status = String(result.data.status || "").toLowerCase();
-      if (!["success", "failed"].includes(status)) return json({ ok: true, status: "pending", pending: true });
+      if (!["success", "failed"].includes(status)) return json({ ok: true, status: "pending", pending: true, ...attemptDetails });
       const processed = await admin.rpc("process_obpay_africa_activation_status", {
         p_reference: attempt.transaction_reference, p_status: status,
         p_amount: Number(result.data.amount), p_currency: String(result.data.currency || ""),
       });
       if (processed.error) return json({ error: "Verified payment could not be finalized. Do not pay again; check again shortly." }, 503);
       const outcome = String(processed.data?.outcome || "");
-      if (outcome === "activated" || outcome === "duplicate_completed_transaction") return json({ ok: true, status: "verified", result: processed.data });
-      if (outcome === "collection_failed") return json({ ok: true, status: "failed" });
-      if (outcome === "amount_or_currency_mismatch") return json({ ok: true, status: "disputed" });
-      return json({ ok: true, status: "pending", pending: true });
+      if (outcome === "activated" || outcome === "duplicate_completed_transaction") return json({ ok: true, status: "verified", ...attemptDetails, result: processed.data });
+      if (outcome === "collection_failed") return json({ ok: true, status: "failed", ...attemptDetails });
+      if (outcome === "amount_or_currency_mismatch" || outcome === "member_already_has_activation") return json({ ok: true, status: "disputed", ...attemptDetails });
+      return json({ ok: true, status: "pending", pending: true, ...attemptDetails });
     }
 
     const { data: config, error: configError } = await admin.from("obpay_africa_country_settings")

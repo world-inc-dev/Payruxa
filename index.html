@@ -10390,12 +10390,12 @@ html body #withdrawSubmenu .nav-link{
    <div id="genzActivationStatus" class="gb-activate-status" role="status" aria-live="polite">Checking your account status…</div>
    <div id="genzActivationPaymentUnavailable" class="gb-activate-unavailable" role="status" hidden></div>
    <section class="gb-activate-form-area">
-    <label class="gb-activate-label" for="genzActivationNetworkSelect">Choose your Mobile Money network</label>
-    <select id="genzActivationNetworkSelect" class="gb-activate-select" aria-label="Choose MTN or Airtel">
-     <option value="">Select a network</option>
-     <option value="mtn_mobile_money">MTN Mobile Money</option>
-     <option value="airtel_money">Airtel Money</option>
-    </select>
+    <div id="genzActivationNetworkPicker" hidden>
+     <label id="genzActivationNetworkLabel" class="gb-activate-label" for="genzActivationNetworkSelect">Choose your Mobile Money network</label>
+     <select id="genzActivationNetworkSelect" class="gb-activate-select" aria-label="Choose a payment network">
+      <option value="">Select a network</option>
+     </select>
+    </div>
     <section id="genzActivationInstructions" class="gb-activate-payment" hidden>
      <div id="genzActivationInstructionBody" hidden></div>
      <h2 id="genzActivationInstructionTitle">Enter your Mobile Money number</h2>
@@ -10814,7 +10814,7 @@ async function dispatchActivationEmails(activationId){
  }catch(error){console.warn('Activation notifications were not sent:',error);}
 }
 const activationGate=document.getElementById('genzActivationGate'),activationStatusEl=document.getElementById('genzActivationStatus'),activationForm=document.getElementById('genzActivationForm'),activationSubmit=document.getElementById('genzActivationSubmit');
-let activationCountry='',activationOptions=null,activationOptionsUserId='',selectedActivationPackage='',activationQuote=null,activationPendingAttempt=null,activationAttemptCheckUserId='',activationAttemptNotice='',activationPhoneEntryActive=false;
+let activationCountry='',activationOptions=null,activationOptionsUserId='',selectedActivationPackage='',activationQuote=null,activationPendingAttempt=null,activationAttemptCheckUserId='',activationAttemptNotice='',activationPhoneEntryActive=false,activationSelectedMethod='',activationSelectedRouteId='';
 function updateActivationCountry(country){activationCountry=String(country||'').trim();const label=document.getElementById('genzActivationCountry');if(label)label.textContent=activationCountry||'Country not confirmed';}
 function formatActivationPrice(amount,currency){return String(currency||'')+' '+Number(amount||0).toLocaleString('en-US',{maximumFractionDigits:2});}
 async function callActivationCheckout(payload){
@@ -10838,7 +10838,7 @@ async function callActivationCheckout(payload){
   if(profileError||!profile?.country_code)throw Error('Your registered country could not be verified. Please contact support.');
   const countryCode=String(profile.country_code).trim().toUpperCase();
   if(!/^[A-Z]{2}$/.test(countryCode))throw Error('Your registered country code is invalid. Please contact support.');
-  const functionName=countryCode==='UG'?'activation-checkout':'obpay-africa-activation';
+  const functionName=countryCode==='UG'?'activation-checkout':'activation-international-checkout';
   return await supabaseClient.functions.invoke(functionName,{body:payload,headers:{Authorization:'Bearer '+session.access_token}});
  };
  let session=await getFreshSession();
@@ -10865,6 +10865,8 @@ async function callActivationCheckout(payload){
 }
 function clearActivationQuote(clearPayerPhone=false){
  activationQuote=null;
+ activationSelectedMethod='';
+ activationSelectedRouteId='';
  const instructions=document.getElementById('genzActivationInstructions');
  if(instructions)instructions.hidden=true;
  if(activationForm)activationForm.hidden=true;
@@ -10876,14 +10878,22 @@ function clearActivationQuote(clearPayerPhone=false){
  const hostedCheckoutLink=document.getElementById('genzActivationHostedCheckoutLink');
  if(hostedCheckout)hostedCheckout.hidden=true;
  if(hostedCheckoutLink)hostedCheckoutLink.removeAttribute('href');
+ const chooseAnother=document.getElementById('genzActivationChooseAnother');
+ if(chooseAnother)chooseAnother.hidden=true;
+ const networkPicker=document.getElementById('genzActivationNetworkPicker');
+ if(networkPicker)networkPicker.hidden=true;
+ const networkSelect=document.getElementById('genzActivationNetworkSelect');
+ if(networkSelect)networkSelect.value='';
 }
 function renderActivationPackages(){
  const host=document.getElementById('genzActivationPackages');
  const price=document.getElementById('genzActivationSelectedPrice');
  const item=(activationOptions?.packages||[]).find(option=>option.package_code==='activation');
  if(!item){
+  selectedActivationPackage='';
   if(price)price.textContent='Activation is temporarily unavailable.';
-  if(host)host.hidden=false;
+  if(host){host.replaceChildren();host.hidden=true;}
+  renderActivationChannels();
   return;
  }
  if(host){host.replaceChildren();host.hidden=true;}
@@ -10900,45 +10910,76 @@ function renderActivationChannels(){
  methods.replaceChildren();
  const packageItem=(activationOptions?.packages||[]).find(item=>item.package_code===selectedActivationPackage);
  const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
-  const enabledChannels=(activationOptions?.channels||[]).filter(item=>packageItem&&item.currency===packageItem.fee_currency);
-  const enabledMethods=new Set(enabledChannels.map(item=>item.payment_method));
-  methodsSection.hidden=!packageItem;
-  unavailable.hidden=true;
-  if(summary)summary.hidden=!packageItem;
-  if(!packageItem){unavailable.hidden=false;unavailable.textContent='Activation is not available for your country right now.';return;}
-  const options=isUganda?[
-   {payment_method:'mtn_mobile_money',title:'MTN Mobile Money',enabled:enabledMethods.has('mtn_mobile_money')},
-   {payment_method:'airtel_money',title:'Airtel Money',enabled:enabledMethods.has('airtel_money')}
-  ]:[
-   {payment_method:'mobile_money',title:'Mobile Money',enabled:enabledMethods.has('mobile_money')}
-  ];
+ const isGlobal=activationOptions?.checkout_mode==='global';
+ const isAfricaWithCard=activationOptions?.checkout_mode==='africa_global_card';
+ const enabledChannels=(activationOptions?.channels||[]).filter(item=>packageItem&&item.currency===packageItem.fee_currency);
+ const mobileRoutes=enabledChannels.filter(item=>item.payment_method==='mobile_money');
+ const cardRoutes=enabledChannels.filter(item=>item.payment_method==='card');
+ const enabledMethods=new Set(enabledChannels.map(item=>item.payment_method));
+ methodsSection.hidden=!packageItem;
+ unavailable.hidden=true;
+ if(summary)summary.hidden=!packageItem;
+ if(!packageItem){
+  unavailable.hidden=false;
+  unavailable.textContent=activationOptions?.unavailable_reason||'Activation is not available for your country right now.';
+  return;
+ }
+ const options=isUganda?[
+  {payment_method:'mtn_mobile_money',title:'MTN Mobile Money',hint:'Secure approval prompt',enabled:enabledMethods.has('mtn_mobile_money')},
+  {payment_method:'airtel_money',title:'Airtel Money',hint:'Secure approval prompt',enabled:enabledMethods.has('airtel_money')}
+ ]:isGlobal?[
+  {payment_method:'mobile_money',title:'Mobile Money',hint:'Choose a supported network',enabled:mobileRoutes.length>0,routes:mobileRoutes},
+  {payment_method:'card',title:'Bank Card',hint:'Secure hosted checkout',enabled:cardRoutes.length>0,routes:cardRoutes}
+ ]:isAfricaWithCard?[
+  {payment_method:'mobile_money',title:'Mobile Money',hint:'Secure approval prompt',enabled:enabledMethods.has('mobile_money')},
+  {payment_method:'card',title:'Bank Card',hint:'Secure hosted checkout',enabled:cardRoutes.length>0,routes:cardRoutes}
+ ]:[
+  {payment_method:'mobile_money',title:'Mobile Money',hint:'Secure approval prompt',enabled:enabledMethods.has('mobile_money')}
+ ];
  const networkSelect=document.getElementById('genzActivationNetworkSelect');
+ const networkPicker=document.getElementById('genzActivationNetworkPicker');
+ const networkLabel=document.getElementById('genzActivationNetworkLabel');
  if(networkSelect){
   const previous=networkSelect.value;
-  const availableOptions=options.filter(option=>option.enabled);
-  networkSelect.replaceChildren(new Option(isUganda?'Select MTN or Airtel':'Select Mobile Money',''));
-  availableOptions.forEach(option=>{
-   const entry=new Option(option.title,option.payment_method);
-   networkSelect.add(entry);
-  });
-  networkSelect.value=availableOptions.some(option=>option.payment_method===previous)?previous:'';
+  networkSelect.replaceChildren(new Option('Select an option',''));
+  if(isUganda){
+   options.filter(option=>option.enabled).forEach(option=>{
+    networkSelect.add(new Option(option.title,option.payment_method));
+   });
+   if(networkPicker)networkPicker.hidden=false;
+   if(networkLabel)networkLabel.textContent='Choose your Mobile Money network';
+   networkSelect.value=options.some(option=>option.payment_method===previous&&option.enabled)?previous:'';
+  }else if(isAfricaWithCard){
+   networkSelect.value='';
+   if(networkPicker)networkPicker.hidden=true;
+  }else if(!isGlobal){
+   networkSelect.add(new Option('Mobile Money','mobile_money'));
+   if(networkPicker)networkPicker.hidden=false;
+   if(networkLabel)networkLabel.textContent='Choose your payment method';
+   networkSelect.value=previous==='mobile_money'?'mobile_money':'';
+  }else{
+   networkSelect.value='';
+   if(networkPicker)networkPicker.hidden=true;
+  }
  }
  options.filter(option=>option.enabled).forEach(option=>{
   const button=document.createElement('button');
   button.type='button';button.className='genz-activation-method genz-fast-method';
-  button.dataset.network=option.payment_method;
   button.dataset.activationMethod=option.payment_method;
   const title=document.createElement('strong');title.textContent=option.title;
-  const hint=document.createElement('span');hint.textContent='Secure approval prompt';
+  const hint=document.createElement('span');hint.textContent=option.hint;
   const networkMark=document.createElement('b');
   networkMark.className='genz-fast-network-mark';
-  networkMark.textContent=option.payment_method==='mtn_mobile_money'?'MTN':option.payment_method==='airtel_money'?'Airtel':'MOBILE';
+  networkMark.textContent=option.payment_method==='mtn_mobile_money'?'MTN':
+   option.payment_method==='airtel_money'?'Airtel':option.payment_method==='card'?'CARD':'MOBILE';
   button.setAttribute('aria-pressed','false');
   button.append(networkMark,title,hint);methods.appendChild(button);
  });
  if(enabledMethods.size===0){
   unavailable.hidden=false;
-  unavailable.textContent='Mobile Money is not available for your country right now. Please check back later. Do not send money to a personal number or unofficial account.';
+  unavailable.textContent=activationOptions?.unavailable_reason||
+   (isGlobal?'No approved payment method is available for your country right now. Please check back later.':
+    'Mobile Money is not available for your country right now. Please check back later. Do not send money to a personal number or unofficial account.');
  }
 }
 function renderActivationInstructions(quote){
@@ -10952,11 +10993,12 @@ function renderActivationInstructions(quote){
  const formHint=document.getElementById('genzActivationFormHint');
  if(!section||!title||!body||!fxNote||!payerPhone||!payerPhoneField||!formTitle||!formHint||!quote?.quote_id)return;
  const mobileMoney=['mobile_money','mtn_mobile_money','airtel_money'].includes(quote.payment_method);
+ const cardPayment=quote.payment_method==='card';
  const network=quote.payment_method==='mtn_mobile_money'?'MTN Mobile Money':
   quote.payment_method==='airtel_money'?'Airtel Mobile Money':
-  quote.payment_method==='mobile_money'?(quote.country_code==='UG'?'MTN or Airtel Mobile Money':'Mobile Money'):'Bank transfer';
+  quote.payment_method==='mobile_money'?(quote.country_code==='UG'?'MTN or Airtel Mobile Money':'Mobile Money'):'Bank Card';
  section.hidden=false;body.hidden=false;body.replaceChildren();
- title.textContent='Pay your registration fee';
+ title.textContent=cardPayment?'Secure card payment':'Pay your registration fee';
  const summary=document.createElement('div');summary.className='genz-activation-instruction-row';
  const label=document.createElement('strong');label.textContent='Activation fee';
  const detail=document.createElement('span');detail.textContent=formatActivationPrice(quote.expected_amount,quote.currency);
@@ -10964,10 +11006,14 @@ function renderActivationInstructions(quote){
  const networkSummary=document.createElement('div');networkSummary.className='genz-activation-instruction-row';
  const networkLabel=document.createElement('strong');networkLabel.textContent='Selected network';
  const networkDetail=document.createElement('span');networkDetail.textContent=network;
- networkSummary.append(networkLabel,networkDetail);body.appendChild(networkSummary);
- const guidance=document.createElement('p');guidance.textContent=mobileMoney
-  ?'You selected '+network+'. Enter the number registered to that wallet. We will send a secure payment prompt; approve it on your phone to complete payment.'
-  :'Enter your '+network+' number saved on your GenZBag profile. It must match your registered phone number, then approve the payment prompt on your phone.';
+ networkSummary.append(networkLabel,networkDetail);
+ networkSummary.hidden=cardPayment;
+ body.appendChild(networkSummary);
+ const guidance=document.createElement('p');guidance.textContent=cardPayment
+  ?'Continue to the provider’s hosted checkout to enter your card details. Payruxa never receives your card number or security code.'
+  :mobileMoney
+   ?'You selected '+network+'. Enter the number registered to that wallet. We will send a secure payment prompt; approve it on your phone to complete payment.'
+   :'Enter your '+network+' number saved on your GenZBag profile. It must match your registered phone number, then approve the payment prompt on your phone.';
  body.appendChild(guidance);
  fxNote.textContent='';fxNote.hidden=true;
  payerPhoneField.hidden=!mobileMoney;
@@ -10975,11 +11021,13 @@ function renderActivationInstructions(quote){
  payerPhone.required=mobileMoney;
  payerPhone.disabled=!mobileMoney;
  document.getElementById('genzActivationPayerPhoneLabel').textContent=network+' number registered to your wallet';
- formTitle.textContent='Activate your GenZBag account';
- formHint.textContent='A secure payment approval prompt will be sent to this number. Approve it on your phone to complete payment. Never share your PIN on this page.';
- activationSubmit.textContent='Activate Account';
+ formTitle.textContent=cardPayment?'Continue to secure card checkout':'Activate your GenZBag account';
+ formHint.textContent=cardPayment
+  ?'You will be redirected to the payment provider. Your activation will update automatically after the provider confirms payment.'
+  :'A secure payment approval prompt will be sent to this number. Approve it on your phone to complete payment. Never share your PIN on this page.';
+ activationSubmit.textContent=cardPayment?'Continue to secure checkout':'Activate Account';
  activationForm.hidden=false;
- if(supabaseClient&&currentMember?.id&&!payerPhone.value.trim()){
+ if(mobileMoney&&supabaseClient&&currentMember?.id&&!payerPhone.value.trim()){
   void supabaseClient.from('profiles').select('phone').eq('id',currentMember.id).maybeSingle().then(({data,error})=>{
    if(error||!data?.phone||payerPhone.value.trim())return;
    payerPhone.value=String(data.phone).trim();
@@ -11006,7 +11054,8 @@ function renderActivationInstructions(quote){
  try{
   const result=await callActivationCheckout({action:'get_options'});
   if(currentMember?.id!==member.id)return;
-  if(!Array.isArray(result.packages)||!result.packages.some(item=>item.package_code==='activation'))throw Error('Activation is temporarily unavailable for your country. Please try again shortly.');
+  if(!Array.isArray(result.packages)||
+     (result.checkout_mode!=='global'&&!result.packages.some(item=>item.package_code==='activation')))throw Error('Activation is temporarily unavailable for your country. Please try again shortly.');
   activationOptions=result;activationOptionsUserId=member.id;
   updateActivationCountry(result.country);
   selectedActivationPackage='activation';
@@ -11342,6 +11391,21 @@ function renderActivationGate(record,error,country){
    try{
     const checkResult=await callActivationCheckout({action:'check'});
     if(currentMember?.id!==member.id)return;
+    let verifiedCheckoutUrl=false;
+    if(typeof checkResult.checkout_url==='string'){
+     try{
+      const parsedCheckoutUrl=new URL(checkResult.checkout_url);
+      if(parsedCheckoutUrl.protocol==='https:'&&!parsedCheckoutUrl.username&&!parsedCheckoutUrl.password){
+       const hostedCheckout=document.getElementById('genzActivationHostedCheckout');
+       const hostedCheckoutLink=document.getElementById('genzActivationHostedCheckoutLink');
+       if(hostedCheckout&&hostedCheckoutLink){
+        hostedCheckoutLink.href=parsedCheckoutUrl.href;
+        hostedCheckout.hidden=false;
+        verifiedCheckoutUrl=true;
+       }
+      }
+     }catch(_){}
+    }
     if((checkResult.pending===true||['pending','initiating','processing'].includes(checkResult.status))&&checkResult.reference){
      const hostedCheckoutOpen=document.getElementById('genzActivationHostedCheckout')?.hidden===false;
      activationPendingAttempt={
@@ -11350,7 +11414,7 @@ function renderActivationGate(record,error,country){
       amount:checkResult.amount,
       currency:checkResult.currency,
       paymentMethod:checkResult.payment_method,
-      status:hostedCheckoutOpen?'checkout_ready':'pending'
+      status:verifiedCheckoutUrl||hostedCheckoutOpen?'checkout_ready':'pending'
      };
     }else if(checkResult.status==='disputed'){
      activationPendingAttempt={
@@ -11396,36 +11460,71 @@ function showActivationPhoneEntry(method){
  const form=document.getElementById('genzActivationForm');
  const fxNote=document.getElementById('genzActivationFxNote');
  if(!section||!methods||!title||!body||!phoneEntry||!phone||!phoneLabel||!form)return;
+ const isCard=method==='card';
  const network=method==='mtn_mobile_money'?'MTN Mobile Money':method==='airtel_money'?'Airtel Money':'Mobile Money';
- activationPhoneEntryActive=true;
+ activationPhoneEntryActive=!isCard;
  setActivationStep('instructions');
  methods.hidden=true;
  section.hidden=false;
- title.textContent='Enter your '+network+' number';
+ title.textContent=isCard?'Continue to secure card checkout':'Enter your '+network+' number';
  body.replaceChildren();
  const note=document.createElement('p');
- note.textContent='You selected '+network+'. Enter the phone number registered to this Mobile Money wallet. We are preparing your secure payment details.';
+ note.textContent=isCard
+  ?'You will enter card details only on the payment provider’s secure hosted checkout page. Payruxa does not collect or store your card details.'
+  :'You selected '+network+'. Enter the phone number registered to this Mobile Money wallet. We are preparing your secure payment details.';
  body.appendChild(note);
- phoneEntry.hidden=false;
- phone.disabled=false;
- phone.required=true;
+ phoneEntry.hidden=isCard;
+ phone.disabled=isCard;
+ phone.required=!isCard;
  phoneLabel.textContent=network+' number registered to your wallet';
+ const chooseAnother=document.getElementById('genzActivationChooseAnother');
+ if(chooseAnother){
+  chooseAnother.hidden=false;
+  chooseAnother.textContent=isCard?'Change payment method':'Change network';
+ }
  /* Keep the primary action visible as soon as the phone-entry step opens. */
  form.hidden=false;
- if(activationSubmit){activationSubmit.disabled=true;activationSubmit.textContent='Preparing payment…';}
- if(fxNote){fxNote.hidden=false;fxNote.textContent='Preparing your secure payment quote…';}
- phone.focus({preventScroll:true});
+ if(activationSubmit){activationSubmit.disabled=true;activationSubmit.textContent=isCard?'Preparing secure checkout…':'Preparing payment…';}
+ if(fxNote){fxNote.hidden=false;fxNote.textContent=isCard?'Preparing your secure hosted card checkout…':'Preparing your secure payment quote…';}
+ if(!isCard)phone.focus({preventScroll:true});
 }
-document.addEventListener('click',async event=>{
- const retryButton=event.target.closest('[data-activation-retry]');
- if(retryButton){retryButton.disabled=true;retryButton.textContent='Checking…';await loadActivationOptions(true);return;}
- const methodButton=event.target.closest('[data-activation-method]');
- if(!methodButton)return;
- const method=methodButton.dataset.activationMethod||'';
+function showActivationRoutePicker(method,routes){
+ const networkSelect=document.getElementById('genzActivationNetworkSelect');
+ const networkPicker=document.getElementById('genzActivationNetworkPicker');
+ const networkLabel=document.getElementById('genzActivationNetworkLabel');
+ const methodButtons=[...document.querySelectorAll('#genzActivationMethods [data-activation-method]')];
+ if(!networkSelect||!networkPicker||!routes.length)return;
+ activationSelectedMethod=method;
+ activationSelectedRouteId='';
+ methodButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.activationMethod===method)));
+ networkSelect.replaceChildren(new Option('Select an option',''));
+ routes.forEach(route=>{
+  const providerName=route.provider_display_name||route.provider_code||'Payment provider';
+  const label=method==='mobile_money'
+   ?String(route.display_name||route.network_code||'Mobile Money network')
+   :String(providerName);
+  networkSelect.add(new Option(label,route.provider_route_id));
+ });
+ if(networkLabel)networkLabel.textContent=method==='mobile_money'?'Choose your Mobile Money network':'Choose your card provider';
+ networkPicker.hidden=false;
+ networkSelect.value='';
+ activationStatusEl.className='genz-activation-status';
+ activationStatusEl.textContent=method==='mobile_money'
+  ?'Select a supported network to continue.'
+  :'Select a secure card provider to continue.';
+ networkSelect.focus({preventScroll:true});
+}
+async function requestActivationQuote(method,routeId='',methodButton=null){
+ const isGlobal=activationOptions?.checkout_mode==='global';
+ const isAfricaWithCard=activationOptions?.checkout_mode==='africa_global_card';
+ const isGlobalRoute=isGlobal||(isAfricaWithCard&&method==='card');
  const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
-  if(!(isUganda?['mtn_mobile_money','airtel_money']:['mobile_money']).includes(method)){
-   activationStatusEl.className='genz-activation-status rejected';
-   activationStatusEl.textContent=isUganda?'Choose MTN Mobile Money or Airtel Money to continue.':'Choose Mobile Money to continue.';
+ const allowedMethods=(isGlobal||isAfricaWithCard)?['mobile_money','card']:isUganda
+  ?['mtn_mobile_money','airtel_money']:['mobile_money'];
+ if(!allowedMethods.includes(method)){
+  activationStatusEl.className='genz-activation-status rejected';
+  activationStatusEl.textContent=(isGlobal||isAfricaWithCard)?'Choose an available payment method to continue.':
+   isUganda?'Choose MTN Mobile Money or Airtel Mobile Money to continue.':'Choose Mobile Money to continue.';
   return;
  }
  if(!selectedActivationPackage||!method)return;
@@ -11433,12 +11532,20 @@ document.addEventListener('click',async event=>{
  const quoteUserId=currentMember?.id;
  methodButtons.forEach(button=>{button.disabled=true;});
  clearActivationQuote();
- methodButton.setAttribute('aria-pressed','true');
+ activationSelectedMethod=method;
+ activationSelectedRouteId=routeId;
+ if(methodButton)methodButton.setAttribute('aria-pressed','true');
  showActivationPhoneEntry(method);
+ const methodName=method==='mtn_mobile_money'?'MTN Mobile Money':
+  method==='airtel_money'?'Airtel Money':method==='card'?'Bank Card':'Mobile Money';
  activationStatusEl.className='genz-activation-status';
- activationStatusEl.textContent='Preparing a secure quote for '+(method==='mtn_mobile_money'?'MTN Mobile Money':method==='airtel_money'?'Airtel Money':'Mobile Money')+'…';
+ activationStatusEl.textContent=method==='card'
+  ?'Preparing secure hosted card checkout…':'Preparing a secure quote for '+methodName+'…';
  try{
-  const quote=await callActivationCheckout({action:'quote',package_code:selectedActivationPackage,payment_method:method});
+  const quote=await callActivationCheckout({
+   action:'quote',package_code:selectedActivationPackage,payment_method:method,
+   ...(isGlobalRoute?{provider_route_id:routeId}:{})
+  });
   if(currentMember?.id!==quoteUserId)return;
   if(!quote||typeof quote.quote_id!=='string'||!quote.quote_id.trim()||
      quote.payment_method!==method||!Number.isFinite(Number(quote.expected_amount))||
@@ -11449,12 +11556,20 @@ document.addEventListener('click',async event=>{
   setActivationStep('instructions');
   renderActivationInstructions(quote);
   if(activationForm)activationForm.hidden=false;
-  if(activationSubmit){activationSubmit.disabled=false;activationSubmit.textContent='Activate Account';}
+  if(activationSubmit){activationSubmit.disabled=false;activationSubmit.textContent=method==='card'?'Continue to secure checkout':'Activate Account';}
   activationStatusEl.className='genz-activation-status';
-  activationStatusEl.textContent='Your quote is ready. Enter the phone number registered to your Mobile Money account.';
+  activationStatusEl.textContent=method==='card'
+   ?'Your secure card checkout is ready. Continue to the provider to enter your card details.'
+   :'Your quote is ready. Enter the phone number registered to your Mobile Money account.';
  }catch(error){
-  // Keep the phone entry usable if quote preparation fails. clearActivationQuote()
-  // disables this field and hides its parent, which made the visible input untappable.
+  if(isGlobalRoute){
+   clearActivationQuote();
+   activationPhoneEntryActive=false;
+   setActivationStep('methods');
+   activationStatusEl.className='genz-activation-status rejected';
+   activationStatusEl.textContent=error.message||'A payment quote could not be created. No payment has been made.';
+   return;
+  }
   activationQuote=null;
   setActivationStep('instructions');
   const instructions=document.getElementById('genzActivationInstructions');
@@ -11462,21 +11577,58 @@ document.addEventListener('click',async event=>{
   const payerPhone=document.getElementById('genzActivationPayerPhone');
   const fxNote=document.getElementById('genzActivationFxNote');
   if(instructions)instructions.hidden=false;
-  if(phoneEntry)phoneEntry.hidden=false;
-  if(payerPhone){payerPhone.disabled=false;payerPhone.readOnly=false;payerPhone.required=true;}
+  if(phoneEntry)phoneEntry.hidden=method==='card';
+  if(payerPhone){payerPhone.disabled=method==='card';payerPhone.readOnly=false;payerPhone.required=method!=='card';}
   if(activationForm)activationForm.hidden=false;
-  if(activationSubmit){activationSubmit.disabled=true;activationSubmit.textContent='Activate Account';}
-  if(fxNote){fxNote.hidden=false;fxNote.textContent='Your number is ready, but the secure quote could not be prepared. Select your network again to retry. No payment has been made.';}
+  if(activationSubmit){activationSubmit.disabled=true;activationSubmit.textContent=method==='card'?'Continue to secure checkout':'Activate Account';}
+  if(fxNote){fxNote.hidden=false;fxNote.textContent=method==='card'
+   ?'A secure card quote could not be prepared. Return to payment methods and retry. No payment has been made.'
+   :'Your number is ready, but the secure quote could not be prepared. Select your network again to retry. No payment has been made.';}
   const retryNetworkSelect=document.getElementById('genzActivationNetworkSelect');
   if(retryNetworkSelect)retryNetworkSelect.value='';
   activationStatusEl.className='genz-activation-status rejected';
   activationStatusEl.textContent=error.message||'A payment quote could not be created. Your account has not been charged.';
  }finally{methodButtons.forEach(button=>{button.disabled=false;});}
+}
+document.addEventListener('click',async event=>{
+ const retryButton=event.target.closest('[data-activation-retry]');
+ if(retryButton){retryButton.disabled=true;retryButton.textContent='Checking…';await loadActivationOptions(true);return;}
+ const methodButton=event.target.closest('[data-activation-method]');
+ if(!methodButton)return;
+ const method=methodButton.dataset.activationMethod||'';
+ if(activationOptions?.checkout_mode==='global'){
+  const channels=(activationOptions.channels||[]).filter(item=>item.payment_method===method);
+  if(!channels.length)return;
+  clearActivationQuote();
+  if(method==='mobile_money'||channels.length>1){
+   showActivationRoutePicker(method,channels);
+   return;
+  }
+  await requestActivationQuote(method,channels[0].provider_route_id,methodButton);
+  return;
+ }
+ if(activationOptions?.checkout_mode==='africa_global_card'&&method==='card'){
+  const channels=(activationOptions.channels||[]).filter(item=>item.payment_method==='card');
+  if(!channels.length)return;
+  clearActivationQuote();
+  if(channels.length>1){showActivationRoutePicker(method,channels);return;}
+  await requestActivationQuote(method,channels[0].provider_route_id,methodButton);
+  return;
+ }
+ await requestActivationQuote(method,'',methodButton);
 });
 document.getElementById('genzActivationNetworkSelect')?.addEventListener('change',event=>{
- const method=event.target.value;
-  const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
-  if(!(isUganda?['mtn_mobile_money','airtel_money']:['mobile_money']).includes(method))return;
+ const selectedValue=event.target.value;
+ if(activationOptions?.checkout_mode==='global'||
+    (activationOptions?.checkout_mode==='africa_global_card'&&activationSelectedMethod==='card')){
+  if(!activationSelectedMethod||!selectedValue)return;
+  activationSelectedRouteId=selectedValue;
+  void requestActivationQuote(activationSelectedMethod,selectedValue);
+  return;
+ }
+ const method=selectedValue;
+ const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
+ if(!(isUganda?['mtn_mobile_money','airtel_money']:['mobile_money']).includes(method))return;
  const methodButton=[...activationGate.querySelectorAll('[data-activation-method]')].find(button=>button.dataset.activationMethod===method);
  if(methodButton)methodButton.click();
 });
@@ -11526,16 +11678,22 @@ activationForm?.addEventListener('submit',async e=>{
  }
  if(!activationQuote?.quote_id){ activationStatusEl.textContent='Choose an available payment method to request a secure quote first.';return;}
  const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
-  if(!(isUganda?['mtn_mobile_money','airtel_money']:['mobile_money']).includes(activationQuote.payment_method)){
+ const isGlobal=activationOptions?.checkout_mode==='global'||
+  activationOptions?.checkout_mode==='africa_global_card';
+ const allowedMethods=isGlobal?['mobile_money','card']:isUganda
+  ?['mtn_mobile_money','airtel_money']:['mobile_money'];
+  if(!allowedMethods.includes(activationQuote.payment_method)){
    activationStatusEl.className='genz-activation-status rejected';
-   activationStatusEl.textContent=isUganda?'Choose MTN Mobile Money or Airtel Money before continuing.':'Choose Mobile Money before continuing.';
+   activationStatusEl.textContent=isGlobal?'Choose an available payment method before continuing.':
+    isUganda?'Choose MTN Mobile Money or Airtel Money before continuing.':'Choose Mobile Money before continuing.';
   setActivationStep('methods');
   return;
  }
  const quote=activationQuote;
  const payerPhone=document.getElementById('genzActivationPayerPhone').value.trim();
  const phoneDigits=payerPhone.replace(/[^0-9]/g,'');
- if(phoneDigits.length<7||phoneDigits.length>15){
+ const needsPhone=quote.payment_method!=='card';
+ if(needsPhone&&(phoneDigits.length<7||phoneDigits.length>15)){
   activationStatusEl.textContent='Enter a valid registered Mobile Money phone number (7 to 15 digits).';
   activationStatusEl.className='genz-activation-status rejected';
   document.getElementById('genzActivationPayerPhone').focus();
@@ -11544,11 +11702,15 @@ activationForm?.addEventListener('submit',async e=>{
  activationSubmit.disabled=true;activationSubmit.textContent='Submitting…';
  let activationWaitTimer=null;
  try{
-  activationStatusEl.textContent='Sending a secure Mobile Money prompt…';
+  activationStatusEl.textContent=quote.payment_method==='card'
+   ?'Opening secure hosted card checkout…':'Sending a secure Mobile Money prompt…';
   activationWaitTimer=window.setTimeout(()=>{
    if(activationSubmit.disabled)activationStatusEl.textContent='This is taking longer than usual. Leave this page open; we are checking the request. Do not submit again.';
   },10000);
-  const result=await callActivationCheckout({action:'collect',quote_id:quote.quote_id,payer_phone:payerPhone});
+  const result=await callActivationCheckout({
+   action:'collect',quote_id:quote.quote_id,
+   ...(needsPhone?{payer_phone:payerPhone}:{})
+  });
   window.clearTimeout(activationWaitTimer);activationWaitTimer=null;
   if(result.status==='pending'||result.status==='processing'){
    activationPendingAttempt={
@@ -11563,24 +11725,24 @@ activationForm?.addEventListener('submit',async e=>{
   }
   let checkoutUrl=null;
   if(result.duplicate)activationStatusEl.textContent='This payment request already exists. We are checking its status; do not submit another payment.';
-  else if(result.prompt_sent)activationStatusEl.textContent='A Mobile Money approval prompt was sent. Approve it on your phone using your PIN.';
-  else if(result.checkout_url){
+  if(result.checkout_url){
    try{
     const parsedCheckoutUrl=new URL(result.checkout_url);
     if(parsedCheckoutUrl.protocol==='https:'){
      checkoutUrl=parsedCheckoutUrl.href;
-     activationStatusEl.textContent='No phone prompt was sent. Opening ObPay secure checkout…';
+     activationStatusEl.textContent='Opening the provider’s secure hosted checkout…';
     }
    }catch(_){}
-   if(!checkoutUrl)activationStatusEl.textContent='ObPay did not send a phone prompt or provide a secure checkout link. We are checking the payment; do not retry.';
-  }else activationStatusEl.textContent=result.message||'ObPay did not confirm a phone prompt. We are checking the payment; do not retry.';
+   if(!checkoutUrl)activationStatusEl.textContent='A secure hosted checkout link could not be verified. We are checking the payment; do not retry.';
+  }else if(!result.duplicate&&result.prompt_sent)activationStatusEl.textContent='A Mobile Money approval prompt was sent. Approve it on your phone using your PIN.';
+  else if(!result.duplicate)activationStatusEl.textContent=result.message||'The provider did not confirm this payment request. We are checking the payment; do not retry.';
   if(checkoutUrl&&activationPendingAttempt?.userId===currentMember.id)activationPendingAttempt.status='checkout_ready';
   clearActivationQuote(true);
   if(checkoutUrl){
    const hostedCheckout=document.getElementById('genzActivationHostedCheckout');
    const hostedCheckoutLink=document.getElementById('genzActivationHostedCheckoutLink');
    if(hostedCheckout&&hostedCheckoutLink){hostedCheckoutLink.href=checkoutUrl;hostedCheckout.hidden=false;}
-   activationStatusEl.textContent='Secure ObPay checkout is ready. Open it below; this GenZBag page will stay open so you can check activation.';
+   activationStatusEl.textContent='Secure hosted checkout is ready. Open it below; this Payruxa page will stay open so you can check activation.';
   }
   void refreshActivationGate().catch(error=>console.warn('Activation status refresh:',error));
  }catch(err){

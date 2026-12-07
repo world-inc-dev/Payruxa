@@ -44,3 +44,9 @@ verify_jwt = false
 
 [functions.obpay-africa-admin]
 verify_jwt = true
+
+[functions.activation-international-checkout]
+verify_jwt = true
+
+[functions.activation-international-webhook]
+verify_jwt = false

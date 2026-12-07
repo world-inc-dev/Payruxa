@@ -11,7 +11,7 @@ COUNTRIES = json.loads((ROOT / "data" / "countries.json").read_text(encoding="ut
 class ObPayAfricaFrontendContractTests(unittest.TestCase):
     def test_uganda_and_non_uganda_checkout_routes_remain_separate(self):
         self.assertIn(
-            "countryCode==='UG'?'activation-checkout':'obpay-africa-activation'",
+            "countryCode==='UG'?'activation-checkout':'activation-international-checkout'",
             HTML,
         )
 
@@ -19,9 +19,15 @@ class ObPayAfricaFrontendContractTests(unittest.TestCase):
         start = HTML.index("function renderActivationChannels(){")
         end = HTML.index("function renderActivationInstructions(", start)
         render = HTML[start:end]
-        self.assertIn("const availableOptions=options.filter(option=>option.enabled);", render)
-        self.assertIn("availableOptions.forEach(option=>{", render)
-        self.assertNotIn("options.forEach(option=>{", render)
+        self.assertIn("enabled:mobileRoutes.length>0", render)
+        self.assertIn("enabled:cardRoutes.length>0", render)
+        self.assertIn("options.filter(option=>option.enabled).forEach(option=>{", render)
+
+    def test_global_routes_are_network_configured_and_cards_are_hosted(self):
+        self.assertIn("Choose your Mobile Money network", HTML)
+        self.assertIn("Secure hosted checkout", HTML)
+        self.assertIn("Payruxa does not collect or store your card details.", HTML)
+        self.assertIn("provider_route_id:routeId", HTML)
 
     def test_activation_ui_has_pending_and_terminal_payment_messages(self):
         self.assertIn("Approve the payment prompt on your phone.", HTML)

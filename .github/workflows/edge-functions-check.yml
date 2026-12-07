@@ -33,9 +33,13 @@ jobs:
           deno check supabase/functions/obpay-africa-activation/index.ts
           deno check supabase/functions/obpay-africa-webhook/index.ts
           deno check supabase/functions/obpay-africa-admin/index.ts
+          deno check supabase/functions/activation-international-checkout/index.ts
+          deno check supabase/functions/activation-international-webhook/index.ts
           deno check supabase/functions/marketplace-checkout/index.ts
           deno check supabase/functions/marketplace-fulfilment/index.ts
           deno check supabase/functions/marketplace-download/index.ts
+      - name: Test global activation payment verification
+        run: deno test supabase/functions/activation-international-checkout/payment_test.ts
       - name: Test ObPay webhook signature verification
         run: deno test supabase/functions/obpay-webhook/verification_test.ts
       - name: Test Africa country and webhook validation
@@ -44,6 +48,8 @@ jobs:
           deno test supabase/functions/obpay-africa-webhook/verification_test.ts
       - name: Test Africa migration contract
         run: python -m unittest discover -s tests -p "test_obpay_africa*.py"
+      - name: Test global activation payment contract
+        run: python -m unittest tests.test_global_activation_payment_contract
       - name: Validate Africa activation database contract
         run: |
           migration=database/patches/20261207_obpay_africa_non_uganda_activation.sql

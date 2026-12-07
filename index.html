@@ -12095,6 +12095,13 @@ async function loadMemberReferralCommissions(member=currentMember){
   console.warn('Referral commission history:',error);return;
  }
  const commissions=commissionResult.data||[];
+ // Dispatch any still-pending activation and referral emails for direct commissions.
+ // The server verifies that the signed-in member is the activated member's direct upline.
+ const pendingActivationIds=[...new Set(commissions
+  .filter(item=>String(item.event_type||'').toLowerCase()==='credit'&&item.activation_submission_id)
+  .slice(0,5)
+  .map(item=>String(item.activation_submission_id)))];
+ for(const activationId of pendingActivationIds) await dispatchActivationEmails(activationId);
  const packageKeys=new Set(commissions.map(item=>String(item.activation_submission_id)+'|'+String(item.commission_level)));
  const legacy=(ledgerResult.data||[]).filter(item=>{
   const ref=String(item.reference_id||''),key=String(item.idempotency_key||''),note=String(item.note||'');

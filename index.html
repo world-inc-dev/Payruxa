@@ -9491,21 +9491,8 @@ html body #withdrawSubmenu .nav-link{
   <a class="nav-link" href="#featureWorkspace" data-feature="welcome-bonus"><span class="nav-icon">🎁</span>Claim Bonus</a>
   <a class="nav-link" href="#featureWorkspace" data-feature="leaderboard"><span class="nav-icon">🏆</span>Leaderboard</a>
   <a class="nav-link" href="#featureWorkspace" data-feature="pay-client"><span class="nav-icon">🤝</span>Pay for Client</a>
-  <button class="nav-dropdown-toggle" id="withdrawMenuToggle" type="button" aria-expanded="false" aria-controls="withdrawSubmenu"><span class="nav-icon">↗️</span>Withdraw <span class="nav-chevron" aria-hidden="true">▾</span></button>
-  <div class="nav-submenu" id="withdrawSubmenu">
-    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-balance"><span class="nav-icon">💵</span>Withdraw Balance</a>
-    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-history"><span class="nav-icon">🧾</span>Withdrawal History</a>
-    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-youtube"><span class="nav-icon">▶️</span>Withdraw YouTube</a>
-    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-tiktok"><span class="nav-icon">🎬</span>Withdraw TikTok</a>
-    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-trivia"><span class="nav-icon">🧠</span>Withdraw Trivia</a>
-    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-chat"><span class="nav-icon">💬</span>Withdraw Foreign Chat</a>
-    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-fix"><span class="nav-icon">👆</span>Withdraw Fix Tap</a>
-    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-math"><span class="nav-icon">➗</span>Withdraw Math</a>
-    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-spotify"><span class="nav-icon">🎧</span>Withdraw Spotify</a>
-    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-colour"><span class="nav-icon">🎨</span>Withdraw Colour Challenge</a>
-    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-ads"><span class="nav-icon">📢</span>Withdraw Ads</a>
-  </div>
-  <div class="nav-label">MAIN MENU</div>
+  <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-balance"><span class="nav-icon">↗️</span>Withdraw</a>
+ <div class="nav-label">MAIN MENU</div>
   <a class="nav-link" href="#featureWorkspace" data-feature="sports-predictions"><span class="nav-icon">🏟️</span>Sports Predictions</a>
   <a class="nav-link" href="#featureWorkspace" data-feature="forex-learning"><span class="nav-icon">📈</span>Forex Learning</a>
 
@@ -11804,7 +11791,7 @@ const taskWithdrawalFeatureFilters={
  'withdraw-colour':{category:'game',titleFilter:'colour'},
  'withdraw-ads':{category:'sponsored',titleFilter:null}
 };
-document.getElementById('withdrawMenuToggle').addEventListener('click',()=>{const b=document.getElementById('withdrawMenuToggle'),menu=document.getElementById('withdrawSubmenu'),open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));menu.classList.toggle('open',!open);});
+/* Withdraw now uses the standard feature navigation link. */
 
 async function loadPayClientHistory(){
  if(!supabaseClient||!currentMember)return;
@@ -18652,34 +18639,6 @@ html body #publicLanding .landing-footer{height:auto!important;max-height:none!i
 </style>
 
 
-<style id="payruxa-withdraw-dropdown-hardening-v2">
-/* Keep Withdraw explicitly hidden until its own toggle is activated. */
-html body #withdrawSubmenu{display:none!important}
-html body #withdrawSubmenu.open{display:block!important;visibility:visible!important;opacity:1!important}
-html body #withdrawMenuToggle[aria-expanded="true"]{background:rgba(255,255,255,.72)!important;color:#111827!important}
-</style>
-<script id="payruxa-withdraw-dropdown-independent-handler-v2">
-/* Bind independently of the main dashboard initializer so an earlier page error
-   cannot leave the Withdraw control inert. Capture also prevents a stale handler
-   from toggling the menu twice. */
-(function(){
-  if(window.__payruxaWithdrawDropdownV2)return;
-  window.__payruxaWithdrawDropdownV2=true;
-  document.addEventListener('click',function(event){
-    var toggle=event.target&&event.target.closest
-      ?event.target.closest('#withdrawMenuToggle'):null;
-    if(!toggle)return;
-    var menu=document.getElementById('withdrawSubmenu');
-    if(!menu)return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    var shouldOpen=toggle.getAttribute('aria-expanded')!=='true';
-    toggle.setAttribute('aria-expanded',String(shouldOpen));
-    menu.classList.toggle('open',shouldOpen);
-    menu.style.display=shouldOpen?'block':'none';
-    menu.setAttribute('aria-hidden',String(!shouldOpen));
-  },true);
-})();
-</script>
+
 </body>
 </html>

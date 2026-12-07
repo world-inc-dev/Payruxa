@@ -46,12 +46,9 @@ Deno.serve(async (req: Request) => {
     const payoutEnabled = false;
     if (body?.payout_enabled === true) return json({ error: "International payouts are not implemented yet and cannot be enabled." }, 400);
     const liveConfirmed = body?.merchant_live_confirmed === true;
-    const payoutMinimum = body?.payout_minimum === null || body?.payout_minimum === "" ? null : Number(body.payout_minimum);
-    const payoutFeePercent = body?.payout_network_fee_percent === null || body?.payout_network_fee_percent === "" ? null : Number(body.payout_network_fee_percent);
     if (!Number.isSafeInteger(amount) || amount <= 0 || amount > 1_000_000_000 ||
         commissions.some(x => !Number.isSafeInteger(x) || x < 0 || x > 1_000_000_000) ||
-        payoutMinimum !== null && (!Number.isFinite(payoutMinimum) || payoutMinimum < 0) ||
-        payoutFeePercent !== null && (!Number.isFinite(payoutFeePercent) || payoutFeePercent < 0 || payoutFeePercent > 100)) {
+        false) {
       return json({ error: "Enter a whole local activation amount, valid UGX commissions, and valid payout fee details." }, 400);
     }
     if ((collectionEnabled || payoutEnabled) && !liveConfirmed) {
@@ -67,7 +64,6 @@ Deno.serve(async (req: Request) => {
       collection_enabled: collectionEnabled, payout_enabled: payoutEnabled,
       merchant_live_confirmed: liveConfirmed,
       merchant_live_confirmed_at: liveConfirmed ? new Date().toISOString() : null,
-      payout_minimum: payoutMinimum, payout_network_fee_percent: payoutFeePercent,
       updated_at: new Date().toISOString(), updated_by: caller.id,
     }).eq("country_code", code).select("*").single();
     if (settingsError) return json({ error: "Country payment settings could not be saved." }, 503);

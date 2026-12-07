@@ -9737,6 +9737,7 @@ html body #withdrawSubmenu .nav-link{
       <button data-admin-tab="adminSupportPanel">Support</button>
       <button data-admin-tab="adminModerationPanel">Chat reports</button>
       <button data-admin-tab="adminAuditPanel">Audit &amp; settings</button>
+      <button data-admin-tab="adminAfricaPaymentsPanel">Africa payments</button>
     </div>
     <section class="admin-console-panel active" id="adminOverviewPanel">
       <h2>Platform overview</h2>
@@ -9834,7 +9835,28 @@ html body #withdrawSubmenu .nav-link{
       <h2>Chat reports</h2>
       <div id="adminReportsList" class="admin-muted">Open this tab to load reports.</div>
     </section>
-    <section class="admin-console-panel" id="adminAuditPanel">      <h2>Administrator audit trail</h2>
+    <section class="admin-console-panel" id="adminAfricaPaymentsPanel">
+      <div class="admin-section-title"><div><span class="admin-console-kicker">OBPAY CONFIGURATION</span><h2>Africa payment countries</h2></div><span class="admin-section-chip">Uganda excluded</span></div>
+      <p class="admin-muted">Choose the regional pricing base; the member checkout converts it into the country currency using a fresh exchange rate. Configure UGX referral commissions separately. Collections remain disabled until ObPay confirms live merchant access. Payouts are not available in this rollout.</p>
+      <div id="adminAfricaPaymentsStatus" class="admin-muted" role="status" aria-live="polite">Load country settings to begin.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button type="button" class="admin-action" id="adminAfricaPaymentsRefresh">Refresh country settings</button></div>
+      <div id="adminAfricaPaymentsTable" class="admin-muted">Open this tab to load country settings.</div>
+      <form id="adminAfricaPaymentsForm" class="admin-task-form" style="margin-top:16px">
+        <h3>Configure a country</h3>
+        <label>Country<select id="adminAfricaCountry" required><option value="">Load countries first</option></select></label>
+        <label>Regional pricing base<select id="adminAfricaPricingRegion" required><option value="east_africa">East Africa — UGX 19,500 equivalent</option><option value="other_africa">Other Africa — UGX 20,500 equivalent</option><option value="international">International — USD 10 equivalent</option></select></label><p class="admin-muted">The final local-currency amount is calculated when the member requests a quote and is locked with its exchange-rate snapshot.</p>
+        <div class="two">
+          <label>Level 1 commission (UGX)<input id="adminAfricaL1" type="number" min="0" step="1" required></label>
+          <label>Level 2 commission (UGX)<input id="adminAfricaL2" type="number" min="0" step="1" required></label>
+        </div>
+        <label>Level 3 commission (UGX)<input id="adminAfricaL3" type="number" min="0" step="1" required></label>
+        <label><input id="adminAfricaLiveConfirmed" type="checkbox"> I have independently confirmed that this ObPay merchant account is approved for live collections in this country's currency and mobile-money network.</label>
+        <label><input id="adminAfricaCollectionEnabled" type="checkbox"> Enable live activation collections for this country (only after the confirmation above).</label>
+        <p class="admin-muted">Member withdrawals are reviewed by an administrator. The administrator sends approved payments manually, then records the genuine payment reference. No automatic payout integration is required.</p>
+        <button type="submit" class="admin-action" id="adminAfricaPaymentsSave">Save country configuration</button>
+      </form>
+    </section>
+<section class="admin-console-panel" id="adminAuditPanel">      <h2>Administrator audit trail</h2>
       <div id="adminAuditList" class="admin-muted">Open this tab to load records.</div>
       <h3 style="margin-top:18px">Platform settings</h3><div id="adminSettingsList" class="admin-muted">Open this tab to load settings.</div>
     </section>
@@ -10787,8 +10809,8 @@ function renderVoucherPurchaseTotal(){
 async function dispatchActivationEmails(activationId){
  if(!activationId||!supabaseClient)return;
  try{
-  const {data,error}=await supabaseClient.functions.invoke('activation-checkout',{body:{action:'dispatch_emails',activation_id:activationId}});
-  if(error||data?.error)console.warn('Activation notifications were not sent:',data?.error||error?.message||'Unknown error');
+  const data=await callActivationCheckout({action:'dispatch_emails',activation_id:activationId});
+  if(data?.error)console.warn('Activation notifications were not sent:',data.error);
  }catch(error){console.warn('Activation notifications were not sent:',error);}
 }
 const activationGate=document.getElementById('genzActivationGate'),activationStatusEl=document.getElementById('genzActivationStatus'),activationForm=document.getElementById('genzActivationForm'),activationSubmit=document.getElementById('genzActivationSubmit');
@@ -10809,10 +10831,16 @@ async function callActivationCheckout(payload){
   if(!session?.access_token)throw Error('Your sign-in session is missing. Please sign in again.');
   return session;
  };
- const invokeWithSession=async(session)=>await supabaseClient.functions.invoke('activation-checkout',{
-  body:payload,
-  headers:{Authorization:'Bearer '+session.access_token}
- });
+ const invokeWithSession=async(session)=>{
+  const userId=session.user?.id||currentMember?.id;
+  if(!userId)throw Error('Your signed-in account could not be identified.');
+  const {data:profile,error:profileError}=await supabaseClient.from('profiles').select('country_code').eq('id',userId).maybeSingle();
+  if(profileError||!profile?.country_code)throw Error('Your registered country could not be verified. Please contact support.');
+  const countryCode=String(profile.country_code).trim().toUpperCase();
+  if(!/^[A-Z]{2}$/.test(countryCode))throw Error('Your registered country code is invalid. Please contact support.');
+  const functionName=countryCode==='UG'?'activation-checkout':'obpay-africa-activation';
+  return await supabaseClient.functions.invoke(functionName,{body:payload,headers:{Authorization:'Bearer '+session.access_token}});
+ };
  let session=await getFreshSession();
  let result=await invokeWithSession(session);
  if(result.error&&Number(result.error.context?.status||0)===401){
@@ -10871,20 +10899,23 @@ function renderActivationChannels(){
  if(!methodsSection||!methods||!unavailable)return;
  methods.replaceChildren();
  const packageItem=(activationOptions?.packages||[]).find(item=>item.package_code===selectedActivationPackage);
- const enabledChannels=(activationOptions?.channels||[]).filter(item=>packageItem&&item.currency===packageItem.fee_currency&&['mtn_mobile_money','airtel_money'].includes(item.payment_method));
- const enabledMethods=new Set(enabledChannels.map(item=>item.payment_method));
- methodsSection.hidden=!packageItem;
- unavailable.hidden=true;
- if(summary)summary.hidden=!packageItem;
- if(!packageItem){unavailable.hidden=false;unavailable.textContent='Activation is not available for your country right now.';return;}
- const options=[
-  {payment_method:'mtn_mobile_money',title:'MTN Mobile Money',enabled:enabledMethods.has('mtn_mobile_money')},
-  {payment_method:'airtel_money',title:'Airtel Money',enabled:enabledMethods.has('airtel_money')}
- ];
+ const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
+  const enabledChannels=(activationOptions?.channels||[]).filter(item=>packageItem&&item.currency===packageItem.fee_currency);
+  const enabledMethods=new Set(enabledChannels.map(item=>item.payment_method));
+  methodsSection.hidden=!packageItem;
+  unavailable.hidden=true;
+  if(summary)summary.hidden=!packageItem;
+  if(!packageItem){unavailable.hidden=false;unavailable.textContent='Activation is not available for your country right now.';return;}
+  const options=isUganda?[
+   {payment_method:'mtn_mobile_money',title:'MTN Mobile Money',enabled:enabledMethods.has('mtn_mobile_money')},
+   {payment_method:'airtel_money',title:'Airtel Money',enabled:enabledMethods.has('airtel_money')}
+  ]:[
+   {payment_method:'mobile_money',title:'Mobile Money',enabled:enabledMethods.has('mobile_money')}
+  ];
  const networkSelect=document.getElementById('genzActivationNetworkSelect');
  if(networkSelect){
   const previous=networkSelect.value;
-  networkSelect.replaceChildren(new Option('Select MTN or Airtel',''));
+  networkSelect.replaceChildren(new Option(isUganda?'Select MTN or Airtel':'Select Mobile Money',''));
   options.forEach(option=>{
    const entry=new Option(option.title,option.payment_method);
    entry.disabled=!option.enabled;
@@ -10901,7 +10932,7 @@ function renderActivationChannels(){
   const hint=document.createElement('span');hint.textContent='Secure approval prompt';
   const networkMark=document.createElement('b');
   networkMark.className='genz-fast-network-mark';
-  networkMark.textContent=option.payment_method==='mtn_mobile_money'?'MTN':'Airtel';
+  networkMark.textContent=option.payment_method==='mtn_mobile_money'?'MTN':option.payment_method==='airtel_money'?'Airtel':'MOBILE';
   button.setAttribute('aria-pressed','false');
   button.append(networkMark,title,hint);methods.appendChild(button);
  });
@@ -10923,7 +10954,7 @@ function renderActivationInstructions(quote){
  const mobileMoney=['mobile_money','mtn_mobile_money','airtel_money'].includes(quote.payment_method);
  const network=quote.payment_method==='mtn_mobile_money'?'MTN Mobile Money':
   quote.payment_method==='airtel_money'?'Airtel Mobile Money':
-  quote.payment_method==='mobile_money'?'MTN or Airtel Mobile Money':'Bank transfer';
+  quote.payment_method==='mobile_money'?(quote.country_code==='UG'?'MTN or Airtel Mobile Money':'Mobile Money'):'Bank transfer';
  section.hidden=false;body.hidden=false;body.replaceChildren();
  title.textContent='Pay your registration fee';
  const summary=document.createElement('div');summary.className='genz-activation-instruction-row';
@@ -11365,7 +11396,7 @@ function showActivationPhoneEntry(method){
  const form=document.getElementById('genzActivationForm');
  const fxNote=document.getElementById('genzActivationFxNote');
  if(!section||!methods||!title||!body||!phoneEntry||!phone||!phoneLabel||!form)return;
- const network=method==='mtn_mobile_money'?'MTN Mobile Money':'Airtel Money';
+ const network=method==='mtn_mobile_money'?'MTN Mobile Money':method==='airtel_money'?'Airtel Money':'Mobile Money';
  activationPhoneEntryActive=true;
  setActivationStep('instructions');
  methods.hidden=true;
@@ -11391,9 +11422,10 @@ document.addEventListener('click',async event=>{
  const methodButton=event.target.closest('[data-activation-method]');
  if(!methodButton)return;
  const method=methodButton.dataset.activationMethod||'';
- if(!['mtn_mobile_money','airtel_money'].includes(method)){
-  activationStatusEl.className='genz-activation-status rejected';
-  activationStatusEl.textContent='Choose MTN Mobile Money or Airtel Money to continue.';
+ const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
+  if(!(isUganda?['mtn_mobile_money','airtel_money']:['mobile_money']).includes(method)){
+   activationStatusEl.className='genz-activation-status rejected';
+   activationStatusEl.textContent=isUganda?'Choose MTN Mobile Money or Airtel Money to continue.':'Choose Mobile Money to continue.';
   return;
  }
  if(!selectedActivationPackage||!method)return;
@@ -11404,7 +11436,7 @@ document.addEventListener('click',async event=>{
  methodButton.setAttribute('aria-pressed','true');
  showActivationPhoneEntry(method);
  activationStatusEl.className='genz-activation-status';
- activationStatusEl.textContent='Preparing a secure quote for '+(method==='mtn_mobile_money'?'MTN Mobile Money':'Airtel Money')+'…';
+ activationStatusEl.textContent='Preparing a secure quote for '+(method==='mtn_mobile_money'?'MTN Mobile Money':method==='airtel_money'?'Airtel Money':'Mobile Money')+'…';
  try{
   const quote=await callActivationCheckout({action:'quote',package_code:selectedActivationPackage,payment_method:method});
   if(currentMember?.id!==quoteUserId)return;
@@ -11443,7 +11475,8 @@ document.addEventListener('click',async event=>{
 });
 document.getElementById('genzActivationNetworkSelect')?.addEventListener('change',event=>{
  const method=event.target.value;
- if(!['mtn_mobile_money','airtel_money'].includes(method))return;
+  const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
+  if(!(isUganda?['mtn_mobile_money','airtel_money']:['mobile_money']).includes(method))return;
  const methodButton=[...activationGate.querySelectorAll('[data-activation-method]')].find(button=>button.dataset.activationMethod===method);
  if(methodButton)methodButton.click();
 });
@@ -11492,9 +11525,10 @@ activationForm?.addEventListener('submit',async e=>{
   return;
  }
  if(!activationQuote?.quote_id){ activationStatusEl.textContent='Choose an available payment method to request a secure quote first.';return;}
- if(!['mtn_mobile_money','airtel_money'].includes(activationQuote.payment_method)){
-  activationStatusEl.className='genz-activation-status rejected';
-  activationStatusEl.textContent='Choose MTN Mobile Money or Airtel Money before continuing.';
+ const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
+  if(!(isUganda?['mtn_mobile_money','airtel_money']:['mobile_money']).includes(activationQuote.payment_method)){
+   activationStatusEl.className='genz-activation-status rejected';
+   activationStatusEl.textContent=isUganda?'Choose MTN Mobile Money or Airtel Money before continuing.':'Choose Mobile Money before continuing.';
   setActivationStep('methods');
   return;
  }
@@ -14922,10 +14956,67 @@ async function loadAdminAuditSettings(){
  if(a)a.innerHTML=logs.error?'Audit log unavailable: '+adminSafe(logs.error.message):adminTable(['Action','Target','Details','Date'],(logs.data||[]).map(x=>'<tr><td>'+adminSafe(x.action)+'<br><small>'+adminSafe(x.admin_id)+'</small></td><td>'+adminSafe(x.target_type||'—')+'<br>'+adminSafe(x.target_id||'')+'</td><td>'+adminSafe(JSON.stringify(x.details||{}))+'</td><td>'+adminSafe(x.created_at?new Date(x.created_at).toLocaleString():'')+'</td></tr>'));
  if(b)b.innerHTML=settings.error?'Settings unavailable: '+adminSafe(settings.error.message):adminTable(['Setting','Value','Updated'],(settings.data||[]).map(x=>'<tr><td>'+adminSafe(x.key)+'</td><td>'+adminSafe(JSON.stringify(x.value))+'</td><td>'+adminSafe(x.updated_at?new Date(x.updated_at).toLocaleString():'')+'</td></tr>'));
 }
+let adminAfricaCountryRows=[];
+let adminAfricaPriceRows=[];
+async function callAfricaAdmin(payload){
+ if(!adminIsAuthorized())throw new Error('Administrator authorization required.');
+ const refreshed=await refreshSessionSafely();
+ let session=refreshed.data?.session||null;
+ if(refreshed.error||!session?.access_token){const current=await supabaseClient.auth.getSession();session=current.data?.session||null;}
+ if(!session?.access_token)throw new Error('Administrator session expired. Sign in again.');
+ const verified=await supabaseClient.auth.getUser(session.access_token);
+ if(verified.error||verified.data?.user?.app_metadata?.role!=='admin')throw new Error('Administrator role could not be verified.');
+ const {data,error}=await supabaseClient.functions.invoke('obpay-africa-admin',{body:payload,headers:{Authorization:'Bearer '+session.access_token}});
+ if(error)throw new Error(error.message||'Africa payment configuration request failed.');
+ if(data?.error)throw new Error(data.error);
+ return data;
+}
+async function loadAdminAfricaPayments(){
+ const status=document.getElementById('adminAfricaPaymentsStatus'),table=document.getElementById('adminAfricaPaymentsTable'),select=document.getElementById('adminAfricaCountry');
+ if(!status||!table||!adminIsAuthorized())return;
+ status.textContent='Loading non-Uganda country settings…';
+ try{
+  const result=await callAfricaAdmin({action:'list'});
+  adminAfricaCountryRows=Array.isArray(result.countries)?result.countries.filter(x=>x.country_code!=='UG'):[];
+  adminAfricaPriceRows=Array.isArray(result.prices)?result.prices:[];
+  select.innerHTML='<option value="">Choose a country</option>'+adminAfricaCountryRows.map(x=>'<option value="'+adminSafe(x.country_code)+'">'+adminSafe(x.country_name)+' · '+adminSafe(x.currency)+'</option>').join('');
+  table.innerHTML=adminTable(['Country','Currency','Activation fee','UGX commissions (L1 / L2 / L3)','Collection','Merchant confirmation'],adminAfricaCountryRows.map(x=>{
+   const p=adminAfricaPriceRows.find(y=>y.country_code===x.country_code)||{};
+   const base=x.pricing_region==='east_africa'?'UGX 19,500':x.pricing_region==='international'?'USD 10':'UGX 20,500';
+   return '<tr><td><strong>'+adminSafe(x.country_name)+'</strong><br><small>'+adminSafe(x.country_code)+'</small></td><td>'+adminSafe(x.currency)+'</td><td>'+base+' equivalent</td><td>'+[p.commission_l1_ugx,p.commission_l2_ugx,p.commission_l3_ugx].map(v=>adminSafe(Number(v||0).toLocaleString())).join(' / ')+'</td><td>'+(x.provider_live_collection_allowed?adminStatus('authorized'):adminStatus('not authorized'))+'</td><td>'+(x.collection_enabled&&x.provider_live_collection_allowed?adminStatus('enabled'):adminStatus('disabled'))+'</td><td>'+(x.merchant_live_confirmed?'Confirmed':'Not confirmed')+'</td></tr>';
+  }));
+  status.textContent='Loaded '+adminAfricaCountryRows.length+' non-Uganda country configurations. Live collection is disabled unless explicitly enabled.';
+ }catch(err){status.textContent='Could not load Africa payment settings: '+err.message;table.textContent='Settings unavailable.';}
+}
+document.getElementById('adminAfricaPaymentsRefresh')?.addEventListener('click',loadAdminAfricaPayments);
+document.getElementById('adminAfricaCountry')?.addEventListener('change',()=>{
+ const code=document.getElementById('adminAfricaCountry').value,country=adminAfricaCountryRows.find(x=>x.country_code===code)||{},price=adminAfricaPriceRows.find(x=>x.country_code===code)||{};
+ document.getElementById('adminAfricaPricingRegion').value=country.pricing_region||'other_africa';
+ document.getElementById('adminAfricaL1').value=price.commission_l1_ugx??0;
+ document.getElementById('adminAfricaL2').value=price.commission_l2_ugx??0;
+ document.getElementById('adminAfricaL3').value=price.commission_l3_ugx??0;
+ document.getElementById('adminAfricaLiveConfirmed').checked=country.merchant_live_confirmed===true;
+ document.getElementById('adminAfricaCollectionEnabled').checked=country.collection_enabled===true;
+});
+document.getElementById('adminAfricaPaymentsForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();if(!adminIsAuthorized())return;
+ const code=document.getElementById('adminAfricaCountry').value,status=document.getElementById('adminAfricaPaymentsStatus'),save=document.getElementById('adminAfricaPaymentsSave');
+ if(!code||code==='UG'){status.textContent='Choose a valid non-Uganda country.';return;}
+ const payload={action:'save',country_code:code,pricing_region:document.getElementById('adminAfricaPricingRegion').value,
+  commission_l1_ugx:Number(document.getElementById('adminAfricaL1').value),commission_l2_ugx:Number(document.getElementById('adminAfricaL2').value),
+  commission_l3_ugx:Number(document.getElementById('adminAfricaL3').value),merchant_live_confirmed:document.getElementById('adminAfricaLiveConfirmed').checked,
+  collection_enabled:document.getElementById('adminAfricaCollectionEnabled').checked};
+ if(payload.collection_enabled&&!payload.merchant_live_confirmed){status.textContent='Confirm live ObPay merchant support before enabling collections.';return;}
+ if(!confirm('Save the activation price, referral commissions and collection status for '+code+'? Uganda settings will not be changed.'))return;
+ save.disabled=true;save.textContent='Saving…';status.textContent='Saving country configuration…';
+ try{const result=await callAfricaAdmin(payload);status.textContent='Saved '+result.country.country_name+'. Collection status: '+(result.country.collection_enabled?'enabled':'disabled')+'.';await loadAdminAfricaPayments();}
+ catch(err){status.textContent='Could not save configuration: '+err.message;}
+ finally{save.disabled=false;save.textContent='Save country configuration';}
+});
 async function loadAdminConsoleTab(id){
  if(!adminIsAuthorized()){adminMessage('Administrator authorization required.');return;}
  if(id==='adminOverviewPanel')return loadAdminConsoleOverview();
- const jobs={'adminFinancePanel':loadAdminFinancials,'adminMembersPanel':loadAdminMembers,'adminActivitiesPanel':async()=>{if(adminProfileDirectoryMount()){};await loadAdminActivityTools();},'adminWithdrawalsPanel':loadAdminWithdrawals,'adminActivationPanel':loadAdminActivations,'adminReferralsPanel':loadAdminReferralsLedger,'adminSupportPanel':loadAdminSupport,'adminModerationPanel':loadAdminReports,'adminAuditPanel':loadAdminAuditSettings};
+ const jobs={'adminFinancePanel':loadAdminFinancials,'adminMembersPanel':loadAdminMembers,'adminActivitiesPanel':async()=>{if(adminProfileDirectoryMount()){};await loadAdminActivityTools();},'adminWithdrawalsPanel':loadAdminWithdrawals,'adminActivationPanel':loadAdminActivations,'adminReferralsPanel':loadAdminReferralsLedger,'adminSupportPanel':loadAdminSupport,'adminModerationPanel':loadAdminReports,'adminAuditPanel':loadAdminAuditSettings,'adminAfricaPaymentsPanel':loadAdminAfricaPayments};
  const job=jobs[id];if(job)await job();
 }
 function adminProfileDirectoryMount(){const panel=document.getElementById('adminProfileDirectory'),mount=document.getElementById('adminMembersMount');if(panel&&mount){panel.hidden=false;mount.appendChild(panel);}return true;}

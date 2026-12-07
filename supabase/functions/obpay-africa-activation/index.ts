@@ -10,6 +10,10 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
   status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
 });
 const isUuid = (value: string) => /^[0-9a-f-]{36}$/i.test(value);
+const enabledCollectionCountries = () => new Set(
+  (Deno.env.get("OBPAY_LIVE_COLLECTION_COUNTRIES") || "")
+    .split(",").map(value => value.trim().toUpperCase()).filter(value => /^[A-Z]{2}$/.test(value)),
+);
 
 async function fxToUgx(currency: string) {
   if (currency === "UGX") return { rate: 1, asOf: new Date().toISOString() };
@@ -192,7 +196,12 @@ Deno.serve(async (req: Request) => {
 
     if (action === "get_options" || action === "quote") {
       if (!price) return json({ error: "Activation commissions have not been configured for this country." }, 503);
-      if (action === "quote" && config.collection_enabled !== true) return json({ error: "Mobile Money activation is not enabled for this country." }, 403);
+      const providerAllowed = enabledCollectionCountries().has(countryCode) && config.currency !== "USD";
+      if (action === "quote" && (config.collection_enabled !== true || !providerAllowed)) {
+        return json({ error: config.currency === "USD"
+          ? "ObPay's USD wallet is not available for local mobile-money collections."
+          : "Live ObPay collection has not been authorized for this country on this merchant account." }, 403);
+      }
       if (action === "quote" && (String(body?.package_code || "").toLowerCase() !== "activation" ||
           String(body?.payment_method || "") !== "mobile_money")) return json({ error: "Select a valid activation package and payment method." }, 400);
       const regional = await regionalActivationPrice(String(config.pricing_region || ""), config.currency);
@@ -207,18 +216,18 @@ Deno.serve(async (req: Request) => {
         return json({
           ok: true, country: config.country_name, country_code: countryCode,
           pricing_region: config.pricing_region, regional_base_ugx: regional.baseUgx,
-          currency: config.currency, collection_enabled: config.collection_enabled === true,
+          currency: config.currency, collection_enabled: config.collection_enabled === true && providerAllowed,
           packages: [{
             package_code: "activation", fee_amount: amount, fee_currency: config.currency,
             commission_l1_ugx: Number(price.commission_l1_ugx),
             commission_l2_ugx: Number(price.commission_l2_ugx),
             commission_l3_ugx: Number(price.commission_l3_ugx),
           }],
-          channels: config.collection_enabled ? [{
+          channels: config.collection_enabled && providerAllowed ? [{
             payment_method: "mobile_money", currency: config.currency,
             display_name: "Mobile Money", instructions: {},
           }] : [],
-          unavailable_reason: config.collection_enabled ? null : "Live ObPay collection has not been enabled for this country.",
+          unavailable_reason: config.collection_enabled && providerAllowed ? null : "Live ObPay collection is not enabled and authorized for this country on this merchant account.",
         });
       }
       const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
@@ -245,7 +254,10 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    if (config.collection_enabled !== true || !price) return json({ error: "Mobile Money activation is not enabled for this country." }, 403);
+    if (config.collection_enabled !== true || !price ||
+        !enabledCollectionCountries().has(countryCode) || config.currency === "USD") {
+      return json({ error: "Live ObPay collection is not authorized for this country and currency on this merchant account." }, 403);
+    }
     const quoteId = String(body?.quote_id || "");
     const payerPhone = String(body?.payer_phone || "").trim();
     if (!isUuid(quoteId) || !payerPhone || payerPhone.length > 32) return json({ error: "Enter a valid quote and registered mobile-money number." }, 400);

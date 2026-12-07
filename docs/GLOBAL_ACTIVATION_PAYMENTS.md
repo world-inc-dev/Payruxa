@@ -10,7 +10,7 @@ This code does not establish worldwide provider coverage. The ObPay adapter is t
 
 ## Fail-closed configuration
 
-The `20261207223510_global_activation_payment_routes.sql` migration creates:
+The `20261207200014_global_activation_payment_routes.sql` migration creates:
 
 - `activation_global_country_settings`: the 74 candidate country/currency rows, all disabled until merchant approval is recorded.
 - `activation_global_activation_prices`: local-currency activation fees and UGX referral commissions.

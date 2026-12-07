@@ -12029,6 +12029,11 @@ document.addEventListener('click',event=>{
   const tabs=document.getElementById('voucherTabs');if(tabs)tabs.hidden=true;
   if(typeof closeMenu==='function')closeMenu();
   if(typeof renderWithdrawalQuote==='function')renderWithdrawalQuote();
+  // Load the task-specific balances independently so a slow RPC cannot block
+  // navigation or make the main withdrawal form appear frozen.
+  if(currentMember?.id&&typeof loadTaskWithdrawalBalances==='function'){
+   void loadTaskWithdrawalBalances(currentMember).catch(error=>console.warn('Task withdrawal panel refresh failed:',error));
+  }
   workspace.scrollIntoView({behavior:'auto',block:'start'});
  }catch(error){
   console.error('Withdraw navigation failed:',error);
@@ -13790,16 +13795,34 @@ document.getElementById('withdrawAnotherButton')?.addEventListener('click',()=>{
 });
 async function loadWithdrawalHistory(){
  const box=document.getElementById('withdrawHistoryList');if(!box)return;
- const member=await ensureMemberSession();
- if(!member){box.textContent='Sign in to view your requests.';return;}
- box.textContent='Loading…';
- const {data,error}=await supabaseClient.from('withdrawal_requests').select('id,amount,currency,status,created_at,admin_note,payout_details,provider_reference,payout_reference,recipient_gets,provider_fee').eq('user_id',currentMember.id).order('created_at',{ascending:false}).limit(50);
- if(error){box.textContent='History unavailable.';console.warn(error);return;}
+ box.textContent='Loading withdrawal history…';
+ let member=null;
+ try{
+  member=await Promise.race([
+   ensureMemberSession(),
+   new Promise(resolve=>setTimeout(()=>resolve(null),10000))
+  ]);
+ }catch(sessionError){console.warn('Withdrawal history session check failed:',sessionError);}
+ if(!member?.id){box.textContent=currentMember?.id?'Your session is taking too long to verify. Please try again.':'Sign in to view your requests.';return;}
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+ let result;
+ try{
+  result=await supabaseClient.from('withdrawal_requests')
+   .select('id,amount,currency,status,created_at,admin_note,payout_details,provider_reference,payout_reference,recipient_gets,provider_fee')
+   .eq('user_id',member.id).order('created_at',{ascending:false}).limit(50)
+   .abortSignal(controller.signal);
+ }catch(historyError){
+  box.textContent=controller.signal.aborted?'Withdrawal history timed out. Please retry.':'History unavailable. Please try again.';
+  console.warn('Withdrawal history request failed:',historyError);
+  return;
+ }finally{clearTimeout(timeout);}
+ const {data,error}=result||{};
+ if(error){box.textContent=error.name==='AbortError'?'Withdrawal history timed out. Please retry.':'History unavailable.';console.warn('Withdrawal history:',error);return;}
  if(!data?.length){box.textContent='No withdrawal requests yet.';return;}
  box.innerHTML=data.map(x=>{
   const d=x.payout_details||{},state=String(x.status||'pending'),fee=Number(d.service_fee||0),net=Number(x.recipient_gets??d.provider_recipient_gets??d.net_receive??Number(x.amount)-fee);
-   const feeText=(d.fee_source==='available_balance'?'GenZBag fee from Available Balance: ':'GenZBag service fee: ')+'UGX '+fee.toLocaleString();
-   const payoutLine=state==='paid'?'Received UGX '+net.toLocaleString()+' · ObPay fee UGX '+Number(x.provider_fee??d.provider_fee??0).toLocaleString()+' · '+feeText:'Requested before ObPay fee: UGX '+Number(d.net_receive||x.amount).toLocaleString()+' · '+feeText;
+  const feeText=(d.fee_source==='available_balance'?'GenZBag fee from Available Balance: ':'GenZBag service fee: ')+'UGX '+fee.toLocaleString();
+  const payoutLine=state==='paid'?'Received UGX '+net.toLocaleString()+' · ObPay fee UGX '+Number(x.provider_fee??d.provider_fee??0).toLocaleString()+' · '+feeText:'Requested before ObPay fee: UGX '+Number(d.net_receive||x.amount).toLocaleString()+' · '+feeText;
   return '<article class="withdraw-history-item"><div><strong>UGX '+Number(x.amount).toLocaleString()+' · '+escapeText(String(d.network||'mobile money').toUpperCase())+'</strong><small>'+escapeText(d.mobile_number||'')+' · '+payoutLine+'<br>'+new Date(x.created_at).toLocaleString('en-GB')+(x.admin_note?' · '+escapeText(x.admin_note):'')+((x.provider_reference||x.payout_reference)?' · Ref: '+escapeText(x.provider_reference||x.payout_reference):'')+'</small>'+(state==='processing'?'<button type="button" class="activity-btn" data-withdrawal-check="'+escapeText(x.id)+'" style="margin-top:8px">Check payout status</button>':'')+'</div><span class="withdraw-state '+(state==='paid'?'paid':state==='rejected'?'rejected':'')+'">'+escapeText(state.replace(/_/g,' ').toUpperCase())+'</span></article>';
  }).join('');
 }
@@ -14075,9 +14098,18 @@ async function loadTaskWithdrawalBalances(member=currentMember,options={}){
  host.__taskWithdrawalOptions=options;
  if(!member?.id||!supabaseClient){host.textContent='Sign in to view approved task earnings.';return;}
  const filtered=options.category!==undefined||options.titleFilter!==undefined;
- const rpc=filtered
-  ? await supabaseClient.rpc('get_my_task_withdrawal_balances_by_category',{p_category:options.category??null,p_title_filter:options.titleFilter??null})
-  : await supabaseClient.rpc('get_my_task_withdrawal_balances');
+ let rpc;
+ const taskBalanceController=new AbortController();
+ const taskBalanceTimeout=setTimeout(()=>taskBalanceController.abort(),12000);
+ try{
+  rpc=filtered
+   ? await supabaseClient.rpc('get_my_task_withdrawal_balances_by_category',{p_category:options.category??null,p_title_filter:options.titleFilter??null}).abortSignal(taskBalanceController.signal)
+   : await supabaseClient.rpc('get_my_task_withdrawal_balances').abortSignal(taskBalanceController.signal);
+ }catch(taskBalanceError){
+  host.textContent=taskBalanceController.signal.aborted?'Task earnings are taking too long to load. Your withdrawal page is still available; try again shortly.':'Task earnings could not be loaded. Please try again.';
+  console.warn('Task withdrawal balance request failed:',taskBalanceError);
+  return;
+ }finally{clearTimeout(taskBalanceTimeout);}
  if(rpc.error){host.textContent='Task earnings could not be loaded: '+(rpc.error.message||'Please try again.');return;}
  const rows=Array.isArray(rpc.data)?rpc.data:[];
  if(!rows.length){host.textContent='No approved and funded task earnings are available in this category yet. Completed submissions appear here after admin approval and reward credit.';return;}
@@ -18696,5 +18728,26 @@ html body #publicLanding .landing-footer{height:auto!important;max-height:none!i
 
 
 
+
+<style id="payruxa-withdraw-mobile-stability-v1">
+/* Keep the withdrawal menu and every payout panel usable on narrow phone screens. */
+@media(max-width:640px){
+ #sidebar{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ #withdrawSubmenu{max-height:44dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ #featureWorkspace.withdraw-mode{width:100%;max-width:100%;min-width:0;overflow:visible!important;padding:10px!important}
+ #featureWorkspace.withdraw-mode .withdraw-input-row{grid-template-columns:minmax(0,1fr)!important}
+ #featureWorkspace.withdraw-mode .withdraw-quote>div{gap:6px;flex-wrap:wrap}
+ #featureWorkspace.withdraw-mode .withdraw-history-item{align-items:flex-start;flex-direction:column;min-width:0}
+ #featureWorkspace.withdraw-mode .withdraw-history-item>div{min-width:0;width:100%}
+ #featureWorkspace.withdraw-mode .withdraw-history-item small{overflow-wrap:anywhere;word-break:break-word}
+ #featureWorkspace.withdraw-mode .withdraw-history-item .withdraw-state{align-self:flex-start}
+ #featureWorkspace.withdraw-mode .withdraw-form-card button{width:100%;min-height:44px}
+ #featureWorkspace.withdraw-mode .withdraw-form-card input,
+ #featureWorkspace.withdraw-mode .withdraw-form-card select{max-width:100%;min-width:0}
+ #featureWorkspace.withdraw-mode .withdraw-task-row [data-task-amount],
+ #featureWorkspace.withdraw-mode .withdraw-task-row [data-task-network],
+ #featureWorkspace.withdraw-mode .withdraw-task-row [data-task-phone]{width:100%;min-width:0}
+}
+</style>
 </body>
 </html>

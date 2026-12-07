@@ -9491,7 +9491,20 @@ html body #withdrawSubmenu .nav-link{
   <a class="nav-link" href="#featureWorkspace" data-feature="welcome-bonus"><span class="nav-icon">🎁</span>Claim Bonus</a>
   <a class="nav-link" href="#featureWorkspace" data-feature="leaderboard"><span class="nav-icon">🏆</span>Leaderboard</a>
   <a class="nav-link" href="#featureWorkspace" data-feature="pay-client"><span class="nav-icon">🤝</span>Pay for Client</a>
-  <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-balance"><span class="nav-icon">↗️</span>Withdraw</a>
+  <button class="nav-dropdown-toggle" id="withdrawMenuToggle" type="button" aria-expanded="false" aria-controls="withdrawSubmenu"><span class="nav-icon">↗️</span>Withdraw <span class="nav-chevron" aria-hidden="true">▾</span></button>
+  <div class="nav-submenu" id="withdrawSubmenu">
+    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-balance"><span class="nav-icon">💵</span>Withdraw Balance</a>
+    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-history"><span class="nav-icon">🧾</span>Withdrawal History</a>
+    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-youtube"><span class="nav-icon">▶️</span>Withdraw YouTube</a>
+    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-tiktok"><span class="nav-icon">🎬</span>Withdraw TikTok</a>
+    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-trivia"><span class="nav-icon">🧠</span>Withdraw Trivia</a>
+    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-chat"><span class="nav-icon">💬</span>Withdraw Foreign Chat</a>
+    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-fix"><span class="nav-icon">👆</span>Withdraw Fix Tap</a>
+    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-math"><span class="nav-icon">➗</span>Withdraw Math</a>
+    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-spotify"><span class="nav-icon">🎧</span>Withdraw Spotify</a>
+    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-colour"><span class="nav-icon">🎨</span>Withdraw Colour Challenge</a>
+    <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-ads"><span class="nav-icon">📢</span>Withdraw Ads</a>
+  </div>
  <div class="nav-label">MAIN MENU</div>
   <a class="nav-link" href="#featureWorkspace" data-feature="sports-predictions"><span class="nav-icon">🏟️</span>Sports Predictions</a>
   <a class="nav-link" href="#featureWorkspace" data-feature="forex-learning"><span class="nav-icon">📈</span>Forex Learning</a>
@@ -11901,6 +11914,7 @@ document.getElementById('voucherQuantity')?.addEventListener('input',renderVouch
 function bindDropdown(toggleId,submenuId){const b=document.getElementById(toggleId),m=document.getElementById(submenuId);if(!b||!m)return;b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));m.classList.toggle('open',!open);});}
 bindDropdown('chatMenuToggle','chatSubmenu');
 bindDropdown('voucherMenuToggle','voucherSubmenu');
+bindDropdown('withdrawMenuToggle','withdrawSubmenu');
 function setVoucherTab(key){
  const ids={'voucher-buy':'voucherBuyPanel','voucher-activate':'voucherActivatePanel','voucher-history':'voucherHistoryPanel'};
  const workspace=document.getElementById('featureWorkspace');

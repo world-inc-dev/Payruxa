@@ -10563,6 +10563,15 @@ window.addEventListener('online',()=>{
  if(navigator.onLine)window.setTimeout(()=>{if(navigator.onLine)window.location.reload();},350);
 });
 const supabaseClient=window.__genzbagClient||(window.__genzbagClient=window.supabase?.createClient('https://pihesnxftmrzmsoikvfz.supabase.co','sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'payruxa-member-auth-v1'}})||null);
+// Coalesce simultaneous manual refreshes. Multiple dashboard recovery paths must
+// never rotate the same refresh token concurrently and invalidate one another.
+let payruxaRefreshPromise=null;
+function refreshSessionSafely(){
+ if(!supabaseClient)return Promise.resolve({data:{session:null},error:new Error('Supabase client unavailable')});
+ if(payruxaRefreshPromise)return payruxaRefreshPromise;
+ payruxaRefreshPromise=supabaseClient.auth.refreshSession().finally(()=>{payruxaRefreshPromise=null;});
+ return payruxaRefreshPromise;
+}
 const AUTH_GRACE_MS=300000,LAST_AUTH_KEY='genzbag:last-authenticated-at';let lastAuthenticatedAt=(()=>{try{return Number(sessionStorage.getItem(LAST_AUTH_KEY)||0);}catch(e){return 0;}})(),authGraceTimer=null,authGraceInterval=null,intentionalSignOut=false,authRecoveryInProgress=false;
 const authGate=document.getElementById('authGate'),authForm=document.getElementById('authForm'),authMessage=document.getElementById('authMessage'),authSubmit=document.getElementById('authSubmit'),publicLanding=document.getElementById('publicLanding');
 let authMode='login';
@@ -10766,7 +10775,7 @@ async function callActivationCheckout(payload){
   let session=sessionResult.data?.session||null;
   const expiresAt=Number(session?.expires_at||0)*1000;
   if(!session||!session.access_token||!expiresAt||expiresAt<=Date.now()+60000){
-   const refreshed=await supabaseClient.auth.refreshSession();
+   const refreshed=await refreshSessionSafely();
    if(refreshed.error)throw Error('Your sign-in session could not be renewed. Please sign in again.');
    session=refreshed.data?.session||null;
   }
@@ -10780,7 +10789,7 @@ async function callActivationCheckout(payload){
  let session=await getFreshSession();
  let result=await invokeWithSession(session);
  if(result.error&&Number(result.error.context?.status||0)===401){
-  const refreshed=await supabaseClient.auth.refreshSession();
+  const refreshed=await refreshSessionSafely();
   if(!refreshed.error&&refreshed.data?.session?.access_token){
    session=refreshed.data.session;
    result=await invokeWithSession(session);
@@ -11589,7 +11598,7 @@ async function ensureMemberSession(){
        const serverRole=currentMember.app_metadata?.role||null;
        const tokenRole=session.user.app_metadata?.role||null;
        if(serverRole!==tokenRole){
-        const refreshed=await supabaseClient.auth.refreshSession();
+        const refreshed=await refreshSessionSafely();
         if(!refreshed.error&&refreshed.data?.session?.user){
          currentMember=refreshed.data.session.user;
          markSessionAlive(refreshed.data.session);
@@ -11635,7 +11644,7 @@ async function ensureMemberSession(){
     // Never return a cached session merely because its user id matches. It may
     // be expired or revoked and would make every protected dashboard read fail
     // with 401. Refresh it and return only the newly issued authenticated session.
-    const refreshed=await supabaseClient.auth.refreshSession();
+    const refreshed=await refreshSessionSafely();
     if(!refreshed.error&&refreshed.data?.session?.user?.id===currentMember.id){
      currentMember=refreshed.data.session.user;
      markSessionAlive(refreshed.data.session);
@@ -11646,7 +11655,7 @@ async function ensureMemberSession(){
   }
   if(navigator.onLine){
    try{
-    const refreshed=await supabaseClient.auth.refreshSession();
+    const refreshed=await refreshSessionSafely();
     if(!refreshed.error&&refreshed.data?.session?.user){
      currentMember=refreshed.data.session.user;
      markSessionAlive(refreshed.data.session);
@@ -11682,7 +11691,7 @@ function beginAuthGrace(){
   if(!navigator.onLine||authRecoveryInProgress)return;
   authRecoveryInProgress=true;
   try{
-   const {data,error}=await supabaseClient.auth.refreshSession();
+   const {data,error}=await refreshSessionSafely();
    if(error){
     console.warn('Session recovery retry:',error);
     if(isInvalidStoredSessionError(error)){await clearInvalidLocalSession();return;}
@@ -11706,7 +11715,7 @@ async function retryMemberSession(event){
  if(button){button.disabled=true;button.textContent='Reconnecting…';}
  showSessionNotice('Reconnecting to GenZBag…');
  try{
-  const {data,error}=await supabaseClient.auth.refreshSession();
+  const {data,error}=await refreshSessionSafely();
   if(error)throw error;
   if(!data?.session)throw new Error('The secure session could not be restored. Please sign in again.');
   currentMember=data.session.user;
@@ -13774,7 +13783,7 @@ async function saveProfileWhatsApp(event){
   if(sessionError)throw sessionError;
   let session=sessionData?.session;
   if(!session){
-   const refreshed=await supabaseClient.auth.refreshSession();
+   const refreshed=await refreshSessionSafely();
    if(refreshed.error)throw refreshed.error;
    session=refreshed.data?.session;
   }
@@ -14091,7 +14100,7 @@ async function loadMemberWalletInternal(member=currentMember){
  if(ledgerError&&navigator.onLine){
   console.warn('Wallet ledger read failed; synchronizing the authenticated session before retry:',ledgerError);
   try{
-   const refreshed=await supabaseClient.auth.refreshSession();
+   const refreshed=await refreshSessionSafely();
    const refreshedSession=refreshed.data?.session;
    if(!refreshed.error&&refreshedSession?.user?.id===member.id&&refreshedSession.access_token){
     const verified=await supabaseClient.auth.getUser(refreshedSession.access_token);
@@ -14548,7 +14557,7 @@ if(supabaseClient){
         authRecoveryInProgress=true;
         setTimeout(async()=>{
           try{
-            const refreshed=await supabaseClient.auth.refreshSession();
+            const refreshed=await refreshSessionSafely();
             if(!refreshed.error&&refreshed.data?.session){currentMember=refreshed.data.session.user;markSessionAlive(refreshed.data.session);const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(refreshed.data.session);}
             else if(isInvalidStoredSessionError(refreshed.error)){await clearInvalidLocalSession();}
             else if(!beginAuthGrace()){currentMember=null;renderNetwork(0,0);initialiseMemberFeatures(null);setAuthMode('login');requireAuth();}
@@ -14560,7 +14569,7 @@ if(supabaseClient){
   });
   window.addEventListener('online',async()=>{
     try{
-      const {data,error}=await supabaseClient.auth.refreshSession();
+      const {data,error}=await refreshSessionSafely();
       if(!error&&data?.session){currentMember=data.session.user;markSessionAlive(data.session);const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(data.session);}
       else if(isInvalidStoredSessionError(error)){await clearInvalidLocalSession();}
       else if(hasRecentAuthGrace())beginAuthGrace();
@@ -14578,7 +14587,7 @@ let adminConsoleLoaded={};
 async function refreshAdminRoleClaim(){
  if(!supabaseClient||!currentMember||currentMember.app_metadata?.role==='admin')return;
  const expectedId=currentMember.id;
- try{const refreshed=await supabaseClient.auth.refreshSession();if(!refreshed.error&&refreshed.data?.session?.user?.id===expectedId){currentMember=refreshed.data.session.user;markSessionAlive(refreshed.data.session);}else if(refreshed.error)console.warn('Admin role refresh:',refreshed.error.message);}catch(err){console.warn('Admin role refresh:',err);}
+ try{const refreshed=await refreshSessionSafely();if(!refreshed.error&&refreshed.data?.session?.user?.id===expectedId){currentMember=refreshed.data.session.user;markSessionAlive(refreshed.data.session);}else if(refreshed.error)console.warn('Admin role refresh:',refreshed.error.message);}catch(err){console.warn('Admin role refresh:',err);}
 }
 function adminIsAuthorized(){return !!currentMember&&currentMember.app_metadata?.role==='admin';}
 function adminMessage(t){const el=document.getElementById('adminConsoleMessage');if(el)el.textContent=t||'';}
@@ -14759,7 +14768,7 @@ document.getElementById('adminTestEmailBtn')?.addEventListener('click',async()=>
 async function runAdminAction(payload){
  if(!supabaseClient)throw new Error('Administrator connection is unavailable.');
  // Refresh first so an old JWT cannot lose the administrator app_metadata claim.
- const refreshed=await supabaseClient.auth.refreshSession();
+ const refreshed=await refreshSessionSafely();
  let session=refreshed.data?.session||null;
  if(refreshed.error||!session?.access_token){
   const current=await supabaseClient.auth.getSession();

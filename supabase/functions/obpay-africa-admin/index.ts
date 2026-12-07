@@ -6,6 +6,10 @@ const cors = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+const enabledCollectionCountries = () => new Set(
+  (Deno.env.get("OBPAY_LIVE_COLLECTION_COUNTRIES") || "")
+    .split(",").map(value => value.trim().toUpperCase()).filter(value => /^[A-Z]{2}$/.test(value)),
+);
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
 });
@@ -26,12 +30,19 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const action = String(body?.action || "");
     if (action === "list") {
+      const allowedCountries = enabledCollectionCountries();
       const [countries, prices] = await Promise.all([
         admin.from("obpay_africa_country_settings").select("*").order("country_name"),
         admin.from("obpay_africa_activation_prices").select("*").order("country_code"),
       ]);
       if (countries.error || prices.error) return json({ error: "Africa payment settings could not be loaded." }, 503);
-      return json({ ok: true, countries: countries.data || [], prices: prices.data || [] });
+      return json({
+        ok: true,
+        countries: (countries.data || []).map(country => ({
+          ...country, provider_live_collection_allowed: allowedCountries.has(String(country.country_code).toUpperCase()),
+        })),
+        prices: prices.data || [],
+      });
     }
     if (action !== "save") return json({ error: "Unsupported admin action." }, 400);
     const code = String(body?.country_code || "").trim().toUpperCase();
@@ -49,6 +60,12 @@ Deno.serve(async (req: Request) => {
     if (!["east_africa", "other_africa", "international"].includes(pricingRegion) ||
         commissions.some(x => !Number.isSafeInteger(x) || x < 0 || x > 1_000_000_000)) {
       return json({ error: "Choose a valid pricing region and enter valid whole-UGX commissions." }, 400);
+    }
+    if (collectionEnabled && current.currency === "USD") {
+      return json({ error: "ObPay's USD wallet is documented for card and crypto, not local mobile-money collections." }, 403);
+    }
+    if (collectionEnabled && !enabledCollectionCountries().has(code)) {
+      return json({ error: "This country is not on the server-side ObPay live collection allowlist. Obtain written merchant confirmation, then configure OBPAY_LIVE_COLLECTION_COUNTRIES before enabling it." }, 403);
     }
     if ((collectionEnabled || payoutEnabled) && !liveConfirmed) {
       return json({ error: "Confirm live ObPay merchant support before enabling activation collections." }, 400);

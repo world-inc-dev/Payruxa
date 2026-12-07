@@ -78,33 +78,22 @@ Deno.serve(async (req: Request) => {
     if ((collectionEnabled || payoutEnabled) && !liveConfirmed) {
       return json({ error: "Confirm live ObPay merchant support before enabling activation collections." }, 400);
     }
-    const { error: priceError } = await admin.from("obpay_africa_activation_prices").upsert({
-      country_code: code, package_code: "activation",
-      commission_l1_ugx: commissions[0], commission_l2_ugx: commissions[1], commission_l3_ugx: commissions[2],
-      updated_at: new Date().toISOString(), updated_by: caller.id,
-    }, { onConflict: "country_code,package_code" });
-    if (priceError) return json({ error: "Country activation price could not be saved." }, 503);
-    const { data: updated, error: settingsError } = await admin.from("obpay_africa_country_settings").update({
-      pricing_region: pricingRegion,
-      collection_enabled: collectionEnabled, payout_enabled: payoutEnabled,
-      merchant_live_confirmed: liveConfirmed,
-      merchant_live_confirmed_at: liveConfirmed ? new Date().toISOString() : null,
-      updated_at: new Date().toISOString(), updated_by: caller.id,
-    }).eq("country_code", code).select("*").single();
-    if (settingsError) return json({ error: "Country payment settings could not be saved." }, 503);
-    const { error: auditError } = await admin.from("admin_audit_logs").insert({
-      admin_id: caller.id, action: "obpay_africa_country_config_updated",
-      target_type: "payment_country", target_id: null,
-      details: { country_code: code, currency: current.currency, pricing_region: pricingRegion, collection_enabled: collectionEnabled,
-        payout_enabled: payoutEnabled, merchant_live_confirmed: liveConfirmed },
+    const { data: saved, error: saveError } = await admin.rpc("update_obpay_africa_country_config", {
+      p_country_code: code,
+      p_currency: current.currency,
+      p_pricing_region: pricingRegion,
+      p_commission_l1_ugx: commissions[0],
+      p_commission_l2_ugx: commissions[1],
+      p_commission_l3_ugx: commissions[2],
+      p_collection_enabled: collectionEnabled,
+      p_merchant_live_confirmed: liveConfirmed,
+      p_admin_id: caller.id,
     });
-    if (auditError) {
-      console.error("Africa payment settings saved but audit entry failed:", auditError.message);
-      return json({
-        error: "Settings may have been saved, but audit logging failed. Verify the current country settings before retrying.",
-      }, 503);
+    if (saveError) {
+      console.error("Africa payment configuration transaction failed:", saveError.message);
+      return json({ error: "Country settings, pricing, and audit record could not be saved." }, 503);
     }
-    return json({ ok: true, country: updated });
+    return json({ ok: true, country: saved?.country });
   } catch (error) {
     console.error("ObPay Africa admin configuration failed:", error);
     return json({ error: "Africa payment settings could not be saved." }, 500);

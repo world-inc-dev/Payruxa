@@ -136,7 +136,8 @@ functions_found as (
       'record_obpay_collection_response',
       'process_obpay_activation_status',
       'consume_edge_rate_limit',
-      'process_package_activation_verified'
+      'process_package_activation_verified',
+      'update_obpay_africa_country_config'
     )
 )
 select 'columns' as section, coalesce(details, '[]'::jsonb) as details from columns_found

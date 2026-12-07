@@ -8,10 +8,14 @@ MIGRATION = ROOT / "database" / "patches" / "20261207_obpay_africa_non_uganda_ac
 CORRECTION = ROOT / "database" / "patches" / "20261207_obpay_africa_preserve_international_group.sql"
 GRANT_HARDENING = ROOT / "database" / "patches" / "20261207_activation_submission_grant_hardening.sql"
 SCHEMA_AUDIT = ROOT / "database" / "diagnostics" / "20261207_obpay_africa_schema_audit.sql"
+ATOMIC_CONFIG = ROOT / "database" / "patches" / "20261207_obpay_africa_atomic_admin_config.sql"
+ADMIN_FUNCTION = ROOT / "supabase" / "functions" / "obpay-africa-admin" / "index.ts"
 SQL = MIGRATION.read_text(encoding="utf-8")
 CORRECTION_SQL = CORRECTION.read_text(encoding="utf-8")
 GRANT_HARDENING_SQL = GRANT_HARDENING.read_text(encoding="utf-8")
 SCHEMA_AUDIT_SQL = SCHEMA_AUDIT.read_text(encoding="utf-8")
+ATOMIC_CONFIG_SQL = ATOMIC_CONFIG.read_text(encoding="utf-8")
+ADMIN_FUNCTION_TS = ADMIN_FUNCTION.read_text(encoding="utf-8")
 
 
 class ObPayAfricaMigrationContractTests(unittest.TestCase):
@@ -115,6 +119,18 @@ class ObPayAfricaMigrationContractTests(unittest.TestCase):
         self.assertIn("aclexplode", SCHEMA_AUDIT_SQL)
         self.assertIn("authenticated_non_read_grants", SCHEMA_AUDIT_SQL)
 
+    def test_admin_config_and_audit_writes_use_one_service_only_transaction(self):
+        function_start = ATOMIC_CONFIG_SQL.index(
+            "create or replace function public.update_obpay_africa_country_config"
+        )
+        function = ATOMIC_CONFIG_SQL[function_start:]
+        self.assertIn("security definer", function.lower())
+        self.assertIn("set search_path = ''", function.lower())
+        self.assertIn("coalesce(auth.role(), '') <> 'service_role'", function)
+        self.assertIn("insert into public.admin_audit_logs", function.lower())
+        self.assertIn("grant execute on function public.update_obpay_africa_country_config", function.lower())
+        self.assertIn('admin.rpc("update_obpay_africa_country_config"', ADMIN_FUNCTION_TS)
+        self.assertNotIn('.from("obpay_africa_activation_prices").upsert(', ADMIN_FUNCTION_TS)
 
 if __name__ == "__main__":
     unittest.main()

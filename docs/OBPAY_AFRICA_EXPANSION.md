@@ -41,6 +41,10 @@ Tanzania uses TZS whole-shilling amounts, international phone format `255` follo
 
 The example amount in the guide is an API example, not Payruxa's activation price. The TZS merchant collection/payout channels and live permissions still need confirmation before enabling Tanzania.
 
+## Public market verification
+
+The current ObPay public website lists local-currency markets for GHS, UGX, KES, RWF, NGN, XOF, ZMW, SLE, CDF and XAF. It describes availability as destination-dependent. TZS is not shown in that public market list, although the merchant guide supplied for this project describes TZS collection and payout endpoints. Treat Tanzania as pending merchant-account confirmation rather than assume the public market list or the supplied guide alone proves this account is enabled.
+
 ## Rollout scope
 
 Build a reusable adapter for non-Uganda African countries, then enable each country only when ObPay confirms its live currency, collection networks, payout networks, phone rules, limits and merchant permissions. Kenya, Rwanda, Nigeria, Tanzania and Burundi are candidate rollout countries; they are not to be marked live merely because a currency or country is listed.

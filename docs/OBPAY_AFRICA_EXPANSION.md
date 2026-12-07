@@ -88,3 +88,12 @@ The non-Uganda checkout now calculates the local-currency collection amount at q
 - A quote is refused if the configured commissions exceed the resulting UGX accounting value.
 
 This code change does not confirm ObPay merchant permissions and does not enable any country automatically. International countries must first be added to the country settings table with correct currency and phone metadata before this region can be used for them.
+
+
+## Mandatory server-side live collection allowlist
+
+The Africa admin checkbox is not proof of provider authorization. Both the admin API and member checkout now require the country code to be present in the server-side Supabase Edge Function secret `OBPAY_LIVE_COLLECTION_COUNTRIES` (comma-separated ISO country codes). It is intentionally unset by default, so no non-Uganda market can initiate a collection until ObPay has confirmed the exact merchant account, country, currency and mobile-money network in writing. The same allowlist is enforced again immediately before collection.
+
+ObPay's current public connected-market list names UGX, KES, RWF, NGN, GHS, XOF, ZMW, SLE, CDF and XAF. It does not list TZS or BIF. Its USD wallet is described as card/crypto rather than local mobile-money. Therefore Tanzania (TZS), Burundi (BIF) and any USD mobile-money route must remain unavailable unless ObPay explicitly confirms and enables the relevant collection corridor for this merchant account. A listed currency alone does not establish that the merchant has collection permission.
+
+Do not populate the allowlist from the candidate-country list. Populate it only from written ObPay merchant confirmation and successful controlled collection tests. This is a deliberate fail-closed production control.

@@ -13941,6 +13941,13 @@ function restoreCachedWalletSnapshot(memberId){
   return true;
  }catch(cacheError){return false;}
 }
+function getActivationPackageCode(record){
+ const code=String(record?.package_code||'').trim().toLowerCase();
+ if(!code||code==='activation'||code==='starter'||code==='basic')return 'basic';
+ if(code==='standard')return 'standard';
+ if(code==='premium')return 'premium';
+ return 'basic';
+}
 function renderMemberPlanDashboard(record){
  const panel=document.getElementById('memberPlanPanel');
  const title=document.getElementById('memberPlanTitle');

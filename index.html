@@ -10639,9 +10639,17 @@ function showPublicLanding(){
 }
 let dashboardEntryPromise=null;
 let dashboardDataLoadPromise=null,dashboardDataLoadUserId='';
-function startDashboardDataLoads(session){
- const user=session?.user||currentMember;
- if(!user?.id)return Promise.resolve();
+async function startDashboardDataLoads(session){
+ const expectedUser=session?.user||currentMember;
+ if(!expectedUser?.id)return;
+ // Resolve/refresh the Supabase session before launching parallel dashboard
+ // queries. A stale cached user object must never fall back to the anon role.
+ const verifiedUser=await ensureMemberSession();
+ if(!verifiedUser||verifiedUser.id!==expectedUser.id){
+  console.warn('Dashboard data refresh paused: a valid signed-in session is unavailable.');
+  return;
+ }
+ const user=verifiedUser;
  if(dashboardDataLoadPromise&&dashboardDataLoadUserId===user.id)return dashboardDataLoadPromise;
  dashboardDataLoadUserId=user.id;
  if(getDashboardCurrency()!=='UGX'&&!dashboardFxRates[getDashboardCurrency()])void loadExchangeRate();
@@ -11568,8 +11576,12 @@ async function ensureMemberSession(){
     const session=data?.session;
     if(session?.user){
      currentMember=session.user;
-     if(!session.expires_at||session.expires_at*1000>Date.now())markSessionAlive(session);
-     return currentMember;
+     // Do not treat an expired cached session as authenticated. Continue to
+     // refresh it below before any protected table query is issued.
+     if(!session.expires_at||session.expires_at*1000>Date.now()+30000){
+      markSessionAlive(session);
+      return currentMember;
+     }
     }
    }catch(err){console.warn('Stored session restore attempt '+(attempt+1)+':',err);}
    if(attempt<2)await waitForSessionRestore(350*(attempt+1));
@@ -11603,7 +11615,7 @@ async function ensureMemberSession(){
     if(isInvalidStoredSessionError(refreshError)){await clearInvalidLocalSession();return null;}
    }
   }
-  return null; // Keep the cached dashboard visible during auth grace, but never issue authenticated data queries without a verified Supabase session.
+  return null; // Cached UI may remain visible during auth grace, but protected reads require a live session.
  })();
  try{return await memberSessionCheck;}finally{memberSessionCheck=null;}
 }
@@ -13990,6 +14002,12 @@ async function loadMemberWalletInternal(member=currentMember){
   currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);
  };
  try{const cached=localStorage.getItem(walletCacheKey);if(cached)paintWalletSnapshot(JSON.parse(cached));}catch(cacheError){}
+ const verifiedMember=await ensureMemberSession();
+ if(!verifiedMember||verifiedMember.id!==member.id){
+  console.warn('Wallet refresh paused: a valid signed-in session is unavailable.');
+  return;
+ }
+ member=verifiedMember;
  // Run scheduled task-credit maintenance in the background. Wallet totals must
  // refresh immediately and must never wait for this unrelated maintenance RPC.
  void supabaseClient.rpc('release_scheduled_task_credits')

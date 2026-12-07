@@ -1,5 +1,9 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.110.0";
+import {
+  isAfricaCountryCurrency,
+  liveCollectionCountries,
+} from "../obpay-africa-activation/country.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "https://world-inc-dev.github.io",
@@ -7,8 +11,7 @@ const cors = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const enabledCollectionCountries = () => new Set(
-  (Deno.env.get("OBPAY_LIVE_COLLECTION_COUNTRIES") || "")
-    .split(",").map(value => value.trim().toUpperCase()).filter(value => /^[A-Z]{2}$/.test(value)),
+  liveCollectionCountries(Deno.env.get("OBPAY_LIVE_COLLECTION_COUNTRIES")),
 );
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
@@ -39,7 +42,9 @@ Deno.serve(async (req: Request) => {
       return json({
         ok: true,
         countries: (countries.data || []).map(country => ({
-          ...country, provider_live_collection_allowed: allowedCountries.has(String(country.country_code).toUpperCase()),
+          ...country,
+          provider_live_collection_allowed: allowedCountries.has(String(country.country_code).toUpperCase()) &&
+            isAfricaCountryCurrency(country.country_code, country.currency),
         })),
         prices: prices.data || [],
       });
@@ -51,6 +56,9 @@ Deno.serve(async (req: Request) => {
       .select("country_code,currency,pricing_region,merchant_live_confirmed").eq("country_code", code).maybeSingle();
     if (currentError) return json({ error: "Country configuration could not be verified." }, 503);
     if (!current) return json({ error: "Unknown country configuration." }, 404);
+    if (!isAfricaCountryCurrency(code, current.currency)) {
+      return json({ error: "The country currency does not match the supported Africa configuration." }, 503);
+    }
     const pricingRegion = String(body?.pricing_region || "").trim();
     const commissions = [Number(body?.commission_l1_ugx), Number(body?.commission_l2_ugx), Number(body?.commission_l3_ugx)];
     const collectionEnabled = body?.collection_enabled === true;
@@ -90,7 +98,12 @@ Deno.serve(async (req: Request) => {
       details: { country_code: code, currency: current.currency, pricing_region: pricingRegion, collection_enabled: collectionEnabled,
         payout_enabled: payoutEnabled, merchant_live_confirmed: liveConfirmed },
     });
-    if (auditError) console.error("Africa payment settings saved but audit entry failed:", auditError.message);
+    if (auditError) {
+      console.error("Africa payment settings saved but audit entry failed:", auditError.message);
+      return json({
+        error: "Settings may have been saved, but audit logging failed. Verify the current country settings before retrying.",
+      }, 503);
+    }
     return json({ ok: true, country: updated });
   } catch (error) {
     console.error("ObPay Africa admin configuration failed:", error);

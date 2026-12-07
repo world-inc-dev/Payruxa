@@ -265,7 +265,7 @@ alter table public.activation_payment_attempts
   drop constraint if exists activation_payment_attempts_country_group_check;
 alter table public.activation_payment_attempts
   add constraint activation_payment_attempts_country_group_check
-  check (country_group = any (array['uganda','east_africa','other_africa','africa']));
+  check (country_group = any (array['uganda','east_africa','other_africa','international','africa']));
 
 -- The original Uganda attempt table only accepted MTN/Airtel-specific methods
 -- and provider names. Africa collections use ObPay's generic mobile_money method

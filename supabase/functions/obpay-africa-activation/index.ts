@@ -99,7 +99,9 @@ Deno.serve(async (req: Request) => {
       } catch {
         return json({ ok: true, status: attempt.status, pending: true, reference: attempt.transaction_reference });
       } finally { clearTimeout(timeout); }
-      if (!response.ok || result?.success !== true || !result?.data) {
+      if (!response.ok || result?.success !== true || !result?.data ||
+          result.data.reference !== attempt.transaction_reference ||
+          result.data.type !== "collection") {
         return json({ ok: true, status: attempt.status, pending: true, reference: attempt.transaction_reference });
       }
       const status = String(result.data.status || "").toLowerCase();

@@ -44,15 +44,14 @@ Deno.serve(async (req: Request) => {
     const commissions = [Number(body?.commission_l1_ugx), Number(body?.commission_l2_ugx), Number(body?.commission_l3_ugx)];
     const collectionEnabled = body?.collection_enabled === true;
     const payoutEnabled = false;
-    if (body?.payout_enabled === true) return json({ error: "International payouts are not implemented yet and cannot be enabled." }, 400);
+    if (body?.payout_enabled === true) return json({ error: "Automatic payouts are outside the rollout. Withdrawals are reviewed and paid manually by administrators." }, 400);
     const liveConfirmed = body?.merchant_live_confirmed === true;
     if (!Number.isSafeInteger(amount) || amount <= 0 || amount > 1_000_000_000 ||
-        commissions.some(x => !Number.isSafeInteger(x) || x < 0 || x > 1_000_000_000) ||
-        false) {
-      return json({ error: "Enter a whole local activation amount, valid UGX commissions, and valid payout fee details." }, 400);
+        commissions.some(x => !Number.isSafeInteger(x) || x < 0 || x > 1_000_000_000)) {
+      return json({ error: "Enter a whole local activation amount and valid UGX commissions." }, 400);
     }
     if ((collectionEnabled || payoutEnabled) && !liveConfirmed) {
-      return json({ error: "Confirm live ObPay merchant support before enabling collections or payouts." }, 400);
+      return json({ error: "Confirm live ObPay merchant support before enabling activation collections." }, 400);
     }
     const { error: priceError } = await admin.from("obpay_africa_activation_prices").upsert({
       country_code: code, package_code: "activation", fee_amount: amount,

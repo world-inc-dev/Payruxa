@@ -35,3 +35,9 @@ verify_jwt = true
 
 [functions.marketplace-download]
 verify_jwt = true
+
+[functions.obpay-africa-activation]
+verify_jwt = true
+
+[functions.obpay-africa-webhook]
+verify_jwt = false

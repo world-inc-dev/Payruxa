@@ -14074,11 +14074,36 @@ async function loadMemberWalletInternal(member=currentMember){
  const savedPhone=withdrawProfile.data?.phone||member.user_metadata?.phone||member.phone||'';
  if(payoutEl)payoutEl.textContent=savedPhone||'No phone number saved';
  const phoneInput=document.getElementById('withdrawMobileNumber');if(phoneInput&&!phoneInput.value&&savedPhone)phoneInput.value=savedPhone;
- let rows=[],ledgerError=null,ledgerOffset=0;const ledgerPageSize=1000;
- while(true){const page=await supabaseClient.from('reward_ledger').select('amount,currency,direction,entry_type,task_id,note,created_at').eq('user_id',member.id).order('created_at',{ascending:false}).range(ledgerOffset,ledgerOffset+ledgerPageSize-1);if(page.error){ledgerError=page.error;break;}const batch=page.data||[];rows.push(...batch);if(batch.length<ledgerPageSize)break;ledgerOffset+=ledgerPageSize;}
+ const readMemberLedger=async()=>{
+  const collected=[];let offset=0;
+  while(true){
+   const page=await supabaseClient.from('reward_ledger').select('amount,currency,direction,entry_type,task_id,note,created_at').eq('user_id',member.id).order('created_at',{ascending:false}).range(offset,offset+999);
+   if(page.error)return {rows:collected,error:page.error};
+   const batch=page.data||[];collected.push(...batch);
+   if(batch.length<1000)return {rows:collected,error:null};
+   offset+=1000;
+  }
+ };
+ let ledgerRead=await readMemberLedger(),rows=ledgerRead.rows,ledgerError=ledgerRead.error;
+ // Some browser sessions can briefly issue Data API calls with the publishable
+ // (anon) role while Auth is restoring. Never weaken RLS: refresh the member's
+ // own session, verify its identity, then retry this protected read once.
+ if(ledgerError&&navigator.onLine){
+  console.warn('Wallet ledger read failed; synchronizing the authenticated session before retry:',ledgerError);
+  try{
+   const refreshed=await supabaseClient.auth.refreshSession();
+   const refreshedSession=refreshed.data?.session;
+   if(!refreshed.error&&refreshedSession?.user?.id===member.id&&refreshedSession.access_token){
+    const verified=await supabaseClient.auth.getUser(refreshedSession.access_token);
+    if(!verified.error&&verified.data?.user?.id===member.id){
+     currentMember=verified.data.user;member=currentMember;markSessionAlive(refreshedSession);
+     ledgerRead=await readMemberLedger();rows=ledgerRead.rows;ledgerError=ledgerRead.error;
+    }
+   }else if(refreshed.error)console.warn('Wallet session synchronization failed:',refreshed.error);
+  }catch(sessionSyncError){console.warn('Wallet session synchronization failed:',sessionSyncError);}
+ }
  if(ledgerError){
-  console.warn('Wallet ledger refresh failed; keeping the last confirmed dashboard figures:',ledgerError);
-  // Keep cached figures visible and retry in the background when the connection recovers.
+  console.warn('Wallet ledger refresh failed after authenticated retry; keeping the last confirmed dashboard figures:',ledgerError);
   if(!window.genzbagWalletRetryTimer)window.genzbagWalletRetryTimer=setTimeout(()=>{
    window.genzbagWalletRetryTimer=null;
    if(currentMember?.id===member.id)loadMemberWallet(member).catch(error=>console.warn('Wallet retry:',error));

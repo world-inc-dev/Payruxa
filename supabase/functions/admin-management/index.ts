@@ -618,6 +618,277 @@ Deno.serve(async (req: Request) => {
       return json({ ok: true, message: "Refund recorded and referral commissions reversed.", email_delivery: emailDelivery });
     }
 
+    if (action === "get_global_payment_config") {
+      const [providers, countries, prices, routes] = await Promise.all([
+        admin.from("activation_global_payment_providers")
+          .select("provider_code,display_name,adapter,enabled,secret_name,webhook_secret_name,mobile_network_parameter,checkout_hosts,webhook_event_names")
+          .order("provider_code"),
+        admin.from("activation_global_country_settings")
+          .select("country_code,currency,country_name,is_default,enabled,merchant_approval_reference,merchant_approved_at")
+          .order("country_code").order("currency"),
+        admin.from("activation_global_activation_prices")
+          .select("country_code,currency,package_code,fee_amount,commission_l1_ugx,commission_l2_ugx,commission_l3_ugx,updated_at")
+          .order("country_code").order("currency"),
+        admin.from("activation_global_payment_routes")
+          .select("id,country_code,currency,provider_code,payment_method,display_name,network_code,provider_network_code,hosted_checkout,enabled,merchant_approved,merchant_approval_reference,merchant_approved_at,live_tested,live_test_reference,live_tested_at,live_tested_by")
+          .order("country_code").order("currency").order("payment_method"),
+      ]);
+      if (providers.error || countries.error || prices.error || routes.error) {
+        return json({ error: "Global payment configuration could not be loaded." }, 503);
+      }
+      return json({
+        ok: true,
+        providers: providers.data || [],
+        countries: countries.data || [],
+        prices: prices.data || [],
+        routes: routes.data || [],
+      });
+    }
+
+    if (action === "save_global_provider") {
+      const providerCode = String(body.provider_code || "").trim().toLowerCase();
+      const displayName = String(body.display_name || "").trim();
+      const enabled = body.enabled === true;
+      const hosts = Array.isArray(body.checkout_hosts)
+        ? body.checkout_hosts.map((host: unknown) => String(host || "").trim().toLowerCase()).filter((host: string) => host.length > 0)
+        : [];
+      const events = Array.isArray(body.webhook_event_names)
+        ? body.webhook_event_names.map((event: unknown) => String(event || "").trim()).filter((event: string) => event.length > 0)
+        : [];
+      const networkParameter = String(body.mobile_network_parameter || "").trim() || null;
+      if (!/^[a-z][a-z0-9_-]{1,39}$/.test(providerCode) || displayName.length < 2 ||
+          !hosts.every((host: string) => /^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/i.test(host)) ||
+          hosts.length > 20 || events.length > 50 ||
+          (networkParameter !== null && !/^[a-z][a-z0-9_]{0,31}$/.test(networkParameter))) {
+        return json({ error: "Enter valid provider configuration values." }, 400);
+      }
+      const { data, error } = await admin.from("activation_global_payment_providers").upsert({
+        provider_code: providerCode,
+        display_name: displayName,
+        adapter: "obpay",
+        enabled,
+        secret_name: "OBPAY_SECRET_KEY",
+        webhook_secret_name: "OBPAY_WEBHOOK_SECRET",
+        mobile_network_parameter: networkParameter,
+        checkout_hosts: hosts,
+        webhook_event_names: events,
+        updated_at: now,
+      }, { onConflict: "provider_code" }).select(
+        "provider_code,display_name,adapter,enabled,mobile_network_parameter,checkout_hosts,webhook_event_names",
+      ).single();
+      if (error || !data) return json({ error: "Provider configuration could not be saved." }, 400);
+      await admin.from("admin_audit_logs").insert({
+        admin_id: caller.id,
+        action: "global_payment_provider_updated",
+        target_type: "global_payment_provider",
+        target_id: providerCode,
+        details: { provider_code: providerCode, enabled, host_count: hosts.length, event_count: events.length },
+      });
+      return json({ ok: true, provider: data, message: "Global payment provider saved." });
+    }
+
+    if (action === "save_global_country") {
+      const countryCode = String(body.country_code || "").trim().toUpperCase();
+      const currency = String(body.currency || "").trim().toUpperCase();
+      const countryName = String(body.country_name || "").trim();
+      const enabled = body.enabled === true;
+      const approvalReference = String(body.merchant_approval_reference || "").trim() || null;
+      const approvalDate = String(body.merchant_approved_at || "").trim() || null;
+      if (!/^[A-Z]{2}$/.test(countryCode) || countryCode === "UG" ||
+          !/^[A-Z]{3}$/.test(currency) || countryName.length < 2 ||
+          (enabled && (!approvalReference || !approvalDate))) {
+        return json({ error: "An enabled country requires a country name, currency, approval reference and approval date." }, 400);
+      }
+      let approvedAt: string | null = null;
+      if (approvalDate) {
+        const parsed = new Date(approvalDate);
+        if (!Number.isFinite(parsed.getTime())) return json({ error: "Enter a valid merchant approval date." }, 400);
+        approvedAt = parsed.toISOString();
+      }
+      if ((approvalReference && !approvedAt) || (!approvalReference && approvedAt)) {
+        return json({ error: "Approval reference and approval date must be provided together." }, 400);
+      }
+      const { data, error } = await admin.from("activation_global_country_settings").upsert({
+        country_code: countryCode,
+        currency,
+        country_name: countryName,
+        is_default: true,
+        enabled,
+        merchant_approval_reference: approvalReference,
+        merchant_approved_at: approvedAt,
+        updated_at: now,
+      }, { onConflict: "country_code,currency" }).select(
+        "country_code,currency,country_name,is_default,enabled,merchant_approval_reference,merchant_approved_at",
+      ).single();
+      if (error || !data) return json({ error: "Global country configuration could not be saved." }, 400);
+      await admin.from("admin_audit_logs").insert({
+        admin_id: caller.id,
+        action: "global_payment_country_updated",
+        target_type: "global_payment_country",
+        target_id: countryCode + ":" + currency,
+        details: { country_code: countryCode, currency, enabled, approval_reference: approvalReference },
+      });
+      return json({ ok: true, country: data, message: "Global country configuration saved." });
+    }
+
+    if (action === "save_global_activation_price") {
+      const countryCode = String(body.country_code || "").trim().toUpperCase();
+      const currency = String(body.currency || "").trim().toUpperCase();
+      const feeAmount = Number(body.fee_amount);
+      const commissions = [
+        Number(body.commission_l1_ugx),
+        Number(body.commission_l2_ugx),
+        Number(body.commission_l3_ugx),
+      ];
+      if (!/^[A-Z]{2}$/.test(countryCode) || !/^[A-Z]{3}$/.test(currency) ||
+          !Number.isFinite(feeAmount) || feeAmount <= 0 ||
+          commissions.some((value) => !Number.isSafeInteger(value) || value < 0 || value > 1_000_000_000)) {
+        return json({ error: "Enter valid country, currency, activation fee and whole-UGX commissions." }, 400);
+      }
+      const { data: country, error: countryError } = await admin.from("activation_global_country_settings")
+        .select("country_code,currency").eq("country_code", countryCode).eq("currency", currency).maybeSingle();
+      if (countryError || !country) return json({ error: "Unknown country/currency configuration." }, 400);
+      const { data, error } = await admin.from("activation_global_activation_prices").upsert({
+        country_code: countryCode,
+        currency,
+        package_code: "activation",
+        fee_amount: feeAmount,
+        commission_l1_ugx: commissions[0],
+        commission_l2_ugx: commissions[1],
+        commission_l3_ugx: commissions[2],
+        updated_at: now,
+      }, { onConflict: "country_code,currency,package_code" }).select(
+        "country_code,currency,package_code,fee_amount,commission_l1_ugx,commission_l2_ugx,commission_l3_ugx,updated_at",
+      ).single();
+      if (error || !data) return json({ error: "Global activation price could not be saved." }, 400);
+      await admin.from("activation_global_activation_price_history").insert({
+        country_code: countryCode,
+        currency,
+        package_code: "activation",
+        fee_amount: feeAmount,
+        commission_l1_ugx: commissions[0],
+        commission_l2_ugx: commissions[1],
+        commission_l3_ugx: commissions[2],
+        changed_by: caller.id,
+      });
+      await admin.from("admin_audit_logs").insert({
+        admin_id: caller.id,
+        action: "global_activation_price_updated",
+        target_type: "global_activation_price",
+        target_id: countryCode + ":" + currency,
+        details: { country_code: countryCode, currency, fee_amount: feeAmount, commissions },
+      });
+      return json({ ok: true, price: data, message: "Global activation price saved." });
+    }
+
+    if (action === "save_global_payment_route") {
+      const routeId = String(body.route_id || "").trim();
+      const countryCode = String(body.country_code || "").trim().toUpperCase();
+      const currency = String(body.currency || "").trim().toUpperCase();
+      const providerCode = String(body.provider_code || "").trim().toLowerCase();
+      const paymentMethod = String(body.payment_method || "").trim();
+      const displayName = String(body.display_name || "").trim();
+      const networkCode = paymentMethod === "mobile_money" ? String(body.network_code || "").trim() || null : null;
+      const providerNetworkCode = paymentMethod === "mobile_money" ? String(body.provider_network_code || "").trim() || null : null;
+      const enabled = body.enabled === true;
+      const merchantApproved = body.merchant_approved === true;
+      const approvalReference = String(body.merchant_approval_reference || "").trim() || null;
+      const approvalDate = String(body.merchant_approved_at || "").trim() || null;
+      const liveTested = body.live_tested === true;
+      const liveTestReference = String(body.live_test_reference || "").trim() || null;
+      const liveTestDate = String(body.live_tested_at || "").trim() || null;
+      const liveTestedBy = String(body.live_tested_by || "").trim() || caller.id;
+      if (!/^[A-Z]{2}$/.test(countryCode) || !/^[A-Z]{3}$/.test(currency) ||
+          !/^[a-z][a-z0-9_-]{1,39}$/.test(providerCode) ||
+          !["mobile_money", "card"].includes(paymentMethod) || displayName.length < 2 ||
+          (routeId && !/^[0-9a-f-]{36}$/i.test(routeId)) ||
+          (paymentMethod === "mobile_money" && (!networkCode || !providerNetworkCode))) {
+        return json({ error: "Enter valid route values, including network codes for Mobile Money." }, 400);
+      }
+      const parseOptionalDate = (value: string | null) => {
+        if (!value) return null;
+        const parsed = new Date(value);
+        if (!Number.isFinite(parsed.getTime())) throw new Error("Enter valid ISO approval and test dates.");
+        return parsed.toISOString();
+      };
+      let approvedAt: string | null;
+      let liveTestedAt: string | null;
+      try {
+        approvedAt = parseOptionalDate(approvalDate);
+        liveTestedAt = parseOptionalDate(liveTestDate);
+      } catch (error) {
+        return json({ error: error instanceof Error ? error.message : "Enter valid route dates." }, 400);
+      }
+      if ((approvalReference && !approvedAt) || (!approvalReference && approvedAt) ||
+          (liveTestReference && !liveTestedAt) || (!liveTestReference && liveTestedAt)) {
+        return json({ error: "Approval reference/date and test reference/date must be provided together." }, 400);
+      }
+      if (enabled) {
+        if (!merchantApproved || !approvalReference || !approvedAt ||
+            !liveTested || !liveTestReference || !liveTestedAt ||
+            !/^[0-9a-f-]{36}$/i.test(liveTestedBy)) {
+          return json({ error: "A live route requires merchant approval and authorized live-test evidence." }, 400);
+        }
+      }
+      const { data: country, error: countryError } = await admin.from("activation_global_country_settings")
+        .select("enabled,merchant_approval_reference,merchant_approved_at")
+        .eq("country_code", countryCode).eq("currency", currency).maybeSingle();
+      if (countryError || !country || country.enabled !== true) {
+        return json({ error: "The country/currency must be enabled before its routes are enabled." }, 400);
+      }
+      const { data: provider, error: providerError } = await admin.from("activation_global_payment_providers")
+        .select("enabled,adapter,checkout_hosts,webhook_event_names,mobile_network_parameter")
+        .eq("provider_code", providerCode).maybeSingle();
+      if (providerError || !provider || provider.enabled !== true || provider.adapter !== "obpay") {
+        return json({ error: "The provider must be enabled and use the ObPay adapter." }, 400);
+      }
+      if (paymentMethod === "card" && (!Array.isArray(provider.checkout_hosts) || provider.checkout_hosts.length === 0)) {
+        return json({ error: "Card routes require at least one confirmed hosted-checkout hostname." }, 400);
+      }
+      if (paymentMethod === "mobile_money" && typeof provider.mobile_network_parameter !== "string") {
+        return json({ error: "Mobile Money routes require the confirmed provider network request parameter." }, 400);
+      }
+      if (!Array.isArray(provider.webhook_event_names) || provider.webhook_event_names.length === 0) {
+        return json({ error: "The route provider needs a confirmed webhook event allowlist." }, 400);
+      }
+      const payload: Record<string, unknown> = {
+        country_code: countryCode,
+        currency,
+        provider_code: providerCode,
+        payment_method: paymentMethod,
+        display_name: displayName,
+        network_code: networkCode,
+        provider_network_code: providerNetworkCode,
+        hosted_checkout: paymentMethod === "card",
+        enabled,
+        merchant_approved: merchantApproved,
+        merchant_approval_reference: approvalReference,
+        merchant_approved_at: approvedAt,
+        live_tested: liveTested,
+        live_test_reference: liveTestReference,
+        live_tested_at: liveTestedAt,
+        live_tested_by: liveTestedAt ? liveTestedBy : null,
+        updated_at: now,
+      };
+      let routeQuery = admin.from("activation_global_payment_routes");
+      const result = routeId
+        ? await routeQuery.update(payload).eq("id", routeId).select(
+            "id,country_code,currency,provider_code,payment_method,display_name,network_code,provider_network_code,enabled",
+          ).single()
+        : await routeQuery.insert(payload).select(
+            "id,country_code,currency,provider_code,payment_method,display_name,network_code,provider_network_code,enabled",
+          ).single();
+      if (result.error || !result.data) return json({ error: "Global payment route could not be saved." }, 400);
+      await admin.from("admin_audit_logs").insert({
+        admin_id: caller.id,
+        action: "global_payment_route_updated",
+        target_type: "global_payment_route",
+        target_id: result.data.id,
+        details: { route_id: result.data.id, country_code: countryCode, currency, payment_method: paymentMethod, enabled },
+      });
+      return json({ ok: true, route: result.data, message: enabled ? "Live route saved." : "Payment route saved and disabled." });
+    }
+
     return json({ error: "Unsupported administrator action." }, 400);
   } catch (error) {
     return json({ error: error instanceof Error ? error.message : "Unexpected server error." }, 500);

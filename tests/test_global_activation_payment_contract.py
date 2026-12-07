@@ -10,6 +10,8 @@ CHECKOUT = (ROOT / "supabase" / "functions" / "activation-international-checkout
 PAYMENT = (ROOT / "supabase" / "functions" / "activation-international-checkout" / "payment.ts").read_text(encoding="utf-8")
 WEBHOOK = (ROOT / "supabase" / "functions" / "activation-international-webhook" / "index.ts").read_text(encoding="utf-8")
 CONFIG = (ROOT / "supabase" / "config.toml").read_text(encoding="utf-8")
+ADMIN = (ROOT / "supabase" / "functions" / "admin-management" / "index.ts").read_text(encoding="utf-8")
+ADMIN_UI = (ROOT / "admin.html").read_text(encoding="utf-8")
 
 
 class GlobalActivationPaymentContractTests(unittest.TestCase):
@@ -95,6 +97,16 @@ class GlobalActivationPaymentContractTests(unittest.TestCase):
         self.assertIn("activationOptions?.checkout_mode==='africa_global_card'", frontend)
         self.assertIn("African Mobile Money payments must use the existing Africa checkout.", MIGRATION)
         self.assertIn("v_quote.payment_method <> 'card' and exists", MIGRATION)
+
+    def test_global_admin_management_is_server_authorized_and_fail_closed(self):
+        self.assertIn("get_global_payment_config", ADMIN)
+        self.assertIn("save_global_provider", ADMIN)
+        self.assertIn("save_global_country", ADMIN)
+        self.assertIn("save_global_activation_price", ADMIN)
+        self.assertIn("save_global_payment_route", ADMIN)
+        self.assertIn("A live route requires merchant approval and authorized live-test evidence.", ADMIN)
+        self.assertIn("global-payments", ADMIN_UI)
+        self.assertIn("Card routes remain blocked", ADMIN_UI)
 
 
 if __name__ == "__main__":

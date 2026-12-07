@@ -11580,11 +11580,26 @@ async function ensureMemberSession(){
     const session=data?.session;
     if(session?.user){
      currentMember=session.user;
-     // Do not treat an expired cached session as authenticated. Continue to
-     // refresh it below before any protected table query is issued.
+     // Verify the token with Auth before using it for protected Data API reads.
+     // A cached user object alone can leave the client querying as anon.
      if(!session.expires_at||session.expires_at*1000>Date.now()+30000){
-      markSessionAlive(session);
-      return currentMember;
+      const verified=await supabaseClient.auth.getUser(session.access_token);
+      if(!verified.error&&verified.data?.user?.id===session.user.id){
+       currentMember=verified.data.user;
+       const serverRole=currentMember.app_metadata?.role||null;
+       const tokenRole=session.user.app_metadata?.role||null;
+       if(serverRole!==tokenRole){
+        const refreshed=await supabaseClient.auth.refreshSession();
+        if(!refreshed.error&&refreshed.data?.session?.user){
+         currentMember=refreshed.data.session.user;
+         markSessionAlive(refreshed.data.session);
+         return currentMember;
+        }
+       }
+       markSessionAlive(session);
+       return currentMember;
+      }
+      if(verified.error)console.warn('Stored access token verification:',verified.error);
      }
     }
    }catch(err){console.warn('Stored session restore attempt '+(attempt+1)+':',err);}
@@ -14690,7 +14705,24 @@ document.getElementById('adminTestEmailBtn')?.addEventListener('click',async()=>
  }finally{button.disabled=false;button.textContent='Send test email';}
 });
 async function runAdminAction(payload){
- const {data,error}=await supabaseClient.functions.invoke('admin-management',{body:payload});
+ if(!supabaseClient)throw new Error('Administrator connection is unavailable.');
+ // Refresh first so an old JWT cannot lose the administrator app_metadata claim.
+ const refreshed=await supabaseClient.auth.refreshSession();
+ let session=refreshed.data?.session||null;
+ if(refreshed.error||!session?.access_token){
+  const current=await supabaseClient.auth.getSession();
+  session=current.data?.session||null;
+ }
+ if(!session?.access_token)throw new Error('Your administrator session has expired. Sign out and sign in again.');
+ const verified=await supabaseClient.auth.getUser(session.access_token);
+ if(verified.error||verified.data?.user?.app_metadata?.role!=='admin'){
+  throw new Error('Administrator authorization could not be verified. Sign out and sign in again to refresh your administrator access.');
+ }
+ currentMember=verified.data.user;
+ const {data,error}=await supabaseClient.functions.invoke('admin-management',{
+  body:payload,
+  headers:{Authorization:'Bearer '+session.access_token}
+ });
  if(error)throw new Error(error.message||'Administrator request failed.');
  if(data?.error)throw new Error(data.error);
  return data;

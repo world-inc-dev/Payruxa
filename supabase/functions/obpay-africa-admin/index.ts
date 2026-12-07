@@ -66,12 +66,13 @@ Deno.serve(async (req: Request) => {
       updated_at: new Date().toISOString(), updated_by: caller.id,
     }).eq("country_code", code).select("*").single();
     if (settingsError) return json({ error: "Country payment settings could not be saved." }, 503);
-    await admin.from("admin_audit_logs").insert({
+    const { error: auditError } = await admin.from("admin_audit_logs").insert({
       admin_id: caller.id, action: "obpay_africa_country_config_updated",
-      target_type: "payment_country", target_id: code,
-      details: { currency: current.currency, collection_enabled: collectionEnabled,
+      target_type: "payment_country", target_id: null,
+      details: { country_code: code, currency: current.currency, collection_enabled: collectionEnabled,
         payout_enabled: payoutEnabled, merchant_live_confirmed: liveConfirmed },
     });
+    if (auditError) console.error("Africa payment settings saved but audit entry failed:", auditError.message);
     return json({ ok: true, country: updated });
   } catch (error) {
     console.error("ObPay Africa admin configuration failed:", error);

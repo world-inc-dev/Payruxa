@@ -13967,7 +13967,7 @@ async function loadTaskWithdrawalBalances(member=currentMember,options={}){
 async function loadMemberWallet(member=currentMember){
  if(!supabaseClient||!member)return;
  // Restore the member's last confirmed figures immediately, then refresh from Supabase.
- const walletCacheKey='genzbag:wallet-dashboard:'+member.id;
+ const walletCacheKey='payruxa:wallet-dashboard:v2:'+member.id;
  const paintWalletSnapshot=snapshot=>{
   if(!snapshot||typeof snapshot!=='object')return;
   const cards=document.querySelectorAll('.balance-grid .balance-card strong'),put=(el,value)=>{if(el)el.textContent=value;};

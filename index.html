@@ -12174,7 +12174,7 @@ document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',asy
    activityLoadSequence++;
    activityRows=[];activitySubmissionMap={};
    renderActivities();
-  }else{await loadActivities();}
+  }else{void loadActivities().catch(error=>{console.warn('Activity navigation failed:',error);setActivityMessage('Activities could not load. Please retry; the rest of your dashboard remains available.');});}
  }
  closeMenu();target.scrollIntoView({behavior:'smooth',block:'start'});
 
@@ -13481,7 +13481,13 @@ function renderActivities(){
    if(videoId&&/^[a-zA-Z0-9_-]{6,20}$/.test(videoId)){
     inlineVideo='<div class="genz-inline-video"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?playsinline=1&rel=0&enablejsapi=1" title="'+escapeText(t.title)+'" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe></div>';
    }else if(tiktokId){
-    inlineVideo='<div class="genz-inline-video"><iframe src="https://www.tiktok.com/player/v1/'+encodeURIComponent(tiktokId)+'?controls=1&progress_bar=1" title="'+escapeText(t.title)+'" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>';
+    // Do not embed TikTok's third-party player in the dashboard. The player
+    // loads heavy external scripts and can stall low-memory mobile browsers.
+    // Keep the task card lightweight and open the original public video on demand.
+    const safeTikTokUrl=/^https:\/\/(?:www\.)?(?:vm\.)?tiktok\.com\//i.test(rawVideoUrl);
+    inlineVideo=safeTikTokUrl
+     ? '<div class="genz-video-unavailable"><strong>TikTok video task</strong><p>Open the original TikTok video in a separate tab. Return here to complete the task and submit proof.</p><a class="activity-btn" href="'+escapeText(rawVideoUrl)+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px">Open TikTok video ↗</a></div>'
+     : '<div class="genz-video-unavailable">This TikTok link is not a supported public URL. Contact support if the task link is incorrect.</div>';
    }else if(/\.mp4(?:$|[?#])/i.test(rawVideoUrl)){
     inlineVideo='<video class="genz-native-video" controls playsinline preload="metadata"><source src="'+escapeText(rawVideoUrl)+'" type="video/mp4">Your browser does not support video playback.</video>';
    }else{
@@ -13528,17 +13534,38 @@ function loadGlobalChat(){
 
 async function loadActivities(){
  const loadSequence=++activityLoadSequence;
- const member=await ensureMemberSession();
+ let sessionTimer;
+ let member;
+ try{
+  member=await Promise.race([
+   ensureMemberSession(),
+   new Promise(resolve=>{sessionTimer=setTimeout(()=>resolve(null),10000);})
+  ]);
+ }catch(sessionError){console.warn('Activity session check failed:',sessionError);}
+ finally{if(sessionTimer)clearTimeout(sessionTimer);}
  if(loadSequence!==activityLoadSequence)return;
- if(!supabaseClient||!member){setActivityMessage('Activities are waiting for your secure session. Reconnect or sign in if the session has expired.');return;}
- // The challenge screen itself opens immediately; when it refreshes after submission, load published tasks and submissions so the saved result is shown and duplicate attempts are blocked.
+ if(!supabaseClient||!member){
+  setActivityMessage('Activities could not verify your session in time. The rest of your dashboard remains available; retry or sign in again.');
+  return;
+ }
  activityListEl.innerHTML='<div class="activity-empty">Loading published activities…</div>';
- const [tasksRes,subsRes,adStatusRes]=await Promise.all([
-  supabaseClient.from('tasks').select('id,title,description,category,instructions,reward_amount,currency,content_url,image_url,status,starts_at,ends_at,created_at').eq('status','published').order('created_at',{ascending:false}),
-  supabaseClient.from('task_submissions').select('id,task_id,status,review_note,submitted_at').eq('user_id',member.id).order('submitted_at',{ascending:false}),
-  supabaseClient.rpc('get_sponsored_ad_view_statuses')
- ]);
+ const controller=new AbortController();
+ const requestTimer=setTimeout(()=>controller.abort(),12000);
+ let results;
+ try{
+  results=await Promise.all([
+   supabaseClient.from('tasks').select('id,title,description,category,instructions,reward_amount,currency,content_url,image_url,status,starts_at,ends_at,created_at').eq('status','published').order('created_at',{ascending:false}).abortSignal(controller.signal),
+   supabaseClient.from('task_submissions').select('id,task_id,status,review_note,submitted_at').eq('user_id',member.id).order('submitted_at',{ascending:false}).abortSignal(controller.signal),
+   supabaseClient.rpc('get_sponsored_ad_view_statuses').abortSignal(controller.signal)
+  ]);
+ }catch(activityError){
+  if(loadSequence!==activityLoadSequence)return;
+  console.warn('Activity data request failed:',activityError);
+  setActivityMessage(controller.signal.aborted?'Activities took too long to load. The rest of your dashboard is still available. Tap TikTok again to retry.':'Activities could not load. Please retry in a moment.');
+  return;
+ }finally{clearTimeout(requestTimer);}
  if(loadSequence!==activityLoadSequence)return;
+ const [tasksRes,subsRes,adStatusRes]=results;
  if(tasksRes.error){console.error('Activity load:',tasksRes.error);setActivityMessage(tasksRes.error.message.includes('activated')?'Your account must be activated before accessing activities.':'Activities could not load. Check your activation and try again.');return;}
  if(subsRes.error){console.warn('Submission history:',subsRes.error);}
  activityRows=(tasksRes.data||[]).filter(t=>(!t.starts_at||new Date(t.starts_at)<=new Date())&&(!t.ends_at||new Date(t.ends_at)>new Date()));
@@ -18747,6 +18774,20 @@ html body #publicLanding .landing-footer{height:auto!important;max-height:none!i
  #featureWorkspace.withdraw-mode .withdraw-task-row [data-task-amount],
  #featureWorkspace.withdraw-mode .withdraw-task-row [data-task-network],
  #featureWorkspace.withdraw-mode .withdraw-task-row [data-task-phone]{width:100%;min-width:0}
+}
+</style>
+
+<style id="payruxa-tiktok-mobile-stability-v1">
+/* Keep video task screens lightweight on phones; never allow third-party media to trap page scrolling. */
+#activityPage,#activityPageContent,#activityList{min-width:0;max-width:100%;}
+#activityPage #activityList .genz-video-unavailable{min-width:0;overflow-wrap:anywhere;}
+#activityPage #activityList .genz-video-unavailable .activity-btn{max-width:100%;white-space:normal;}
+@media(max-width:640px){
+ #activityPage{width:100%;max-width:100%;overflow:visible!important;}
+ #activityPage #activityPageContent{width:100%;max-width:100%;min-width:0;padding:10px!important;overflow:visible!important;}
+ #activityPage #activityList{grid-template-columns:minmax(0,1fr)!important;width:100%;}
+ #activityPage #activityList .activity-card{min-width:0;width:100%;}
+ #activityPage #activityList .genz-inline-video iframe{pointer-events:auto;}
 }
 </style>
 </body>

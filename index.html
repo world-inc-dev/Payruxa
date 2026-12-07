@@ -10787,7 +10787,7 @@ function renderVoucherPurchaseTotal(){
 async function dispatchActivationEmails(activationId){
  if(!activationId||!supabaseClient)return;
  try{
-  const {data,error}=await supabaseClient.functions.invoke('activation-checkout',{body:{action:'dispatch_emails',activation_id:activationId}});
+  const data=await callActivationCheckout({action:'dispatch_emails',activation_id:activationId});
   if(error||data?.error)console.warn('Activation notifications were not sent:',data?.error||error?.message||'Unknown error');
  }catch(error){console.warn('Activation notifications were not sent:',error);}
 }
@@ -10809,10 +10809,16 @@ async function callActivationCheckout(payload){
   if(!session?.access_token)throw Error('Your sign-in session is missing. Please sign in again.');
   return session;
  };
- const invokeWithSession=async(session)=>await supabaseClient.functions.invoke('activation-checkout',{
-  body:payload,
-  headers:{Authorization:'Bearer '+session.access_token}
- });
+ const invokeWithSession=async(session)=>{
+  const userId=session.user?.id||currentMember?.id;
+  if(!userId)throw Error('Your signed-in account could not be identified.');
+  const {data:profile,error:profileError}=await supabaseClient.from('profiles').select('country_code').eq('id',userId).maybeSingle();
+  if(profileError||!profile?.country_code)throw Error('Your registered country could not be verified. Please contact support.');
+  const countryCode=String(profile.country_code).trim().toUpperCase();
+  if(!/^[A-Z]{2}$/.test(countryCode))throw Error('Your registered country code is invalid. Please contact support.');
+  const functionName=countryCode==='UG'?'activation-checkout':'obpay-africa-activation';
+  return await supabaseClient.functions.invoke(functionName,{body:payload,headers:{Authorization:'Bearer '+session.access_token}});
+ };
  let session=await getFreshSession();
  let result=await invokeWithSession(session);
  if(result.error&&Number(result.error.context?.status||0)===401){
@@ -10871,20 +10877,23 @@ function renderActivationChannels(){
  if(!methodsSection||!methods||!unavailable)return;
  methods.replaceChildren();
  const packageItem=(activationOptions?.packages||[]).find(item=>item.package_code===selectedActivationPackage);
- const enabledChannels=(activationOptions?.channels||[]).filter(item=>packageItem&&item.currency===packageItem.fee_currency&&['mtn_mobile_money','airtel_money'].includes(item.payment_method));
- const enabledMethods=new Set(enabledChannels.map(item=>item.payment_method));
- methodsSection.hidden=!packageItem;
- unavailable.hidden=true;
- if(summary)summary.hidden=!packageItem;
- if(!packageItem){unavailable.hidden=false;unavailable.textContent='Activation is not available for your country right now.';return;}
- const options=[
-  {payment_method:'mtn_mobile_money',title:'MTN Mobile Money',enabled:enabledMethods.has('mtn_mobile_money')},
-  {payment_method:'airtel_money',title:'Airtel Money',enabled:enabledMethods.has('airtel_money')}
- ];
+ const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
+  const enabledChannels=(activationOptions?.channels||[]).filter(item=>packageItem&&item.currency===packageItem.fee_currency);
+  const enabledMethods=new Set(enabledChannels.map(item=>item.payment_method));
+  methodsSection.hidden=!packageItem;
+  unavailable.hidden=true;
+  if(summary)summary.hidden=!packageItem;
+  if(!packageItem){unavailable.hidden=false;unavailable.textContent='Activation is not available for your country right now.';return;}
+  const options=isUganda?[
+   {payment_method:'mtn_mobile_money',title:'MTN Mobile Money',enabled:enabledMethods.has('mtn_mobile_money')},
+   {payment_method:'airtel_money',title:'Airtel Money',enabled:enabledMethods.has('airtel_money')}
+  ]:[
+   {payment_method:'mobile_money',title:'Mobile Money',enabled:enabledMethods.has('mobile_money')}
+  ];
  const networkSelect=document.getElementById('genzActivationNetworkSelect');
  if(networkSelect){
   const previous=networkSelect.value;
-  networkSelect.replaceChildren(new Option('Select MTN or Airtel',''));
+  networkSelect.replaceChildren(new Option(isUganda?'Select MTN or Airtel':'Select Mobile Money',''));
   options.forEach(option=>{
    const entry=new Option(option.title,option.payment_method);
    entry.disabled=!option.enabled;
@@ -10901,7 +10910,7 @@ function renderActivationChannels(){
   const hint=document.createElement('span');hint.textContent='Secure approval prompt';
   const networkMark=document.createElement('b');
   networkMark.className='genz-fast-network-mark';
-  networkMark.textContent=option.payment_method==='mtn_mobile_money'?'MTN':'Airtel';
+  networkMark.textContent=option.payment_method==='mtn_mobile_money'?'MTN':option.payment_method==='airtel_money'?'Airtel':'MOBILE';
   button.setAttribute('aria-pressed','false');
   button.append(networkMark,title,hint);methods.appendChild(button);
  });
@@ -11365,7 +11374,7 @@ function showActivationPhoneEntry(method){
  const form=document.getElementById('genzActivationForm');
  const fxNote=document.getElementById('genzActivationFxNote');
  if(!section||!methods||!title||!body||!phoneEntry||!phone||!phoneLabel||!form)return;
- const network=method==='mtn_mobile_money'?'MTN Mobile Money':'Airtel Money';
+ const network=method==='mtn_mobile_money'?'MTN Mobile Money':method==='airtel_money'?'Airtel Money':'Mobile Money';
  activationPhoneEntryActive=true;
  setActivationStep('instructions');
  methods.hidden=true;
@@ -11391,9 +11400,10 @@ document.addEventListener('click',async event=>{
  const methodButton=event.target.closest('[data-activation-method]');
  if(!methodButton)return;
  const method=methodButton.dataset.activationMethod||'';
- if(!['mtn_mobile_money','airtel_money'].includes(method)){
-  activationStatusEl.className='genz-activation-status rejected';
-  activationStatusEl.textContent='Choose MTN Mobile Money or Airtel Money to continue.';
+ const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
+  if(!(isUganda?['mtn_mobile_money','airtel_money']:['mobile_money']).includes(method)){
+   activationStatusEl.className='genz-activation-status rejected';
+   activationStatusEl.textContent=isUganda?'Choose MTN Mobile Money or Airtel Money to continue.':'Choose Mobile Money to continue.';
   return;
  }
  if(!selectedActivationPackage||!method)return;
@@ -11404,7 +11414,7 @@ document.addEventListener('click',async event=>{
  methodButton.setAttribute('aria-pressed','true');
  showActivationPhoneEntry(method);
  activationStatusEl.className='genz-activation-status';
- activationStatusEl.textContent='Preparing a secure quote for '+(method==='mtn_mobile_money'?'MTN Mobile Money':'Airtel Money')+'…';
+ activationStatusEl.textContent='Preparing a secure quote for '+(method==='mtn_mobile_money'?'MTN Mobile Money':method==='airtel_money'?'Airtel Money':'Mobile Money')+'…';
  try{
   const quote=await callActivationCheckout({action:'quote',package_code:selectedActivationPackage,payment_method:method});
   if(currentMember?.id!==quoteUserId)return;
@@ -11443,7 +11453,8 @@ document.addEventListener('click',async event=>{
 });
 document.getElementById('genzActivationNetworkSelect')?.addEventListener('change',event=>{
  const method=event.target.value;
- if(!['mtn_mobile_money','airtel_money'].includes(method))return;
+  const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
+  if(!(isUganda?['mtn_mobile_money','airtel_money']:['mobile_money']).includes(method))return;
  const methodButton=[...activationGate.querySelectorAll('[data-activation-method]')].find(button=>button.dataset.activationMethod===method);
  if(methodButton)methodButton.click();
 });
@@ -11492,9 +11503,10 @@ activationForm?.addEventListener('submit',async e=>{
   return;
  }
  if(!activationQuote?.quote_id){ activationStatusEl.textContent='Choose an available payment method to request a secure quote first.';return;}
- if(!['mtn_mobile_money','airtel_money'].includes(activationQuote.payment_method)){
-  activationStatusEl.className='genz-activation-status rejected';
-  activationStatusEl.textContent='Choose MTN Mobile Money or Airtel Money before continuing.';
+ const isUganda=String(activationOptions?.country_code||'').toUpperCase()==='UG';
+  if(!(isUganda?['mtn_mobile_money','airtel_money']:['mobile_money']).includes(activationQuote.payment_method)){
+   activationStatusEl.className='genz-activation-status rejected';
+   activationStatusEl.textContent=isUganda?'Choose MTN Mobile Money or Airtel Money before continuing.':'Choose Mobile Money before continuing.';
   setActivationStep('methods');
   return;
  }

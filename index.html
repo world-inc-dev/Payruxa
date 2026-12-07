@@ -13964,7 +13964,7 @@ async function loadTaskWithdrawalBalances(member=currentMember,options={}){
   });
  }
 }
-async function loadMemberWallet(member=currentMember){
+async function loadMemberWalletInternal(member=currentMember){
  if(!supabaseClient||!member)return;
  // Restore the member's last confirmed figures immediately, then refresh from Supabase.
  const walletCacheKey='payruxa:wallet-dashboard:v2:'+member.id;
@@ -14054,6 +14054,19 @@ async function loadMemberWallet(member=currentMember){
   localStorage.setItem(walletCacheKey,JSON.stringify({available:cardsNow[0]?.textContent||money(balance),withdrawn:cardsNow[1]?.textContent||money(0),pending:cardsNow[2]?.textContent||money(0),team:cardsNow[3]?.textContent||money(teamEarnings),welcome:cardsNow[4]?.textContent||money(welcomeBonus),profit:profit?.textContent||money(earned),tasks:taskValues,availableRaw:balance,withdrawableRaw:currentWithdrawableBalance,updatedAt:Date.now()}));
  }catch(cacheError){}
 }
+
+const memberWalletLoadPromises=new Map();
+function loadMemberWallet(member=currentMember){
+ if(!supabaseClient||!member?.id)return Promise.resolve();
+ const existing=memberWalletLoadPromises.get(member.id);
+ if(existing)return existing;
+ const pending=loadMemberWalletInternal(member).finally(()=>{
+  if(memberWalletLoadPromises.get(member.id)===pending)memberWalletLoadPromises.delete(member.id);
+ });
+ memberWalletLoadPromises.set(member.id,pending);
+ return pending;
+}
+
 function chatTime(v){return new Date(v).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});}
 let globalChatSending=false,globalChatPresence=null,memberConversationChannel=null,currentPrivateConversation=null,currentChatPartner=null,chatDirectoryProfiles=[],memberLiveChannel=null,memberLiveChannelUser=null,memberLiveRefreshTimer=null;
 const gbCountryEmoji=(country)=>({Uganda:'🇺🇬',Nigeria:'🇳🇬',Kenya:'🇰🇪',Tanzania:'🇹🇿',Rwanda:'🇷🇼',Ghana:'🇬🇭','United States':'🇺🇸','United Kingdom':'🇬🇧',Canada:'🇨🇦',India:'🇮🇳',SouthAfrica:'🇿🇦','South Africa':'🇿🇦'}[country]||'🌐');

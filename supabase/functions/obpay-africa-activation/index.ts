@@ -108,8 +108,16 @@ Deno.serve(async (req: Request) => {
       const { data: activation, error: activationError } = await admin.from("activation_payment_submissions")
         .select("id,user_id,status,country_code").eq("id", activationId).maybeSingle();
       if (activationError) return json({ error: "Activation notification ownership could not be verified." }, 503);
-      if (!activation || activation.user_id !== caller.id || activation.status !== "verified" || activation.country_code === "UG") {
-        return json({ error: "You cannot send notifications for this activation." }, 403);
+      if (!activation || activation.status !== "verified" || activation.country_code === "UG") {
+        return json({ error: "Only a verified Africa activation can send notifications." }, 403);
+      }
+      if (activation.user_id !== caller.id) {
+        const { data: target, error: targetError } = await admin.from("profiles")
+          .select("referred_by").eq("id", activation.user_id).maybeSingle();
+        if (targetError) return json({ error: "Activation notification ownership could not be verified." }, 503);
+        if (target?.referred_by !== caller.id) {
+          return json({ error: "You cannot send notifications for this activation." }, 403);
+        }
       }
       const { data: queued, error: queueError } = await admin.from("email_outbox")
         .select("id,recipient_email,subject,html_body,text_body,attempts,idempotency_key")

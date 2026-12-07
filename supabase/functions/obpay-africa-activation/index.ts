@@ -1,0 +1,255 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.110.0";
+
+const cors = {
+  "Access-Control-Allow-Origin": "https://world-inc-dev.github.io",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
+  status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
+});
+const isUuid = (value: string) => /^[0-9a-f-]{36}$/i.test(value);
+
+async function fxToUgx(currency: string) {
+  if (currency === "UGX") return { rate: 1, asOf: new Date().toISOString() };
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch("https://open.er-api.com/v6/latest/" + encodeURIComponent(currency), {
+      headers: { Accept: "application/json" }, signal: controller.signal,
+    });
+    if (!response.ok) throw new Error("The current exchange rate is unavailable.");
+    const body = await response.json();
+    const rate = Number(body?.rates?.UGX);
+    const updated = Number(body?.time_last_update_unix);
+    const asOf = new Date(updated * 1000);
+    if (body?.result !== "success" || body?.base_code !== currency ||
+        !Number.isFinite(rate) || rate <= 0 || !Number.isFinite(updated) ||
+        asOf.getTime() < Date.now() - 48 * 60 * 60 * 1000 ||
+        asOf.getTime() > Date.now() + 5 * 60 * 1000) {
+      throw new Error("The current exchange rate is stale or invalid.");
+    }
+    return { rate, asOf: asOf.toISOString() };
+  } finally { clearTimeout(timeout); }
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method !== "POST") return json({ error: "Method not allowed." }, 405);
+  try {
+    const length = Number(req.headers.get("content-length") || 0);
+    if (length > 8192) return json({ error: "Request is too large." }, 413);
+    const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+    if (!token) return json({ error: "Sign in to continue." }, 401);
+    const url = Deno.env.get("SUPABASE_URL");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!url || !serviceKey) return json({ error: "Payment service is temporarily unavailable." }, 503);
+
+    const auth = await fetch(url.replace(/\/$/, "") + "/auth/v1/user", {
+      headers: { Authorization: "Bearer " + token, apikey: serviceKey, Accept: "application/json" },
+    });
+    if (!auth.ok) return json({ error: "Your sign-in could not be verified." }, 401);
+    const caller = await auth.json();
+    if (!caller?.id) return json({ error: "Your sign-in could not be verified." }, 401);
+    const admin = createClient<any>(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+
+    const rateBytes = new TextEncoder().encode("obpay-africa-activation:" + caller.id + ":" + serviceKey);
+    const rateDigest = await crypto.subtle.digest("SHA-256", rateBytes);
+    const rateHash = Array.from(new Uint8Array(rateDigest), b => b.toString(16).padStart(2, "0")).join("");
+    const { data: allowed, error: rateError } = await admin.rpc("consume_edge_rate_limit", {
+      p_key_hash: rateHash, p_limit: 25, p_window_seconds: 900,
+    });
+    if (rateError || allowed !== true) return json({ error: "Too many requests or payment service unavailable. Try again shortly." }, rateError ? 503 : 429);
+
+    const body = await req.json();
+    const action = String(body?.action || "");
+    if (!["get_options", "quote", "collect", "check"].includes(action)) return json({ error: "Unsupported action." }, 400);
+
+    const { data: profile, error: profileError } = await admin.from("profiles")
+      .select("country_code,country,phone,username,contact_email")
+      .eq("id", caller.id).maybeSingle();
+    if (profileError || !profile) return json({ error: "Your country profile could not be verified." }, 400);
+    const countryCode = String(profile.country_code || "").trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(countryCode) || countryCode === "UG") {
+      return json({ error: countryCode === "UG"
+        ? "Uganda uses its existing protected payment checkout."
+        : "A valid non-Uganda country code is required." }, 403);
+    }
+
+    if (action === "check") {
+      const secret = Deno.env.get("OBPAY_SECRET_KEY");
+      if (!secret) return json({ error: "Payment verification is temporarily unavailable." }, 503);
+      const { data: attempt, error } = await admin.from("activation_payment_attempts")
+        .select("transaction_reference,expected_amount,currency,status,package_code,country_code,country_group")
+        .eq("user_id", caller.id).eq("country_code", countryCode).eq("country_group", "africa")
+        .order("created_at", { ascending: false }).limit(1).maybeSingle();
+      if (error) return json({ error: "Payment status could not be loaded." }, 503);
+      if (!attempt) return json({ ok: true, status: "not_in_progress" });
+      if (attempt.status === "completed") return json({ ok: true, status: "verified", reference: attempt.transaction_reference });
+      if (["failed", "expired", "disputed"].includes(attempt.status)) return json({ ok: true, status: attempt.status, reference: attempt.transaction_reference });
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      let response: Response, result: any;
+      try {
+        response = await fetch("https://obpay.online/api/public/v1/transactions/" + encodeURIComponent(attempt.transaction_reference), {
+          headers: { Authorization: "Bearer " + secret, Accept: "application/json" }, signal: controller.signal,
+        });
+        result = await response.json().catch(() => ({}));
+      } catch {
+        return json({ ok: true, status: attempt.status, pending: true, reference: attempt.transaction_reference });
+      } finally { clearTimeout(timeout); }
+      if (!response.ok || result?.success !== true || !result?.data) {
+        return json({ ok: true, status: attempt.status, pending: true, reference: attempt.transaction_reference });
+      }
+      const status = String(result.data.status || "").toLowerCase();
+      if (!["success", "failed"].includes(status)) return json({ ok: true, status: "pending", pending: true });
+      const processed = await admin.rpc("process_obpay_africa_activation_status", {
+        p_reference: attempt.transaction_reference, p_status: status,
+        p_amount: Number(result.data.amount), p_currency: String(result.data.currency || ""),
+      });
+      if (processed.error) return json({ error: "Verified payment could not be finalized. Do not pay again; check again shortly." }, 503);
+      const outcome = String(processed.data?.outcome || "");
+      if (outcome === "activated" || outcome === "duplicate_completed_transaction") return json({ ok: true, status: "verified", result: processed.data });
+      if (outcome === "collection_failed") return json({ ok: true, status: "failed" });
+      if (outcome === "amount_or_currency_mismatch") return json({ ok: true, status: "disputed" });
+      return json({ ok: true, status: "pending", pending: true });
+    }
+
+    const { data: config, error: configError } = await admin.from("obpay_africa_country_settings")
+      .select("country_code,country_name,currency,collection_enabled,payment_method,phone_country_prefix,phone_national_length")
+      .eq("country_code", countryCode).maybeSingle();
+    if (configError) return json({ error: "Country payment settings could not be loaded." }, 503);
+    if (!config) return json({ error: "ObPay is not configured for your country yet." }, 404);
+
+    const { data: price, error: priceError } = await admin.from("obpay_africa_activation_prices")
+      .select("package_code,fee_amount,commission_l1_ugx,commission_l2_ugx,commission_l3_ugx")
+      .eq("country_code", countryCode).eq("package_code", "activation").maybeSingle();
+    if (priceError) return json({ error: "Activation pricing could not be loaded." }, 503);
+
+    if (action === "get_options") {
+      return json({
+        ok: true, country: config.country_name, country_code: countryCode,
+        currency: config.currency, collection_enabled: config.collection_enabled === true,
+        packages: price ? [{
+          package_code: price.package_code, fee_amount: Number(price.fee_amount),
+          fee_currency: config.currency,
+          commission_l1_ugx: Number(price.commission_l1_ugx),
+          commission_l2_ugx: Number(price.commission_l2_ugx),
+          commission_l3_ugx: Number(price.commission_l3_ugx),
+        }] : [],
+        channels: config.collection_enabled ? [{
+          payment_method: "mobile_money", currency: config.currency,
+          display_name: "Mobile Money", instructions: {},
+        }] : [],
+        unavailable_reason: config.collection_enabled ? null : "Live ObPay collection has not been enabled for this country.",
+      });
+    }
+    if (action === "quote") {
+      if (config.collection_enabled !== true || !price) return json({ error: "Mobile Money activation is not enabled for this country." }, 403);
+      if (String(body?.package_code || "").toLowerCase() !== "activation" ||
+          String(body?.payment_method || "") !== "mobile_money") return json({ error: "Select a valid activation package and payment method." }, 400);
+      const amount = Number(price.fee_amount);
+      const commissions = Number(price.commission_l1_ugx) + Number(price.commission_l2_ugx) + Number(price.commission_l3_ugx);
+      if (!Number.isSafeInteger(amount) || amount <= 0) return json({ error: "The configured activation amount must be a whole local-currency amount." }, 503);
+      const fx = await fxToUgx(config.currency);
+      const accountingAmount = Math.round(amount * fx.rate * 100) / 100;
+      if (!Number.isFinite(accountingAmount) || accountingAmount <= 0 || commissions > accountingAmount) return json({ error: "The local activation price or commission configuration is invalid." }, 503);
+      const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+      const { data: quote, error } = await admin.from("activation_payment_quotes").insert({
+        user_id: caller.id, country_code: countryCode, country_group: "africa",
+        package_code: "activation", payment_method: "mobile_money",
+        expected_amount: amount, currency: config.currency, accounting_amount_ugx: accountingAmount,
+        commission_l1_ugx: price.commission_l1_ugx, commission_l2_ugx: price.commission_l2_ugx,
+        commission_l3_ugx: price.commission_l3_ugx, fx_rate: fx.rate,
+        fx_provider: "open.er-api.com", fx_as_of: fx.asOf, expires_at: expiresAt,
+      }).select("id").single();
+      if (error || !quote) return json({ error: "A secure activation quote could not be created." }, 503);
+      return json({
+        ok: true, quote_id: quote.id, package_code: "activation",
+        expected_amount: amount, currency: config.currency, accounting_amount_ugx: accountingAmount,
+        fx_rate: fx.rate, fx_provider: "open.er-api.com", fx_as_of: fx.asOf,
+        expires_at: expiresAt, payment_method: "mobile_money", payment_display_name: "Mobile Money",
+      });
+    }
+
+    if (config.collection_enabled !== true || !price) return json({ error: "Mobile Money activation is not enabled for this country." }, 403);
+    const quoteId = String(body?.quote_id || "");
+    const payerPhone = String(body?.payer_phone || "").trim();
+    if (!isUuid(quoteId) || !payerPhone || payerPhone.length > 32) return json({ error: "Enter a valid quote and registered mobile-money number." }, 400);
+    const secret = Deno.env.get("OBPAY_SECRET_KEY");
+    if (!secret) return json({ error: "Automatic Mobile Money payment is temporarily unavailable." }, 503);
+    const { data: attempt, error: attemptError } = await admin.rpc("create_obpay_africa_activation_attempt", {
+      p_quote_id: quoteId, p_user_id: caller.id, p_payer_phone: payerPhone,
+    });
+    if (attemptError || !attempt?.success) return json({ error: attemptError?.message || "Payment request could not be created." }, 400);
+
+    const { error: pendingError } = await admin.rpc("record_obpay_collection_response", {
+      p_reference: attempt.reference, p_status: "initiating", p_provider_reference: null, p_failure_reason: null,
+    });
+    if (pendingError) console.warn("Could not confirm Africa payment attempt state:", pendingError.message);
+
+    const customerName = String(profile.username || caller.user_metadata?.username || "Payruxa Member").trim();
+    const customerEmail = String(profile.contact_email || caller.email || "").trim();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    let response: Response, result: any;
+    try {
+      response = await fetch("https://obpay.online/api/public/v1/collect", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + secret, "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          reference: attempt.reference, currency: attempt.currency, amount: Number(attempt.amount),
+          phone_number: payerPhone, customer_name: customerName, customer_email: customerEmail,
+          callback_url: url.replace(/\/+$/, "") + "/functions/v1/obpay-africa-webhook",
+          redirect_url: "https://world-inc-dev.github.io/Payruxa/",
+          description: "Payruxa account activation",
+          metadata: { activation_attempt_id: attempt.attempt_id, user_id: caller.id, country_code: countryCode },
+        }),
+        signal: controller.signal,
+      });
+      result = await response.json().catch(() => null);
+    } catch {
+      await admin.rpc("record_obpay_collection_response", {
+        p_reference: attempt.reference, p_status: "processing", p_provider_reference: null,
+        p_failure_reason: "ObPay response timed out; payment outcome is uncertain.",
+      });
+      return json({ ok: true, status: "processing", reference: attempt.reference, message: "Payment status is being checked. Do not submit another payment." });
+    } finally { clearTimeout(timeout); }
+
+    if (!result) {
+      await admin.rpc("record_obpay_collection_response", {
+        p_reference: attempt.reference, p_status: "processing", p_provider_reference: null,
+        p_failure_reason: "ObPay returned an unreadable response.",
+      });
+      return json({ ok: true, status: "processing", reference: attempt.reference, message: "Payment status is being checked. Do not submit another payment." });
+    }
+    if (response.status === 202 || response.status === 409 || response.status >= 500) {
+      await admin.rpc("record_obpay_collection_response", {
+        p_reference: attempt.reference, p_status: "processing", p_provider_reference: null,
+        p_failure_reason: String(result.error || "ObPay returned an uncertain response."),
+      });
+      return json({ ok: true, status: "processing", reference: attempt.reference, message: "ObPay is checking this request. Do not retry while pending." });
+    }
+    if (!response.ok || result.success !== true) {
+      await admin.rpc("record_obpay_collection_response", {
+        p_reference: attempt.reference, p_status: "failed", p_provider_reference: null,
+        p_failure_reason: String(result.error || "ObPay rejected the collection."),
+      });
+      return json({ error: "The payment request could not be started. Check the number and try again." }, 400);
+    }
+    const recorded = await admin.rpc("record_obpay_collection_response", {
+      p_reference: attempt.reference, p_status: "pending",
+      p_provider_reference: String(result.data?.reference || attempt.reference), p_failure_reason: null,
+    });
+    if (recorded.error) console.error("Africa collection response could not be recorded:", recorded.error.message);
+    return json({
+      ok: true, status: "pending", reference: attempt.reference,
+      prompt_sent: result.data?.prompt_sent === true,
+      message: String(result.data?.message || "Approve the payment prompt on your phone. Do not retry while pending."),
+    });
+  } catch (error) {
+    console.error("Africa activation checkout failed:", error);
+    return json({ error: error instanceof Error ? error.message : "Payment service is temporarily unavailable." }, 500);
+  }
+});

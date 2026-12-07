@@ -58,7 +58,7 @@ Implemented on `feat/obpay-africa-expansion` and opened as draft PR #53:
 
 - New `obpay-africa-activation` Edge Function: authenticated options, server-priced one-use quotes, ObPay collection, status checks and member-owned activation email dispatch.
 - New `obpay-africa-webhook` Edge Function: HMAC-SHA256 signature verification, ObPay transaction-status re-check and Africa-only activation finalization.
-- New `obpay-africa-admin` Edge Function: admin-role-only list/save API for country pricing, UGX referral commissions and live capability settings. Enabling collection or payout requires explicit merchant-live confirmation.
+- New `obpay-africa-admin` Edge Function: admin-role-only list/save API for country pricing, UGX referral commissions and live capability settings. Enabling activation collection requires explicit merchant-live confirmation. Member withdrawals are handled separately through the existing administrator review and manual-payment workflow.
 - New SQL migration: country settings/pricing tables, candidate country metadata, strict non-Uganda attempt RPC, local-currency quote/attempt support, and an Africa-only finalization RPC.
 - Member activation UI routes country code `UG` to the existing `activation-checkout`; non-Uganda profiles route to the new function. Uganda network selection remains MTN/Airtel; other configured countries show the generic Mobile Money option.
 - CI Deno type-check, application JavaScript syntax check and admin portal checks passed on the latest PR head.
@@ -66,10 +66,10 @@ Implemented on `feat/obpay-africa-expansion` and opened as draft PR #53:
 ## Remaining before production
 
 - The draft PR is not merged. No Supabase migration or Edge Function has been deployed.
-- The admin API is present, but the administrator dashboard UI for managing the new country rows still needs to be connected.
+- The admin API and administrator dashboard country settings tab are implemented.
 - No activation prices or commissions have been seeded. Each country needs approved local activation pricing and UGX commission values before checkout can return a valid quote.
-- Every country remains disabled for collections and payouts until ObPay confirms that the merchant account has the relevant live currency/network permissions.
-- The payout route is deliberately not implemented here. Existing member balances are UGX-based; a correct foreign payout requires an explicit conversion/treasury and country-wallet accounting design, live fee/minimum quote handling, payout reservation, idempotent failure reversal and reconciliation. The admin API now rejects any request to enable payouts.
+- Every country remains disabled for activation collections until ObPay confirms that the merchant account has the relevant live currency/network permissions.
+- Automatic payouts are not part of the requirement. Member withdrawals use the existing admin-controlled workflow: review, approve/reject, administrator sends funds manually, then records the completed payment and transaction reference. No ObPay payout endpoint is required.
 - Tanzania's supplied TZS guide is recorded, but the merchant's live TZS collection/payout permission still needs confirmation.
 - End-to-end tests with ObPay live transactions and controlled amounts are still required after deployment approval.
 

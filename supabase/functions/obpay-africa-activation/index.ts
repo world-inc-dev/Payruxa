@@ -36,18 +36,23 @@ async function fxToUgx(currency: string) {
 
 async function regionalActivationPrice(region: string, currency: string) {
   const localFx = await fxToUgx(currency);
-  let baseUgx: number;
-  if (region === "east_africa") baseUgx = 19500;
-  else if (region === "other_africa") baseUgx = 20500;
-  else if (region === "international") {
-    const usdFx = currency === "USD" ? localFx : await fxToUgx("USD");
-    baseUgx = 10 * usdFx.rate;
+  let baseAmount: number;
+  let baseCurrency: string;
+  let baseFx: { rate: number; asOf: string };
+  if (region === "east_africa") {
+    baseAmount = 19500; baseCurrency = "UGX"; baseFx = { rate: 1, asOf: new Date().toISOString() };
+  } else if (region === "other_africa") {
+    baseAmount = 20500; baseCurrency = "UGX"; baseFx = { rate: 1, asOf: new Date().toISOString() };
+  } else if (region === "international") {
+    baseAmount = 10; baseCurrency = "USD";
+    baseFx = currency === "USD" ? localFx : await fxToUgx("USD");
   } else {
     throw new Error("The activation pricing region is not configured.");
   }
+  const baseUgx = baseAmount * baseFx.rate;
   const amount = Math.max(1, Math.round(baseUgx / localFx.rate));
   const accountingAmountUgx = Math.round(amount * localFx.rate * 100) / 100;
-  return { amount, accountingAmountUgx, fx: localFx, baseUgx };
+  return { amount, accountingAmountUgx, fx: localFx, baseUgx, baseAmount, baseCurrency, baseFx };
 }
 
 Deno.serve(async (req: Request) => {
@@ -223,12 +228,17 @@ Deno.serve(async (req: Request) => {
         expected_amount: amount, currency: config.currency, accounting_amount_ugx: accountingAmount,
         commission_l1_ugx: price.commission_l1_ugx, commission_l2_ugx: price.commission_l2_ugx,
         commission_l3_ugx: price.commission_l3_ugx, fx_rate: regional.fx.rate,
-        fx_provider: "open.er-api.com", fx_as_of: regional.fx.asOf, expires_at: expiresAt,
+        fx_provider: "open.er-api.com", fx_as_of: regional.fx.asOf,
+        pricing_base_amount: regional.baseAmount, pricing_base_currency: regional.baseCurrency,
+        pricing_base_fx_rate: regional.baseFx.rate, pricing_base_fx_as_of: regional.baseFx.asOf,
+        expires_at: expiresAt,
       }).select("id").single();
       if (error || !quote) return json({ error: "A secure activation quote could not be created." }, 503);
       return json({
         ok: true, quote_id: quote.id, package_code: "activation",
         expected_amount: amount, currency: config.currency, regional_base_ugx: regional.baseUgx,
+        pricing_base_amount: regional.baseAmount, pricing_base_currency: regional.baseCurrency,
+        pricing_base_fx_rate: regional.baseFx.rate, pricing_base_fx_as_of: regional.baseFx.asOf,
         accounting_amount_ugx: accountingAmount, fx_rate: regional.fx.rate,
         fx_provider: "open.er-api.com", fx_as_of: regional.fx.asOf,
         expires_at: expiresAt, country_code: countryCode, payment_method: "mobile_money", payment_display_name: "Mobile Money",

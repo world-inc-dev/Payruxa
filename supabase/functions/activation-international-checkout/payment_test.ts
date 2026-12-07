@@ -94,7 +94,7 @@ Deno.test("transaction verification requires matching method, reference, amount,
 
 Deno.test("card webhook processing requires a configured event and valid raw-body signature", async () => {
   const rawBody = JSON.stringify({
-    event: "card.collection.success",
+    event: "collection.success",
     data: {
       reference: "GL-OBP-0123456789ABCDEF0123456789ABCDEF",
       transaction_id: "txn-123",
@@ -119,7 +119,7 @@ Deno.test("card webhook processing requires a configured event and valid raw-bod
       "Signature verification or fail-closed event handling failed.",
     );
   }
-  const parsed = parseGlobalWebhook(rawBody, ["card.collection.success"]);
+  const parsed = parseGlobalWebhook(rawBody, ["collection.success"]);
   if (
     parsed.kind !== "collection" || parsed.payment.paymentMethod !== "card" ||
     parsed.payment.status !== "successful"
@@ -137,9 +137,9 @@ Deno.test("card webhook processing requires a configured event and valid raw-bod
     '"payment_method":"crypto"',
   );
   if (
-    parseGlobalWebhook(malformed, ["card.collection.success"]).kind !==
+    parseGlobalWebhook(malformed, ["collection.success"]).kind !==
       "invalid" ||
-    parseGlobalWebhook(crypto, ["card.collection.success"]).kind !== "invalid"
+    parseGlobalWebhook(crypto, ["collection.success"]).kind !== "invalid"
   ) {
     throw new Error("An unsupported payment method was accepted.");
   }

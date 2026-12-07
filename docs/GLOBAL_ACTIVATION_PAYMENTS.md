@@ -10,7 +10,7 @@ This code does not establish worldwide provider coverage. The ObPay adapter is t
 
 ## Fail-closed configuration
 
-The `20261207223510_global_activation_payment_routes.sql` migration creates:
+The `20261207200014_global_activation_payment_routes.sql` migration creates:
 
 - `activation_global_country_settings`: the 74 candidate country/currency rows, all disabled until merchant approval is recorded.
 - `activation_global_activation_prices`: local-currency activation fees and UGX referral commissions.
@@ -25,6 +25,8 @@ The server derives country and currency from the authenticated profile and datab
 ## Provider confirmation and remaining requirements
 
 ObPay correspondence supplied for this release confirms that card transactions use `payment_method: "card"` and must have `status: "successful"` with matching reference, amount, and currency. It also confirms the verification sequence: validate the raw webhook signature, independently fetch the transaction, and process each reference only once. The implementation enforces these checks and does not use a webhook event name to identify the payment method. Crypto is not a supported method and is rejected.
+
+The confirmed collection webhook event names are `collection.success` and `collection.failed`. The US card activation preparation row uses USD 10.00 and keeps the provider, country and card route disabled until an exact approved checkout hostname and live-test reference are supplied.
 
 ObPay has not yet supplied the real completed-card transaction sample or confirmed the exact location of `payment_method` in the transaction response. The confirmed card webhook event name and signed sample are also pending. Therefore no card route should be enabled yet; the event allowlist and hosted-checkout host list remain unconfigured.
 

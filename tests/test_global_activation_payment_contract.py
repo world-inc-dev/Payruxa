@@ -4,12 +4,13 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MIGRATION = (ROOT / "supabase" / "migrations" / "20261207223510_global_activation_payment_routes.sql").read_text(encoding="utf-8")
+MIGRATION = (ROOT / "supabase" / "migrations" / "20261207200014_global_activation_payment_routes.sql").read_text(encoding="utf-8")
 DIAGNOSTIC = (ROOT / "database" / "diagnostics" / "20261208_global_activation_payment_routes_verify.sql").read_text(encoding="utf-8")
 CHECKOUT = (ROOT / "supabase" / "functions" / "activation-international-checkout" / "index.ts").read_text(encoding="utf-8")
 PAYMENT = (ROOT / "supabase" / "functions" / "activation-international-checkout" / "payment.ts").read_text(encoding="utf-8")
 WEBHOOK = (ROOT / "supabase" / "functions" / "activation-international-webhook" / "index.ts").read_text(encoding="utf-8")
 CONFIG = (ROOT / "supabase" / "config.toml").read_text(encoding="utf-8")
+USD_CARD_MIGRATION = (ROOT / "supabase" / "migrations" / "20261208010000_prepare_usd_card_route.sql").read_text(encoding="utf-8")
 
 
 class GlobalActivationPaymentContractTests(unittest.TestCase):
@@ -95,6 +96,14 @@ class GlobalActivationPaymentContractTests(unittest.TestCase):
         self.assertIn("activationOptions?.checkout_mode==='africa_global_card'", frontend)
         self.assertIn("African Mobile Money payments must use the existing Africa checkout.", MIGRATION)
         self.assertIn("v_quote.payment_method <> 'card' and exists", MIGRATION)
+
+    def test_usd_card_preparation_keeps_route_disabled_and_uses_collection_events(self):
+        self.assertIn("'collection.success'", USD_CARD_MIGRATION)
+        self.assertIn("'collection.failed'", USD_CARD_MIGRATION)
+        self.assertIn("('US', 'USD', 'activation', 10.00", USD_CARD_MIGRATION)
+        self.assertIn("checkout_hosts = '{}'", USD_CARD_MIGRATION)
+        self.assertIn("enabled = false", USD_CARD_MIGRATION)
+        self.assertIn("('US', 'USD', 'obpay', 'card'", USD_CARD_MIGRATION)
 
 
 if __name__ == "__main__":

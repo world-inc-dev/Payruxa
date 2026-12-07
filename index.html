@@ -9837,14 +9837,14 @@ html body #withdrawSubmenu .nav-link{
     </section>
     <section class="admin-console-panel" id="adminAfricaPaymentsPanel">
       <div class="admin-section-title"><div><span class="admin-console-kicker">OBPAY CONFIGURATION</span><h2>Africa payment countries</h2></div><span class="admin-section-chip">Uganda excluded</span></div>
-      <p class="admin-muted">Configure local activation fees and UGX referral commissions separately for each supported non-Uganda country. Collections remain disabled until ObPay confirms live merchant access. Payouts are not available in this rollout.</p>
+      <p class="admin-muted">Choose the regional pricing base; the member checkout converts it into the country currency using a fresh exchange rate. Configure UGX referral commissions separately. Collections remain disabled until ObPay confirms live merchant access. Payouts are not available in this rollout.</p>
       <div id="adminAfricaPaymentsStatus" class="admin-muted" role="status" aria-live="polite">Load country settings to begin.</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button type="button" class="admin-action" id="adminAfricaPaymentsRefresh">Refresh country settings</button></div>
       <div id="adminAfricaPaymentsTable" class="admin-muted">Open this tab to load country settings.</div>
       <form id="adminAfricaPaymentsForm" class="admin-task-form" style="margin-top:16px">
         <h3>Configure a country</h3>
         <label>Country<select id="adminAfricaCountry" required><option value="">Load countries first</option></select></label>
-        <label>Activation fee (whole local currency units)<input id="adminAfricaFee" type="number" min="1" step="1" required></label>
+        <label>Regional pricing base<select id="adminAfricaPricingRegion" required><option value="east_africa">East Africa — UGX 19,500 equivalent</option><option value="other_africa">Other Africa — UGX 20,500 equivalent</option><option value="international">International — USD 10 equivalent</option></select></label><p class="admin-muted">The final local-currency amount is calculated when the member requests a quote and is locked with its exchange-rate snapshot.</p>
         <div class="two">
           <label>Level 1 commission (UGX)<input id="adminAfricaL1" type="number" min="0" step="1" required></label>
           <label>Level 2 commission (UGX)<input id="adminAfricaL2" type="number" min="0" step="1" required></label>
@@ -14982,7 +14982,8 @@ async function loadAdminAfricaPayments(){
   select.innerHTML='<option value="">Choose a country</option>'+adminAfricaCountryRows.map(x=>'<option value="'+adminSafe(x.country_code)+'">'+adminSafe(x.country_name)+' · '+adminSafe(x.currency)+'</option>').join('');
   table.innerHTML=adminTable(['Country','Currency','Activation fee','UGX commissions (L1 / L2 / L3)','Collection','Merchant confirmation'],adminAfricaCountryRows.map(x=>{
    const p=adminAfricaPriceRows.find(y=>y.country_code===x.country_code)||{};
-   return '<tr><td><strong>'+adminSafe(x.country_name)+'</strong><br><small>'+adminSafe(x.country_code)+'</small></td><td>'+adminSafe(x.currency)+'</td><td>'+(p.fee_amount?adminSafe(Number(p.fee_amount).toLocaleString()):'Not configured')+'</td><td>'+[p.commission_l1_ugx,p.commission_l2_ugx,p.commission_l3_ugx].map(v=>adminSafe(Number(v||0).toLocaleString())).join(' / ')+'</td><td>'+(x.collection_enabled?adminStatus('enabled'):adminStatus('disabled'))+'</td><td>'+(x.merchant_live_confirmed?'Confirmed':'Not confirmed')+'</td></tr>';
+   const base=x.pricing_region==='east_africa'?'UGX 19,500':x.pricing_region==='international'?'USD 10':'UGX 20,500';
+   return '<tr><td><strong>'+adminSafe(x.country_name)+'</strong><br><small>'+adminSafe(x.country_code)+'</small></td><td>'+adminSafe(x.currency)+'</td><td>'+base+' equivalent</td><td>'+[p.commission_l1_ugx,p.commission_l2_ugx,p.commission_l3_ugx].map(v=>adminSafe(Number(v||0).toLocaleString())).join(' / ')+'</td><td>'+(x.collection_enabled?adminStatus('enabled'):adminStatus('disabled'))+'</td><td>'+(x.merchant_live_confirmed?'Confirmed':'Not confirmed')+'</td></tr>';
   }));
   status.textContent='Loaded '+adminAfricaCountryRows.length+' non-Uganda country configurations. Live collection is disabled unless explicitly enabled.';
  }catch(err){status.textContent='Could not load Africa payment settings: '+err.message;table.textContent='Settings unavailable.';}
@@ -14990,7 +14991,7 @@ async function loadAdminAfricaPayments(){
 document.getElementById('adminAfricaPaymentsRefresh')?.addEventListener('click',loadAdminAfricaPayments);
 document.getElementById('adminAfricaCountry')?.addEventListener('change',()=>{
  const code=document.getElementById('adminAfricaCountry').value,country=adminAfricaCountryRows.find(x=>x.country_code===code)||{},price=adminAfricaPriceRows.find(x=>x.country_code===code)||{};
- document.getElementById('adminAfricaFee').value=price.fee_amount??'';
+ document.getElementById('adminAfricaPricingRegion').value=country.pricing_region||'other_africa';
  document.getElementById('adminAfricaL1').value=price.commission_l1_ugx??0;
  document.getElementById('adminAfricaL2').value=price.commission_l2_ugx??0;
  document.getElementById('adminAfricaL3').value=price.commission_l3_ugx??0;
@@ -15001,7 +15002,7 @@ document.getElementById('adminAfricaPaymentsForm')?.addEventListener('submit',as
  e.preventDefault();if(!adminIsAuthorized())return;
  const code=document.getElementById('adminAfricaCountry').value,status=document.getElementById('adminAfricaPaymentsStatus'),save=document.getElementById('adminAfricaPaymentsSave');
  if(!code||code==='UG'){status.textContent='Choose a valid non-Uganda country.';return;}
- const payload={action:'save',country_code:code,fee_amount:Number(document.getElementById('adminAfricaFee').value),
+ const payload={action:'save',country_code:code,pricing_region:document.getElementById('adminAfricaPricingRegion').value,
   commission_l1_ugx:Number(document.getElementById('adminAfricaL1').value),commission_l2_ugx:Number(document.getElementById('adminAfricaL2').value),
   commission_l3_ugx:Number(document.getElementById('adminAfricaL3').value),merchant_live_confirmed:document.getElementById('adminAfricaLiveConfirmed').checked,
   collection_enabled:document.getElementById('adminAfricaCollectionEnabled').checked};

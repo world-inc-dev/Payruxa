@@ -11596,7 +11596,19 @@ async function ensureMemberSession(){
          return currentMember;
         }
        }
-       markSessionAlive(session);
+       // Re-hydrate the Supabase client's internal auth state before any
+       // PostgREST/RPC request. A valid user verified with getUser(token) does
+       // not by itself guarantee the shared client is sending that token.
+       const restored=await supabaseClient.auth.setSession({
+        access_token:session.access_token,
+        refresh_token:session.refresh_token
+       });
+       if(restored.error||restored.data?.session?.user?.id!==session.user.id){
+        console.warn('Could not restore the verified data session:',restored.error||'Session user mismatch');
+        continue;
+       }
+       currentMember=restored.data.session.user;
+       markSessionAlive(restored.data.session);
        return currentMember;
       }
       if(verified.error)console.warn('Stored access token verification:',verified.error);

@@ -77,7 +77,47 @@ Deno.serve(async (req: Request) => {
         : "A valid non-Uganda country code is required." }, 403);
     }
 
-    if (action === "dispatch_emails") {\n      const activationId = String(body?.activation_id || "");\n      if (!isUuid(activationId)) return json({ error: "A valid activation reference is required." }, 400);\n      const { data: activation, error: activationError } = await admin.from("activation_payment_submissions")\n        .select("id,user_id,status,country_code").eq("id", activationId).maybeSingle();\n      if (activationError) return json({ error: "Activation notification ownership could not be verified." }, 503);\n      if (!activation || activation.user_id !== caller.id || activation.status !== "verified" || activation.country_code === "UG") {\n        return json({ error: "You cannot send notifications for this activation." }, 403);\n      }\n      const { data: queued, error: queueError } = await admin.from("email_outbox")\n        .select("id,recipient_email,subject,html_body,text_body,attempts,idempotency_key")\n        .eq("activation_submission_id", activationId).eq("status", "pending").order("created_at", { ascending: true });\n      if (queueError) return json({ error: "Activation notifications could not be loaded." }, 503);\n      const apiKey = Deno.env.get("RESEND_API_KEY"), sender = Deno.env.get("GENZBAG_FROM_EMAIL");\n      if (!apiKey || !sender) return json({ ok: true, queued: queued?.length || 0, setup_required: true });\n      let sent = 0;\n      for (const item of queued || []) {\n        try {\n          const mail = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json", "Idempotency-Key": String(item.idempotency_key || item.id) }, body: JSON.stringify({ from: sender, to: [item.recipient_email], subject: item.subject, html: item.html_body, text: item.text_body }) });\n          const mailBody = await mail.json().catch(() => ({}));\n          if (!mail.ok) throw new Error(mailBody?.message || "Email provider rejected the message.");\n          const { error: updateError } = await admin.from("email_outbox").update({ status: "sent", attempts: Number(item.attempts || 0) + 1, sent_at: new Date().toISOString(), last_error: null }).eq("id", item.id).eq("status", "pending");\n          if (updateError) throw updateError;\n          sent++;\n        } catch (mailError) {\n          await admin.from("email_outbox").update({ attempts: Number(item.attempts || 0) + 1, last_error: String(mailError).slice(0, 1000) }).eq("id", item.id).eq("status", "pending");\n        }\n      }\n      return json({ ok: true, sent, queued: (queued || []).length - sent });\n    }\n\n    if (action === "check") {
+    if (action === "dispatch_emails") {
+      const activationId = String(body?.activation_id || "");
+      if (!isUuid(activationId)) return json({ error: "A valid activation reference is required." }, 400);
+      const { data: activation, error: activationError } = await admin.from("activation_payment_submissions")
+        .select("id,user_id,status,country_code").eq("id", activationId).maybeSingle();
+      if (activationError) return json({ error: "Activation notification ownership could not be verified." }, 503);
+      if (!activation || activation.user_id !== caller.id || activation.status !== "verified" || activation.country_code === "UG") {
+        return json({ error: "You cannot send notifications for this activation." }, 403);
+      }
+      const { data: queued, error: queueError } = await admin.from("email_outbox")
+        .select("id,recipient_email,subject,html_body,text_body,attempts,idempotency_key")
+        .eq("activation_submission_id", activationId).eq("status", "pending").order("created_at", { ascending: true });
+      if (queueError) return json({ error: "Activation notifications could not be loaded." }, 503);
+      const apiKey = Deno.env.get("RESEND_API_KEY"), sender = Deno.env.get("GENZBAG_FROM_EMAIL");
+      if (!apiKey || !sender) return json({ ok: true, queued: queued?.length || 0, setup_required: true });
+      let sent = 0;
+      for (const item of queued || []) {
+        try {
+          const mail = await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json", "Idempotency-Key": String(item.idempotency_key || item.id) },
+            body: JSON.stringify({ from: sender, to: [item.recipient_email], subject: item.subject, html: item.html_body, text: item.text_body }),
+          });
+          const mailBody = await mail.json().catch(() => ({}));
+          if (!mail.ok) throw new Error(mailBody?.message || "Email provider rejected the message.");
+          const { error: updateError } = await admin.from("email_outbox").update({
+            status: "sent", attempts: Number(item.attempts || 0) + 1,
+            sent_at: new Date().toISOString(), last_error: null,
+          }).eq("id", item.id).eq("status", "pending");
+          if (updateError) throw updateError;
+          sent++;
+        } catch (mailError) {
+          await admin.from("email_outbox").update({
+            attempts: Number(item.attempts || 0) + 1, last_error: String(mailError).slice(0, 1000),
+          }).eq("id", item.id).eq("status", "pending");
+        }
+      }
+      return json({ ok: true, sent, queued: (queued || []).length - sent });
+    }
+
+    if (action === "check") {
       const secret = Deno.env.get("OBPAY_SECRET_KEY");
       if (!secret) return json({ error: "Payment verification is temporarily unavailable." }, 503);
       const { data: attempt, error } = await admin.from("activation_payment_attempts")

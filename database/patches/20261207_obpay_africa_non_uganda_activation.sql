@@ -45,7 +45,7 @@ create or replace function public.obpay_africa_normalize_phone(
   p_phone text
 ) returns text
 language plpgsql
-immutable
+stable
 set search_path = ''
 as $$
 declare
@@ -207,3 +207,161 @@ values
   ('CD','DR Congo','CDF','243',9),
   ('CM','Cameroon','XAF','237',9)
 on conflict (country_code) do nothing;
+
+
+-- Extend only the shared quote/attempt records to carry local currencies.
+-- Activation submissions remain UGX-denominated internal accounting records.
+alter table public.activation_payment_quotes
+  drop constraint if exists activation_payment_quotes_currency_check;
+alter table public.activation_payment_quotes
+  add constraint activation_payment_quotes_currency_check
+  check (currency = any (array[
+    'UGX','USD','TZS','KES','RWF','BIF','NGN','GHS','XOF','ZMW','SLE','CDF','XAF'
+  ]));
+alter table public.activation_payment_quotes
+  drop constraint if exists activation_payment_quotes_country_group_check;
+alter table public.activation_payment_quotes
+  add constraint activation_payment_quotes_country_group_check
+  check (country_group = any (array['uganda','east_africa','other_africa','international','africa']));
+
+alter table public.activation_payment_attempts
+  drop constraint if exists activation_payment_attempts_currency_check;
+alter table public.activation_payment_attempts
+  add constraint activation_payment_attempts_currency_check
+  check (currency = any (array[
+    'UGX','USD','TZS','KES','RWF','BIF','NGN','GHS','XOF','ZMW','SLE','CDF','XAF'
+  ]));
+alter table public.activation_payment_attempts
+  drop constraint if exists activation_payment_attempts_country_group_check;
+alter table public.activation_payment_attempts
+  add constraint activation_payment_attempts_country_group_check
+  check (country_group = any (array['uganda','east_africa','other_africa','africa']));
+
+-- Foreign-currency ObPay collections are finalized through this isolated RPC.
+-- The verified activation submission stores the UGX accounting value; the attempt
+-- retains the exact local currency amount used to reconcile ObPay's transaction.
+create or replace function public.process_obpay_africa_activation_status(
+  p_reference text,
+  p_status text,
+  p_amount numeric,
+  p_currency text
+) returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_attempt public.activation_payment_attempts%rowtype;
+  v_activation_id uuid;
+  v_event text;
+begin
+  if coalesce(auth.role(), '') <> 'service_role' then
+    raise exception 'Trusted payment service authorization required' using errcode = '42501';
+  end if;
+
+  select * into v_attempt
+    from public.activation_payment_attempts
+   where transaction_reference = btrim(p_reference)
+   for update;
+
+  if not found then
+    return jsonb_build_object('success', true, 'outcome', 'unmatched_reference');
+  end if;
+  if v_attempt.country_code = 'UG' or v_attempt.country_group <> 'africa'
+     or v_attempt.provider not in ('OBPay','OBPAY') then
+    return jsonb_build_object('success', true, 'outcome', 'wrong_payment_route');
+  end if;
+
+  if p_status = 'success' then v_event := 'collection.success';
+  elsif p_status = 'failed' then v_event := 'collection.failed';
+  else return jsonb_build_object('success', true, 'outcome', 'still_pending');
+  end if;
+
+  if p_amount is distinct from v_attempt.expected_amount
+     or upper(btrim(coalesce(p_currency,''))) <> upper(v_attempt.currency) then
+    update public.activation_payment_attempts
+       set status = 'disputed',
+           failure_reason = 'ObPay status amount or currency did not match the quoted local-currency amount.',
+           updated_at = now()
+     where id = v_attempt.id;
+    return jsonb_build_object('success', true, 'outcome', 'amount_or_currency_mismatch');
+  end if;
+
+  if v_attempt.status = 'completed' then
+    return jsonb_build_object('success', true, 'outcome', 'duplicate_completed_transaction',
+      'activation_submission_id', v_attempt.activation_submission_id);
+  end if;
+
+  if v_attempt.status in ('failed','expired','disputed') then
+    return jsonb_build_object('success', true, 'outcome', 'terminal_attempt_unchanged',
+      'status', v_attempt.status);
+  end if;
+
+  if v_event = 'collection.failed' then
+    update public.activation_payment_attempts
+       set status = 'failed', completed_at = now(), updated_at = now()
+     where id = v_attempt.id;
+    return jsonb_build_object('success', true, 'outcome', 'collection_failed');
+  end if;
+
+  perform pg_advisory_xact_lock(hashtextextended(v_attempt.user_id::text, 0));
+  if exists (
+    select 1 from public.activation_payment_submissions a
+     where a.user_id = v_attempt.user_id and a.status in ('pending','verified')
+  ) then
+    update public.activation_payment_attempts
+       set status = 'disputed',
+           failure_reason = 'A pending or active activation already exists for this member.',
+           updated_at = now()
+     where id = v_attempt.id;
+    return jsonb_build_object('success', true, 'outcome', 'member_already_has_activation');
+  end if;
+
+  insert into public.activation_payment_submissions
+    (user_id, amount, currency, payment_method, payment_reference, status,
+     package_code, country_code, country_group, accounting_amount_ugx,
+     commission_l1_ugx, commission_l2_ugx, commission_l3_ugx,
+     fx_rate, fx_provider, fx_as_of, payer_phone, quote_id,
+     payment_provider, provider_transaction_id, verification_source)
+  values
+    (v_attempt.user_id, v_attempt.accounting_amount_ugx, 'UGX', 'mobile_money',
+     v_attempt.transaction_reference, 'pending', v_attempt.package_code,
+     v_attempt.country_code, 'africa', v_attempt.accounting_amount_ugx,
+     v_attempt.commission_l1_ugx, v_attempt.commission_l2_ugx, v_attempt.commission_l3_ugx,
+     v_attempt.fx_rate, v_attempt.fx_provider, v_attempt.fx_as_of, v_attempt.payer_phone,
+     v_attempt.quote_id, 'OBPay', v_attempt.transaction_reference, 'obpay_africa_status_lookup')
+  returning id into v_activation_id;
+
+  update public.activation_payment_attempts
+     set status = 'completed',
+         provider_transaction_id = coalesce(provider_transaction_id, transaction_reference),
+         activation_submission_id = v_activation_id,
+         completed_at = now(),
+         updated_at = now()
+   where id = v_attempt.id;
+
+  update public.activation_payment_submissions
+     set status = 'verified', reviewed_at = now(), activated_at = now()
+   where id = v_activation_id;
+
+  insert into public.email_outbox
+    (user_id, recipient_email, subject, html_body, text_body, status,
+     activation_submission_id, idempotency_key)
+  select a.user_id, coalesce(p.contact_email, u.email),
+    'Payruxa activation confirmed',
+    '<p>Your ' || upper(a.package_code) || ' activation payment was confirmed by ObPay. Your account is active.</p>',
+    'Your ' || upper(a.package_code) || ' activation payment was confirmed by ObPay. Your account is active.',
+    'pending', a.id, 'activation_obpay_africa_confirmation_email:' || a.id::text
+    from public.activation_payment_submissions a
+    join public.profiles p on p.id = a.user_id
+    left join auth.users u on u.id = a.user_id
+   where a.id = v_activation_id and coalesce(p.contact_email, u.email) is not null
+  on conflict (idempotency_key) do nothing;
+
+  return jsonb_build_object('success', true, 'outcome', 'activated',
+    'activation_submission_id', v_activation_id);
+end;
+$$;
+
+revoke all on function public.process_obpay_africa_activation_status(text,text,numeric,text) from public, anon, authenticated;
+grant execute on function public.process_obpay_africa_activation_status(text,text,numeric,text) to service_role;

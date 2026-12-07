@@ -43,7 +43,8 @@ Deno.serve(async (req: Request) => {
     const amount = Number(body?.fee_amount);
     const commissions = [Number(body?.commission_l1_ugx), Number(body?.commission_l2_ugx), Number(body?.commission_l3_ugx)];
     const collectionEnabled = body?.collection_enabled === true;
-    const payoutEnabled = body?.payout_enabled === true;
+    const payoutEnabled = false;
+    if (body?.payout_enabled === true) return json({ error: "International payouts are not implemented yet and cannot be enabled." }, 400);
     const liveConfirmed = body?.merchant_live_confirmed === true;
     const payoutMinimum = body?.payout_minimum === null || body?.payout_minimum === "" ? null : Number(body.payout_minimum);
     const payoutFeePercent = body?.payout_network_fee_percent === null || body?.payout_network_fee_percent === "" ? null : Number(body.payout_network_fee_percent);

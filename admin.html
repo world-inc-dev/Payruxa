@@ -1011,7 +1011,46 @@ function showLogin(){document.body.classList.add('admin-login-mode');$('loginVie
 // Direct handoff is registered before the remaining dashboard controls are initialised.
 window.__genzbagOpenAdminDashboard=async session=>requireAdmin(session);
 window.addEventListener('genzbag-admin-authenticated',event=>{const session=event.detail?.session;if(!session)return;window.__genzbagOpenAdminDashboard(session).catch(error=>{showLogin();setMsg('loginMessage','Dashboard could not open: '+(error?.message||'Please try again.'),true);});});
-async function adminAction(payload){if(!adminUser||adminUser.app_metadata?.role!=='admin')throw Error('Administrator authorization required.');const {data,error}=await adminSupabase.functions.invoke('admin-management',{body:payload});if(error)throw Error(error.message||'Administrator request failed.');if(data?.error)throw Error(data.error);return data;}
+async function adminAction(payload){
+ if(!adminSupabase)throw Error('Administrator sign-in service is unavailable. Refresh the page and sign in again.');
+ const invoke=()=>adminSupabase.functions.invoke('admin-management',{body:payload});
+ let result=await invoke();
+ if(result.error){
+  const status=Number(result.error.context?.status||result.error.status||0);
+  // A stale/revoked access token can survive in a browser tab after Auth restores.
+  // Refresh once, verify the same administrator identity, then retry the protected call.
+  if(status===401||status===403){
+   const refreshed=await adminSupabase.auth.refreshSession();
+   const session=refreshed.data?.session;
+   if(!refreshed.error&&session?.access_token){
+    const verified=await adminSupabase.auth.getUser(session.access_token);
+    const user=verified.data?.user;
+    if(!verified.error&&user?.id===adminUser?.id&&user.app_metadata?.role==='admin'){
+     adminUser=user;
+     result=await invoke();
+    }else if(verified.error){
+     console.warn('Admin session verification after refresh failed:',verified.error.message);
+    }
+   }else if(refreshed.error){
+    console.warn('Admin session refresh failed:',refreshed.error.message);
+   }
+  }
+ }
+ if(result.error){
+  const status=Number(result.error.context?.status||result.error.status||0);
+  let detail='';
+  try{
+   const response=result.error.context;
+   if(response&&typeof response.clone==='function'){
+    const body=await response.clone().json();
+    detail=String(body?.error||body?.message||'');
+   }
+  }catch{}
+  throw Error(detail||('Administrator request failed'+(status?' (HTTP '+status+')':'.')+' Please refresh the admin page and sign in again.'));
+ }
+ if(result.data?.error)throw Error(result.data.error);
+ return result.data;
+}
 async function count(tableName,filters){let q=adminSupabase.from(tableName).select('*',{count:'exact',head:true});for(const [col,val] of filters||[])q=q.eq(col,val);const {count,error}=await q;if(error)throw error;return count||0;}
 const MEMBER_PAGE_SIZE=50;let memberPage=0,memberTotal=0,memberSearchTimer=null;function memberPager(){const pages=Math.max(1,Math.ceil(memberTotal/MEMBER_PAGE_SIZE));return '<div class="toolbar" style="justify-content:space-between;margin-top:14px"><span class="muted">'+memberTotal.toLocaleString()+' members · Page '+(memberPage+1)+' of '+pages+'</span><div class="actions"><button class="btn secondary" id="membersPrev" '+(memberPage===0?'disabled':'')+'>Previous</button><button class="btn secondary" id="membersNext" '+(memberPage+1>=pages?'disabled':'')+'>Next</button></div></div>';}
 function getSevenDayBuckets(){

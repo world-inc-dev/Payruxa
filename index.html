@@ -13967,8 +13967,11 @@ async function loadMemberWallet(member=currentMember){
   currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);
  };
  try{const cached=localStorage.getItem(walletCacheKey);if(cached)paintWalletSnapshot(JSON.parse(cached));}catch(cacheError){}
- // This maintenance RPC must not block visible dashboard values.
- const {error:scheduledCreditError}=await supabaseClient.rpc('release_scheduled_task_credits');if(scheduledCreditError)console.warn('Scheduled task credit release skipped:',scheduledCreditError);
+ // Run scheduled task-credit maintenance in the background. Wallet totals must
+ // refresh immediately and must never wait for this unrelated maintenance RPC.
+ void supabaseClient.rpc('release_scheduled_task_credits')
+  .then(({error})=>{if(error)console.warn('Scheduled task credit release skipped:',error);})
+  .catch(error=>console.warn('Scheduled task credit release skipped:',error));
  const payoutEl=document.getElementById('withdrawPayoutNumber');
  const [withdrawProfile,activationPayment]=await Promise.all([
   supabaseClient.from('profiles').select('phone,country').eq('id',member.id).maybeSingle(),

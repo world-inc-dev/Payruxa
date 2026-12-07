@@ -10810,7 +10810,7 @@ async function dispatchActivationEmails(activationId){
  if(!activationId||!supabaseClient)return;
  try{
   const data=await callActivationCheckout({action:'dispatch_emails',activation_id:activationId});
-  if(error||data?.error)console.warn('Activation notifications were not sent:',data?.error||error?.message||'Unknown error');
+  if(data?.error)console.warn('Activation notifications were not sent:',data.error);
  }catch(error){console.warn('Activation notifications were not sent:',error);}
 }
 const activationGate=document.getElementById('genzActivationGate'),activationStatusEl=document.getElementById('genzActivationStatus'),activationForm=document.getElementById('genzActivationForm'),activationSubmit=document.getElementById('genzActivationSubmit');

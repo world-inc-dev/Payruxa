@@ -190,6 +190,10 @@ $$;
 revoke all on function public.create_obpay_africa_activation_attempt(uuid,uuid,text) from public, anon, authenticated;
 grant execute on function public.create_obpay_africa_activation_attempt(uuid,uuid,text) to service_role;
 
+alter table public.obpay_africa_country_settings
+  add column if not exists merchant_live_confirmed boolean not null default false,
+  add column if not exists merchant_live_confirmed_at timestamptz;
+
 -- Candidate country metadata only. No candidate is enabled by this migration.
 insert into public.obpay_africa_country_settings
   (country_code, country_name, currency, phone_country_prefix, phone_national_length)

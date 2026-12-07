@@ -13555,14 +13555,16 @@ async function loadActivities(){
  const requestTimer=setTimeout(()=>controller.abort(),10000);
  let tasksRes,subsRes;
  try{
-  [tasksRes,subsRes]=await Promise.all([
-   supabaseClient.from('tasks').select('id,title,description,category,instructions,reward_amount,currency,content_url,image_url,status,starts_at,ends_at,created_at').eq('status','published').order('created_at',{ascending:false}).limit(50).abortSignal(controller.signal),
-   supabaseClient.from('task_submissions').select('id,task_id,status,review_note,submitted_at').eq('user_id',member.id).order('submitted_at',{ascending:false}).limit(100).abortSignal(controller.signal)
+  const activityRequests=Promise.all([
+   supabaseClient.from('tasks').select('id,title,description,category,instructions,reward_amount,currency,content_url,image_url,status,starts_at,ends_at,created_at').eq('status','published').order('created_at',{ascending:false}).limit(20).abortSignal(controller.signal),
+   supabaseClient.from('task_submissions').select('id,task_id,status,review_note,submitted_at').eq('user_id',member.id).order('submitted_at',{ascending:false}).limit(50).abortSignal(controller.signal)
   ]);
+  const requestTimeout=new Promise((resolve,reject)=>setTimeout(()=>reject(new Error('Activity data request timed out')),9000));
+  [tasksRes,subsRes]=await Promise.race([activityRequests,requestTimeout]);
  }catch(activityError){
   if(loadSequence!==activityLoadSequence)return;
   console.warn('Activity data request failed:',activityError);
-  setActivityMessage(controller.signal.aborted?'Activities took too long to load. The rest of your dashboard is still available. Tap TikTok again to retry.':'Activities could not load. Please retry in a moment.');
+  setActivityMessage((controller.signal.aborted||/timed out/i.test(String(activityError.message||'')))?'Activities are taking too long to respond. Your dashboard is still available. Please retry shortly.':'Activities could not load. Please retry in a moment.');
   return;
  }finally{clearTimeout(requestTimer);}
  if(loadSequence!==activityLoadSequence)return;

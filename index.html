@@ -10648,6 +10648,7 @@ function startDashboardDataLoads(session){
  if(getDashboardCurrency()!=='UGX'&&!dashboardFxRates[getDashboardCurrency()])void loadExchangeRate();
  const load=Promise.all([
   loadMemberNetwork(),
+  loadMemberWallet(user),
   initialiseMemberFeatures({user})
  ]).catch(error=>{
   console.warn('Dashboard data could not be fully loaded:',error);
@@ -12291,7 +12292,6 @@ async function loadMemberNetwork() {
  signInButton?.classList.remove('visible');
  currentMember = user;
  restoreCachedWalletSnapshot(user.id);
- void loadMemberWallet(user);
 
  const [profileResult, totalResult, qualifiedResult, uplineResult, activationResult, dailyTargetResult] = await Promise.all([
   supabaseClient.from('profiles').select('username,referral_code,phone,contact_email,country,created_at').eq('id', user.id).maybeSingle(),
@@ -13850,7 +13850,7 @@ document.querySelectorAll('[data-financial-period]').forEach(button=>button.addE
 function restoreCachedWalletSnapshot(memberId){
  if(!memberId)return false;
  try{
-  const cached=localStorage.getItem('genzbag:wallet-dashboard:'+memberId);if(!cached)return false;
+  const cached=localStorage.getItem('payruxa:wallet-dashboard:v2:'+memberId);if(!cached)return false;
   const snapshot=JSON.parse(cached),cards=document.querySelectorAll('.balance-grid .balance-card strong'),put=(el,value)=>{if(el&&value!==undefined&&value!==null)el.textContent=value;};
   const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
   put(cards[0],zeroDashboard??snapshot.available);put(cards[1],zeroDashboard??snapshot.withdrawn);put(cards[2],zeroDashboard??snapshot.pending);put(cards[3],zeroDashboard??snapshot.team);put(cards[4],zeroDashboard??snapshot.welcome);

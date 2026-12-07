@@ -5,7 +5,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATION = ROOT / "database" / "patches" / "20261207_obpay_africa_non_uganda_activation.sql"
+CORRECTION = ROOT / "database" / "patches" / "20261207_obpay_africa_preserve_international_group.sql"
+GRANT_HARDENING = ROOT / "database" / "patches" / "20261207_activation_submission_grant_hardening.sql"
+SCHEMA_AUDIT = ROOT / "database" / "diagnostics" / "20261207_obpay_africa_schema_audit.sql"
 SQL = MIGRATION.read_text(encoding="utf-8")
+CORRECTION_SQL = CORRECTION.read_text(encoding="utf-8")
+GRANT_HARDENING_SQL = GRANT_HARDENING.read_text(encoding="utf-8")
+SCHEMA_AUDIT_SQL = SCHEMA_AUDIT.read_text(encoding="utf-8")
 
 
 class ObPayAfricaMigrationContractTests(unittest.TestCase):
@@ -82,6 +88,32 @@ class ObPayAfricaMigrationContractTests(unittest.TestCase):
         verified_transition = function.index("set status = 'verified', reviewed_at = now(), activated_at = now()")
         self.assertLess(failed_transition, activation_insert)
         self.assertLess(activation_insert, verified_transition)
+
+    def test_corrective_patch_is_guarded_and_preserves_existing_country_groups(self):
+        self.assertIn("Do not execute until reviewed and authorized.", CORRECTION_SQL)
+        self.assertIn("country_group not in ('uganda','east_africa','other_africa','international','africa')",
+                      CORRECTION_SQL)
+        self.assertIn("raise exception", CORRECTION_SQL.lower())
+        normalized_sql = " ".join(CORRECTION_SQL.split())
+        self.assertIn(
+            "check (country_group = any (array[ 'uganda','east_africa',"
+            "'other_africa','international','africa'",
+            normalized_sql,
+        )
+        self.assertNotRegex(CORRECTION_SQL.lower(), r"\b(update|delete|insert)\s+public\.")
+
+    def test_grant_hardening_preserves_read_access_and_revokes_unsafe_privileges(self):
+        self.assertIn("Do not execute until reviewed.", GRANT_HARDENING_SQL)
+        self.assertIn(
+            "revoke maintain, references, trigger, truncate",
+            " ".join(GRANT_HARDENING_SQL.lower().split()),
+        )
+        self.assertIn("grant select on table public.activation_payment_submissions to authenticated",
+                      " ".join(GRANT_HARDENING_SQL.lower().split()))
+
+    def test_schema_audit_checks_authenticated_table_privileges_from_catalog_acl(self):
+        self.assertIn("aclexplode", SCHEMA_AUDIT_SQL)
+        self.assertIn("authenticated_non_read_grants", SCHEMA_AUDIT_SQL)
 
 
 if __name__ == "__main__":

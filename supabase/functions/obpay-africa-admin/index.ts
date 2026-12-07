@@ -98,7 +98,12 @@ Deno.serve(async (req: Request) => {
       details: { country_code: code, currency: current.currency, pricing_region: pricingRegion, collection_enabled: collectionEnabled,
         payout_enabled: payoutEnabled, merchant_live_confirmed: liveConfirmed },
     });
-    if (auditError) console.error("Africa payment settings saved but audit entry failed:", auditError.message);
+    if (auditError) {
+      console.error("Africa payment settings saved but audit entry failed:", auditError.message);
+      return json({
+        error: "Settings may have been saved, but audit logging failed. Verify the current country settings before retrying.",
+      }, 503);
+    }
     return json({ ok: true, country: updated });
   } catch (error) {
     console.error("ObPay Africa admin configuration failed:", error);

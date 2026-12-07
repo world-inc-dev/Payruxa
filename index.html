@@ -9965,10 +9965,8 @@ html body #publicLanding {
       <span class="active-badge status-pending" id="profileAccountStatus">Checking status</span>
     </section>
 
-    <div class="profile-stat-grid" aria-label="Referral statistics">
-      <article class="profile-stat-card"><span>Total referrals</span><strong id="profileTotalReferrals">0</strong><small>All direct registrations</small></article>
-      <article class="profile-stat-card"><span>Active referrals</span><strong id="profileActiveReferrals">0</strong><small>Qualified direct referrals</small></article>
-      <article class="profile-stat-card"><span>Inactive referrals</span><strong id="profileInactiveReferrals">0</strong><small>Not yet qualified</small></article>
+    <div class="profile-stat-grid" aria-label="Activated referral statistics">
+      <article class="profile-stat-card"><span>Activated referrals</span><strong id="profileActiveReferrals">0</strong><small>Direct referrals with verified account activation</small></article>
     </div>
 
     <section class="card profile-activation-card" id="profileActivationCard" data-state="checking">
@@ -12264,8 +12262,10 @@ function refreshMemberTenureCounters(){
  document.querySelectorAll('[data-member-joined]').forEach(el=>{el.textContent=formatMemberTenure(el.dataset.memberJoined);});
  if(!window.memberTenureTimer)window.memberTenureTimer=setInterval(()=>document.querySelectorAll('[data-member-joined]').forEach(el=>{el.textContent=formatMemberTenure(el.dataset.memberJoined);}),60000);
 }
+let memberNetworkLoading = false;
 async function loadMemberNetwork() {
- if (!supabaseClient) return;
+ if (!supabaseClient || memberNetworkLoading) return;
+ memberNetworkLoading = true;
  const message = document.getElementById('networkMessage');
  const signInButton = document.getElementById('networkSignInButton');
  try {
@@ -12337,9 +12337,8 @@ async function loadMemberNetwork() {
   tenure.dataset.memberJoined = joinedAt || '';
   tenure.textContent = formatMemberTenure(joinedAt);
  }
- setText('profileTotalReferrals', total.toLocaleString());
+ // Profile counts only direct referrals whose activation has been verified.
  setText('profileActiveReferrals', qualified.toLocaleString());
- setText('profileInactiveReferrals', Math.max(0, total - qualified).toLocaleString());
 
  const referralProgress = Math.min(3, qualified);
  const progressValue = document.getElementById('profileReferralProgressValue');
@@ -12369,7 +12368,7 @@ async function loadMemberNetwork() {
   ['dashboardProfilePhone', profile.phone || '—'],
   ['dashboardProfileCountry', profile.country || 'Country not set'],
   ['dashboardProfileSince', joinedAt ? new Date(joinedAt).toLocaleDateString('en-GB', { timeZone: 'Africa/Kampala' }) : 'Joining date unavailable'],
-  ['dashboardProfileReferrals', total.toLocaleString()],
+  ['dashboardProfileReferrals', qualified.toLocaleString()],
  ];
  dashboardProfileValues.forEach(([id, value]) => setText(id, value));
  if (profile.username || profile.referral_code) {
@@ -12410,6 +12409,8 @@ async function loadMemberNetwork() {
  const profileUpdated = document.getElementById('profileLastUpdated');
  if (profileUpdated) profileUpdated.textContent = 'Could not refresh · try again';
  signInButton?.classList.remove('visible');
+ } finally {
+  memberNetworkLoading = false;
  }
 }
 let dashboardFxRates={UGX:1},dashboardFxUpdated=null,dashboardFxLastLoadedAt=0,dashboardFxLastAttemptAt=0,dashboardFxLoadPromise=null,dashboardCurrencyRenderBusy=false;

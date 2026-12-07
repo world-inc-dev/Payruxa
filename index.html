@@ -13372,6 +13372,18 @@ function updateDailyVideoLimit(){
  box.innerHTML='<strong>Daily video limit</strong><br>'+activityDailyVideoCount+' of 5 video activities started today · '+left+' remaining. Watch YouTube or TikTok videos inside GenZBag. Each completed 60-second view unlocks UGX 150; maximum 5 video rewards per Uganda day.';
 }
 let activityLoadSequence=0;
+
+let globalChatLoadPromise=null;
+function loadGlobalChat(){
+ if(globalChatPresence?.state==='joined')return Promise.resolve();
+ if(globalChatLoadPromise)return globalChatLoadPromise;
+ const pending=loadGlobalChatInternal().finally(()=>{
+  if(globalChatLoadPromise===pending)globalChatLoadPromise=null;
+ });
+ globalChatLoadPromise=pending;
+ return pending;
+}
+
 async function loadActivities(){
  const loadSequence=++activityLoadSequence;
  const member=await ensureMemberSession();
@@ -14202,7 +14214,7 @@ async function renderPrivateMessages(){
  box.innerHTML=data.map(m=>'<article class="gb-chat-bubble '+(m.sender_id===member.id?'mine':'')+'"><p>'+escapeText(m.body)+'</p><small>'+escapeText(chatTime(m.created_at))+'</small></article>').join('');
  box.scrollTop=box.scrollHeight;
 }
-async function loadGlobalChat(){
+async function loadGlobalChatInternal(){
  const member=await ensureMemberSession();
  if(!supabaseClient||!member){chatMessagesEl.innerHTML='<div class="activity-empty">Sign in with an activated account to chat with registered members.</div>';return;}
  chatStatusEl.textContent='Connecting to live member presence…';
@@ -14400,7 +14412,7 @@ async function initialiseMemberFeatures(session){
  if(!currentMember){clearActivationQuote(true);if(memberLiveChannel){supabaseClient.removeChannel(memberLiveChannel);memberLiveChannel=null;memberLiveChannelUser=null;}if(memberLiveRefreshTimer){clearInterval(memberLiveRefreshTimer);memberLiveRefreshTimer=null;}setLiveBadge('notificationCount',0);setLiveBadge('messageCount',0);setLiveBadge('sidebarMessageCount',0);activityRows=[];activitySubmissionMap={};setActivityMessage('Sign in with an activated account to view activities.');chatMessagesEl.innerHTML='<div class="activity-empty">Sign in with an activated account to join the global lounge.</div>';if(globalChatChannel){supabaseClient.removeChannel(globalChatChannel);globalChatChannel=null;}adminPanelEl.classList.remove('visible');adminPanelEl.hidden=true;adminPanelEl.style.display='none';if(adminConsoleNav)adminConsoleNav.hidden=true;return;}
  const roleAndAdminTools=refreshAdminRoleClaim().then(()=>loadAdminActivityTools());
  setupMemberLiveCounters();
- await Promise.all([loadActivities(),loadGlobalChat(),loadMemberInboxCounters(),roleAndAdminTools]);
+ await Promise.all([loadActivities(),loadMemberInboxCounters(),roleAndAdminTools]);
  setupAdminConsole();
 }
 

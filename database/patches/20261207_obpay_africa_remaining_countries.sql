@@ -1,4 +1,4 @@
--- Additive, review-only expansion for the 41 remaining non-Uganda African markets.
+-- Additive expansion for the 41 remaining non-Uganda African markets.
 -- Do not apply to production until reviewed and authorized. No candidate market is enabled.
 
 alter table public.obpay_africa_country_settings
@@ -89,7 +89,7 @@ values
   ('EG','Egypt','EGP','other_africa','20',10,array[10]),
   ('GQ','Equatorial Guinea','XAF','other_africa','240',9,array[9]),
   ('ER','Eritrea','ERN','east_africa','291',7,array[7]),
-  ('SZ','Eswatini','SZL','other_africa','268',8,array[8,9]),
+  ('SZ','Eswatini','SZL','other_africa','268',8,array[8]),
   ('ET','Ethiopia','ETB','east_africa','251',9,array[9]),
   ('GA','Gabon','XAF','other_africa','241',8,array[7,8]),
   ('GM','The Gambia','GMD','other_africa','220',7,array[7]),

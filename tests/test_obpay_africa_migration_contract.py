@@ -5,8 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATION = ROOT / "database" / "patches" / "20261207_obpay_africa_non_uganda_activation.sql"
-EXPANSION_MIGRATION = ROOT / "database" / "patches" / "20261208_obpay_africa_remaining_countries.sql"
-EXPANSION_DIAGNOSTIC = ROOT / "database" / "diagnostics" / "20261208_obpay_africa_remaining_countries_verify.sql"
+EXPANSION_MIGRATION = ROOT / "database" / "patches" / "20261207_obpay_africa_remaining_countries.sql"
+EXPANSION_DIAGNOSTIC = ROOT / "database" / "diagnostics" / "20261207_obpay_africa_remaining_countries_verify.sql"
 CORRECTION = ROOT / "database" / "patches" / "20261207_obpay_africa_preserve_international_group.sql"
 GRANT_HARDENING = ROOT / "database" / "patches" / "20261207_activation_submission_grant_hardening.sql"
 SCHEMA_AUDIT = ROOT / "database" / "diagnostics" / "20261207_obpay_africa_schema_audit.sql"
@@ -207,6 +207,7 @@ class ObPayAfricaMigrationContractTests(unittest.TestCase):
         self.assertIn("v_national := regexp_replace(v_national, '^0', '')", EXPANSION_SQL)
         self.assertIn("length(v_national) = any(v_valid_lengths)", EXPANSION_SQL)
         self.assertIn("mobile-number national-length variants", EXPANSION_SQL)
+        self.assertIn("('SZ','Eswatini','SZL','other_africa','268',8,array[8])", EXPANSION_SQL)
         self.assertIn("('LR','Liberia','LRD','other_africa','231',9,array[7,9])", EXPANSION_SQL)
         self.assertIn("('SO','Somalia','SOS','east_africa','252',9,array[7,8,9])", EXPANSION_SQL)
         self.assertIn(

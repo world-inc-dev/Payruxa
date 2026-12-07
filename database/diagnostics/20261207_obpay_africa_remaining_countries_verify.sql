@@ -1,4 +1,4 @@
--- Read-only verification after the reviewed remaining-country patch is applied.
+-- Read-only verification after the remaining-country patch is applied.
 -- Existing 12 markets are expected to remain enabled; all 41 added markets must be disabled.
 with expected_countries(country_code, currency) as (
   values

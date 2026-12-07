@@ -108,7 +108,7 @@ Deno.serve(async (req: Request) => {
       const { data: activation, error: activationError } = await admin.from("activation_payment_submissions")
         .select("id,user_id,status,country_code").eq("id", activationId).maybeSingle();
       if (activationError) return json({ error: "Activation notification ownership could not be verified." }, 503);
-      if (!activation || activation.status !== "verified" || activation.country_code === "UG") {
+      if (!activation || activation.status !== "verified") {
         return json({ error: "Only a verified Africa activation can send notifications." }, 403);
       }
       if (activation.user_id !== caller.id) {

@@ -27,7 +27,7 @@ Uganda (country code `UG`) is already live and must remain unchanged.
 Create an additive non-Uganda payment path. Keep the current Uganda path intact.
 
 1. Add a country-level ObPay capability/configuration table. Store ISO country code, currency, collection enabled flag, payout enabled flag, accepted payment mode, phone format, payout minimum and provider/network fee information. Default all new country capabilities to disabled.
-2. Add country-level activation pricing and commission configuration. Store local activation amount/currency and L1/L2/L3 commission amounts in UGX. Do not infer a country price from an API example amount.
+2. Add country-level pricing-region and commission configuration. Calculate the local activation amount at quote time from the regional base and a fresh FX rate; snapshot both local and pricing-base FX inputs. Store L1/L2/L3 commissions in UGX. Do not infer a country price from an API example amount.
 3. Add a service-role-only RPC to create non-Uganda activation attempts. It must verify the signed-in profile country, country capability, quote country/currency/amount, registered phone, expiry, one-time use and no existing activation/attempt. It must explicitly reject `UG`.
 4. Add a separate non-Uganda checkout Edge Function for quote/collect operations. It must use server-side ObPay secrets, unique references, bounded requests/timeouts, and the same ObPay `/collect` endpoint. It must never process Uganda profiles.
 5. Reuse the existing signed `obpay-webhook` and existing exact transaction-status verification only after confirming the new reference format routes to the activation processor. Do not alter payout routing or Uganda webhook code for this rollout.
@@ -67,7 +67,7 @@ Implemented on `feat/obpay-africa-expansion` and opened as draft PR #53:
 
 - The draft PR is not merged. No Supabase migration or Edge Function has been deployed.
 - The admin API and administrator dashboard country settings tab are implemented.
-- No activation prices or commissions have been seeded. Each country needs approved local activation pricing and UGX commission values before checkout can return a valid quote.
+- The migration calculates local fees from the regional base prices (East Africa UGX 19,500; other Africa UGX 20,500; international USD 10 when configured) and seeds L1/L2/L3 commissions of UGX 10,000 / 4,000 / 2,000 for all 12 African candidate countries. No country is enabled for live collection.
 - Every country remains disabled for activation collections until ObPay confirms that the merchant account has the relevant live currency/network permissions.
 - Automatic payouts are not part of the requirement. Member withdrawals use the existing admin-controlled workflow: review, approve/reject, administrator sends funds manually, then records the completed payment and transaction reference. No ObPay payout endpoint is required.
 - Tanzania's supplied TZS guide is recorded, but the merchant's live TZS collection/payout permission still needs confirmation.

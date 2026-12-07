@@ -267,6 +267,23 @@ alter table public.activation_payment_attempts
   add constraint activation_payment_attempts_country_group_check
   check (country_group = any (array['uganda','east_africa','other_africa','africa']));
 
+-- The original Uganda attempt table only accepted MTN/Airtel-specific methods
+-- and provider names. Africa collections use ObPay's generic mobile_money method
+-- and provider identifier, so extend these checks before the new RPC can insert.
+alter table public.activation_payment_attempts
+  drop constraint if exists activation_payment_attempts_payment_method_check;
+alter table public.activation_payment_attempts
+  add constraint activation_payment_attempts_payment_method_check
+  check (payment_method = any (array[
+    'mtn_mobile_money','airtel_money','mobile_money'
+  ]));
+
+alter table public.activation_payment_attempts
+  drop constraint if exists activation_payment_attempts_provider_check;
+alter table public.activation_payment_attempts
+  add constraint activation_payment_attempts_provider_check
+  check (provider = any (array['MTN','AIRTEL','SANDBOX','OBPay']));
+
 -- Foreign-currency ObPay collections are finalized through this isolated RPC.
 -- The verified activation submission stores the UGX accounting value; the attempt
 -- retains the exact local currency amount used to reconcile ObPay's transaction.

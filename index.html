@@ -13549,34 +13549,37 @@ async function loadActivities(){
   return;
  }
  activityListEl.innerHTML='<div class="activity-empty">Loading published activities…</div>';
- // Load only a bounded page of activity data. The ad-status RPC is optional and
- // must never hold the TikTok/YouTube task list hostage.
+ // Fetch the published task list independently. Submission history is optional:
+ // it must never prevent the published activities from appearing.
  const controller=new AbortController();
- const requestTimer=setTimeout(()=>controller.abort(),10000);
- let tasksRes,subsRes;
+ const requestTimer=setTimeout(()=>controller.abort(),8000);
+ let tasksRes;
  try{
-  const activityRequests=Promise.all([
-   supabaseClient.from('tasks').select('id,title,description,category,instructions,reward_amount,currency,content_url,image_url,status,starts_at,ends_at,created_at').eq('status','published').order('created_at',{ascending:false}).limit(20).abortSignal(controller.signal),
-   supabaseClient.from('task_submissions').select('id,task_id,status,review_note,submitted_at').eq('user_id',member.id).order('submitted_at',{ascending:false}).limit(50).abortSignal(controller.signal)
-  ]);
-  const requestTimeout=new Promise((resolve,reject)=>setTimeout(()=>reject(new Error('Activity data request timed out')),9000));
-  [tasksRes,subsRes]=await Promise.race([activityRequests,requestTimeout]);
+  const taskRequest=supabaseClient.from('tasks').select('id,title,description,category,instructions,reward_amount,currency,content_url,image_url,status,starts_at,ends_at,created_at').eq('status','published').order('created_at',{ascending:false}).limit(20).abortSignal(controller.signal);
+  const requestTimeout=new Promise((resolve,reject)=>setTimeout(()=>reject(new Error('Published activities request timed out')),7500));
+  tasksRes=await Promise.race([taskRequest,requestTimeout]);
  }catch(activityError){
   if(loadSequence!==activityLoadSequence)return;
-  console.warn('Activity data request failed:',activityError);
-  setActivityMessage((controller.signal.aborted||/timed out/i.test(String(activityError.message||'')))?'Activities are taking too long to respond. Your dashboard is still available. Please retry shortly.':'Activities could not load. Please retry in a moment.');
+  console.warn('Published activities request failed:',activityError);
+  setActivityMessage((controller.signal.aborted||/timed out/i.test(String(activityError.message||'')))?'Published activities are not responding. Your dashboard is still available. Please retry shortly.':'Published activities could not load. Please retry in a moment.');
   return;
  }finally{clearTimeout(requestTimer);}
  if(loadSequence!==activityLoadSequence)return;
- if(tasksRes.error){console.error('Activity load:',tasksRes.error);setActivityMessage(String(tasksRes.error.message||'').toLowerCase().includes('activated')?'Your account must be activated before accessing activities.':'Activities could not load. Check your activation and try again.');return;}
- if(subsRes.error){console.warn('Submission history:',subsRes.error);}
+ if(tasksRes.error){console.error('Published activities:',tasksRes.error);setActivityMessage('Published activities could not load: '+(tasksRes.error.message||'Please retry.'));return;}
  activityRows=(tasksRes.data||[]).filter(t=>(!t.starts_at||new Date(t.starts_at)<=new Date())&&(!t.ends_at||new Date(t.ends_at)>new Date()));
  activitySubmissionMap={};
  activityAdCompleted=new Set();activityAdViewed=new Set();activityDailyVideoCount=0;
- (subsRes.data||[]).forEach(s=>{if(!activitySubmissionMap[s.task_id]||new Date(s.submitted_at)>new Date(activitySubmissionMap[s.task_id].submitted_at))activitySubmissionMap[s.task_id]=s;});
  updateVideoPlatformIntro();updateDailyVideoLimit();
- try{renderActivities();}catch(renderError){console.error('Activity rendering failed:',renderError);setActivityMessage('Activities could not be displayed. Your dashboard is still available; please retry.');return;}
- // Fetch ad/video completion metadata in the background with its own short timeout.
+ try{renderActivities();}catch(renderError){console.error('Activity rendering failed:',renderError);setActivityMessage('Published activities could not be displayed. Your dashboard is still available; please retry.');return;}
+ // Load submission status after the activity cards are already visible.
+ const submissionController=new AbortController(),submissionTimer=setTimeout(()=>submissionController.abort(),5000);
+ const submissionRequest=supabaseClient.from('task_submissions').select('id,task_id,status,review_note,submitted_at').eq('user_id',member.id).order('submitted_at',{ascending:false}).limit(50).abortSignal(submissionController.signal);
+ Promise.race([submissionRequest,new Promise((resolve,reject)=>setTimeout(()=>reject(new Error('Submission history timed out')),4500))]).then(subsRes=>{
+  if(loadSequence!==activityLoadSequence||subsRes.error)return;
+  (subsRes.data||[]).forEach(sub=>{if(!activitySubmissionMap[sub.task_id]||new Date(sub.submitted_at)>new Date(activitySubmissionMap[sub.task_id].submitted_at))activitySubmissionMap[sub.task_id]=sub;});
+  renderActivities();
+ }).catch(subError=>console.warn('Optional submission history unavailable:',subError)).finally(()=>clearTimeout(submissionTimer));
+ // Sponsored-ad status is also optional and loads after the published list.
  const adController=new AbortController(),adTimer=setTimeout(()=>adController.abort(),5000);
  supabaseClient.rpc('get_sponsored_ad_view_statuses').abortSignal(adController.signal).then(adStatusRes=>{
   if(loadSequence!==activityLoadSequence||adStatusRes.error)return;

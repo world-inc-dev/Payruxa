@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MIGRATION = (ROOT / "supabase" / "migrations" / "20261207223510_global_activation_payment_routes.sql").read_text(encoding="utf-8")
+MIGRATION = (ROOT / "supabase" / "migrations" / "20261207200014_global_activation_payment_routes.sql").read_text(encoding="utf-8")
 DIAGNOSTIC = (ROOT / "database" / "diagnostics" / "20261208_global_activation_payment_routes_verify.sql").read_text(encoding="utf-8")
 CHECKOUT = (ROOT / "supabase" / "functions" / "activation-international-checkout" / "index.ts").read_text(encoding="utf-8")
 PAYMENT = (ROOT / "supabase" / "functions" / "activation-international-checkout" / "payment.ts").read_text(encoding="utf-8")

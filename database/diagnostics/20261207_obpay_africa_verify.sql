@@ -161,24 +161,22 @@ checks(check_name, passed, details) as (
     jsonb_build_object('constraint', 'activation_payment_attempts_country_group_check')
   union all
   select
-    'disabled_global_duplicate_catalog_rows_reported',
-    true,
+    'no_africa_duplicates_in_global_catalog',
+    not exists (
+      select 1
+      from public.obpay_africa_country_settings a
+      join public.activation_global_country_settings g using (country_code)
+    ),
     jsonb_build_object(
-      'africa_codes_also_in_global_catalog',
+      'remaining_africa_global_catalog_duplicates',
       (select count(*)
        from public.obpay_africa_country_settings a
        join public.activation_global_country_settings g using (country_code)),
-      'enabled_global_africa_rows',
-      (select count(*)
-       from public.obpay_africa_country_settings a
-       join public.activation_global_country_settings g using (country_code)
-       where g.enabled is true),
-      'enabled_global_routes_for_africa',
+      'enabled_global_africa_routes',
       (select count(*)
        from public.obpay_africa_country_settings a
        join public.activation_global_payment_routes r using (country_code)
-       where r.enabled is true),
-      'note', 'Disabled catalog duplicates are retained for referential integrity; Africa checkout must route through the Africa function.'
+       where r.enabled is true)
     )
 )
 select check_name, passed, details

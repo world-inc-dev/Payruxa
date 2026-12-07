@@ -11981,6 +11981,48 @@ document.addEventListener('click',e=>{
  closeMenu();
  document.getElementById('activityPage').scrollIntoView({behavior:'smooth',block:'start'});
 },true);
+// Isolated Withdraw navigation: handle this link before the shared feature router.
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a.nav-link[data-feature="withdraw-balance"]');
+ if(!link)return;
+ event.preventDefault();
+ event.stopPropagation();
+ event.stopImmediatePropagation();
+ try{
+  document.querySelectorAll('.nav-link').forEach(item=>item.classList.toggle('active',item===link));
+  const workspace=document.getElementById('featureWorkspace');
+  const target=document.getElementById('featureWorkspace');
+  if(!workspace||!target)throw new Error('The withdrawal workspace container is missing.');
+  document.querySelectorAll('.page-view').forEach(page=>{page.hidden=page!==target;});
+  workspace.hidden=false;
+  document.getElementById('featureIcon').textContent='💰';
+  document.getElementById('featureTitle').textContent='Withdraw balance';
+  document.getElementById('featureDescription').textContent='Request a mobile-money payout from your eligible referral balance.';
+  const notice=document.getElementById('featureNotice');
+  if(notice){notice.textContent='Minimum UGX 21,000 and 3 active direct referrals. Requests are reviewed by the platform team; approval is not an instant payout.';notice.hidden=true;}
+  const status=document.getElementById('featureStatus');
+  if(status)status.textContent='WITHDRAWAL REQUESTS';
+  const panel=document.getElementById('withdrawalRulesPanel');
+  if(!panel)throw new Error('The withdrawal form panel is missing.');
+  panel.hidden=false;
+  const form=panel.querySelector('.withdraw-form-card');
+  const success=document.getElementById('withdrawSuccessCard');
+  if(form)form.hidden=false;
+  if(success)success.hidden=true;
+  workspace.classList.add('withdraw-mode');
+  workspace.classList.remove('voucher-mode','pay-client-mode');
+  ['leaderboardPanel','payClientPanel','voucherBuyPanel','voucherActivatePanel','voucherHistoryPanel','withdrawHistoryPanel','referralBonusPanel','walletTopupPanel'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});
+  const tabs=document.getElementById('voucherTabs');if(tabs)tabs.hidden=true;
+  if(typeof closeMenu==='function')closeMenu();
+  if(typeof renderWithdrawalQuote==='function')renderWithdrawalQuote();
+  workspace.scrollIntoView({behavior:'auto',block:'start'});
+ }catch(error){
+  console.error('Withdraw navigation failed:',error);
+  const message=document.getElementById('withdrawRequestMessage');
+  if(message)message.textContent='Withdraw could not open: '+(error.message||'Please refresh and try again.');
+ }
+},true);
+
 document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',async e=>{
  if(a.id==='logoutButton')return;
  e.preventDefault();

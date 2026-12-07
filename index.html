@@ -18651,5 +18651,35 @@ html body #publicLanding .landing-main>section,
 html body #publicLanding .landing-footer{height:auto!important;max-height:none!important;overflow:visible!important;visibility:visible!important}
 </style>
 
+
+<style id="payruxa-withdraw-dropdown-hardening-v2">
+/* Keep Withdraw explicitly hidden until its own toggle is activated. */
+html body #withdrawSubmenu{display:none!important}
+html body #withdrawSubmenu.open{display:block!important;visibility:visible!important;opacity:1!important}
+html body #withdrawMenuToggle[aria-expanded="true"]{background:rgba(255,255,255,.72)!important;color:#111827!important}
+</style>
+<script id="payruxa-withdraw-dropdown-independent-handler-v2">
+/* Bind independently of the main dashboard initializer so an earlier page error
+   cannot leave the Withdraw control inert. Capture also prevents a stale handler
+   from toggling the menu twice. */
+(function(){
+  if(window.__payruxaWithdrawDropdownV2)return;
+  window.__payruxaWithdrawDropdownV2=true;
+  document.addEventListener('click',function(event){
+    var toggle=event.target&&event.target.closest
+      ?event.target.closest('#withdrawMenuToggle'):null;
+    if(!toggle)return;
+    var menu=document.getElementById('withdrawSubmenu');
+    if(!menu)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var shouldOpen=toggle.getAttribute('aria-expanded')!=='true';
+    toggle.setAttribute('aria-expanded',String(shouldOpen));
+    menu.classList.toggle('open',shouldOpen);
+    menu.style.display=shouldOpen?'block':'none';
+    menu.setAttribute('aria-hidden',String(!shouldOpen));
+  },true);
+})();
+</script>
 </body>
 </html>

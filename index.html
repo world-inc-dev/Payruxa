@@ -14009,7 +14009,20 @@ async function loadMemberWallet(member=currentMember){
  currentWithdrawableBalance=Math.max(0,signed(withdrawRows));
  const profitRows=ugx.filter(x=>['task_reward','welcome_bonus','direct_referral_bonus','referral_commission','tap_reward','spin_reward','withdrawal_debit','withdrawal_reversal','task_withdrawal_debit','task_withdrawal_reversal'].includes(x.entry_type));
  const welcomeRows=ugx.filter(x=>x.entry_type==='welcome_bonus');
- const balance=signed(availableRows),teamEarnings=signed(referralRows),earned=signed(profitRows),welcomeBonus=signed(welcomeRows);
+ // Use the secure commission summary as the authoritative fallback for dashboard totals.
+ // A filtered/stale direct ledger read must not hide a commission already recorded for this upline.
+ let referralNet=signed(referralRows);
+ try{
+  const {data:commissionSummary,error:commissionSummaryError}=await supabaseClient.rpc('get_my_referral_commission_summary');
+  if(!commissionSummaryError){
+   const summary=Array.isArray(commissionSummary)?commissionSummary[0]:commissionSummary;
+   if(summary&&Number.isFinite(Number(summary.net_commission)))referralNet=Number(summary.net_commission);
+  }else console.warn('Referral commission summary fallback:',commissionSummaryError);
+ }catch(commissionSummaryError){console.warn('Referral commission summary fallback:',commissionSummaryError);}
+ const balance=signed(availableRows.filter(x=>x.entry_type!=='referral_commission'))+referralNet;
+ const teamEarnings=referralNet;
+ const earned=signed(profitRows.filter(x=>x.entry_type!=='referral_commission'))+referralNet;
+ const welcomeBonus=signed(welcomeRows);
  currentAvailableBalance=Math.max(0,balance);
  const money=n=>'UGX '+Math.max(0,n).toLocaleString(undefined,{maximumFractionDigits:2});
  const strong=document.querySelectorAll('.balance-grid .balance-card strong');

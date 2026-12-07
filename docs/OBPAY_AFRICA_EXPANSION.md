@@ -69,7 +69,7 @@ Implemented on `feat/obpay-africa-expansion` and opened as draft PR #53:
 - The admin API is present, but the administrator dashboard UI for managing the new country rows still needs to be connected.
 - No activation prices or commissions have been seeded. Each country needs approved local activation pricing and UGX commission values before checkout can return a valid quote.
 - Every country remains disabled for collections and payouts until ObPay confirms that the merchant account has the relevant live currency/network permissions.
-- The payout route is deliberately not implemented here. Existing member balances are UGX-based; a correct foreign payout requires an explicit conversion/treasury and country-wallet accounting design, live fee quote handling, payout reservation, idempotent failure reversal and reconciliation. The payout flags remain false.
+- The payout route is deliberately not implemented here. Existing member balances are UGX-based; a correct foreign payout requires an explicit conversion/treasury and country-wallet accounting design, live fee/minimum quote handling, payout reservation, idempotent failure reversal and reconciliation. The admin API now rejects any request to enable payouts.
 - Tanzania's supplied TZS guide is recorded, but the merchant's live TZS collection/payout permission still needs confirmation.
 - End-to-end tests with ObPay live transactions and controlled amounts are still required after deployment approval.
 

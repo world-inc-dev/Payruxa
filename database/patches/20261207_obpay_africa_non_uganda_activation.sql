@@ -5,7 +5,9 @@
 create table if not exists public.obpay_africa_country_settings (
   country_code text primary key check (country_code ~ '^[A-Z]{2}$' and country_code <> 'UG'),
   country_name text not null,
-  currency text not null check (currency ~ '^[A-Z]{3}
+  currency text not null check (currency ~ '^[A-Z]{3}$'),
+  pricing_region text not null default 'other_africa' check (pricing_region in ('east_africa','other_africa','international')),
+  collection_enabled boolean not null default false,
   payout_enabled boolean not null default false,
   payment_method text not null default 'mobile_money'
     check (payment_method = 'mobile_money'),

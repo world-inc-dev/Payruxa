@@ -1363,45 +1363,6 @@ Deno.serve(async (req: Request) => {
           token,
         );
       }
-      if (action === "collect") {
-        const quoteId = String(body?.quote_id || "");
-        const { data: quote, error: quoteError } = await admin.from(
-          "activation_payment_quotes",
-        )
-          .select("payment_method,country_code")
-          .eq("id", quoteId).eq("user_id", caller.id).maybeSingle();
-        if (quoteError) {
-          return json({ error: "Activation quote could not be loaded." }, 503);
-        }
-        if (
-          quote?.payment_method === "card" &&
-          quote.country_code === countryCode
-        ) {
-          return await startCollection(
-            admin,
-            caller,
-            profile,
-            countryCode,
-            body,
-            serviceUrl,
-          );
-        }
-      }
-      if (action === "dispatch_emails") {
-        const activationId = String(body?.activation_id || "");
-        const { data: activation, error: activationError } = await admin.from(
-          "activation_payment_submissions",
-        )
-          .select("country_group")
-          .eq("id", activationId)
-          .eq("user_id", caller.id)
-          .maybeSingle();
-        if (activationError) {
-          return json({
-            error: "Activation notification ownership could not be verified.",
-          }, 503);
-        }
-      }
       return await proxyAfrica(body, serviceUrl, serviceKey, token);
     }
     if (action === "get_options") {

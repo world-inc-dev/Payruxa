@@ -41,7 +41,7 @@ def check(name, url, headers=None, marker=None, allowed_statuses=(200,), retries
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--frontend", default="https://world-inc-dev.github.io/GenZBag/")
+    parser.add_argument("--frontend", default="https://world-inc-dev.github.io/Payruxa/")
     parser.add_argument("--supabase", default="https://pihesnxftmrzmsoikvfz.supabase.co")
     parser.add_argument("--publishable-key", default="sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S")
     args = parser.parse_args()
@@ -51,7 +51,7 @@ def main():
         check("member frontend", args.frontend + "index.html", marker="<html", retries=5),
         check("administrator frontend", args.frontend + "admin.html", marker="ADMINISTRATION CONSOLE", retries=5),
         check("web manifest", args.frontend + "manifest.webmanifest", marker='"start_url"', retries=5),
-        check("service worker", args.frontend + "sw.js", marker="genzbag-shell-", retries=5),
+        check("service worker", args.frontend + "sw.js", marker="payruxa-shell-", retries=5),
         check("Supabase REST", args.supabase + "/rest/v1/", headers=headers, allowed_statuses=(200, 401), retries=5),
         check("Supabase Auth", args.supabase + "/auth/v1/health", headers=headers, retries=5),
     ]

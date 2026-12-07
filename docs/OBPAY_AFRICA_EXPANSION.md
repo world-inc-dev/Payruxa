@@ -1,0 +1,48 @@
+# ObPay Africa Expansion — Implementation Plan
+
+## Non-negotiable protection boundary
+
+Uganda (country code `UG`) is already live and must remain unchanged.
+
+- Do not change Uganda's `activation-checkout` request/response behavior.
+- Do not change Uganda's enabled `UGX` MTN or Airtel channel rows.
+- Do not change Uganda activation pricing, commissions, existing payment attempts, webhook handling, or secrets.
+- Do not use a shared migration or configuration update that rewrites Uganda rows.
+- Any future code change must route Uganda through the existing path and route only non-Uganda countries through the new path.
+
+## Verified current state (7 December 2026)
+
+- Payruxa repository: `world-inc-dev/Payruxa`, default branch `main`.
+- Primary Supabase project: `pihesnxftmrzmsoikvfz`.
+- Live Edge Functions: `activation-checkout` v30 and `obpay-webhook` v17.
+- `activation-checkout` resolves the member's country from `profiles.country_code`, then reads `activation_country_group_map` and `activation_package_prices`.
+- The checkout currently exposes automatic `mobile_money` only for Uganda, and returns an error for non-Uganda users selecting that method.
+- Current country-group package prices use UGX for Uganda/East Africa/Other Africa and USD for International. They are not yet country-specific local-currency prices.
+- The only enabled activation payment channels currently present are Uganda UGX Airtel Money and MTN Mobile Money.
+- The database activation attempt function currently blocks country groups outside Uganda/East Africa and restricts generic automatic routing to Uganda.
+- Existing activation status processing and webhook verification already compare the exact quoted amount and currency and use idempotent activation processing. The webhook can be reused for new activation references if the new checkout uses the existing collection event contract.
+
+## Target architecture
+
+Create an additive non-Uganda payment path. Keep the current Uganda path intact.
+
+1. Add a country-level ObPay capability/configuration table. Store ISO country code, currency, collection enabled flag, payout enabled flag, accepted payment mode, phone format, payout minimum and provider/network fee information. Default all new country capabilities to disabled.
+2. Add country-level activation pricing and commission configuration. Store local activation amount/currency and L1/L2/L3 commission amounts in UGX. Do not infer a country price from an API example amount.
+3. Add a service-role-only RPC to create non-Uganda activation attempts. It must verify the signed-in profile country, country capability, quote country/currency/amount, registered phone, expiry, one-time use and no existing activation/attempt. It must explicitly reject `UG`.
+4. Add a separate non-Uganda checkout Edge Function for quote/collect operations. It must use server-side ObPay secrets, unique references, bounded requests/timeouts, and the same ObPay `/collect` endpoint. It must never process Uganda profiles.
+5. Reuse the existing signed `obpay-webhook` and existing exact transaction-status verification only after confirming the new reference format routes to the activation processor. Do not alter payout routing or Uganda webhook code for this rollout.
+6. Update the member activation UI to render server-configured country methods and call the new function only for non-Uganda users. Preserve the current MTN/Airtel UI and function calls for Uganda.
+7. Add automated tests for country routing, Uganda exclusion, amount/currency mismatch, duplicate callbacks, pending/failed transactions, phone formats and disabled-country behavior.
+8. Deploy non-Uganda functions and database changes only after code review, CI checks, merchant capability confirmation and a small controlled live test.
+
+## Tanzania guide received
+
+Tanzania uses TZS whole-shilling amounts, international phone format `255` followed by nine digits (local format may also be accepted), `POST /collect`, and `POST /payouts` with `network: "mobile_money"`. The guide states a TSh 10,000 payout minimum and a 5.5% network charge plus ObPay service fee, but explicitly says the minimum and fees must be read live and may change.
+
+The example amount in the guide is an API example, not Payruxa's activation price. The TZS merchant collection/payout channels and live permissions still need confirmation before enabling Tanzania.
+
+## Rollout scope
+
+Build a reusable adapter for non-Uganda African countries, then enable each country only when ObPay confirms its live currency, collection networks, payout networks, phone rules, limits and merchant permissions. Kenya, Rwanda, Nigeria, Tanzania and Burundi are candidate rollout countries; they are not to be marked live merely because a currency or country is listed.
+
+No production database, Edge Function, payment setting, secret, or Uganda configuration is changed by this planning branch.

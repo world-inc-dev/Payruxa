@@ -1,7 +1,7 @@
 -- Referral commissions are earned by the eligible upline in each position,
 -- whether or not that upline has activated their own account.
--- Keep the existing cycle/self-referral checks, country/package snapshots,
--- idempotency keys, and level-specific amounts unchanged.
+-- Keep cycle/self-referral checks, country/package snapshots, idempotency,
+-- and the configured amount for each level unchanged.
 
 do $migration$
 declare
@@ -31,6 +31,13 @@ begin
     v_updated := regexp_replace(
       v_definition,
       'and exists \(\s*select 1\s*from public\.activation_payment_submissions a\s*where a\.user_id = v_parent\s*and a\.status = ''verified''\s*\)',
+      'and exists (select 1 from public.profiles eligible_upline where eligible_upline.id = v_parent)',
+      'g'
+    );
+
+    v_updated := regexp_replace(
+      v_updated,
+      'and exists \(\s*select 1\s*from public\.activation_payment_submissions\s*where user_id = v_parent\s*and status = ''verified''\s*\)',
       'and exists (select 1 from public.profiles eligible_upline where eligible_upline.id = v_parent)',
       'g'
     );

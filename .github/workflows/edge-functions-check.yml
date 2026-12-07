@@ -30,6 +30,7 @@ jobs:
           deno check supabase/functions/obpay-webhook/index.ts
           deno check supabase/functions/obpay-africa-activation/index.ts
           deno check supabase/functions/obpay-africa-webhook/index.ts
+          deno check supabase/functions/obpay-africa-admin/index.ts
           deno check supabase/functions/marketplace-checkout/index.ts
           deno check supabase/functions/marketplace-fulfilment/index.ts
           deno check supabase/functions/marketplace-download/index.ts

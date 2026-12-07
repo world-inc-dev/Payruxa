@@ -5,12 +5,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATION = ROOT / "database" / "patches" / "20261207_obpay_africa_non_uganda_activation.sql"
+EXPANSION_MIGRATION = ROOT / "database" / "patches" / "20261208_obpay_africa_remaining_countries.sql"
+EXPANSION_DIAGNOSTIC = ROOT / "database" / "diagnostics" / "20261208_obpay_africa_remaining_countries_verify.sql"
 CORRECTION = ROOT / "database" / "patches" / "20261207_obpay_africa_preserve_international_group.sql"
 GRANT_HARDENING = ROOT / "database" / "patches" / "20261207_activation_submission_grant_hardening.sql"
 SCHEMA_AUDIT = ROOT / "database" / "diagnostics" / "20261207_obpay_africa_schema_audit.sql"
 ATOMIC_CONFIG = ROOT / "database" / "patches" / "20261207_obpay_africa_atomic_admin_config.sql"
 ADMIN_FUNCTION = ROOT / "supabase" / "functions" / "obpay-africa-admin" / "index.ts"
+COUNTRY_MODULE = ROOT / "supabase" / "functions" / "obpay-africa-activation" / "country.ts"
 SQL = MIGRATION.read_text(encoding="utf-8")
+EXPANSION_SQL = EXPANSION_MIGRATION.read_text(encoding="utf-8")
+EXPANSION_DIAGNOSTIC_SQL = EXPANSION_DIAGNOSTIC.read_text(encoding="utf-8")
+COUNTRY_MODULE_TS = COUNTRY_MODULE.read_text(encoding="utf-8")
 CORRECTION_SQL = CORRECTION.read_text(encoding="utf-8")
 GRANT_HARDENING_SQL = GRANT_HARDENING.read_text(encoding="utf-8")
 SCHEMA_AUDIT_SQL = SCHEMA_AUDIT.read_text(encoding="utf-8")
@@ -131,6 +137,112 @@ class ObPayAfricaMigrationContractTests(unittest.TestCase):
         self.assertIn("grant execute on function public.update_obpay_africa_country_config", function.lower())
         self.assertIn('admin.rpc("update_obpay_africa_country_config"', ADMIN_FUNCTION_TS)
         self.assertNotIn('.from("obpay_africa_activation_prices").upsert(', ADMIN_FUNCTION_TS)
+
+    def test_expansion_adds_exactly_the_41_remaining_markets_and_currency_pairs(self):
+        country_seed = re.search(
+            r"insert into public\.obpay_africa_country_settings\b(.*?)"
+            r"on conflict \(country_code\) do nothing;",
+            EXPANSION_SQL,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+        self.assertIsNotNone(country_seed)
+        pairs = dict(re.findall(
+            r"\('([A-Z]{2})','[^']*','([A-Z]{3})','(?:east_africa|other_africa)','\d+',\d+,array\[",
+            country_seed.group(1),
+        ))
+        expected = {
+            "DZ": "DZD", "AO": "AOA", "BJ": "XOF", "BW": "BWP", "BF": "XOF",
+            "CV": "CVE", "CF": "XAF", "TD": "XAF", "KM": "KMF", "CG": "XAF",
+            "DJ": "DJF", "EG": "EGP", "GQ": "XAF", "ER": "ERN", "SZ": "SZL",
+            "ET": "ETB", "GA": "XAF", "GM": "GMD", "GN": "GNF", "GW": "XOF",
+            "LS": "LSL", "LR": "LRD", "LY": "LYD", "MG": "MGA", "MW": "MWK",
+            "ML": "XOF", "MR": "MRU", "MU": "MUR", "MA": "MAD", "MZ": "MZN",
+            "NA": "NAD", "NE": "XOF", "ST": "STN", "SC": "SCR", "SO": "SOS",
+            "ZA": "ZAR", "SS": "SSP", "SD": "SDG", "TG": "XOF", "TN": "TND",
+            "ZW": "ZWG",
+        }
+        self.assertEqual(pairs, expected)
+        self.assertFalse(set(pairs) & {"UG", "TZ", "KE", "RW", "BI", "NG", "GH", "SN", "CI", "ZM", "SL", "CD", "CM"})
+        original_seed = re.search(
+            r"insert into public\.obpay_africa_country_settings\b(.*?)"
+            r"on conflict \(country_code\) do nothing;",
+            SQL,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+        self.assertIsNotNone(original_seed)
+        original_pairs = dict(re.findall(
+            r"\('([A-Z]{2})','[^']*','([A-Z]{3})'",
+            original_seed.group(1),
+        ))
+        source_pairs = dict(re.findall(
+            r"^\s*([A-Z]{2}): \"([A-Z]{3})\",?$",
+            COUNTRY_MODULE_TS,
+            flags=re.MULTILINE,
+        ))
+        self.assertEqual(source_pairs, {**original_pairs, **expected})
+
+    def test_expansion_is_additive_and_never_enables_or_rewrites_market_settings(self):
+        self.assertIn("Do not apply to production until reviewed and authorized.", EXPANSION_SQL)
+        self.assertIn("on conflict (country_code) do nothing;", EXPANSION_SQL)
+        self.assertIn("on conflict (country_code, package_code) do nothing;", EXPANSION_SQL)
+        self.assertNotRegex(
+            EXPANSION_SQL.lower(),
+            r"\b(update|delete)\s+public\.obpay_africa_(country_settings|activation_prices)\b",
+        )
+        country_seed = re.search(
+            r"insert into public\.obpay_africa_country_settings\b(.*?)"
+            r"on conflict \(country_code\) do nothing;",
+            EXPANSION_SQL,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+        self.assertIsNotNone(country_seed)
+        self.assertNotIn("collection_enabled", country_seed.group(1).lower())
+        self.assertNotIn("payout_enabled", country_seed.group(1).lower())
+        self.assertNotIn("merchant_live_confirmed", country_seed.group(1).lower())
+
+    def test_expansion_accepts_country_phone_length_variants_and_preserves_old_lengths(self):
+        self.assertIn("add column if not exists phone_national_lengths integer[]", EXPANSION_SQL)
+        self.assertIn("coalesce(v_cfg.phone_national_lengths, array[v_cfg.phone_national_length])", EXPANSION_SQL)
+        self.assertIn("v_national := substring(v_digits from length(v_cfg.phone_country_prefix) + 1)", EXPANSION_SQL)
+        self.assertIn("v_national := regexp_replace(v_national, '^0', '')", EXPANSION_SQL)
+        self.assertIn("length(v_national) = any(v_valid_lengths)", EXPANSION_SQL)
+        self.assertIn("mobile-number national-length variants", EXPANSION_SQL)
+        self.assertIn("('LR','Liberia','LRD','other_africa','231',9,array[7,9])", EXPANSION_SQL)
+        self.assertIn("('SO','Somalia','SOS','east_africa','252',9,array[7,8,9])", EXPANSION_SQL)
+        self.assertIn(
+            "revoke all on function public.obpay_africa_normalize_phone(text,text) from public, anon, authenticated;",
+            EXPANSION_SQL,
+        )
+        self.assertIn(
+            "grant execute on function public.obpay_africa_normalize_phone(text,text) to service_role;",
+            EXPANSION_SQL,
+        )
+
+    def test_expansion_extends_both_currency_constraints_without_dropping_existing_currencies(self):
+        constraint_lists = re.findall(
+            r"check\s*\(currency\s*=\s*any\s*\(array\[(.*?)\]\)\)",
+            EXPANSION_SQL,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+        self.assertEqual(len(constraint_lists), 2)
+        expected_currencies = {
+            "UGX", "USD", "TZS", "KES", "RWF", "BIF", "NGN", "GHS", "XOF", "ZMW",
+            "SLE", "CDF", "XAF", "DZD", "AOA", "BWP", "CVE", "KMF", "DJF", "EGP",
+            "ERN", "SZL", "ETB", "GMD", "GNF", "LSL", "LRD", "LYD", "MGA", "MWK",
+            "MRU", "MUR", "MAD", "MZN", "NAD", "STN", "SCR", "SOS", "ZAR", "SSP",
+            "SDG", "TND", "ZWG",
+        }
+        for constraint_list in constraint_lists:
+            self.assertEqual(set(re.findall(r"'([A-Z]{3})'", constraint_list)), expected_currencies)
+
+    def test_expansion_diagnostic_is_read_only_and_checks_disabled_candidates(self):
+        self.assertIn("'new_markets_remain_disabled'", EXPANSION_DIAGNOSTIC_SQL)
+        self.assertIn("'original_12_market_settings_preserved'", EXPANSION_DIAGNOSTIC_SQL)
+        self.assertIn("'currency_constraints_cover_all_market_currencies'", EXPANSION_DIAGNOSTIC_SQL)
+        self.assertNotRegex(
+            EXPANSION_DIAGNOSTIC_SQL.lower(),
+            r"\b(insert|update|delete|alter|drop|create)\s+(into|table|function|policy|public\.)",
+        )
 
 if __name__ == "__main__":
     unittest.main()

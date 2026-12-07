@@ -1000,6 +1000,11 @@
         "dial":  "+82"
     },
     {
+        "name":  "South Sudan",
+        "code":  "SS",
+        "dial":  "+211"
+    },
+    {
         "name":  "Spain",
         "code":  "ES",
         "dial":  "+34"

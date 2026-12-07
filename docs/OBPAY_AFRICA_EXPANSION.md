@@ -74,3 +74,17 @@ Implemented on `feat/obpay-africa-expansion` and opened as draft PR #53:
 - End-to-end tests with ObPay live transactions and controlled amounts are still required after deployment approval.
 
 **Safety boundary:** Do not deploy or merge this branch as production-ready until the remaining items above are resolved. Uganda's live checkout and webhook functions are not modified or redeployed by this branch.
+
+
+## Regional pricing implementation update
+
+The non-Uganda checkout now calculates the local-currency collection amount at quote time:
+
+- East Africa region: UGX 19,500 base.
+- Other Africa region: UGX 20,500 base.
+- International region: USD 10 base, converted through the current USD-to-UGX and local-currency-to-UGX rates.
+- The local whole-unit amount, UGX accounting equivalent, exchange rate and rate timestamp are stored in the one-use quote. The amount sent to ObPay is the exact quoted local amount.
+- The admin settings screen selects a pricing region rather than entering a stale local-currency fee. UGX referral commissions remain separately configurable.
+- A quote is refused if the configured commissions exceed the resulting UGX accounting value.
+
+This code change does not confirm ObPay merchant permissions and does not enable any country automatically. International countries must first be added to the country settings table with correct currency and phone metadata before this region can be used for them.

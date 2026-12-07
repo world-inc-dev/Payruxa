@@ -18,9 +18,16 @@ class GlobalActivationPaymentContractTests(unittest.TestCase):
         self.assertRegex(MIGRATION, r"merchant_approved\s+boolean\s+not null\s+default false")
         self.assertRegex(MIGRATION, r"live_tested\s+boolean\s+not null\s+default false")
         self.assertIn("('obpay', 'ObPay', 'obpay', false", MIGRATION)
+        country_rows = re.findall(
+            r"\('([A-Z]{2})',\s*'([A-Z]{3})',\s*'((?:[^']|'')*)',\s*false\)",
+            MIGRATION,
+        )
+        self.assertEqual(len(country_rows), 74)
+        self.assertEqual(len({country for country, _, _ in country_rows}), 74)
+        self.assertNotIn("UG", {country for country, _, _ in country_rows})
         self.assertNotRegex(
             MIGRATION,
-            r"insert\s+into\s+public\.activation_global_(country_settings|payment_routes|activation_prices)",
+            r"insert\s+into\s+public\.activation_global_(payment_routes|activation_prices)",
         )
 
     def test_database_supports_country_currency_network_and_secure_provider_configuration(self):

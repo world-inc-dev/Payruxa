@@ -2,7 +2,7 @@
 
 ## Scope and release status
 
-The global checkout is configuration-driven for countries, currencies, prices, providers, and mobile-money networks. It offers only routes returned by the server after country/provider approval and live-test gates are satisfied. No non-African country, card route, provider event name, checkout domain, or mobile network is seeded by the migration.
+The global checkout is configuration-driven for countries, currencies, prices, providers, and mobile-money networks. It offers only routes returned by the server after country/provider approval and live-test gates are satisfied. The migration seeds the 74 user-listed country/currency pairs with collection disabled; it does not seed prices, routes, provider event names, checkout domains, or mobile-network mappings.
 
 Existing Uganda checkout and webhook functions are unchanged. Non-Uganda requests are routed by the server: African Mobile Money continues through the existing Africa activation function. Configured global card routes may be added to an African customer's choices without changing that Mobile Money path. An Africa card route is shown only when its separately approved global route, provider, hosted-checkout host, webhook event, and live-test gates are satisfied, and its configured activation price and currency exactly match the existing Africa Mobile Money price. Card quotes, collection, status checks, and notifications use the global flow; Africa Mobile Money quotes, collection, status checks, and notifications continue through the existing Africa function. Other countries use the global route tables.
 
@@ -12,7 +12,7 @@ This code does not establish worldwide provider coverage. The ObPay adapter is t
 
 The `20261208_global_activation_payment_routes.sql` migration creates:
 
-- `activation_global_country_settings`: one row per country/currency, disabled until merchant approval is recorded.
+- `activation_global_country_settings`: the 74 candidate country/currency rows, all disabled until merchant approval is recorded.
 - `activation_global_activation_prices`: local-currency activation fees and UGX referral commissions.
 - `activation_global_payment_providers`: provider adapter, enabled state, permitted hosted-checkout hosts, event names, and provider field configuration. Secret values are not stored in these tables.
 - `activation_global_payment_routes`: one configured route for each card method or mobile-money network, disabled until merchant approval and an authorized live test are recorded.

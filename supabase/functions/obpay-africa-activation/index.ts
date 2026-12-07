@@ -34,6 +34,22 @@ async function fxToUgx(currency: string) {
   } finally { clearTimeout(timeout); }
 }
 
+async function regionalActivationPrice(countryCode: string, region: string, currency: string) {
+  const localFx = await fxToUgx(currency);
+  let baseUgx: number;
+  if (region === "east_africa") baseUgx = 19500;
+  else if (region === "other_africa") baseUgx = 20500;
+  else if (region === "international") {
+    const usdFx = currency === "USD" ? localFx : await fxToUgx("USD");
+    baseUgx = 10 * usdFx.rate;
+  } else {
+    throw new Error("The activation pricing region is not configured.");
+  }
+  const amount = Math.max(1, Math.round(baseUgx / localFx.rate));
+  const accountingAmountUgx = Math.round(amount * localFx.rate * 100) / 100;
+  return { amount, accountingAmountUgx, fx: localFx, baseUgx };
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "Method not allowed." }, 405);
@@ -159,7 +175,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const { data: config, error: configError } = await admin.from("obpay_africa_country_settings")
-      .select("country_code,country_name,currency,collection_enabled,payment_method,phone_country_prefix,phone_national_length")
+      .select("country_code,country_name,currency,pricing_region,collection_enabled,payment_method,phone_country_prefix,phone_national_length")
       .eq("country_code", countryCode).maybeSingle();
     if (configError) return json({ error: "Country payment settings could not be loaded." }, 503);
     if (!config) return json({ error: "ObPay is not configured for your country yet." }, 404);
@@ -169,48 +185,52 @@ Deno.serve(async (req: Request) => {
       .eq("country_code", countryCode).eq("package_code", "activation").maybeSingle();
     if (priceError) return json({ error: "Activation pricing could not be loaded." }, 503);
 
-    if (action === "get_options") {
-      return json({
-        ok: true, country: config.country_name, country_code: countryCode,
-        currency: config.currency, collection_enabled: config.collection_enabled === true,
-        packages: price ? [{
-          package_code: price.package_code, fee_amount: Number(price.fee_amount),
-          fee_currency: config.currency,
-          commission_l1_ugx: Number(price.commission_l1_ugx),
-          commission_l2_ugx: Number(price.commission_l2_ugx),
-          commission_l3_ugx: Number(price.commission_l3_ugx),
-        }] : [],
-        channels: config.collection_enabled ? [{
-          payment_method: "mobile_money", currency: config.currency,
-          display_name: "Mobile Money", instructions: {},
-        }] : [],
-        unavailable_reason: config.collection_enabled ? null : "Live ObPay collection has not been enabled for this country.",
-      });
-    }
-    if (action === "quote") {
-      if (config.collection_enabled !== true || !price) return json({ error: "Mobile Money activation is not enabled for this country." }, 403);
-      if (String(body?.package_code || "").toLowerCase() !== "activation" ||
-          String(body?.payment_method || "") !== "mobile_money") return json({ error: "Select a valid activation package and payment method." }, 400);
-      const amount = Number(price.fee_amount);
+    if (action === "get_options" || action === "quote") {
+      if (!price) return json({ error: "Activation commissions have not been configured for this country." }, 503);
+      if (action === "quote" && config.collection_enabled !== true) return json({ error: "Mobile Money activation is not enabled for this country." }, 403);
+      if (action === "quote" && (String(body?.package_code || "").toLowerCase() !== "activation" ||
+          String(body?.payment_method || "") !== "mobile_money")) return json({ error: "Select a valid activation package and payment method." }, 400);
+      const regional = await regionalActivationPrice(countryCode, String(config.pricing_region || ""), config.currency);
+      const amount = regional.amount;
+      const accountingAmount = regional.accountingAmountUgx;
       const commissions = Number(price.commission_l1_ugx) + Number(price.commission_l2_ugx) + Number(price.commission_l3_ugx);
-      if (!Number.isSafeInteger(amount) || amount <= 0) return json({ error: "The configured activation amount must be a whole local-currency amount." }, 503);
-      const fx = await fxToUgx(config.currency);
-      const accountingAmount = Math.round(amount * fx.rate * 100) / 100;
-      if (!Number.isFinite(accountingAmount) || accountingAmount <= 0 || commissions > accountingAmount) return json({ error: "The local activation price or commission configuration is invalid." }, 503);
+      if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isFinite(accountingAmount) ||
+          accountingAmount <= 0 || commissions > accountingAmount) {
+        return json({ error: "The regional activation price or commission configuration is invalid." }, 503);
+      }
+      if (action === "get_options") {
+        return json({
+          ok: true, country: config.country_name, country_code: countryCode,
+          pricing_region: config.pricing_region, regional_base_ugx: regional.baseUgx,
+          currency: config.currency, collection_enabled: config.collection_enabled === true,
+          packages: [{
+            package_code: "activation", fee_amount: amount, fee_currency: config.currency,
+            commission_l1_ugx: Number(price.commission_l1_ugx),
+            commission_l2_ugx: Number(price.commission_l2_ugx),
+            commission_l3_ugx: Number(price.commission_l3_ugx),
+          }],
+          channels: config.collection_enabled ? [{
+            payment_method: "mobile_money", currency: config.currency,
+            display_name: "Mobile Money", instructions: {},
+          }] : [],
+          unavailable_reason: config.collection_enabled ? null : "Live ObPay collection has not been enabled for this country.",
+        });
+      }
       const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
       const { data: quote, error } = await admin.from("activation_payment_quotes").insert({
         user_id: caller.id, country_code: countryCode, country_group: "africa",
         package_code: "activation", payment_method: "mobile_money",
         expected_amount: amount, currency: config.currency, accounting_amount_ugx: accountingAmount,
         commission_l1_ugx: price.commission_l1_ugx, commission_l2_ugx: price.commission_l2_ugx,
-        commission_l3_ugx: price.commission_l3_ugx, fx_rate: fx.rate,
-        fx_provider: "open.er-api.com", fx_as_of: fx.asOf, expires_at: expiresAt,
+        commission_l3_ugx: price.commission_l3_ugx, fx_rate: regional.fx.rate,
+        fx_provider: "open.er-api.com", fx_as_of: regional.fx.asOf, expires_at: expiresAt,
       }).select("id").single();
       if (error || !quote) return json({ error: "A secure activation quote could not be created." }, 503);
       return json({
         ok: true, quote_id: quote.id, package_code: "activation",
-        expected_amount: amount, currency: config.currency, accounting_amount_ugx: accountingAmount,
-        fx_rate: fx.rate, fx_provider: "open.er-api.com", fx_as_of: fx.asOf,
+        expected_amount: amount, currency: config.currency, regional_base_ugx: regional.baseUgx,
+        accounting_amount_ugx: accountingAmount, fx_rate: regional.fx.rate,
+        fx_provider: "open.er-api.com", fx_as_of: regional.fx.asOf,
         expires_at: expiresAt, country_code: countryCode, payment_method: "mobile_money", payment_display_name: "Mobile Money",
       });
     }

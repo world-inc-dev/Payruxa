@@ -10932,7 +10932,7 @@ function renderActivationInstructions(quote){
  const mobileMoney=['mobile_money','mtn_mobile_money','airtel_money'].includes(quote.payment_method);
  const network=quote.payment_method==='mtn_mobile_money'?'MTN Mobile Money':
   quote.payment_method==='airtel_money'?'Airtel Mobile Money':
-  quote.payment_method==='mobile_money'?'MTN or Airtel Mobile Money':'Bank transfer';
+  quote.payment_method==='mobile_money'?(quote.country_code==='UG'?'MTN or Airtel Mobile Money':'Mobile Money'):'Bank transfer';
  section.hidden=false;body.hidden=false;body.replaceChildren();
  title.textContent='Pay your registration fee';
  const summary=document.createElement('div');summary.className='genz-activation-instruction-row';

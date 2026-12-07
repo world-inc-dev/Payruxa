@@ -9852,7 +9852,7 @@ html body #withdrawSubmenu .nav-link{
         <label>Level 3 commission (UGX)<input id="adminAfricaL3" type="number" min="0" step="1" required></label>
         <label><input id="adminAfricaLiveConfirmed" type="checkbox"> I have independently confirmed that this ObPay merchant account is approved for live collections in this country's currency and mobile-money network.</label>
         <label><input id="adminAfricaCollectionEnabled" type="checkbox"> Enable live activation collections for this country (only after the confirmation above).</label>
-        <p class="admin-muted">Withdrawals remain disabled. This screen does not enable payouts or change any Uganda payment setting.</p>
+        <p class="admin-muted">Member withdrawals are reviewed by an administrator. The administrator sends approved payments manually, then records the genuine payment reference. No automatic payout integration is required.</p>
         <button type="submit" class="admin-action" id="adminAfricaPaymentsSave">Save country configuration</button>
       </form>
     </section>
@@ -15004,7 +15004,7 @@ document.getElementById('adminAfricaPaymentsForm')?.addEventListener('submit',as
  const payload={action:'save',country_code:code,fee_amount:Number(document.getElementById('adminAfricaFee').value),
   commission_l1_ugx:Number(document.getElementById('adminAfricaL1').value),commission_l2_ugx:Number(document.getElementById('adminAfricaL2').value),
   commission_l3_ugx:Number(document.getElementById('adminAfricaL3').value),merchant_live_confirmed:document.getElementById('adminAfricaLiveConfirmed').checked,
-  collection_enabled:document.getElementById('adminAfricaCollectionEnabled').checked,payout_enabled:false,payout_minimum:null,payout_network_fee_percent:null};
+  collection_enabled:document.getElementById('adminAfricaCollectionEnabled').checked};
  if(payload.collection_enabled&&!payload.merchant_live_confirmed){status.textContent='Confirm live ObPay merchant support before enabling collections.';return;}
  if(!confirm('Save the activation price, referral commissions and collection status for '+code+'? Uganda settings will not be changed.'))return;
  save.disabled=true;save.textContent='Saving…';status.textContent='Saving country configuration…';

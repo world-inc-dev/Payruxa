@@ -11616,10 +11616,25 @@ async function ensureMemberSession(){
     const stored=await supabaseClient.auth.getSession();
     const storedSession=stored.data?.session;
     if(storedSession?.user?.id===currentMember.id&&storedSession.access_token){
-     currentMember=storedSession.user;
-     markSessionAlive(storedSession);
-     return currentMember;
+     const expiresAt=Number(storedSession.expires_at||0)*1000;
+     const tokenStillFresh=!storedSession.expires_at||expiresAt>Date.now()+30000;
+     if(tokenStillFresh){
+      const verifiedStored=await supabaseClient.auth.getUser(storedSession.access_token);
+      if(!verifiedStored.error&&verifiedStored.data?.user?.id===currentMember.id){
+       const serverRole=verifiedStored.data.user.app_metadata?.role||null;
+       const tokenRole=storedSession.user.app_metadata?.role||null;
+       if(serverRole===tokenRole){
+        currentMember=verifiedStored.data.user;
+        markSessionAlive(storedSession);
+        return currentMember;
+       }
+      }
+      if(verifiedStored.error)console.warn('Fallback stored access token verification:',verifiedStored.error);
+     }
     }
+    // Never return a cached session merely because its user id matches. It may
+    // be expired or revoked and would make every protected dashboard read fail
+    // with 401. Refresh it and return only the newly issued authenticated session.
     const refreshed=await supabaseClient.auth.refreshSession();
     if(!refreshed.error&&refreshed.data?.session?.user?.id===currentMember.id){
      currentMember=refreshed.data.session.user;

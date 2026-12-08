@@ -24,14 +24,14 @@ async function dispatchReferralEmails(admin: any, activationId: string, adminTes
   if (!queued?.length) return { sent: 0, queued: 0, setupRequired: false };
 
   const apiKey = Deno.env.get("RESEND_API_KEY");
-  const productionFrom = Deno.env.get("GENZBAG_FROM_EMAIL");
+  const productionFrom = Deno.env.get("PAYRUXA_FROM_EMAIL");
   if (!apiKey) return { sent: 0, queued: queued.length, setupRequired: true };
 
   let sent = 0;
   for (const item of queued) {
     try {
       const isVerifiedAdminRecipient = String(item.recipient_email || "").trim().toLowerCase() === String(adminTestRecipient || "").trim().toLowerCase();
-      const sender = isVerifiedAdminRecipient ? "GenZBag Test <onboarding@resend.dev>" : productionFrom;
+      const sender = isVerifiedAdminRecipient ? "Payruxa Test <onboarding@resend.dev>" : productionFrom;
       if (!sender) throw new Error("Production email sender is not configured.");
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -113,9 +113,9 @@ Deno.serve(async (req: Request) => {
       const apiKey = Deno.env.get("RESEND_API_KEY");
       // Resend's shared testing sender is restricted to the email address on the Resend account.
       // Keep the production/referral sender secret unchanged; this override is test_email only.
-      const from = "GenZBag Test <onboarding@resend.dev>";
+      const from = "Payruxa Test <onboarding@resend.dev>";
       const recipient = String(caller.email || "").trim();
-      if (!apiKey || !from) return json({ error: "Email setup is incomplete. Check RESEND_API_KEY and GENZBAG_FROM_EMAIL in Supabase Edge Function secrets." }, 503);
+      if (!apiKey || !from) return json({ error: "Email setup is incomplete. Check RESEND_API_KEY and PAYRUXA_FROM_EMAIL in Supabase Edge Function secrets." }, 503);
       if (!recipient) return json({ error: "Your administrator account has no email address to receive the test." }, 400);
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",

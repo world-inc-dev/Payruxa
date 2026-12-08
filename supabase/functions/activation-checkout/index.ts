@@ -75,7 +75,7 @@ async function dispatchOutboxEmails(admin: SupabaseAdminClient, activationId: st
   if (!queued?.length) return { sent: 0, queued: 0, setupRequired: false };
 
   const apiKey = Deno.env.get("RESEND_API_KEY");
-  const sender = Deno.env.get("GENZBAG_FROM_EMAIL");
+  const sender = Deno.env.get("PAYRUXA_FROM_EMAIL");
   if (!apiKey || !sender) return { sent: 0, queued: queued.length, setupRequired: true };
 
   let sent = 0;

@@ -130,7 +130,7 @@ Deno.serve(async (req: Request) => {
         .select("id,recipient_email,subject,html_body,text_body,attempts,idempotency_key")
         .eq("activation_submission_id", activationId).eq("status", "pending").order("created_at", { ascending: true });
       if (queueError) return json({ error: "Activation notifications could not be loaded." }, 503);
-      const apiKey = Deno.env.get("RESEND_API_KEY"), sender = Deno.env.get("GENZBAG_FROM_EMAIL");
+      const apiKey = Deno.env.get("RESEND_API_KEY"), sender = Deno.env.get("PAYRUXA_FROM_EMAIL");
       if (!apiKey || !sender) return json({ ok: true, queued: queued?.length || 0, setup_required: true });
       let sent = 0;
       for (const item of queued || []) {

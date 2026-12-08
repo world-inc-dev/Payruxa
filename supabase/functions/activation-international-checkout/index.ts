@@ -379,7 +379,7 @@ async function sendActivationEmails(
     );
   }
   const apiKey = Deno.env.get("RESEND_API_KEY");
-  const sender = Deno.env.get("GENZBAG_FROM_EMAIL");
+  const sender = Deno.env.get("PAYRUXA_FROM_EMAIL");
   if (!apiKey || !sender) {
     return json({
       ok: true,

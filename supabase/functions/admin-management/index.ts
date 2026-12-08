@@ -140,6 +140,30 @@ Deno.serve(async (req: Request) => {
       return json({ ok: true, message: "Test email accepted by Resend.", recipient, email_id: result?.id || null });
     }
 
+    if (action === "test_referral_email") {
+      const apiKey = Deno.env.get("RESEND_API_KEY");
+      const recipient = String(caller.email || "").trim();
+      if (!apiKey) return json({ error: "RESEND_API_KEY is not configured." }, 503);
+      if (!recipient) return json({ error: "Your administrator account has no email address for this test." }, 400);
+      const sampleAmount = "10,000";
+      const sampleMember = "samplemember";
+      const subject = "🎉 UGX " + sampleAmount + " from Payruxa!";
+      const html = "<div style=\"margin:0;padding:36px 16px;background:#f5f7fb;font-family:Arial,Helvetica,sans-serif;color:#172033;\"><div style=\"max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e8edf4;border-radius:18px;overflow:hidden;\"><div style=\"padding:28px 28px 18px;text-align:center;background:linear-gradient(110deg,#C9C6FF 0%,#FFC9E8 35%,#FFF3B0 70%,#C8F7D4 100%);\"><div style=\"font-size:25px;font-weight:800;letter-spacing:.3px;color:#172033;\">Payruxa</div></div><div style=\"padding:32px 28px;text-align:center;\"><div style=\"font-size:34px;line-height:1.2;\">🎉</div><h1 style=\"margin:14px 0 12px;font-size:23px;line-height:1.35;color:#172033;\">Hooray!</h1><p style=\"margin:0;font-size:17px;line-height:1.7;color:#39445a;\">You've just earned <strong style=\"color:#111827;\">UGX " + sampleAmount + "</strong> from <strong>@" + sampleMember + "</strong>!</p><p style=\"margin:18px 0 0;font-size:13px;line-height:1.6;color:#687386;\">Your Level 1 referral commission has been added to your Payruxa wallet for an activated member.</p></div><div style=\"padding:18px 24px;text-align:center;border-top:1px solid #edf0f5;color:#778196;font-size:12px;\">© 2026 Payruxa &nbsp;•&nbsp; Login</div></div></div>";
+      const textBody = "Hooray! 🎉 You've just earned UGX " + sampleAmount + " from @" + sampleMember + "! Your Level 1 referral commission has been added to your Payruxa wallet. © 2026 Payruxa • Login";
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + apiKey, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: "Payruxa Test <onboarding@resend.dev>", to: [recipient], subject, html, text: textBody }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) return json({ error: result?.message || ("Resend returned " + response.status) }, 502);
+      await admin.from("admin_audit_logs").insert({
+        admin_id: caller.id, action: "admin_test_referral_email_sent", target_type: "admin", target_id: caller.id,
+        details: { recipient, resend_email_id: result?.id || null, sample: true }
+      });
+      return json({ ok: true, message: "Referral email preview accepted by Resend.", recipient, email_id: result?.id || null });
+    }
+
     if (action === "get_financial_summary") {
       const { data, error } = await admin.rpc("admin_financial_summary");
       if (error) return json({ error: "Financial summary could not be loaded: " + error.message }, 400);

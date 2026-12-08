@@ -160,7 +160,7 @@ GenZBag is an active software project, not yet a verified profitable business or
 1. Enable Supabase leaked-password protection under Authentication → Sign In / Providers → Email → Prevent use of leaked passwords, if the project plan supports it (Supabase Pro and above), and review the remaining Auth security settings.
 2. Complete a function-by-function review of the authenticated SECURITY DEFINER functions. They are used by member workflows and must not be indiscriminately revoked.
 3. Run end-to-end tests with separate member and administrator accounts, including signup, referrals, challenges, task approvals, wallet reconciliation, voucher purchases, withdrawal rejection/refund and manual payout recording.
-4. Configure `RESEND_API_KEY` and `GENZBAG_FROM_EMAIL` in Supabase and test queued activation and referral email delivery.
+4. Configure `RESEND_API_KEY` and `PAYRUXA_FROM_EMAIL` in Supabase and test queued activation and referral email delivery.
 5. Configure ObPay live API and webhook secrets, register the HTTPS callback, verify merchant instructions, and complete an authorized end-to-end collection and status lookup. A test ping alone does not confirm payment or activation.
 6. Obtain the appropriate payment-provider approval, business/legal advice, consumer-protection and fraud controls before any real-money payout or financial promotion.
 7. Reconcile actual cash receipts, platform income, member liabilities, expenses and payouts independently. Database ledger credits are not proof of bank or mobile-money funds.

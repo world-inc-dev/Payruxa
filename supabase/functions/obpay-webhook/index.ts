@@ -16,7 +16,7 @@ async function dispatchActivationReferralEmails(admin: any, activationId: string
  const {data:queued,error}=await admin.from("email_outbox").select("id,recipient_email,subject,html_body,text_body,attempts,idempotency_key").eq("activation_submission_id",activationId).eq("status","pending").order("created_at",{ascending:true});
  if(error){console.error("Could not load activation referral email queue:",error.message);return {sent:0,queued:0};}
  if(!queued?.length)return {sent:0,queued:0};
- const apiKey=Deno.env.get("RESEND_API_KEY"),sender=Deno.env.get("GENZBAG_FROM_EMAIL");
+ const apiKey=Deno.env.get("RESEND_API_KEY"),sender=Deno.env.get("PAYRUXA_FROM_EMAIL");
  if(!apiKey||!sender)return {sent:0,queued:queued.length};
  let sent=0;
  for(const item of queued){

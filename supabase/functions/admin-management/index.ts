@@ -123,14 +123,14 @@ Deno.serve(async (req: Request) => {
         body: JSON.stringify({
           from,
           to: [recipient],
-          subject: "GenZBag email delivery test",
-          html: "<div style='font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:24px;color:#172033'><h2 style='color:#0d9488'>GenZBag email is connected</h2><p>This is a test message sent from the GenZBag administrator dashboard.</p><p>Your email delivery configuration is responding successfully.</p><hr><small>© 2026 GenZBag</small></div>",
-          text: "GenZBag email is connected. This test message confirms that the administrator dashboard can send email. © 2026 GenZBag"
+          subject: "Payruxa email delivery test",
+          html: "<div style='font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:24px;color:#172033'><h2 style='color:#0d9488'>Payruxa email test</h2><p>This is a test message from the Payruxa administrator dashboard.</p><p>Resend accepted the test request. Check your inbox and spam folder for delivery.</p><hr><small>© 2026 Payruxa</small></div>",
+          text: "Payruxa email test. Resend accepted the test request. Check your inbox and spam folder for delivery. © 2026 Payruxa"
         })
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
-        console.error("GenZBag test email failed:", result?.message || response.status);
+        console.error("Payruxa test email failed:", result?.message || response.status);
         return json({ error: result?.message || ("Resend returned " + response.status) }, 502);
       }
       await admin.from("admin_audit_logs").insert({

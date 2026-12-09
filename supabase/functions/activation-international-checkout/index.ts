@@ -263,79 +263,19 @@ async function proxyAfrica(
   return json({ ...result, checkout_mode: "africa" }, status);
 }
 
-async function getAfricaOptionsWithCard(
-  admin: Admin,
-  countryCode: string,
+async function getAfricaOptions(
   serviceUrl: string,
   serviceKey: string,
   token: string,
 ) {
-  const { result: africaOptions, status } = await callAfrica(
+  // Africa is served exclusively by the Africa checkout. Do not merge
+  // international/global routes into the Africa channel list.
+  return await proxyAfrica(
     { action: "get_options" },
     serviceUrl,
     serviceKey,
     token,
   );
-  if (status !== 200 || !Array.isArray(africaOptions?.packages)) {
-    return json({ ...africaOptions, checkout_mode: "africa" }, status);
-  }
-
-  const globalResponse = await listGlobalOptions(admin, countryCode);
-  const globalOptions = await globalResponse.json().catch(() => ({}));
-  if (
-    globalResponse.status !== 200 ||
-    !Array.isArray(globalOptions?.channels) ||
-    !Array.isArray(globalOptions?.packages)
-  ) {
-    if (globalResponse.status >= 500) {
-      console.error(
-        "Configured card options could not be loaded for Africa country:",
-        countryCode,
-      );
-    }
-    return json({ ...africaOptions, checkout_mode: "africa" }, status);
-  }
-  const africaPackage = africaOptions.packages.find(
-    (item: any) => item.package_code === "activation",
-  );
-  const globalPackage = globalOptions.packages.find(
-    (item: any) => item.package_code === "activation",
-  );
-  if (
-    !africaPackage || !globalPackage ||
-    String(africaPackage.fee_currency).toUpperCase() !==
-      String(globalPackage.fee_currency).toUpperCase() ||
-    Number(africaPackage.fee_amount) !== Number(globalPackage.fee_amount)
-  ) {
-    if (
-      globalOptions.channels.some(
-        (channel: any) => channel.payment_method === "card",
-      )
-    ) {
-      console.error(
-        "Configured card price does not match the Africa activation price:",
-        countryCode,
-      );
-    }
-    return json({ ...africaOptions, checkout_mode: "africa" }, status);
-  }
-
-  const cardRoutes = globalOptions.channels.filter(
-    (channel: any) =>
-      channel.payment_method === "card" &&
-      channel.currency === africaPackage.fee_currency,
-  );
-  if (cardRoutes.length === 0) {
-    return json({ ...africaOptions, checkout_mode: "africa" }, status);
-  }
-  return json({
-    ...africaOptions,
-    checkout_mode: "africa_global_card",
-    channels: [...(africaOptions.channels || []), ...cardRoutes],
-    collection_enabled: africaOptions.collection_enabled === true ||
-      cardRoutes.length > 0,
-    unavailable_reason: null,
-  }, status);
 }
 
 async function sendActivationEmails(
@@ -1417,68 +1357,11 @@ Deno.serve(async (req: Request) => {
     }
     if (africaCountry) {
       if (action === "get_options") {
-        return await getAfricaOptionsWithCard(
-          admin,
-          countryCode,
+        return await getAfricaOptions(
           serviceUrl,
           serviceKey,
           token,
         );
-      }
-      if (action === "quote" && body?.payment_method === "card") {
-        return await createQuote(admin, caller.id, countryCode, body);
-      }
-      if (action === "collect") {
-        const quoteId = String(body?.quote_id || "");
-        const { data: quote, error: quoteError } = await admin.from(
-          "activation_payment_quotes",
-        )
-          .select("payment_method,country_code")
-          .eq("id", quoteId).eq("user_id", caller.id).maybeSingle();
-        if (quoteError) {
-          return json({ error: "Activation quote could not be loaded." }, 503);
-        }
-        if (
-          quote?.payment_method === "card" &&
-          quote.country_code === countryCode
-        ) {
-          return await startCollection(
-            admin,
-            caller,
-            profile,
-            countryCode,
-            body,
-            serviceUrl,
-          );
-        }
-      }
-      if (action === "check") {
-        const globalCheck = await checkPayment(admin, caller.id, countryCode);
-        const globalResult = await globalCheck.json().catch(() => ({}));
-        if (
-          globalCheck.status !== 200 ||
-          globalResult.status !== "not_in_progress"
-        ) {
-          return json(globalResult, globalCheck.status);
-        }
-      }
-      if (action === "dispatch_emails") {
-        const activationId = String(body?.activation_id || "");
-        const { data: activation, error: activationError } = await admin.from(
-          "activation_payment_submissions",
-        )
-          .select("country_group")
-          .eq("id", activationId)
-          .eq("user_id", caller.id)
-          .maybeSingle();
-        if (activationError) {
-          return json({
-            error: "Activation notification ownership could not be verified.",
-          }, 503);
-        }
-        if (activation?.country_group === "international") {
-          return await sendActivationEmails(admin, activationId, caller.id);
-        }
       }
       return await proxyAfrica(body, serviceUrl, serviceKey, token);
     }

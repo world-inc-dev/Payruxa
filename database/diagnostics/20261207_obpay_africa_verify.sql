@@ -1,45 +1,107 @@
--- Read-only verification for the already-applied ObPay Africa migration.
--- Returns check results only; this script performs no INSERT, UPDATE, or DDL.
+-- Read-only verification for the 53-country ObPay Africa rollout.
+-- This script reports configuration flags separately from provider approval.
+-- It performs no INSERT, UPDATE, DELETE, or DDL.
+
 with expected_countries(country_code, currency) as (
   values
-    ('TZ', 'TZS'), ('KE', 'KES'), ('RW', 'RWF'), ('BI', 'BIF'),
-    ('NG', 'NGN'), ('GH', 'GHS'), ('SN', 'XOF'), ('CI', 'XOF'),
-    ('ZM', 'ZMW'), ('SL', 'SLE'), ('CD', 'CDF'), ('CM', 'XAF')
+    ('DZ','DZD'),('AO','AOA'),('BJ','XOF'),('BW','BWP'),('BF','XOF'),
+    ('CV','CVE'),('CF','XAF'),('TD','XAF'),('KM','KMF'),('CG','XAF'),
+    ('DJ','DJF'),('EG','EGP'),('GQ','XAF'),('ER','ERN'),('SZ','SZL'),
+    ('ET','ETB'),('GA','XAF'),('GM','GMD'),('GN','GNF'),('GW','XOF'),
+    ('LS','LSL'),('LR','LRD'),('LY','LYD'),('MG','MGA'),('MW','MWK'),
+    ('ML','XOF'),('MR','MRU'),('MU','MUR'),('MA','MAD'),('MZ','MZN'),
+    ('NA','NAD'),('NE','XOF'),('ST','STN'),('SC','SCR'),('SO','SOS'),
+    ('ZA','ZAR'),('SS','SSP'),('SD','SDG'),('TG','XOF'),('TN','TND'),
+    ('ZW','ZWG'),('TZ','TZS'),('KE','KES'),('RW','RWF'),('BI','BIF'),
+    ('NG','NGN'),('GH','GHS'),('SN','XOF'),('CI','XOF'),('ZM','ZMW'),
+    ('SL','SLE'),('CD','CDF'),('CM','XAF')
 ),
 checks(check_name, passed, details) as (
   select
-    'candidate_country_rows',
-    (select count(*) = 12 from public.obpay_africa_country_settings)
+    'africa_catalog_has_exactly_53_expected_countries',
+    (select count(*) = 53 from public.obpay_africa_country_settings)
       and not exists (
         select 1 from expected_countries e
-        left join public.obpay_africa_country_settings c using (country_code)
-        where c.country_code is null or c.currency <> e.currency
+        left join public.obpay_africa_country_settings a using (country_code)
+        where a.country_code is null or upper(a.currency) <> e.currency
+      )
+      and not exists (
+        select 1 from public.obpay_africa_country_settings a
+        left join expected_countries e using (country_code)
+        where e.country_code is null
       ),
     jsonb_build_object(
-      'expected_count', 12,
+      'expected_count', 53,
       'actual_count', (select count(*) from public.obpay_africa_country_settings)
     )
   union all
   select
-    'collections_remain_disabled',
+    'all_africa_countries_have_non_international_group',
     not exists (
-      select 1 from public.obpay_africa_country_settings
-      where collection_enabled is distinct from false
+      select 1
+      from public.obpay_africa_country_settings a
+      left join public.activation_country_group_map m using (country_code)
+      where m.country_code is null or m.country_group = 'international'
     ),
     jsonb_build_object(
-      'enabled_count',
-      (select count(*) from public.obpay_africa_country_settings where collection_enabled is true)
+      'missing_group_map_count',
+      (select count(*) from public.obpay_africa_country_settings a
+       left join public.activation_country_group_map m using (country_code)
+       where m.country_code is null),
+      'international_group_count',
+      (select count(*) from public.obpay_africa_country_settings a
+       join public.activation_country_group_map m using (country_code)
+       where m.country_group = 'international')
     )
   union all
   select
-    'payouts_remain_disabled',
+    'africa_collection_flags_enabled',
+    not exists (
+      select 1 from public.obpay_africa_country_settings
+      where collection_enabled is distinct from true
+    ),
+    jsonb_build_object(
+      'enabled_flag_count',
+      (select count(*) from public.obpay_africa_country_settings where collection_enabled is true),
+      'note', 'Configuration flag only; not proof of provider approval or live readiness.'
+    )
+  union all
+  select
+    'africa_merchant_confirmation_flags_present',
+    not exists (
+      select 1 from public.obpay_africa_country_settings
+      where merchant_live_confirmed is distinct from true
+    ),
+    jsonb_build_object(
+      'confirmed_flag_count',
+      (select count(*) from public.obpay_africa_country_settings where merchant_live_confirmed is true),
+      'note', 'Admin confirmation flag only; independently verify the merchant/provider evidence.'
+    )
+  union all
+  select
+    'africa_payouts_remain_disabled',
     not exists (
       select 1 from public.obpay_africa_country_settings
       where payout_enabled is distinct from false
     ),
     jsonb_build_object(
-      'enabled_count',
+      'enabled_payout_count',
       (select count(*) from public.obpay_africa_country_settings where payout_enabled is true)
+    )
+  union all
+  select
+    'africa_phone_national_length_valid',
+    not exists (
+      select 1 from public.obpay_africa_country_settings
+      where phone_national_length is null or phone_national_length < 1
+    ),
+    jsonb_build_object(
+      'invalid_singular_length_count',
+      (select count(*) from public.obpay_africa_country_settings
+       where phone_national_length is null or phone_national_length < 1),
+      'countries_without_optional_length_array',
+      (select count(*) from public.obpay_africa_country_settings
+       where phone_national_lengths is null or cardinality(phone_national_lengths) = 0)
     )
   union all
   select
@@ -88,14 +150,34 @@ checks(check_name, passed, details) as (
     jsonb_build_object('tables_checked', 2)
   union all
   select
-    'attempt_country_group_preserves_international',
+    'attempt_country_group_constraint_allows_africa',
     exists (
       select 1 from pg_constraint
       where conrelid = 'public.activation_payment_attempts'::regclass
         and conname = 'activation_payment_attempts_country_group_check'
+        and pg_get_constraintdef(oid) ilike '%africa%'
         and pg_get_constraintdef(oid) ilike '%international%'
     ),
     jsonb_build_object('constraint', 'activation_payment_attempts_country_group_check')
+  union all
+  select
+    'no_africa_duplicates_in_global_catalog',
+    not exists (
+      select 1
+      from public.obpay_africa_country_settings a
+      join public.activation_global_country_settings g using (country_code)
+    ),
+    jsonb_build_object(
+      'remaining_africa_global_catalog_duplicates',
+      (select count(*)
+       from public.obpay_africa_country_settings a
+       join public.activation_global_country_settings g using (country_code)),
+      'enabled_global_africa_routes',
+      (select count(*)
+       from public.obpay_africa_country_settings a
+       join public.activation_global_payment_routes r using (country_code)
+       where r.enabled is true)
+    )
 )
 select check_name, passed, details
 from checks

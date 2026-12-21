@@ -20085,3 +20085,31 @@ html body #sidebar.open{
   }
 }
 </style>
+
+
+<style id="payruxa-sidebar-top-edge-fix-v2">
+/* Keep navigation content below the fixed header and inside the viewport. */
+html body #sidebar,
+html body #sidebar.open{
+  position:fixed!important;
+  top:0!important;left:0!important;right:auto!important;bottom:0!important;
+  box-sizing:border-box!important;
+  width:260px!important;height:100vh!important;height:100dvh!important;
+  max-height:100vh!important;max-height:100dvh!important;
+  padding:88px 14px 24px!important;margin:0!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;scroll-padding-top:88px!important;
+  z-index:115!important;
+}
+html body .topbar{position:sticky!important;top:0!important;z-index:140!important}
+@media(max-width:899px){
+  html body #sidebar,html body #sidebar.open{
+    width:min(84vw,300px)!important;max-width:300px!important;
+    padding:82px 14px max(22px,env(safe-area-inset-bottom))!important;
+    scroll-padding-top:82px!important;
+  }
+}
+@media(min-width:900px){
+  html body #sidebar,html body #sidebar.open{transform:translateX(0)!important}
+}
+</style>

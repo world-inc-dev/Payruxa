@@ -9664,6 +9664,11 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
       </svg>
       <span class="count" id="notificationCount" hidden>0</span>
     </button>
+    <button class="icon-btn theme-toggle-btn" id="payruxaThemeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg id="payruxaThemeIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+      </svg>
+    </button>
     <button class="icon-btn" id="messagesButton" type="button" aria-label="Messages" title="Messages">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/>
@@ -9750,16 +9755,7 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
   <a class="nav-link" href="#activityPage" data-activity-category="game" data-activity-search="math" data-activity-title="Math Challenge"><span class="nav-icon">➗</span>Math Challenge</a>
   <a class="nav-link" href="#activityPage" data-activity-category="sponsored"  data-activity-title="Ad Tasks"><span class="nav-icon">📢</span>Ad Tasks</a>
   <a class="nav-link" href="#activityPage" data-activity-category="general" data-activity-search="like comment" data-activity-title="Social Likes &amp; Comments"><span class="nav-icon">💬</span>Social Likes &amp; Comments</a>
-
-  <div class="nav-label">APPEARANCE</div>
-  <div class="payruxa-theme-picker" id="payruxaThemePicker" role="group" aria-label="Choose appearance">
-    <span class="payruxa-theme-title">Appearance</span>
-    <div class="payruxa-theme-options">
-      <button type="button" class="payruxa-theme-option" data-theme-choice="light" aria-pressed="true"><span aria-hidden="true">☀️</span> Light</button>
-      <button type="button" class="payruxa-theme-option" data-theme-choice="dark" aria-pressed="false"><span aria-hidden="true">🌙</span> Dark</button>
-    </div>
-  </div>
-  <div class="nav-label">SETTING</div>
+<div class="nav-label">SETTING</div>
   <a class="nav-link" href="#notificationsPage" id="notificationsNav"><span class="nav-icon">🔔</span>Notifications</a>
   <a class="nav-link" href="#uplinePage" id="textUplineNav"><span class="nav-icon">📨</span>Text Upline</a>
   <a class="nav-link" href="#chatPage"><span class="nav-icon">✉️</span>Read Messages<span class="nav-count" id="sidebarMessageCount" hidden>0</span></a>
@@ -12172,18 +12168,27 @@ menuButton.addEventListener('click',()=>sidebar.classList.contains('open')?close
 function applyPayruxaTheme(theme){
  const selected=theme==='dark'?'dark':'light';
  document.documentElement.setAttribute('data-payruxa-theme',selected);
- document.querySelectorAll('[data-theme-choice]').forEach(button=>{
-  const active=button.dataset.themeChoice===selected;
-  button.classList.toggle('selected',active);
-  button.setAttribute('aria-pressed',String(active));
- });
+ const toggle=document.getElementById('payruxaThemeToggle');
+ const icon=document.getElementById('payruxaThemeIcon');
+ const nextLabel=selected==='dark'?'Switch to light mode':'Switch to dark mode';
+ if(toggle){
+  toggle.setAttribute('aria-label',nextLabel);
+  toggle.setAttribute('title',nextLabel);
+  toggle.setAttribute('aria-pressed',String(selected==='dark'));
+ }
+ if(icon){
+  icon.innerHTML=selected==='dark'
+   ? '<path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"></path>'
+   : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>';
+ }
  try{localStorage.setItem('payruxa:theme',selected);}catch(error){}
 }
 let initialPayruxaTheme='light';
 try{initialPayruxaTheme=localStorage.getItem('payruxa:theme')==='dark'?'dark':'light';}catch(error){}
 applyPayruxaTheme(initialPayruxaTheme);
-document.querySelectorAll('[data-theme-choice]').forEach(button=>{
- button.addEventListener('click',()=>applyPayruxaTheme(button.dataset.themeChoice));
+document.getElementById('payruxaThemeToggle')?.addEventListener('click',()=>{
+ const current=document.documentElement.getAttribute('data-payruxa-theme')==='dark'?'dark':'light';
+ applyPayruxaTheme(current==='dark'?'light':'dark');
 });
 const featureContent={
  leaderboard:{icon:'🏆',title:'E-Tournament Leaderboard',description:'Weekly ranking of the top 20 Payruxa recruiters, refreshed from verified referral registration records.',notice:'Your weekly direct-referral count and the top 20 recruiters are shown below. The tournament week runs Monday to Sunday in East Africa Time.'},
@@ -20313,18 +20318,6 @@ html body #menuButton{
  html body #sidebar:not(.open){transform:translate3d(-105%,0,0)!important;-webkit-transform:translate3d(-105%,0,0)!important}
  html body #overlay{display:none!important}
 }
-.payruxa-theme-picker{
- margin:8px 4px 16px;padding:12px;border:1px solid #E5EAF2;border-radius:13px;
- background:#F8FAFC!important;color:#172B4D!important;
-}
-.payruxa-theme-title{display:block;margin-bottom:9px;font-size:11px;font-weight:850;color:#475569!important}
-.payruxa-theme-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.payruxa-theme-option{
- min-height:38px;padding:8px 7px;border:1px solid #DCE4EF;border-radius:9px;
- background:#FFFFFF!important;color:#334155!important;font-size:12px;font-weight:800;
- -webkit-appearance:none;appearance:none;
-}
-.payruxa-theme-option.selected{background:#EAF2FF!important;border-color:#2878D8!important;color:#164A91!important;box-shadow:0 0 0 2px rgba(40,120,216,.12)!important}
 html[data-payruxa-theme="dark"] body{background:#0B1220!important;color:#E5E7EB!important}
 html[data-payruxa-theme="dark"] body .topbar{background:#111C2E!important;color:#F8FAFC!important;border-bottom:1px solid #26364D!important}
 html[data-payruxa-theme="dark"] body .icon-btn{background:#24344B!important;color:#F8FAFC!important}
@@ -20398,12 +20391,19 @@ html[data-payruxa-theme="dark"] body #sidebar .sidebar-footer,
 html[data-payruxa-theme="dark"] body #sidebar .sidebar-brand-name{
  color:#E5E7EB!important;-webkit-text-fill-color:#E5E7EB!important;
 }
-html[data-payruxa-theme="dark"] body .payruxa-theme-picker{background:#1B2A40!important;border-color:#34465F!important;color:#F8FAFC!important}
-html[data-payruxa-theme="dark"] body .payruxa-theme-title{color:#CBD5E1!important}
-html[data-payruxa-theme="dark"] body .payruxa-theme-option{background:#24344B!important;border-color:#3B4D66!important;color:#E5E7EB!important}
-html[data-payruxa-theme="dark"] body .payruxa-theme-option.selected{background:#244B78!important;border-color:#60A5FA!important;color:#FFFFFF!important}
 html[data-payruxa-theme="dark"] body .nav-submenu{background:#142137!important}
 @media(prefers-reduced-motion:reduce){html body #sidebar{transition:none!important}}
+
+/* Compact header appearance switch. */
+html body #payruxaThemeToggle{
+ display:grid!important;place-items:center!important;flex:0 0 39px!important;
+ width:39px!important;min-width:39px!important;height:39px!important;
+ padding:0!important;border-radius:11px!important;cursor:pointer!important;
+}
+html body #payruxaThemeToggle svg{display:block!important;width:20px!important;height:20px!important}
+html[data-payruxa-theme="dark"] body #payruxaThemeToggle{
+ background:#24344B!important;color:#F8FAFC!important;border:1px solid #3B4D66!important;
+}
 </style>
 
 </body>

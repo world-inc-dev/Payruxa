@@ -14149,7 +14149,7 @@ activityListEl.addEventListener('submit',async e=>{
  form.reset();form.classList.remove('open');await loadActivities();await loadMemberWallet();
 });
 function renderWithdrawalQuote(){
- const amount=Number(document.getElementById('withdrawAmountInput')?.value||0),balance=Number(currentWithdrawableBalance||0),fee=amount>0?Math.round(amount*0.025):0,total=amount,net=amount-fee,minimumTotal=21000,valid=Number.isSafeInteger(amount)&&amount>=21000&&total<=balance;
+ const amount=Number(document.getElementById('withdrawAmountInput')?.value||0),balance=Number(currentWithdrawableBalance||0),fee=amount>0?Math.round(amount*0.025):0,total=amount,net=amount-fee,minimumTotal=21525,valid=Number.isSafeInteger(amount)&&amount>=21000&&total<=balance;
  const money=n=>'UGX '+Math.max(0,n).toLocaleString();
  const fields={withdrawQuoteBalance:money(balance),withdrawRequestedAmount:amount>0?money(amount):'—',withdrawServiceFee:amount>0?money(fee):'—',withdrawTotalDeducted:amount>0?money(total):'—',withdrawNetReceive:amount>0?money(net):'—',withdrawWarningBalance:money(balance)};
  Object.entries(fields).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v;});
@@ -14336,7 +14336,7 @@ async function loadWithdrawalHistory(){
  if(error){box.textContent=error.name==='AbortError'?'Withdrawal history timed out. Please retry.':'History unavailable.';console.warn('Withdrawal history:',error);return;}
  if(!data?.length){box.textContent='No withdrawal requests yet.';return;}
  box.innerHTML=data.map(x=>{
-  const d=x.payout_details||{},state=String(x.status||'pending'),fee=Number(d.service_fee||0),net=Number(x.recipient_gets??d.provider_recipient_gets??d.net_receive??Number(x.amount)-fee);
+  const d=x.payout_details||{},state=String(x.status||'pending'),fee=Number(d.service_fee||0),net=Number(x.recipient_gets??d.provider_recipient_gets??d.net_receive??x.amount);
   const feeText=(d.fee_source==='available_balance'?'Payruxa fee from Available Balance: ':'Payruxa service fee: ')+'UGX '+fee.toLocaleString();
   const payoutLine=state==='paid'?'Received UGX '+net.toLocaleString()+' · ObPay fee UGX '+Number(x.provider_fee??d.provider_fee??0).toLocaleString()+' · '+feeText:'Requested before ObPay fee: UGX '+Number(d.net_receive||x.amount).toLocaleString()+' · '+feeText;
   return '<article class="withdraw-history-item"><div><strong>UGX '+Number(x.amount).toLocaleString()+' · '+escapeText(String(d.network||'mobile money').toUpperCase())+'</strong><small>'+escapeText(d.mobile_number||'')+' · '+payoutLine+'<br>'+new Date(x.created_at).toLocaleString('en-GB')+(x.admin_note?' · '+escapeText(x.admin_note):'')+((x.provider_reference||x.payout_reference)?' · Ref: '+escapeText(x.provider_reference||x.payout_reference):'')+'</small>'+(state==='processing'?'<button type="button" class="activity-btn" data-withdrawal-check="'+escapeText(x.id)+'" style="margin-top:8px">Check payout status</button>':'')+'</div><span class="withdraw-state '+(state==='paid'?'paid':state==='rejected'?'rejected':'')+'">'+escapeText(state.replace(/_/g,' ').toUpperCase())+'</span></article>';

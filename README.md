@@ -1,4 +1,4 @@
-# GenZBag
+# Payruxa
 
 **Discover Opportunities. Complete Tasks. Track Verified Rewards.**
 

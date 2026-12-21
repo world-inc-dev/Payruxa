@@ -9028,131 +9028,119 @@ html body #withdrawSubmenu .nav-link{
 }
 </style>
 
-<style id="payruxa-lofthela-dashboard-cards-v1">
-/* Compact Lofthela-inspired dashboard cards, adapted to Payruxa's existing navy brand. */
-#dashboard .balance-grid{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:12px!important;
-  margin:0 0 15px!important;
+<style id="payruxa-lofthela-dashboard-cards-v2">
+/* Lofthela dashboard reference: full-width pastel cards, icon-led rows and compact financial panels.
+   Scoped to the member dashboard; all Payruxa IDs, values and actions remain untouched. */
+#dashboard{max-width:760px;padding:12px 12px 34px;background:#edf1f6}
+#dashboard .card{border:1px solid rgba(255,255,255,.9);border-radius:17px;box-shadow:0 5px 16px rgba(26,43,69,.09);margin-bottom:12px;overflow:hidden}
+#dashboard .welcome-card{
+  padding:0!important;color:#17233b!important;
+  background:linear-gradient(135deg,#c8eff2 0%,#d8dcff 32%,#f7d8ec 58%,#fff0c9 80%,#d5f2dc 100%)!important;
+  border:1px solid #fff!important;border-radius:19px!important;
+  box-shadow:0 8px 22px rgba(46,65,100,.12)!important
 }
+#dashboard .welcome-top{padding:17px 16px 13px!important;gap:10px!important;align-items:flex-start!important}
+#dashboard .welcome-card .avatar{width:38px!important;height:38px!important;flex:0 0 38px!important;border:2px solid rgba(255,255,255,.9)!important;background:linear-gradient(135deg,#1769e0,#7357d9)!important;font-size:16px!important;box-shadow:0 3px 9px #263f7130}
+#dashboard .welcome-info h2{font-size:17px!important;font-weight:900!important;color:#17233b!important;line-height:1.25!important}
+#dashboard .welcome-info p{font-size:10px!important;color:#42516a!important;line-height:1.45!important;margin-top:4px!important}
+#dashboard .welcome-info .welcome-tagline{color:#53617a!important}
+#dashboard .welcome-card .rank-badge{margin-top:7px!important}
+#dashboard #accountActivationBadge{padding:5px 8px!important;font-size:8px!important;flex:0 0 auto!important}
+#dashboard .welcome-financials{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;margin:0 12px 12px!important;overflow:hidden!important;border-radius:13px!important;box-shadow:0 3px 10px rgba(31,50,83,.08)!important}
+#dashboard .welcome-financials .profit-box,
+#dashboard .welcome-financials .expenses-card{min-width:0!important;min-height:66px!important;padding:11px 12px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;border:0!important;border-radius:0!important;margin:0!important}
+#dashboard .welcome-financials .profit-box{background:linear-gradient(110deg,#123d91,#0c2b68)!important;color:#fff!important}
+#dashboard .welcome-financials .expenses-card{background:rgba(255,255,255,.82)!important;color:#1b2d4d!important}
+#dashboard .welcome-financials .profit-box small,
+#dashboard .welcome-financials .expenses-card .expenses-title{font-size:8px!important;letter-spacing:.65px!important;font-weight:900!important;color:inherit!important;opacity:.9!important}
+#dashboard .welcome-financials .profit-box strong,
+#dashboard .welcome-financials .expenses-card .expenses-value{font-size:clamp(13px,3.8vw,17px)!important;line-height:1.2!important;font-weight:950!important;color:inherit!important;overflow-wrap:anywhere!important}
+#dashboard .welcome-financials .expenses-card .expenses-value{font-size:13px!important}
+#dashboard .activation-access-note{border-radius:14px!important;box-shadow:0 4px 13px rgba(30,50,80,.07)!important}
+#dashboard .balance-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;margin:0 0 13px!important}
 #dashboard .balance-card{
-  display:grid!important;
-  grid-template-columns:48px minmax(0,1fr)!important;
-  grid-template-rows:auto auto!important;
-  align-items:center!important;
-  column-gap:11px!important;
-  min-width:0!important;
-  min-height:92px!important;
-  padding:13px!important;
-  border:1px solid transparent!important;
-  border-radius:16px!important;
-  box-shadow:0 5px 16px rgba(16,42,67,.045)!important;
-  text-align:left!important;
-  overflow:hidden!important;
-  transition:transform .2s ease,box-shadow .2s ease!important;
+  position:relative!important;display:grid!important;grid-template-columns:39px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;
+  align-items:center!important;column-gap:10px!important;min-width:0!important;min-height:73px!important;
+  padding:11px 13px!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:15px!important;
+  color:#24344c!important;box-shadow:0 4px 12px rgba(24,47,77,.07)!important;overflow:hidden!important
 }
-#dashboard .balance-card:nth-child(1){background:#e9f8f5!important;border-color:#d4eee8!important}
-#dashboard .balance-card:nth-child(2){background:#edf0ff!important;border-color:#dfe4ff!important}
-#dashboard .balance-card:nth-child(3){background:#fff0ef!important;border-color:#ffe0de!important}
-#dashboard .balance-card:nth-child(4){background:#e9f7ef!important;border-color:#d8efdf!important}
-#dashboard .balance-card:nth-child(5){background:#fff4e7!important;border-color:#fbe8cf!important}
+#dashboard .balance-card:nth-child(1){background:linear-gradient(110deg,#c8f0e4,#e5f8ef)!important}
+#dashboard .balance-card:nth-child(2){background:linear-gradient(110deg,#bde8f0,#dff5f5)!important}
+#dashboard .balance-card:nth-child(3){background:linear-gradient(110deg,#ffc9cd,#ffe3e2)!important}
+#dashboard .balance-card:nth-child(4){background:linear-gradient(110deg,#ffd8ad,#ffedcf)!important}
+#dashboard .balance-card:nth-child(5){background:linear-gradient(110deg,#c7dcff,#e3edff)!important}
 #dashboard .balance-card .balance-icon{
-  position:static!important;
-  grid-column:1!important;
-  grid-row:1 / span 2!important;
-  display:grid!important;
-  place-items:center!important;
-  width:46px!important;
-  height:46px!important;
-  margin:0!important;
-  border-radius:13px!important;
-  background:rgba(255,255,255,.72)!important;
-  font-size:21px!important;
-  opacity:1!important;
+  position:static!important;grid-column:1!important;grid-row:1 / span 2!important;
+  display:grid!important;place-items:center!important;width:37px!important;height:37px!important;
+  border-radius:50%!important;background:rgba(255,255,255,.74)!important;
+  font-size:17px!important;opacity:1!important;z-index:1!important
 }
-#dashboard .balance-card small{
-  grid-column:2!important;
-  grid-row:1!important;
-  align-self:end!important;
-  padding:0!important;
-  color:#58677a!important;
-  font-size:9px!important;
-  line-height:1.35!important;
-  font-weight:850!important;
-  letter-spacing:.45px!important;
-  opacity:1!important;
-}
-#dashboard .balance-card strong{
-  grid-column:2!important;
-  grid-row:2!important;
-  align-self:start!important;
-  margin:4px 0 0!important;
-  color:#202b3d!important;
-  font-size:18px!important;
-  line-height:1.2!important;
-  font-weight:900!important;
-  overflow-wrap:anywhere!important;
-}
-#dashboard .balance-card:nth-child(1) .balance-icon{color:#129b8d!important}
-#dashboard .balance-card:nth-child(2) .balance-icon{color:#536bd5!important}
-#dashboard .balance-card:nth-child(3) .balance-icon{color:#df5d63!important}
-#dashboard .balance-card:nth-child(4) .balance-icon{color:#23945b!important}
-#dashboard .balance-card:nth-child(5) .balance-icon{color:#d98225!important}
+#dashboard .balance-card small{grid-column:2!important;grid-row:1!important;padding:0!important;color:#34465f!important;font-size:9px!important;line-height:1.25!important;letter-spacing:.35px!important;font-weight:900!important;opacity:1!important}
+#dashboard .balance-card strong{grid-column:2!important;grid-row:2!important;margin:3px 0 0!important;color:#182a46!important;font-size:16px!important;line-height:1.2!important;font-weight:950!important;overflow-wrap:anywhere!important;z-index:1!important}
+#dashboard .balance-card:after{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:39px;line-height:1;opacity:.12;pointer-events:none}
+#dashboard .balance-card:nth-child(1):after{content:"▣"}
+#dashboard .balance-card:nth-child(2):after{content:"▤"}
+#dashboard .balance-card:nth-child(3):after{content:"◷"}
+#dashboard .balance-card:nth-child(4):after{content:"♧"}
+#dashboard .balance-card:nth-child(5):after{content:"✿"}
 #dashboard .balance-card .wave{display:none!important}
-#dashboard .balance-card:hover{
-  transform:translateY(-2px)!important;
-  box-shadow:0 10px 22px rgba(16,42,67,.09)!important;
-}
-#dashboard .task-list{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:9px!important;
-  padding:0 14px 14px!important;
-}
+#dashboard .balance-card:hover{transform:translateY(-1px)!important;box-shadow:0 7px 17px rgba(24,47,77,.11)!important}
+#dashboard #tasks{padding:0!important;background:#f8fbff!important}
+#dashboard #tasks .section-heading{padding:13px 15px!important;background:linear-gradient(110deg,#eaf5fb,#f7faff)!important;color:#203650!important;border-bottom:1px solid #e5edf6!important}
+#dashboard #tasks .section-heading h2{font-size:14px!important;font-weight:950!important;color:#203650!important}
+#dashboard #tasks .section-heading small{font-size:9px!important;color:#74849a!important}
+#dashboard .task-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;padding:8px 10px 11px!important}
 #dashboard .task-row{
-  display:flex!important;
-  align-items:center!important;
-  gap:9px!important;
-  min-width:0!important;
-  min-height:58px!important;
-  padding:9px 10px!important;
-  border:1px solid #e9edf4!important;
-  border-radius:13px!important;
-  background:#f8faff!important;
+  display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;min-height:47px!important;
+  padding:6px 9px!important;border:1px solid #dbe5f0!important;border-radius:12px!important;
+  background:linear-gradient(110deg,#fff,#f5f9ff)!important;box-shadow:0 2px 5px rgba(25,49,80,.035)!important
 }
-#dashboard .task-icon{
-  display:grid!important;
-  place-items:center!important;
-  flex:0 0 36px!important;
-  width:36px!important;
-  height:36px!important;
-  border-radius:11px!important;
-  font-size:17px!important;
+#dashboard .task-row:last-child{border-bottom:1px solid #dbe5f0!important}
+#dashboard .task-icon{width:31px!important;height:31px!important;flex:0 0 31px!important;border-radius:50%!important;display:grid!important;place-items:center!important;font-size:15px!important;box-shadow:inset 0 1px 2px #ffffffb0!important}
+#dashboard .task-icon.green{background:#d5f3e7!important;color:#12865e!important}
+#dashboard .task-icon.blue{background:#dcecff!important;color:#2465c4!important}
+#dashboard .task-icon.purple{background:#e9e2ff!important;color:#6d4acb!important}
+#dashboard .task-icon.pink{background:#ffe3ef!important;color:#c33c7b!important}
+#dashboard .task-icon.orange{background:#ffebd2!important;color:#bd6a13!important}
+#dashboard .task-icon.red{background:#ffe0e2!important;color:#c33c50!important}
+#dashboard .task-name{flex:1!important;min-width:0!important;color:#293b54!important;font-size:10px!important;line-height:1.3!important;font-weight:850!important}
+#dashboard .task-amount{color:#263b58!important;font-size:9px!important;font-weight:950!important;white-space:nowrap!important}
+#dashboard .dashboard-referral-card{background:linear-gradient(145deg,#f7fbff,#fff)!important}
+#dashboard .dashboard-referral-card .ref-header{padding:14px 15px!important;background:linear-gradient(110deg,#e5f0ff,#f4eaff)!important;color:#203653!important}
+#dashboard .dashboard-referral-card .ref-header h2{font-size:14px!important;font-weight:950!important}
+#dashboard .dashboard-referral-card .ref-header p{font-size:10px!important;line-height:1.5!important;color:#66758c!important;opacity:1!important}
+#dashboard .dashboard-referral-card .ref-body{padding:13px!important}
+#dashboard .dashboard-referral-card .ref-body label{font-size:9px!important;color:#66758c!important}
+#dashboard .dashboard-referral-card .ref-input-row input{border-radius:9px!important;background:#f5f8fd!important;font-size:10px!important}
+#dashboard .dashboard-referral-card .copy-btn{border-radius:9px!important;background:#2467cf!important}
+#dashboard .dashboard-schedule-card{background:#f7faff!important}
+#dashboard .dashboard-schedule-card .schedule-header{padding:13px 14px!important;background:linear-gradient(110deg,#123b8b,#0c2d70)!important;color:#fff!important}
+#dashboard .dashboard-schedule-card .schedule-header h2{font-size:13px!important;font-weight:950!important}
+#dashboard .dashboard-schedule-card .schedule-header p{font-size:9px!important;color:#dbe8ff!important}
+#dashboard .dashboard-schedule-card .schedule-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;padding:10px!important}
+#dashboard .dashboard-schedule-card .schedule-row{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;min-width:0!important;min-height:57px!important;padding:9px!important;border:1px solid #dce6f2!important;border-radius:11px!important;background:linear-gradient(145deg,#fff,#edf4ff)!important}
+#dashboard .dashboard-schedule-card .schedule-row .day{font-size:9px!important;font-weight:950!important;color:#2a4d85!important}
+#dashboard .dashboard-schedule-card .schedule-pill{font-size:9px!important;line-height:1.35!important;white-space:normal!important;color:#344762!important}
+#dashboard .dashboard-profile-card .profile-header{padding:13px!important;background:linear-gradient(110deg,#e8f1ff,#f8f1ff)!important;color:#203653!important}
+#dashboard .dashboard-profile-card .profile-header h2{font-size:14px!important}
+#dashboard .dashboard-profile-card .profile-header p{font-size:9px!important;color:#718098!important}
+#dashboard .dashboard-profile-card .profile-details{padding:10px 13px!important}
+#dashboard .dashboard-profile-card .profile-row{padding:9px 0!important;border-bottom:1px solid #edf1f6!important;font-size:10px!important}
+#dashboard .dashboard-profile-card .profile-row strong{font-size:10px!important;color:#263b58!important}
+#dashboard .dashboard-app-promo{border-radius:16px!important;padding:17px!important;background:linear-gradient(130deg,#d9f1f1,#e5e6ff,#f9e5f1)!important;color:#203653!important;text-align:center!important}
+#dashboard .dashboard-app-promo h2{font-size:15px!important}
+#dashboard .dashboard-app-promo p{font-size:10px!important;color:#61728b!important}
+#dashboard .dashboard-app-promo .download-btn{border-radius:10px!important}
+@media(max-width:390px){
+ #dashboard{padding-left:9px!important;padding-right:9px!important}
+ #dashboard .welcome-top{padding:14px 12px 11px!important}
+ #dashboard .welcome-info h2{font-size:15px!important}
+ #dashboard .welcome-financials{margin:0 9px 9px!important}
+ #dashboard .balance-card{min-height:68px!important;padding:9px 11px!important}
+ #dashboard .balance-card strong{font-size:15px!important}
+ #dashboard .dashboard-schedule-card .schedule-list{gap:6px!important;padding:8px!important}
 }
-#dashboard .task-name{
-  flex:1!important;
-  min-width:0!important;
-  color:#344256!important;
-  font-size:10px!important;
-  line-height:1.35!important;
-  font-weight:800!important;
-  overflow-wrap:anywhere!important;
-}
-#dashboard .task-amount{
-  color:#172b4d!important;
-  font-size:11px!important;
-  font-weight:900!important;
-  white-space:nowrap!important;
-}
-@media(max-width:480px){
-  #dashboard .balance-grid{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
-  #dashboard .balance-card{min-height:82px!important;padding:11px!important}
-  #dashboard .task-list{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  #dashboard .balance-card{transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){#dashboard .balance-card{transition:none!important}}
 </style>
 
 </head>

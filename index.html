@@ -9207,9 +9207,14 @@ html body #withdrawSubmenu .nav-link{
 /* Original Payruxa mobile dashboard: new hierarchy, card geometry and pastel system. */
 :root{--px-ink:#18243a;--px-muted:#718096;--px-blue:#315fe8;--px-green:#16845c}
 html body .topbar{background:#fff!important;border-bottom:1px solid #edf0f6!important;box-shadow:0 5px 18px rgba(30,48,80,.06)!important}
-html body .topbar .brand-button{order:-1!important;margin-right:auto!important}
-html body .topbar .header-left{order:0!important}
-html body .topbar .header-right{display:flex!important;align-items:center!important;gap:8px!important}
+html body .topbar{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important}
+html body .topbar .header-left,html body .topbar .header-right{display:contents!important}
+html body .topbar #menuButton{order:0!important;flex:0 0 auto!important}
+html body .topbar .brand-button{order:1!important;margin-right:auto!important;flex:0 0 auto!important}
+html body .topbar #notificationsButton{order:2!important}
+html body .topbar #messagesButton{order:3!important}
+html body .topbar .currency-picker{order:4!important;margin-left:auto!important}
+html body .topbar .topbar-profile{order:5!important;flex:0 0 auto!important}
 html body .topbar .brand-wordmark{font-weight:900!important;letter-spacing:-.5px!important}
 html body .topbar .topbar-profile{border-radius:50%!important;background:#eef2ff!important;border:1px solid #dfe6ff!important}
 html body .topbar .currency-picker{background:#f5f7ff!important;border:1px solid #e4e9f8!important;border-radius:999px!important;padding:5px 9px!important}
@@ -9280,7 +9285,6 @@ html body #dashboard .dashboard-profile-card{padding:15px!important}
 html body #dashboard footer{text-align:center!important;color:#8590a2!important;font-size:10px!important;padding:20px 8px 28px!important}
 html body #dashboard .dashboard-management{font-weight:800!important;letter-spacing:1px!important;color:#718096!important}
 @media(min-width:600px){
- html body #dashboard .balance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html body #dashboard .balance-card{min-height:122px!important}
  html body #dashboard #tasks .task-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }

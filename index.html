@@ -10438,7 +10438,7 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
         <p>Your request for <strong id="withdrawSuccessAmount">UGX 0</strong> has been queued for processing.</p>
         <p>Request ID: <strong id="withdrawSuccessRequestId">—</strong> · Status: <strong id="withdrawSuccessStatus">Pending review</strong></p>
         <p>A total of <strong id="withdrawSuccessReserved">UGX 0</strong> has been deducted from your available balance, including a service fee of <strong id="withdrawSuccessFee">UGX 0</strong>.</p>
-        <p>Requested payout before ObPay’s provider fee: <strong id="withdrawSuccessNet">UGX 0</strong> to <strong id="withdrawSuccessNetwork">MTN</strong> <strong id="withdrawSuccessPhone"></strong>. Final amount is confirmed by the provider after payout.</p>
+        <p>Exact amount to be paid manually: <strong id="withdrawSuccessNet">UGX 0</strong> to <strong id="withdrawSuccessNetwork">MTN</strong> <strong id="withdrawSuccessPhone"></strong>. An administrator will send this amount and mark the request Paid after confirming the deposit.</p>
         <button type="button" id="withdrawAnotherButton" class="activity-btn">Make another request</button>
       </section>
     </div>
@@ -14149,7 +14149,7 @@ activityListEl.addEventListener('submit',async e=>{
  form.reset();form.classList.remove('open');await loadActivities();await loadMemberWallet();
 });
 function renderWithdrawalQuote(){
- const amount=Number(document.getElementById('withdrawAmountInput')?.value||0),balance=Number(currentWithdrawableBalance||0),fee=amount>0?Math.round(amount*0.025):0,total=amount,net=amount-fee,minimumTotal=21525,valid=Number.isSafeInteger(amount)&&amount>=21000&&total<=balance;
+ const amount=Number(document.getElementById('withdrawAmountInput')?.value||0),balance=Number(currentWithdrawableBalance||0),fee=amount>0?Math.round(amount*0.025):0,total=amount+fee,net=amount,minimumTotal=21525,valid=Number.isSafeInteger(amount)&&amount>=21000&&total<=balance;
  const money=n=>'UGX '+Math.max(0,n).toLocaleString();
  const fields={withdrawQuoteBalance:money(balance),withdrawRequestedAmount:amount>0?money(amount):'—',withdrawServiceFee:amount>0?money(fee):'—',withdrawTotalDeducted:amount>0?money(total):'—',withdrawNetReceive:amount>0?money(net):'—',withdrawWarningBalance:money(balance)};
  Object.entries(fields).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v;});
@@ -14159,10 +14159,10 @@ function renderWithdrawalQuote(){
  const mobile=String(document.getElementById('withdrawMobileNumber')?.value||'').replace(/[^0-9+]/g,'');
  let message='Enter an amount to continue.';
  if(currentDirectActiveReferrals<3)message='You need '+(3-currentDirectActiveReferrals)+' more active direct referral(s).';
- else if(balance<minimumTotal)message='Available Balance must cover a gross withdrawal request of at least UGX 21,000.';
- else if(amount>0&&!valid)message='Available Balance must cover the gross withdrawal request: UGX '+total.toLocaleString()+'.';
+ else if(balance<minimumTotal)message='Available Balance must cover the minimum withdrawal plus its 2.5% service fee.';
+ else if(amount>0&&!valid)message='Available Balance must cover the requested payout plus its 2.5% fee: UGX '+total.toLocaleString()+'.';
  else if(mobile.length<9||mobile.length>16)message='Enter a valid MTN or Airtel number.';
- else if(valid)message='Eligible. UGX '+total.toLocaleString()+' gross will be deducted; UGX '+net.toLocaleString()+' is sent after the 2.5% fee.';
+ else if(valid)message='Eligible. You will receive UGX '+net.toLocaleString()+'. The separate 2.5% fee is UGX '+fee.toLocaleString()+'. Total Available Balance deduction: UGX '+total.toLocaleString()+'.';
  if(status)status.textContent=message;
  if(button)button.disabled=!(!!currentMember&&valid&&mobile.length>=9&&mobile.length<=16);
 }
@@ -14277,15 +14277,15 @@ document.getElementById('withdrawRequestButton')?.addEventListener('click',async
  renderWithdrawalQuote();
  if(!Number.isSafeInteger(amount)||amount<21000){msg.textContent='Enter a whole amount of at least UGX 21,000.';return;}
  if(!['mtn','airtel'].includes(network)||mobile.replace(/[^0-9]/g,'').length<9||mobile.replace(/[^0-9]/g,'').length>12){msg.textContent='Enter a valid MTN or Airtel mobile money number.';return;}
- const fee=Math.round(amount*0.025),net=amount-fee,total=amount;
- if(total>Number(currentWithdrawableBalance||0)){msg.textContent='Available Balance must cover the gross withdrawal request of UGX '+total.toLocaleString()+'.';return;}
- if(!confirm('Submit a gross withdrawal request of UGX '+amount.toLocaleString()+' to '+network.toUpperCase()+' '+mobile+'? The 2.5% Payruxa fee is UGX '+fee.toLocaleString()+', so UGX '+net.toLocaleString()+' will be sent before any separate ObPay provider fee. Total Available Balance deduction: UGX '+total.toLocaleString()+'.'))return;
+ const fee=Math.round(amount*0.025),net=amount,total=amount+fee;
+ if(total>Number(currentWithdrawableBalance||0)){msg.textContent='Available Balance must cover the requested payout plus the 2.5% fee (UGX '+total.toLocaleString()+').';return;}
+ if(!confirm('Request an exact payout of UGX '+amount.toLocaleString()+' to '+network.toUpperCase()+' '+mobile+'? The separate 2.5% Payruxa fee is UGX '+fee.toLocaleString()+'. Total Available Balance deduction: UGX '+total.toLocaleString()+'. An admin will review and manually send the payment.'))return;
  button.disabled=true;button.textContent='Submitting…';msg.textContent='Securing your request…';
  try{
   const {data,error}=await supabaseClient.functions.invoke('withdrawal-payout',{body:{action:'submit',amount,network,mobile_number:mobile}});
   if(error)throw new Error(data?.error||error.message||'Could not submit your withdrawal request.');
   if(data?.error)throw new Error(data.error);
-  const actualFee=Number(data.service_fee??fee),actualNet=Number(data.net_receive??net),actualTotal=Number(data.total_deducted??total);
+  const actualFee=Number(data.service_fee??fee),actualNet=Number(data.net_receive??amount),actualTotal=Number(data.total_deducted??total);
   const money=n=>'UGX '+Number(n).toLocaleString('en-UG');
   document.getElementById('withdrawSuccessAmount').textContent=money(amount);
   document.getElementById('withdrawSuccessRequestId').textContent=String(data.request_id||'Submitted');
@@ -14338,7 +14338,7 @@ async function loadWithdrawalHistory(){
  box.innerHTML=data.map(x=>{
   const d=x.payout_details||{},state=String(x.status||'pending'),fee=Number(d.service_fee||0),net=Number(x.recipient_gets??d.provider_recipient_gets??d.net_receive??x.amount);
   const feeText=(d.fee_source==='available_balance'?'Payruxa fee from Available Balance: ':'Payruxa service fee: ')+'UGX '+fee.toLocaleString();
-  const payoutLine=state==='paid'?'Received UGX '+net.toLocaleString()+' · ObPay fee UGX '+Number(x.provider_fee??d.provider_fee??0).toLocaleString()+' · '+feeText:'Requested before ObPay fee: UGX '+Number(d.net_receive||x.amount).toLocaleString()+' · '+feeText;
+  const payoutLine=state==='paid'?'Paid: UGX '+net.toLocaleString()+' · '+feeText:'Exact requested payout: UGX '+Number(d.net_receive??x.amount).toLocaleString()+' · '+feeText;
   return '<article class="withdraw-history-item"><div><strong>UGX '+Number(x.amount).toLocaleString()+' · '+escapeText(String(d.network||'mobile money').toUpperCase())+'</strong><small>'+escapeText(d.mobile_number||'')+' · '+payoutLine+'<br>'+new Date(x.created_at).toLocaleString('en-GB')+(x.admin_note?' · '+escapeText(x.admin_note):'')+((x.provider_reference||x.payout_reference)?' · Ref: '+escapeText(x.provider_reference||x.payout_reference):'')+'</small>'+(state==='processing'?'<button type="button" class="activity-btn" data-withdrawal-check="'+escapeText(x.id)+'" style="margin-top:8px">Check payout status</button>':'')+'</div><span class="withdraw-state '+(state==='paid'?'paid':state==='rejected'?'rejected':'')+'">'+escapeText(state.replace(/_/g,' ').toUpperCase())+'</span></article>';
  }).join('');
 }
@@ -15357,9 +15357,9 @@ async function loadAdminWithdrawals(){
   const p=byId.get(x.user_id)||{};
   const details=x.payout_details||{};
   const destination=String(details.network||'mobile money').toUpperCase()+' · '+String(details.mobile_number||p.phone||'No number');
-   const net=Number(details.net_receive||Number(x.amount)-Number(details.service_fee||0));
+   const net=Number(details.net_receive??x.amount);
    const feeLabel=details.fee_source==='available_balance'?'Payruxa fee from Available Balance':'Service fee';
-  return '<tr data-admin-withdrawal="'+adminSafe(x.id)+'"><td><strong>'+adminSafe(p.username||'Payruxa member')+'</strong><br><small>'+adminSafe(p.contact_email||'Email unavailable')+'<br>Request: '+adminSafe(x.created_at?new Date(x.created_at).toLocaleString('en-GB'):'')+'</small></td><td><strong>'+adminSafe(Number(x.amount).toLocaleString())+' '+adminSafe(x.currency)+'</strong><br><small>Net: UGX '+adminSafe(net.toLocaleString())+'</small></td><td>'+adminSafe(destination)+'<br><small>Fee: UGX '+adminSafe(Number(details.service_fee||0).toLocaleString())+'</small></td><td>'+adminStatus(x.status)+'<br><small>'+adminSafe(x.admin_note||'No review note')+(x.provider_reference?'<br>Ref: '+adminSafe(x.provider_reference):'')+'</small><div class="admin-row-actions" style="margin-top:9px">'+(x.status==='pending'?'<button class="admin-action secondary" data-withdraw-status="under_review">Under review</button>':'')+(['pending','under_review'].includes(x.status)?'<button class="admin-action" data-withdraw-status="approved">Approve</button>':'')+(['pending','under_review','approved'].includes(x.status)?'<button class="admin-action danger" data-withdraw-status="rejected">Reject</button>':'')+(x.status==='approved'?'<button class="admin-action" data-withdraw-status="paid">Record paid</button>':'')+'</div></td></tr>';
+  return '<tr data-admin-withdrawal="'+adminSafe(x.id)+'"><td><strong>'+adminSafe(p.username||'Payruxa member')+'</strong><br><small>'+adminSafe(p.contact_email||'Email unavailable')+'<br>Request: '+adminSafe(x.created_at?new Date(x.created_at).toLocaleString('en-GB'):'')+'</small></td><td><strong>'+adminSafe(Number(x.amount).toLocaleString())+' '+adminSafe(x.currency)+'</strong><br><small>Exact payout: UGX '+adminSafe(net.toLocaleString())+'</small></td><td>'+adminSafe(destination)+'<br><small>Fee: UGX '+adminSafe(Number(details.service_fee||0).toLocaleString())+'</small></td><td>'+adminStatus(x.status)+'<br><small>'+adminSafe(x.admin_note||'No review note')+(x.provider_reference?'<br>Ref: '+adminSafe(x.provider_reference):'')+'</small><div class="admin-row-actions" style="margin-top:9px">'+(x.status==='pending'?'<button class="admin-action secondary" data-withdraw-status="under_review">Under review</button>':'')+(['pending','under_review'].includes(x.status)?'<button class="admin-action" data-withdraw-status="approved">Approve</button>':'')+(['pending','under_review','approved'].includes(x.status)?'<button class="admin-action danger" data-withdraw-status="rejected">Reject</button>':'')+(x.status==='approved'?'<button class="admin-action" data-withdraw-status="paid">Record paid</button>':'')+'</div></td></tr>';
  }));
 }
 async function loadAdminActivations(){

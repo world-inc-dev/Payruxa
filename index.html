@@ -9536,6 +9536,14 @@ html body main#dashboard #dashboardPage .dashboard-app-promo{background:#fff!imp
 }
 </style>
 
+
+<style id="payruxa-footer-page-visibility-fix">
+<!-- PAYRUXA FOOTER VISIBILITY FIX -->
+/* Keep the dashboard footer on the dashboard only; activity and other workspaces should use the full page area. */
+@supports selector(#dashboard:has(#dashboardPage:not([hidden]))) {
+  #dashboard:not(:has(> #dashboardPage:not([hidden]))) > footer { display:none !important; }
+}
+</style>
 </head>
 
 <body>

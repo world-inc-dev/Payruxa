@@ -9191,33 +9191,17 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
 
 
 <style id="payruxa-desktop-sidebar-and-activities">
-/* Desktop: keep the navigation rail and its activity links visible without opening the menu. */
+/* Desktop navigation opens with the dashboard; hamburger toggles the rail. */
 @media(min-width:900px){
- html body #menuButton{
-  display:grid!important;visibility:visible!important;opacity:1!important;
- }
- html body #sidebar{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  position:fixed!important;left:0!important;top:70px!important;bottom:0!important;
-  width:260px!important;height:calc(100vh - 70px)!important;
-  overflow-y:auto!important;transform:translateX(0)!important;
-  z-index:115!important;
- }
- html body #sidebar .nav-label,
- html body #sidebar a.nav-link,
- html body #sidebar button.nav-dropdown-toggle,
- html body #sidebar .nav-submenu{
-  visibility:visible!important;opacity:1!important;
- }
- html body #sidebar .nav-submenu{display:none}
+ html body #menuButton{display:grid!important;visibility:visible!important;opacity:1!important}
+ html body #sidebar{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;left:0!important;top:70px!important;bottom:0!important;width:260px!important;height:calc(100vh - 70px)!important;overflow-y:auto!important;z-index:115!important;transform:translateX(-105%)!important;transition:transform .22s ease!important}
+ html body #sidebar.open{transform:translateX(0)!important}
+ html body #sidebar .nav-label,html body #sidebar a.nav-link,html body #sidebar button.nav-dropdown-toggle{visibility:visible!important;opacity:1!important}
+ html body #sidebar .nav-submenu{display:none!important}
  html body #sidebar .nav-submenu.open{display:block!important}
- html body #sidebar a.nav-link[href="#activityPage"],
- html body #sidebar a.nav-link[href="#chatPage"]{display:flex!important}
- html body #dashboard,
- html body main.main{
-  width:calc(100% - 260px)!important;max-width:none!important;
-  margin-left:260px!important;margin-right:0!important;
- }
+ html body main.main{width:100%!important;max-width:1240px!important;margin:0 auto!important}
+ html body.px-sidebar-open main.main{width:calc(100% - 260px)!important;max-width:none!important;margin-left:260px!important;margin-right:0!important}
+ html body #overlay{display:none!important}
 }
 </style>
 
@@ -12172,8 +12156,9 @@ async function retryMemberSession(event){
 
 document.getElementById('networkSignInButton')?.addEventListener('click',()=>{setAuthMode('login');requireAuth();document.getElementById('authEmail')?.focus();});
 const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('overlay'),menuButton=document.getElementById('menuButton');
-function closeMenu(){sidebar.classList.remove('open');overlay.classList.remove('show');menuButton.setAttribute('aria-expanded','false');}
-function openMenu(){sidebar.classList.add('open');overlay.classList.add('show');menuButton.setAttribute('aria-expanded','true');}
+function closeMenu(){sidebar.classList.remove('open');document.body.classList.remove('px-sidebar-open');overlay.classList.remove('show');menuButton.setAttribute('aria-expanded','false');}
+function openMenu(){sidebar.classList.add('open');document.body.classList.add('px-sidebar-open');overlay.classList.toggle('show',window.matchMedia('(max-width:899px)').matches);menuButton.setAttribute('aria-expanded','true');}
+if(window.matchMedia('(min-width:900px)').matches){sidebar.classList.add('open');document.body.classList.add('px-sidebar-open');menuButton.setAttribute('aria-expanded','true');}
 menuButton.addEventListener('click',()=>sidebar.classList.contains('open')?closeMenu():openMenu());overlay.addEventListener('click',closeMenu);
 const featureContent={
  leaderboard:{icon:'🏆',title:'E-Tournament Leaderboard',description:'Weekly ranking of the top 20 Payruxa recruiters, refreshed from verified referral registration records.',notice:'Your weekly direct-referral count and the top 20 recruiters are shown below. The tournament week runs Monday to Sunday in East Africa Time.'},

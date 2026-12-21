@@ -276,10 +276,10 @@ Deno.serve(async (req: Request) => {
         currency: "UGX",
         amount,
         phone_number: payerPhone,
-        customer_name: String(profile?.username || caller.user_metadata?.username || "GenZBag Member"),
+        customer_name: String(profile?.username || caller.user_metadata?.username || "Payruxa Member"),
         customer_email: String(profile?.contact_email || caller.email || ""),
         callback_url: url.replace(/\/+$/, "") + "/functions/v1/obpay-webhook",
-        description: "GenZBag wallet top-up",
+        description: "Payruxa wallet top-up",
         metadata: { wallet_topup_id: intent.topup_id, user_id: caller.id },
       }),
     }, 20_000);

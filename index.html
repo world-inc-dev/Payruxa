@@ -19536,5 +19536,97 @@ html body #publicLanding .landing-footer{height:auto!important;max-height:none!i
  form.addEventListener("submit",e=>{e.preventDefault();const value=input.value.trim();if(!value||sent>=3)return;addBubble(value,true);sent++;counter.textContent=sent+" of 3 messages sent";input.value="";if(sent<3){addBubble(replies[sent-1],false);input.focus();}else{form.hidden=true;finished.hidden=false;counter.textContent="3 of 3 messages sent";}});
 })();
 </script>
+
+<style id="payruxa-lofthela-navigation-repair">
+/* Clean Lofthela-inspired member shell and reliable navigation visibility. */
+:root{
+ --px-bg:#f6f8fb;--px-surface:#fff;--px-ink:#17212f;--px-muted:#748094;
+ --px-line:#e7ebf1;--px-brand:#2457d6;--px-brand-soft:#edf3ff;
+ --px-shadow:0 5px 18px rgba(25,42,70,.055);
+}
+html body{background:var(--px-bg)!important;color:var(--px-ink)!important}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+.topbar{
+ position:sticky!important;top:0!important;z-index:120!important;
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;height:70px!important;min-height:70px!important;
+ padding:0 clamp(14px,2.5vw,30px)!important;gap:14px!important;
+ background:rgba(255,255,255,.97)!important;border:0!important;
+ border-bottom:1px solid var(--px-line)!important;border-radius:0!important;
+ box-shadow:0 2px 12px rgba(22,39,67,.045)!important;
+}
+.header-left,.header-right{display:flex!important;align-items:center!important;visibility:visible!important;opacity:1!important;gap:10px!important;min-width:0!important}
+#menuButton{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+ flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;
+ place-items:center!important;border:1px solid #e4eaf3!important;border-radius:12px!important;
+ background:#f3f6fb!important;color:#243b60!important;box-shadow:none!important;
+ position:relative!important;z-index:125!important;cursor:pointer!important;
+}
+#menuButton svg{display:block!important;width:21px!important;height:21px!important;stroke:currentColor!important}
+.brand-button{display:flex!important;align-items:center!important;gap:8px!important;background:#2457d6!important;color:#fff!important;border-radius:12px!important;padding:7px 12px!important;box-shadow:none!important}
+.brand-button .brand-wordmark{color:#fff!important;font-weight:800!important}
+.brand-logo{overflow:hidden!important}
+.sidebar{
+ display:block!important;visibility:visible!important;
+ position:fixed!important;left:0!important;bottom:0!important;top:70px!important;
+ width:260px!important;max-width:min(300px,86vw)!important;height:calc(100dvh - 70px)!important;
+ padding:20px 14px!important;overflow-y:auto!important;z-index:115!important;
+ background:#fff!important;color:#263247!important;border:0!important;
+ border-right:1px solid var(--px-line)!important;border-radius:0!important;
+ box-shadow:8px 0 28px rgba(25,42,70,.055)!important;
+ transform:translateX(-105%)!important;transition:transform .24s ease!important;
+}
+.sidebar.open{transform:translateX(0)!important}
+.sidebar-brand{padding:8px 12px 22px!important;font-size:20px!important;font-weight:850!important;color:#17212f!important}
+.sidebar-brand-name{color:#17212f!important}
+.sidebar-brand-name span,.sidebar-brand-mark{color:#2457d6!important}
+.nav-label{padding:16px 12px 8px!important;color:#8994a6!important;font-size:10px!important;font-weight:800!important;letter-spacing:1.15px!important}
+.nav-link,.nav-dropdown-toggle{
+ display:flex!important;align-items:center!important;gap:11px!important;width:100%!important;
+ min-height:43px!important;margin:3px 0!important;padding:10px 12px!important;
+ border:0!important;border-radius:11px!important;background:transparent!important;
+ color:#536176!important;font-size:13px!important;font-weight:650!important;text-align:left!important;
+}
+.nav-link .nav-icon,.nav-dropdown-toggle .nav-icon{width:21px!important;text-align:center!important;font-size:16px!important}
+.nav-link:hover,.nav-dropdown-toggle:hover{background:#f3f6fc!important;color:#2457d6!important}
+.nav-link.active,.nav-link[aria-current="page"]{background:#edf3ff!important;color:#2457d6!important;border-left:0!important;font-weight:800!important}
+.nav-link.active .nav-icon{color:#2457d6!important}
+.sidebar-footer{margin-top:22px!important;border-top:1px solid var(--px-line)!important;color:#8994a6!important}
+.overlay{display:none!important;position:fixed!important;inset:70px 0 0!important;z-index:110!important;background:rgba(20,32,52,.38)!important;backdrop-filter:blur(2px)!important}
+.overlay.show{display:block!important}
+.main{
+ box-sizing:border-box!important;width:100%!important;max-width:1240px!important;
+ margin:0 auto!important;padding:26px clamp(14px,3vw,34px) 48px!important;
+}
+.card,.dashboard-insights-card,.feature-workspace,.wallet-heading,.wallet-body,.profile-member-card,.profile-stat-card{
+ border:1px solid var(--px-line)!important;border-radius:17px!important;
+ box-shadow:var(--px-shadow)!important;
+}
+.welcome-card{border-radius:20px!important}
+.section-heading{border-radius:12px!important}
+@media(min-width:900px){
+ .sidebar{transform:translateX(0)!important}
+ .overlay{display:none!important}
+ .main{width:calc(100% - 260px)!important;max-width:1240px!important;margin-left:260px!important;margin-right:0!important}
+ #menuButton{display:none!important}
+}
+@media(max-width:899px){
+ .topbar{height:66px!important;min-height:66px!important;padding:0 12px!important}
+ .sidebar{top:66px!important;height:calc(100dvh - 66px)!important}
+ .overlay{inset:66px 0 0!important}
+ .main{width:100%!important;max-width:760px!important;margin:0 auto!important;padding:18px 14px 34px!important}
+ #menuButton{display:grid!important}
+}
+@media(max-width:420px){
+ .topbar{gap:7px!important;padding:0 9px!important}
+ .header-left,.header-right{gap:6px!important}
+ #menuButton{width:39px!important;height:39px!important;min-width:39px!important;flex-basis:39px!important}
+ .main{padding:14px 11px 28px!important}
+ .brand-button{padding:6px 8px!important}
+}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
+</style>
+
 </body>
 </html>

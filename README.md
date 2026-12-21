@@ -78,13 +78,13 @@ All reward rules are implemented in database functions; browser-side timers and 
 The member's **Available Balance** is calculated from referral commissions, less withdrawal reservations and reversals, voucher purchases and client activation payments. Confirmed wallet top-ups are spend-only and are displayed separately; they are excluded from the referral **Withdrawable Balance**. Task rewards and welcome bonuses are tracked separately from the referral wallet. **Net Profits** includes approved task rewards and referral commissions (as well as other qualifying reward entries); task earnings remain individually withdrawable only through their own task balance.
 
 The referral-wallet withdrawal flow:
-1. Checks activation, at least 3 active direct referrals, a minimum gross request of UGX 21,000, network, mobile number and available referral balance.
-2. Calculates a 2.5% service fee from the gross request. The net payout is the gross request less this fee; the gross amount is reserved from the referral ledger.
-3. Creates a withdrawal request for administrator review. Automatic ObPay submission stays disabled until the merchant fee mode is confirmed and the guarded server flags are deliberately enabled.
-4. Returns reserved funds through a ledger reversal if the request is rejected.
-5. Allows an administrator to mark an approved request as paid only after entering a transaction reference.
+1. Checks activation, at least 3 active direct referrals, a minimum requested payout of UGX 21,000, network, mobile number and sufficient Available Balance to cover both the payout and fee.
+2. Calculates the 2.5% service fee separately from the requested payout. The recipient is due the exact amount entered; both the requested payout and service fee are deducted from Available Balance.
+3. Records the requested payout and separate fee as distinct ledger entries, with the exact requested amount stored as the recipient payout. Automatic ObPay submission stays disabled until the merchant fee mode is confirmed and the guarded server flags are deliberately enabled.
+4. Returns the requested amount and separate service fee to Available Balance through idempotent ledger reversals if the request is rejected or a verified payout fails.
+5. Allows an administrator to mark an approved request as paid only after entering a genuine transaction reference.
 
-Task withdrawals are separate from the referral wallet. Each task uses only its own approved task-reward ledger balance and cannot be combined with earnings from another task. The 2.5% service fee is included in the gross amount reserved; the member receives the gross amount less the fee. Each task must independently meet the task withdrawal minimum shown in the member workspace.
+Task withdrawals are separate from the referral wallet. Each task uses only its own approved task-reward ledger balance and cannot be combined with earnings from another task. The task payout amount is reserved from that task's balance, while the 2.5% service fee is deducted separately from Available Balance. The recipient is due the exact requested task amount, and Available Balance must cover the fee. If the request is rejected or a verified payout fails, the task amount and fee are returned to their respective balances. Each task must independently meet the task withdrawal minimum shown in the member workspace.
 
 **Important:** A withdrawal request is not a payment. While automatic payouts are disabled, an administrator must execute any real transfer separately through an approved provider and record the genuine transaction reference. If automation is enabled after the ObPay fee-mode gate is verified, a request is still not marked paid until ObPay confirms success. Do not advertise wallet credits as guaranteed cash or claim that a payout occurred merely because a request was submitted or approved.
 

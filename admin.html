@@ -594,13 +594,13 @@ th{background:rgba(232,229,255,.72)!important;color:#443b83!important}td{color:#
    <button class="boot-start-button" id="startBootSequence" type="button">ACTIVATE ADMIN WORKSPACE <span>[ SOUND ON ]</span></button>
    <p class="boot-simulation-notice">VISUAL WORKSPACE STARTUP · ACCESS IS VERIFIED AFTER SIGN-IN</p>
   </div>
-  <div class="terminal-titlebar" id="terminalTitlebar" hidden><div class="terminal-window-title"><i></i><i></i><i></i><strong>GENZBAG ADMIN WORKSPACE</strong></div><div class="terminal-titlebar-actions"><span>WORKSPACE ACTIVATION</span><button class="terminal-sound-toggle" id="toggleBootSound" type="button" aria-pressed="true" hidden>Mute sound</button></div></div>
+  <div class="terminal-titlebar" id="terminalTitlebar" hidden><div class="terminal-window-title"><i></i><i></i><i></i><strong>PAYRUXA ADMIN WORKSPACE</strong></div><div class="terminal-titlebar-actions"><span>WORKSPACE ACTIVATION</span><button class="terminal-sound-toggle" id="toggleBootSound" type="button" aria-pressed="true" hidden>Mute sound</button></div></div>
   <div class="terminal-body" id="terminalBody" hidden>
    <div class="terminal-status"><span>ACTIVATING ADMIN WORKSPACE</span><span class="code-live">BOOTING</span></div>
    <div class="terminal-workspace-grid">
     <div class="terminal-output" aria-hidden="true">
-     <div class="terminal-code-line"><b>01</b><code><span class="terminal-prompt-symbol">genzbag@admin:~$</span> activate_workspace --admin</code></div>
-     <div class="terminal-code-line"><b>02</b><code>boot_runtime("GENZBAG_ADMIN")</code></div>
+     <div class="terminal-code-line"><b>01</b><code><span class="terminal-prompt-symbol">payruxa@admin:~$</span> activate_workspace --admin</code></div>
+     <div class="terminal-code-line"><b>02</b><code>boot_runtime("PAYRUXA_ADMIN")</code></div>
      <div class="terminal-code-line"><b>03</b><code>initialize_identity_provider()</code></div>
      <div class="terminal-code-line"><b>04</b><code>mount_workspace("secure-admin")</code></div>
      <div class="terminal-code-line"><b>05</b><code>prepare_authorized_modules()</code></div>
@@ -614,8 +614,8 @@ th{background:rgba(232,229,255,.72)!important;color:#443b83!important}td{color:#
    </div>
    <form class="terminal-prompt" id="loginForm" aria-labelledby="loginPromptTitle" onsubmit="event.preventDefault(); const message=document.getElementById('loginMessage'); if(message && !message.textContent) message.textContent='The sign-in script did not initialise. Refresh this page and try again.'; return false;">
     <h1 class="terminal-prompt-title" id="loginPromptTitle">[ ADMINISTRATOR LOGIN REQUIRED ]</h1>
-    <div class="terminal-input-row"><label for="email"><span>genzbag@admin:~$</span> email or username</label><input id="email" type="text" autocomplete="username" spellcheck="false" placeholder="enter account identifier" required></div>
-    <div class="terminal-input-row"><label for="password"><span>genzbag@admin:~$</span> password</label><input id="password" type="password" autocomplete="current-password" placeholder="enter password" required></div>
+    <div class="terminal-input-row"><label for="email"><span>payruxa@admin:~$</span> email or username</label><input id="email" type="text" autocomplete="username" spellcheck="false" placeholder="enter account identifier" required></div>
+    <div class="terminal-input-row"><label for="password"><span>payruxa@admin:~$</span> password</label><input id="password" type="password" autocomplete="current-password" placeholder="enter password" required></div>
     <button class="terminal-submit" id="loginBtn" type="submit"><span>authenticate_admin()</span><span>[ ENTER ]</span></button>
     <div class="terminal-message" id="loginMessage" role="status" aria-live="polite"></div>
    </form>
@@ -776,7 +776,7 @@ th{background:rgba(232,229,255,.72)!important;color:#443b83!important}td{color:#
   let sequenceTimers=[],sequencePhase='idle',audioContext=null,soundEnabled=false,soundMuted=false,codeStreamTimer=null,codeStreamIndex=0;
   const runtimeCodeLines=[
     'import asyncio',
-    'from genzbag.runtime import AdminWorkspace',
+    'from payruxa.runtime import AdminWorkspace',
     '',
     'async def activate_admin_workspace():',
     '    runtime = await start_runtime()',

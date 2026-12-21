@@ -14283,7 +14283,14 @@ document.getElementById('withdrawRequestButton')?.addEventListener('click',async
  button.disabled=true;button.textContent='Submitting…';msg.textContent='Securing your request…';
  try{
   const {data,error}=await supabaseClient.functions.invoke('withdrawal-payout',{body:{action:'submit',amount,network,mobile_number:mobile}});
-  if(error)throw new Error(data?.error||error.message||'Could not submit your withdrawal request.');
+  if(error){
+   let serverMessage='';
+   const response=error.context;
+   if(response&&typeof response.clone==='function'){
+    try{const payload=await response.clone().json();serverMessage=String(payload?.error||payload?.message||'');}catch{}
+   }
+   throw new Error(serverMessage||data?.error||error.message||'Could not submit your withdrawal request.');
+  }
   if(data?.error)throw new Error(data.error);
   const actualFee=Number(data.service_fee??fee),actualNet=Number(data.net_receive??amount),actualTotal=Number(data.total_deducted??total);
   const money=n=>'UGX '+Number(n).toLocaleString('en-UG');

@@ -14381,7 +14381,7 @@ function restoreCachedWalletSnapshot(memberId){
  if(!memberId)return false;
  try{
   const cached=localStorage.getItem('payruxa:wallet-dashboard:v2:'+memberId);if(!cached)return false;
-  const snapshot=JSON.parse(cached),cards=document.querySelectorAll('.balance-grid .balance-value'),put=(el,value)=>{if(el&&value!==undefined&&value!==null)el.textContent=value;};
+  const snapshot=JSON.parse(cached),cards=document.querySelectorAll('.balance-grid .balance-value'),put=(el,value)=>{if(el&&value!==undefined&&value!==null)el.textContent=String(value).replace(/^UGX\s*/,'')};
   const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
   put(cards[0],zeroDashboard??snapshot.available);put(cards[1],zeroDashboard??snapshot.withdrawn);put(cards[2],zeroDashboard??snapshot.pending);put(cards[3],zeroDashboard??snapshot.team);put(cards[4],zeroDashboard??snapshot.welcome);
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??snapshot.profit);
@@ -14514,7 +14514,7 @@ async function loadMemberWalletInternal(member=currentMember){
  const walletCacheKey='payruxa:wallet-dashboard:v2:'+member.id;
  const paintWalletSnapshot=snapshot=>{
   if(!snapshot||typeof snapshot!=='object')return;
-  const cards=document.querySelectorAll('.balance-grid .balance-value'),put=(el,value)=>{if(el)el.textContent=String(value).replace(/^UGX\\s*/,'');};
+  const cards=document.querySelectorAll('.balance-grid .balance-value'),put=(el,value)=>{if(el)el.textContent=String(value).replace(/^UGX\s*/,'');};
   const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
   put(cards[0],zeroDashboard??(snapshot.available||'UGX 0'));put(cards[1],zeroDashboard??(snapshot.withdrawn||'UGX 0'));put(cards[2],zeroDashboard??(snapshot.pending||'UGX 0'));put(cards[3],zeroDashboard??(snapshot.team||'UGX 0'));put(cards[4],zeroDashboard??(snapshot.welcome||'UGX 0'));
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??(snapshot.profit||'UGX 0'));
@@ -14613,9 +14613,9 @@ async function loadMemberWalletInternal(member=currentMember){
  const money=n=>'UGX '+Math.max(0,n).toLocaleString(undefined,{maximumFractionDigits:2});
  const strong=document.querySelectorAll('.balance-grid .balance-value');
  const dashboardDisplayMoney=n=>GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':money(n);
- if(strong[0])strong[0].textContent=dashboardDisplayMoney(balance).replace(/^UGX\\s*/,'');
- if(strong[3])strong[3].textContent=dashboardDisplayMoney(teamEarnings).replace(/^UGX\\s*/,'');
- if(strong[4])strong[4].textContent=dashboardDisplayMoney(welcomeBonus).replace(/^UGX\\s*/,'');const profileBalance=document.getElementById('profileAccountBalance');if(profileBalance)profileBalance.textContent=money(balance);
+ if(strong[0])strong[0].textContent=dashboardDisplayMoney(balance).replace(/^UGX\s*/,'');
+ if(strong[3])strong[3].textContent=dashboardDisplayMoney(teamEarnings).replace(/^UGX\s*/,'');
+ if(strong[4])strong[4].textContent=dashboardDisplayMoney(welcomeBonus).replace(/^UGX\s*/,'');const profileBalance=document.getElementById('profileAccountBalance');if(profileBalance)profileBalance.textContent=money(balance);
  const profit=document.getElementById('dashboardNetProfitsValue');if(profit)profit.textContent=dashboardDisplayMoney(earned);
  // Keep activation status separate from wallet totals.
  let withdrawals=[],withdrawalError=null,withdrawalOffset=0;while(true){const page=await supabaseClient.from('withdrawal_requests').select('amount,currency,status,created_at').eq('user_id',member.id).order('created_at',{ascending:false}).range(withdrawalOffset,withdrawalOffset+999);if(page.error){withdrawalError=page.error;break;}const batch=page.data||[];withdrawals.push(...batch);if(batch.length<1000)break;withdrawalOffset+=1000;}

@@ -13705,7 +13705,7 @@ function renderActivities(){
     if(parsed.hostname.includes('tiktok.com'))tiktokId=parsed.pathname.match(/\/video\/(\d+)/)?.[1]||'';
    }catch(e){}
    if(videoId&&/^[a-zA-Z0-9_-]{6,20}$/.test(videoId)){
-    inlineVideo='<div class="genz-inline-video"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?playsinline=1&rel=0&enablejsapi=1" title="'+escapeText(t.title)+'" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe></div>';
+    inlineVideo='<div class="genz-inline-video"><iframe id="payruxa-youtube-'+escapeText(t.id)+'" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?playsinline=1&rel=0&enablejsapi=1" title="'+escapeText(t.title)+'" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe></div>';
    }else if(tiktokId){
     // Do not embed TikTok's third-party player in the dashboard. The player
     // loads heavy external scripts and can stall low-memory mobile browsers.
@@ -13729,6 +13729,81 @@ let activityDailyVideoCount=0;
 let activityAdCompleted=new Set();
 let activityAdViewed=new Set();
 const activeAdViewTimers=new Map();
+const payruxaYouTubePlayers=new Map();
+function loadPayruxaYouTubeApi(){
+ if(window.YT&&window.YT.Player)return Promise.resolve(window.YT);
+ if(window.payruxaYouTubeApiPromise)return window.payruxaYouTubeApiPromise;
+ window.payruxaYouTubeApiPromise=new Promise((resolve,reject)=>{
+  const previous=window.onYouTubeIframeAPIReady;
+  let settled=false;
+  const finish=()=>{if(settled)return;settled=true;if(window.YT&&window.YT.Player)resolve(window.YT);else reject(new Error('YouTube player could not be initialized.'));};
+  window.onYouTubeIframeAPIReady=function(){try{if(typeof previous==='function')previous();}catch(e){console.warn('Previous YouTube callback failed:',e);}finish();};
+  let script=document.querySelector('script[src*="youtube.com/iframe_api"]');
+  if(!script){script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;document.head.appendChild(script);}
+  script.addEventListener('error',()=>{if(!settled){settled=true;window.payruxaYouTubeApiPromise=null;reject(new Error('Could not load the YouTube player. Check your connection and retry.'));}},{once:true});
+  window.setTimeout(()=>{if(!settled){settled=true;window.payruxaYouTubeApiPromise=null;reject(new Error('YouTube player took too long to load. Please retry.'));}},15000);
+ });
+ return window.payruxaYouTubeApiPromise;
+}
+async function trackYouTubeTaskPlayback(taskId,button,status,progress,card){
+ const iframe=document.getElementById('payruxa-youtube-'+taskId);
+ if(!iframe){if(status)status.textContent='The YouTube player is unavailable. Reload the activity and try again.';button.disabled=false;button.textContent='Retry video';return;}
+ try{
+  await loadPayruxaYouTubeApi();
+  let player=payruxaYouTubePlayers.get(String(taskId));
+  if(!player){
+   player=new YT.Player(iframe,{
+    events:{
+     onReady:()=>{if(status)status.textContent='Press Play in the YouTube player. Only active playback time counts toward 60 seconds.';},
+     onStateChange:event=>{
+      const state=event.data;
+      if(state===1){
+       if(activeAdViewTimers.has(String(taskId)))return;
+       if(status)status.textContent='Video playing · counting active playback time.';
+       let elapsed=Number(button.dataset.playedSeconds||0);
+       const timer=window.setInterval(async()=>{
+        if(!document.contains(button)){window.clearInterval(timer);activeAdViewTimers.delete(String(taskId));return;}
+        const rect=card?.getBoundingClientRect();
+        const onScreen=!!rect&&rect.bottom>0&&rect.top<window.innerHeight;
+        if(document.visibilityState!=='visible'||!onScreen||player.getPlayerState()!==1)return;
+        elapsed=Math.min(60,elapsed+1);button.dataset.playedSeconds=String(elapsed);
+        button.textContent='Watching… '+(60-elapsed)+'s left';
+        if(progress)progress.style.width=(elapsed/60*100)+'%';
+        if(elapsed>=60){
+         window.clearInterval(timer);activeAdViewTimers.delete(String(taskId));
+         try{player.pauseVideo();}catch(e){}
+         await creditSponsoredReward(taskId,button,status);
+        }
+       },1000);
+       activeAdViewTimers.set(String(taskId),timer);
+      }else{
+       const timer=activeAdViewTimers.get(String(taskId));
+       if(timer){window.clearInterval(timer);activeAdViewTimers.delete(String(taskId));}
+       if(state===2&&status)status.textContent='Paused · press Play to continue. Your watched time is saved.';
+       if(state===3&&status)status.textContent='Buffering · the timer will resume when playback starts.';
+       if(state===0){
+        const elapsed=Number(button.dataset.playedSeconds||0);
+        if(elapsed>=60)creditSponsoredReward(taskId,button,status);
+        else if(status)status.textContent='Video ended before 60 seconds of playback. Replay it to continue.';
+       }
+      }
+     },
+     onError:()=>{const timer=activeAdViewTimers.get(String(taskId));if(timer)window.clearInterval(timer);activeAdViewTimers.delete(String(taskId));button.disabled=false;button.textContent='Retry video';if(status)status.textContent='This YouTube video cannot be played here. Check the video link and try again.';}
+    }
+   });
+   payruxaYouTubePlayers.set(String(taskId),player);
+  }else{
+   const state=player.getPlayerState();
+   if(state===1&&status)status.textContent='Video is already playing · tracker is active.';
+   else if(status)status.textContent='Press Play in the YouTube player to continue your 60-second watch.';
+  }
+  button.disabled=true;
+  button.textContent='Play the video above';
+ }catch(error){
+  button.disabled=false;button.textContent='Retry video';
+  if(status)status.textContent=error.message||'YouTube playback could not be started.';
+ }
+}
 function updateVideoPlatformIntro(){
  const box=document.getElementById('videoPlatformIntro');if(!box)return;
  const platform=currentActivitySearch.toLowerCase().includes('youtube')?'youtube':currentActivitySearch.toLowerCase().includes('tiktok')?'tiktok':'';
@@ -13836,12 +13911,20 @@ activityListEl.addEventListener('click',async e=>{
   if(data?.already_claimed){activityAdCompleted.add(String(taskId));activityAdViewed.add(String(taskId));adViewButton.textContent='✓ Already credited';adViewButton.disabled=true;const status=activityListEl.querySelector('[data-ad-status="'+taskId+'"]');if(status)status.textContent='UGX 150 was already credited for this ad.';return;}
   activityAdViewed.add(String(taskId));
   if(task.category==='video'&&!data?.already_viewed){activityDailyVideoCount=Math.min(5,activityDailyVideoCount+1);updateDailyVideoLimit();if(activityDailyVideoCount>=5){activityListEl.querySelectorAll('[data-ad-view]').forEach(btn=>{if(!activityAdViewed.has(String(btn.dataset.adView))){btn.disabled=true;btn.textContent='Daily limit reached';}});}}
-  let remaining=60;
-  adViewButton.textContent='Viewing… '+remaining+'s';
   const status=activityListEl.querySelector('[data-ad-status="'+taskId+'"]');
-  if(status)status.textContent='Timer pauses while this tab is hidden or the activity is off-screen.';
   const progress=activityListEl.querySelector('[data-ad-progress="'+taskId+'"]');
   const card=adViewButton.closest('.activity-card');
+  const contentUrl=String(task.content_url||'');
+  let isYouTube=false;
+  try{const host=new URL(contentUrl).hostname.toLowerCase();isYouTube=host==='youtu.be'||host.endsWith('youtube.com')||host==='youtube-nocookie.com'||host.endsWith('.youtube-nocookie.com');}catch(e){}
+  if(task.category==='video'&&isYouTube){
+   adViewButton.dataset.playedSeconds=adViewButton.dataset.playedSeconds||'0';
+   await trackYouTubeTaskPlayback(taskId,adViewButton,status,progress,card);
+   return;
+  }
+  let remaining=60;
+  adViewButton.textContent='Viewing… '+remaining+'s';
+  if(status)status.textContent='Timer pauses while this tab is hidden or the activity is off-screen.';
   const timer=setInterval(async()=>{
    if(!document.contains(adViewButton)){clearInterval(timer);activeAdViewTimers.delete(taskId);return;}
    if(document.visibilityState!=='visible')return;

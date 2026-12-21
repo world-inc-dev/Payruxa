@@ -528,7 +528,7 @@ Deno.serve(async (req: Request) => {
         result: data,
         message: data.duplicate
           ? "This same manual refund reference was already recorded."
-          : "Manual refund record saved. GenZBag did not send or provider-verify this transfer; reconcile the reference against the external payment record.",
+          : "Manual refund record saved. Payruxa did not send or provider-verify this transfer; reconcile the reference against the external payment record.",
       });
     }
 

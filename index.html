@@ -19628,5 +19628,26 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
 </style>
 
+
+<style id="payruxa-menu-button-final-visibility">
+/* Keep the navigation control visible on desktop and mobile. */
+html body #menuButton{
+ display:grid!important;
+ visibility:visible!important;
+ opacity:1!important;
+ flex:0 0 42px!important;
+ width:42px!important;
+ min-width:42px!important;
+ height:42px!important;
+ place-items:center!important;
+ position:relative!important;
+ z-index:130!important;
+}
+html body #menuButton svg{display:block!important;width:21px!important;height:21px!important}
+@media(max-width:420px){
+ html body #menuButton{width:39px!important;min-width:39px!important;height:39px!important;flex-basis:39px!important}
+}
+</style>
+
 </body>
 </html>

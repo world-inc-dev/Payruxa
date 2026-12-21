@@ -20048,3 +20048,33 @@ html body{background:#F5F8FC!important;color:#172B4D!important}
 
 </body>
 </html>
+
+<style id="payruxa-sidebar-viewport-fit-v1">
+/* Keep the complete sidebar header and first menu items inside the visible viewport. */
+html body #sidebar,
+html body #sidebar.open{
+  box-sizing:border-box!important;
+  top:68px!important;
+  bottom:auto!important;
+  height:calc(100vh - 68px)!important;
+  height:calc(100dvh - 68px)!important;
+  max-height:calc(100dvh - 68px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  padding-top:18px!important;
+  padding-bottom:max(22px, env(safe-area-inset-bottom))!important;
+  scroll-padding-top:18px!important;
+}
+@media(max-width:899px){
+  html body #sidebar,
+  html body #sidebar.open{
+    top:60px!important;
+    height:calc(100vh - 60px)!important;
+    height:calc(100dvh - 60px)!important;
+    max-height:calc(100dvh - 60px)!important;
+    width:min(84vw,300px)!important;
+    padding-top:16px!important;
+  }
+}
+</style>

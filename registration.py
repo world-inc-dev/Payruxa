@@ -57,7 +57,7 @@ def registration_page(referral_code: str):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join GenZBag</title>
+<title>Join Payruxa</title>
 
 <style>
 * {{ box-sizing: border-box; }}
@@ -204,7 +204,7 @@ footer{background:var(--gb-exact-gradient)!important;color:var(--gb-exact-ink)!i
 
 <h2>Create Your Account</h2>
 <div class="subtitle">
-Join GenZBag and explore available opportunities.
+Join Payruxa and explore available opportunities.
 </div>
 
 <form id="registerForm">

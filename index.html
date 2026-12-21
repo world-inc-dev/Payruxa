@@ -9027,6 +9027,25 @@ html body #withdrawSubmenu .nav-link{
   box-sizing:border-box!important;
 }
 </style>
+
+<style id="payruxa-balance-cards-refresh">
+.payruxa-balance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.payruxa-balance-grid .balance-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0;min-height:132px;padding:15px;border:1px solid rgba(255,255,255,.38);border-radius:19px;overflow:hidden;color:#fff;box-shadow:0 9px 22px rgba(23,42,77,.12)}
+.payruxa-balance-grid .balance-card.green{background:linear-gradient(135deg,#20b978 0%,#087b59 100%)}
+.payruxa-balance-grid .balance-card.blue{background:linear-gradient(135deg,#4389f5 0%,#2452c6 100%)}
+.payruxa-balance-grid .balance-card.pink{background:linear-gradient(135deg,#f27bb0 0%,#d94683 100%)}
+.payruxa-balance-grid .balance-card.orange{background:linear-gradient(135deg,#ffad55 0%,#ed741e 100%)}
+.payruxa-balance-grid .balance-card.lightblue{background:linear-gradient(135deg,#63bde9 0%,#3986c8 100%)}
+.payruxa-balance-grid .card-top{position:relative;z-index:2;display:flex;align-items:center;gap:9px;min-width:0;color:#fff;font-size:11px;font-weight:800;line-height:1.35;letter-spacing:.15px}
+.payruxa-balance-grid .icon-circle{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.36);border-radius:50%;background:rgba(255,255,255,.19);font-size:17px}
+.payruxa-balance-grid .card-amount{position:relative;z-index:2;display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}
+.payruxa-balance-grid .card-amount .pill{display:inline-flex;align-items:center;justify-content:center;padding:5px 7px;border:1px solid rgba(255,255,255,.4);border-radius:7px;background:rgba(255,255,255,.2);color:#fff;font-size:9px;font-weight:900;letter-spacing:.6px}
+.payruxa-balance-grid .card-amount .balance-value{display:block;min-width:0;margin:0;color:#fff!important;font-size:clamp(16px,4.3vw,22px);font-weight:900;line-height:1.15;letter-spacing:-.45px;overflow-wrap:anywhere}
+.payruxa-balance-grid .watermark{position:absolute;right:8px;bottom:-13px;z-index:0;color:rgba(255,255,255,.13);font-size:76px;line-height:1;transform:rotate(-12deg);pointer-events:none}
+.payruxa-balance-grid .balance-icon,.payruxa-balance-grid .wave{display:none!important}
+@media(max-width:380px){.payruxa-balance-grid{gap:9px}.payruxa-balance-grid .balance-card{min-height:119px;padding:11px;gap:14px}.payruxa-balance-grid .card-top{gap:7px;font-size:10px}.payruxa-balance-grid .icon-circle{width:30px;height:30px;flex-basis:30px;font-size:15px}.payruxa-balance-grid .card-amount{gap:5px}.payruxa-balance-grid .card-amount .balance-value{font-size:clamp(14px,4.1vw,18px)}}
+@media(min-width:700px){.payruxa-balance-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.payruxa-balance-grid .balance-card{min-height:145px;padding:17px}}
+</style>
 </head>
 
 <body>
@@ -9632,48 +9651,36 @@ html body #withdrawSubmenu .nav-link{
 
   <!-- BALANCE CARDS -->
 
-  <section class="balance-grid">
+  <section class="balance-grid payruxa-balance-grid" aria-label="Account balances">
 
     <article class="balance-card green">
-      <span class="balance-icon">💰</span>
-      <small>AVAILABLE BALANCE</small>
-      <strong>—</strong>
+      <div class="card-top"><div class="icon-circle">👛</div><span>Available Balance</span></div>
+      <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
+      <div class="watermark" aria-hidden="true">👛</div>
     </article>
 
-    <article class="balance-card purple">
-      <span class="balance-icon">💸</span>
-      <small>TOTAL WITHDRAWALS</small>
-      <strong>—</strong>
-      <svg class="wave" viewBox="0 0 300 45" preserveAspectRatio="none">
-        <path d="M0 28 Q45 0 90 25 T180 25 T300 18 L300 45 L0 45Z" fill="white"/>
-      </svg>
+    <article class="balance-card blue">
+      <div class="card-top"><div class="icon-circle">🏦</div><span>Total Withdrawals</span></div>
+      <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
+      <div class="watermark" aria-hidden="true">🏦</div>
     </article>
 
-    <article class="balance-card red">
-      <span class="balance-icon">⏳</span>
-      <small>PENDING WITHDRAWALS</small>
-      <strong>—</strong>
-      <svg class="wave" viewBox="0 0 300 45" preserveAspectRatio="none">
-        <path d="M0 28 Q45 0 90 25 T180 25 T300 18 L300 45 L0 45Z" fill="white"/>
-      </svg>
-    </article>
-
-    <article class="balance-card green">
-      <span class="balance-icon">👥</span>
-      <small>TEAM EARNINGS</small>
-      <strong>—</strong>
-      <svg class="wave" viewBox="0 0 300 45" preserveAspectRatio="none">
-        <path d="M0 28 Q45 0 90 25 T180 25 T300 18 L300 45 L0 45Z" fill="white"/>
-      </svg>
+    <article class="balance-card pink">
+      <div class="card-top"><div class="icon-circle">🕐</div><span>Pending Withdrawals</span></div>
+      <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
+      <div class="watermark" aria-hidden="true">🕐</div>
     </article>
 
     <article class="balance-card orange">
-      <span class="balance-icon">🎁</span>
-      <small>WELCOME BONUS</small>
-      <strong>—</strong>
-      <svg class="wave" viewBox="0 0 300 45" preserveAspectRatio="none">
-        <path d="M0 28 Q45 0 90 25 T180 25 T300 18 L300 45 L0 45Z" fill="white"/>
-      </svg>
+      <div class="card-top"><div class="icon-circle">👥</div><span>Team Earnings</span></div>
+      <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
+      <div class="watermark" aria-hidden="true">👥</div>
+    </article>
+
+    <article class="balance-card lightblue">
+      <div class="card-top"><div class="icon-circle">🎁</div><span>Welcome Bonus</span></div>
+      <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
+      <div class="watermark" aria-hidden="true">🎁</div>
     </article>
 
   </section>
@@ -14374,7 +14381,7 @@ function restoreCachedWalletSnapshot(memberId){
  if(!memberId)return false;
  try{
   const cached=localStorage.getItem('payruxa:wallet-dashboard:v2:'+memberId);if(!cached)return false;
-  const snapshot=JSON.parse(cached),cards=document.querySelectorAll('.balance-grid .balance-card strong'),put=(el,value)=>{if(el&&value!==undefined&&value!==null)el.textContent=value;};
+  const snapshot=JSON.parse(cached),cards=document.querySelectorAll('.balance-grid .balance-value'),put=(el,value)=>{if(el&&value!==undefined&&value!==null)el.textContent=value;};
   const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
   put(cards[0],zeroDashboard??snapshot.available);put(cards[1],zeroDashboard??snapshot.withdrawn);put(cards[2],zeroDashboard??snapshot.pending);put(cards[3],zeroDashboard??snapshot.team);put(cards[4],zeroDashboard??snapshot.welcome);
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??snapshot.profit);
@@ -14507,7 +14514,7 @@ async function loadMemberWalletInternal(member=currentMember){
  const walletCacheKey='payruxa:wallet-dashboard:v2:'+member.id;
  const paintWalletSnapshot=snapshot=>{
   if(!snapshot||typeof snapshot!=='object')return;
-  const cards=document.querySelectorAll('.balance-grid .balance-card strong'),put=(el,value)=>{if(el)el.textContent=value;};
+  const cards=document.querySelectorAll('.balance-grid .balance-value'),put=(el,value)=>{if(el)el.textContent=String(value).replace(/^UGX\\s*/,'');};
   const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
   put(cards[0],zeroDashboard??(snapshot.available||'UGX 0'));put(cards[1],zeroDashboard??(snapshot.withdrawn||'UGX 0'));put(cards[2],zeroDashboard??(snapshot.pending||'UGX 0'));put(cards[3],zeroDashboard??(snapshot.team||'UGX 0'));put(cards[4],zeroDashboard??(snapshot.welcome||'UGX 0'));
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??(snapshot.profit||'UGX 0'));
@@ -14604,11 +14611,11 @@ async function loadMemberWalletInternal(member=currentMember){
  const welcomeBonus=signed(welcomeRows);
  currentAvailableBalance=Math.max(0,balance);
  const money=n=>'UGX '+Math.max(0,n).toLocaleString(undefined,{maximumFractionDigits:2});
- const strong=document.querySelectorAll('.balance-grid .balance-card strong');
+ const strong=document.querySelectorAll('.balance-grid .balance-value');
  const dashboardDisplayMoney=n=>GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':money(n);
- if(strong[0])strong[0].textContent=dashboardDisplayMoney(balance);
- if(strong[3])strong[3].textContent=dashboardDisplayMoney(teamEarnings);
- if(strong[4])strong[4].textContent=dashboardDisplayMoney(welcomeBonus);const profileBalance=document.getElementById('profileAccountBalance');if(profileBalance)profileBalance.textContent=money(balance);
+ if(strong[0])strong[0].textContent=dashboardDisplayMoney(balance).replace(/^UGX\\s*/,'');
+ if(strong[3])strong[3].textContent=dashboardDisplayMoney(teamEarnings).replace(/^UGX\\s*/,'');
+ if(strong[4])strong[4].textContent=dashboardDisplayMoney(welcomeBonus).replace(/^UGX\\s*/,'');const profileBalance=document.getElementById('profileAccountBalance');if(profileBalance)profileBalance.textContent=money(balance);
  const profit=document.getElementById('dashboardNetProfitsValue');if(profit)profit.textContent=dashboardDisplayMoney(earned);
  // Keep activation status separate from wallet totals.
  let withdrawals=[],withdrawalError=null,withdrawalOffset=0;while(true){const page=await supabaseClient.from('withdrawal_requests').select('amount,currency,status,created_at').eq('user_id',member.id).order('created_at',{ascending:false}).range(withdrawalOffset,withdrawalOffset+999);if(page.error){withdrawalError=page.error;break;}const batch=page.data||[];withdrawals.push(...batch);if(batch.length<1000)break;withdrawalOffset+=1000;}
@@ -14618,7 +14625,7 @@ async function loadMemberWalletInternal(member=currentMember){
  renderWithdrawalEligibility();
  await loadTaskWithdrawalBalances(member);
  try{
-  const cardsNow=document.querySelectorAll('.balance-grid .balance-card strong'),taskValues=[...document.querySelectorAll('#tasks .task-row .task-amount')].map(el=>el.textContent);
+  const cardsNow=document.querySelectorAll('.balance-grid .balance-value'),taskValues=[...document.querySelectorAll('#tasks .task-row .task-amount')].map(el=>el.textContent);
   localStorage.setItem(walletCacheKey,JSON.stringify({available:cardsNow[0]?.textContent||money(balance),withdrawn:cardsNow[1]?.textContent||money(0),pending:cardsNow[2]?.textContent||money(0),team:cardsNow[3]?.textContent||money(teamEarnings),welcome:cardsNow[4]?.textContent||money(welcomeBonus),profit:profit?.textContent||money(earned),tasks:taskValues,availableRaw:balance,withdrawableRaw:currentWithdrawableBalance,updatedAt:Date.now()}));
  }catch(cacheError){}
 }

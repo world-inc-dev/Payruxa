@@ -41,7 +41,7 @@ function renderListings(){
  else rows.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
  $('marketListingCount').textContent=rows.length+' listings';
  if(!rows.length){host.innerHTML='<div class="market-empty market-panel" style="grid-column:1/-1">No approved listings match your search yet. Sellers can apply to open a shop and submit products for review.</div>';return;}
- host.innerHTML=rows.map(x=>'<article class="market-card">'+(x.cover_image_url?'<img loading="lazy" src="'+esc(x.cover_image_url)+'" alt="'+esc(x.title)+'">':'<div style="height:150px;border-radius:12px;background:linear-gradient(135deg,#e7e6ff,#ffe2ef,#fff4c9,#d9f7e2);display:grid;place-items:center;font-size:35px">🛍️</div>')+'<span class="market-tag">'+esc(x.listing_type)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.description.slice(0,115))+(x.description.length>115?'…':'')+'</p><strong class="market-price">'+money(x.price_amount,x.currency)+'</strong><p>Seller: '+esc(x.store_name||'GenZBag seller')+'</p><button class="market-button" type="button" data-market-buy="'+esc(x.id)+'" data-market-type="'+esc(x.listing_type)+'">Buy now</button></article>').join('');
+ host.innerHTML=rows.map(x=>'<article class="market-card">'+(x.cover_image_url?'<img loading="lazy" src="'+esc(x.cover_image_url)+'" alt="'+esc(x.title)+'">':'<div style="height:150px;border-radius:12px;background:linear-gradient(135deg,#e7e6ff,#ffe2ef,#fff4c9,#d9f7e2);display:grid;place-items:center;font-size:35px">🛍️</div>')+'<span class="market-tag">'+esc(x.listing_type)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.description.slice(0,115))+(x.description.length>115?'…':'')+'</p><strong class="market-price">'+money(x.price_amount,x.currency)+'</strong><p>Seller: '+esc(x.store_name||'Payruxa seller')+'</p><button class="market-button" type="button" data-market-buy="'+esc(x.id)+'" data-market-type="'+esc(x.listing_type)+'">Buy now</button></article>').join('');
 }
 async function loadMine(){
  const host=$('marketMyListings');if(!host)return;
@@ -134,7 +134,7 @@ async function loadMarketplacePage(){
  const sellerIds=[...new Set((listings||[]).map(x=>x.seller_id))];
  let sellerNames={};
  if(sellerIds.length){const {data:sellers}=await sb.from('marketplace_sellers').select('user_id,store_name').in('user_id',sellerIds);(sellers||[]).forEach(x=>sellerNames[x.user_id]=x.store_name);}
- allListings=(listings||[]).map(x=>({...x,store_name:sellerNames[x.seller_id]||'GenZBag seller'}));
+ allListings=(listings||[]).map(x=>({...x,store_name:sellerNames[x.seller_id]||'Payruxa seller'}));
  categoryMarkup();populateListingCategories();renderListings();await refreshSeller();await loadMine();
 }
 $('marketCategories')?.addEventListener('click',e=>{const b=e.target.closest('[data-market-cat]');if(!b)return;activeCategory=b.dataset.marketCat;categoryMarkup();renderListings();});

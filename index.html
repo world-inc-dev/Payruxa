@@ -9029,35 +9029,36 @@ html body #withdrawSubmenu .nav-link{
 </style>
 
 <style id="payruxa-balance-cards-refresh">
-/* Five matching, full-width horizontal Payruxa wallet cards */
-.payruxa-balance-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;width:100%;margin:0 0 16px}
-.payruxa-balance-grid .balance-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:7px;width:100%;height:88px;min-height:88px;box-sizing:border-box;padding:10px 17px;border:1px solid rgba(255,255,255,.72);border-radius:15px;overflow:hidden;box-shadow:0 5px 14px rgba(36,55,82,.06);color:#243247}
+/* Exact requested Payruxa balance-card dimensions */
+#dashboardPage{padding-left:16px!important;padding-right:16px!important;box-sizing:border-box}
+.payruxa-balance-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;gap:0!important;width:100%!important;margin:0 0 14px!important;box-sizing:border-box}
+.payruxa-balance-grid .balance-card{position:relative!important;isolation:isolate;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:0!important;grid-column:1/-1!important;width:100%!important;height:108px!important;min-height:108px!important;max-height:108px!important;aspect-ratio:auto!important;box-sizing:border-box!important;padding:16px!important;margin:0 0 14px!important;border:1px solid rgba(255,255,255,.72);border-radius:18px!important;overflow:hidden;box-shadow:0 5px 14px rgba(36,55,82,.06);color:#243247}
 .payruxa-balance-grid .balance-card.green{background:linear-gradient(110deg,#e2f8ed 0%,#c8f0dc 100%)}
 .payruxa-balance-grid .balance-card.blue{background:linear-gradient(110deg,#e5f2ff 0%,#cfe6fb 100%)}
 .payruxa-balance-grid .balance-card.pink{background:linear-gradient(110deg,#ffe8f0 0%,#fbd4e2 100%)}
 .payruxa-balance-grid .balance-card.orange{background:linear-gradient(110deg,#fff0e2 0%,#ffdfc5 100%)}
 .payruxa-balance-grid .balance-card.lightblue{background:linear-gradient(110deg,#e4f4ff 0%,#cfeaff 100%)}
-.payruxa-balance-grid .card-top,.payruxa-balance-grid .card-amount{position:relative;z-index:2;display:flex;align-items:center;gap:10px;width:calc(100% - 96px);min-width:0}
-.payruxa-balance-grid .card-top{min-height:30px;color:#26364b;font-size:13px;font-weight:800;line-height:1.25}
-.payruxa-balance-grid .icon-circle{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:0;border-radius:50%;background:#31a978;color:#fff;font-size:15px;box-shadow:0 2px 5px rgba(30,70,55,.12)}
+.payruxa-balance-grid .card-top,.payruxa-balance-grid .card-amount{position:relative;z-index:2;display:flex;align-items:center;gap:0;width:calc(100% - 82px);min-width:0}
+.payruxa-balance-grid .card-top{min-height:44px;color:#26364b;font-size:16px;font-weight:700;line-height:1.2}
+.payruxa-balance-grid .card-top>span{margin-left:12px}
+.payruxa-balance-grid .icon-circle{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:0;border-radius:50%;background:#31a978;color:#fff;font-size:22px;line-height:1;box-shadow:0 2px 5px rgba(30,70,55,.12)}
 .payruxa-balance-grid .balance-card.blue .icon-circle{background:#478acb}
 .payruxa-balance-grid .balance-card.pink .icon-circle{background:#d96f99}
 .payruxa-balance-grid .balance-card.orange .icon-circle{background:#df9257}
 .payruxa-balance-grid .balance-card.lightblue .icon-circle{background:#4c9ed0}
-.payruxa-balance-grid .card-amount{gap:9px;white-space:nowrap}
-.payruxa-balance-grid .card-amount .pill{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:5px 9px;border:0;border-radius:7px;background:#34445b;color:#fff;font-size:9px;font-weight:900;letter-spacing:.55px}
+.payruxa-balance-grid .card-amount{margin-top:14px;gap:0;white-space:nowrap}
+.payruxa-balance-grid .card-amount .pill{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:22px;box-sizing:border-box;padding:0;border:0;border-radius:6px;background:#34445b;color:#fff;font-size:12px;font-weight:700;letter-spacing:0;text-align:center;line-height:22px}
 .payruxa-balance-grid .balance-card.blue .card-amount .pill{background:#426b91}
 .payruxa-balance-grid .balance-card.pink .card-amount .pill{background:#91546d}
 .payruxa-balance-grid .balance-card.orange .card-amount .pill{background:#966342}
 .payruxa-balance-grid .balance-card.lightblue .card-amount .pill{background:#416f8d}
-.payruxa-balance-grid .card-amount .balance-value{display:block;min-width:0;margin:0;color:#24364c!important;font-size:clamp(18px,4.8vw,23px);font-weight:900;line-height:1.15;letter-spacing:-.35px;overflow:hidden;text-overflow:ellipsis}
-.payruxa-balance-grid .watermark{position:absolute;right:20px;top:50%;z-index:0;display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:0;color:rgba(48,88,76,.12);font-size:50px;line-height:1;opacity:.42;transform:translateY(-50%);pointer-events:none}
+.payruxa-balance-grid .card-amount .balance-value{display:block;min-width:0;margin:0 0 0 8px;color:#24364c!important;font-size:20px;font-weight:800;line-height:1.15;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis}
+.payruxa-balance-grid .watermark{position:absolute;right:18px;top:50%;z-index:0;display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0;color:rgba(48,88,76,.12);font-size:56px;line-height:1;opacity:.3;transform:translateY(-50%);pointer-events:none}
 .payruxa-balance-grid .balance-card.blue .watermark{color:rgba(55,105,155,.15)}
 .payruxa-balance-grid .balance-card.pink .watermark{color:rgba(157,75,112,.14)}
 .payruxa-balance-grid .balance-card.orange .watermark{color:rgba(165,102,55,.14)}
 .payruxa-balance-grid .balance-card.lightblue .watermark{color:rgba(58,117,159,.15)}
 .payruxa-balance-grid .balance-icon,.payruxa-balance-grid .wave{display:none!important}
-@media(max-width:380px){.payruxa-balance-grid{gap:8px}.payruxa-balance-grid .balance-card{height:86px;min-height:86px;padding:9px 13px}.payruxa-balance-grid .card-top,.payruxa-balance-grid .card-amount{width:calc(100% - 82px);gap:8px}.payruxa-balance-grid .card-top{font-size:12px}.payruxa-balance-grid .watermark{right:12px;width:52px;height:52px;font-size:44px}.payruxa-balance-grid .card-amount .balance-value{font-size:clamp(16px,4.7vw,20px)}}
 </style>
 
 <style id="payruxa-horizontal-card-enforcement">
@@ -9736,33 +9737,33 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
 
   <!-- BALANCE CARDS -->
 
-  <section class="balance-grid payruxa-balance-grid" aria-label="Account balances" style="display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;gap:9px!important;width:100%!important;">
+  <section class="balance-grid payruxa-balance-grid" aria-label="Account balances">
 
-    <article class="balance-card green" style="grid-column:1/-1!important;width:100%!important;height:82px!important;min-height:82px!important;max-height:82px!important;aspect-ratio:auto!important;box-sizing:border-box!important;padding:9px 15px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:5px!important;">
+    <article class="balance-card green">
       <div class="card-top"><div class="icon-circle">👛</div><span>Available Balance</span></div>
       <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
       <div class="watermark" aria-hidden="true">👛</div>
     </article>
 
-    <article class="balance-card blue" style="grid-column:1/-1!important;width:100%!important;height:82px!important;min-height:82px!important;max-height:82px!important;aspect-ratio:auto!important;box-sizing:border-box!important;padding:9px 15px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:5px!important;">
+    <article class="balance-card blue">
       <div class="card-top"><div class="icon-circle">🏦</div><span>Total Withdrawals</span></div>
       <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
       <div class="watermark" aria-hidden="true">🏦</div>
     </article>
 
-    <article class="balance-card pink" style="grid-column:1/-1!important;width:100%!important;height:82px!important;min-height:82px!important;max-height:82px!important;aspect-ratio:auto!important;box-sizing:border-box!important;padding:9px 15px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:5px!important;">
+    <article class="balance-card pink">
       <div class="card-top"><div class="icon-circle">🕐</div><span>Pending Withdrawals</span></div>
       <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
       <div class="watermark" aria-hidden="true">🕐</div>
     </article>
 
-    <article class="balance-card orange" style="grid-column:1/-1!important;width:100%!important;height:82px!important;min-height:82px!important;max-height:82px!important;aspect-ratio:auto!important;box-sizing:border-box!important;padding:9px 15px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:5px!important;">
+    <article class="balance-card orange">
       <div class="card-top"><div class="icon-circle">👥</div><span>Team Earnings</span></div>
       <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
       <div class="watermark" aria-hidden="true">👥</div>
     </article>
 
-    <article class="balance-card lightblue" style="grid-column:1/-1!important;width:100%!important;height:82px!important;min-height:82px!important;max-height:82px!important;aspect-ratio:auto!important;box-sizing:border-box!important;padding:9px 15px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:5px!important;">
+    <article class="balance-card lightblue">
       <div class="card-top"><div class="icon-circle">🎁</div><span>Welcome Bonus</span></div>
       <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
       <div class="watermark" aria-hidden="true">🎁</div>

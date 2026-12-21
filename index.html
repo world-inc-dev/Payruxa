@@ -14300,7 +14300,27 @@ document.getElementById('withdrawRequestButton')?.addEventListener('click',async
   document.querySelector('#featureWorkspace.withdraw-mode .withdraw-form-card').hidden=true;
   document.getElementById('withdrawAmountInput').value='';
   await loadMemberWallet();await loadWithdrawalHistory();
- }catch(err){msg.textContent=err.message||'Could not submit your withdrawal request.';}
+ }catch(err){
+  let detail=String(err?.message||'');
+  const response=err?.context;
+  if(response&&typeof response.clone==='function'){
+   try{
+    const payload=await response.clone().json();
+    if(payload&&typeof payload.error==='string')detail=payload.error;
+    else if(payload&&typeof payload.message==='string')detail=payload.message;
+   }catch{}
+  }
+  const referralMatch=detail.match(/at least (\\d+) active direct referrals?/i);
+  if(referralMatch){
+   const required=Number(referralMatch[1]);
+   const shown=Number(document.getElementById('withdrawDirectActiveCount')?.textContent.match(/\\d+/)?.[0]||0);
+   msg.textContent='You need '+required+' active direct referrals to withdraw. Your account currently has '+shown+'. You need '+Math.max(0,required-shown)+' more qualified direct referral'+(required-shown===1?'':'s')+'.';
+  }else if(/insufficient.*balance|available balance/i.test(detail)){
+   msg.textContent=detail||'Your Available Balance must cover the requested payout and the separate 2.5% service fee.';
+  }else{
+   msg.textContent=detail||'Your withdrawal request could not be submitted. Please check your eligibility and try again.';
+  }
+ }
  finally{button.textContent='Submit request';renderWithdrawalQuote();}
 });
 document.getElementById('withdrawAnotherButton')?.addEventListener('click',()=>{

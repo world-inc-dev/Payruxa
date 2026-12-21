@@ -20145,20 +20145,23 @@ html body #overlay.show{
 html body .topbar{
   position:sticky!important;
   top:0!important;
-  z-index:140!important;
+  z-index:1400!important;
 }
 html body #menuButton{
   display:grid!important;
   visibility:visible!important;
   opacity:1!important;
   position:relative!important;
-  z-index:150!important;
+  z-index:1410!important;
 }
 @media(min-width:900px){
   html body #sidebar,
   html body #sidebar.open{
+    inset:66px auto 0 0!important;
     width:260px!important;
     max-width:260px!important;
+    height:calc(100vh - 66px)!important;
+    height:calc(100dvh - 66px)!important;
     padding:20px 14px 24px!important;
     transform:translate3d(0,0,0)!important;
     -webkit-transform:translate3d(0,0,0)!important;

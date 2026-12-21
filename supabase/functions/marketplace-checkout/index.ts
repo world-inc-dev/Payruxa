@@ -341,10 +341,10 @@ Deno.serve(async (req: Request) => {
         currency,
         amount,
         phone_number: payerPhone,
-        customer_name: String(profile?.username || caller.user_metadata?.username || "GenZBag Marketplace Buyer"),
+        customer_name: String(profile?.username || caller.user_metadata?.username || "Payruxa Marketplace Buyer"),
         customer_email: String(profile?.contact_email || caller.email || ""),
         callback_url: url.replace(/\/+$/, "") + "/functions/v1/obpay-webhook",
-        description: "GenZBag Marketplace order",
+        description: "Payruxa Marketplace order",
         metadata: { marketplace_order_id: orderId, user_id: caller.id },
       }),
     }, 12_000);

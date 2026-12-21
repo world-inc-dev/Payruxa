@@ -10419,7 +10419,7 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
           <div class="withdraw-fee-row"><span>Service Fee (2.5%)</span><strong id="withdrawServiceFee">—</strong></div>
           <div class="withdraw-total-row"><span>Total Deducted from Balance</span><strong id="withdrawTotalDeducted">—</strong></div>
           <div class="withdraw-net"><span>Exact amount you will receive</span><strong id="withdrawNetReceive">—</strong></div>
-          <p id="withdrawRegisteredPhoneNote" class="withdraw-status-line" style="margin:8px 0 0;font-size:12px;line-height:1.5">The requested amount will be sent to your registered mobile-money number.</p>
+
         </div>
         <p id="withdrawEligibilityStatus" class="withdraw-status-line">Sign in to check eligibility.</p>
         <div class="withdraw-qualification"><span>Active direct referrals</span><strong id="withdrawDirectActiveCount">0 / 3</strong><small>3 active direct referrals are required.</small></div>
@@ -14734,12 +14734,6 @@ async function loadMemberWalletInternal(member=currentMember){
  renderMemberPlanDashboard(activationPayment.data);
  const savedPhone=withdrawProfile.data?.phone||member.user_metadata?.phone||member.phone||'';
  if(payoutEl)payoutEl.textContent=savedPhone||'No phone number saved';
- const registeredPhoneNote=document.getElementById('withdrawRegisteredPhoneNote');
- if(registeredPhoneNote){
-  const digits=String(savedPhone).replace(/\\D/g,'');
-  const ending=digits.length>=4?digits.slice(-4):'';
-  registeredPhoneNote.textContent=ending?'The requested amount will be sent to your registered mobile number ending in '+ending+'.':'Your registered mobile number is not available. Please update your profile before requesting a payout.';
- }
  const phoneInput=document.getElementById('withdrawMobileNumber');if(phoneInput&&!phoneInput.value&&savedPhone)phoneInput.value=savedPhone;
  const readMemberLedger=async()=>{
   const collected=[];let offset=0;

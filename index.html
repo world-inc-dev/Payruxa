@@ -9751,6 +9751,14 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
   <a class="nav-link" href="#activityPage" data-activity-category="sponsored"  data-activity-title="Ad Tasks"><span class="nav-icon">📢</span>Ad Tasks</a>
   <a class="nav-link" href="#activityPage" data-activity-category="general" data-activity-search="like comment" data-activity-title="Social Likes &amp; Comments"><span class="nav-icon">💬</span>Social Likes &amp; Comments</a>
 
+  <div class="nav-label">APPEARANCE</div>
+  <div class="payruxa-theme-picker" id="payruxaThemePicker" role="group" aria-label="Choose appearance">
+    <span class="payruxa-theme-title">Appearance</span>
+    <div class="payruxa-theme-options">
+      <button type="button" class="payruxa-theme-option" data-theme-choice="light" aria-pressed="true"><span aria-hidden="true">☀️</span> Light</button>
+      <button type="button" class="payruxa-theme-option" data-theme-choice="dark" aria-pressed="false"><span aria-hidden="true">🌙</span> Dark</button>
+    </div>
+  </div>
   <div class="nav-label">SETTING</div>
   <a class="nav-link" href="#notificationsPage" id="notificationsNav"><span class="nav-icon">🔔</span>Notifications</a>
   <a class="nav-link" href="#uplinePage" id="textUplineNav"><span class="nav-icon">📨</span>Text Upline</a>
@@ -12161,6 +12169,22 @@ function closeMenu(){sidebar.classList.remove('open');document.body.classList.re
 function openMenu(){sidebar.classList.add('open');document.body.classList.add('px-sidebar-open');overlay.classList.toggle('show',window.matchMedia('(max-width:899px)').matches);menuButton.setAttribute('aria-expanded','true');}
 if(window.matchMedia('(min-width:900px)').matches){sidebar.classList.add('open');document.body.classList.add('px-sidebar-open');menuButton.setAttribute('aria-expanded','true');}
 menuButton.addEventListener('click',()=>sidebar.classList.contains('open')?closeMenu():openMenu());overlay.addEventListener('click',closeMenu);
+function applyPayruxaTheme(theme){
+ const selected=theme==='dark'?'dark':'light';
+ document.documentElement.setAttribute('data-payruxa-theme',selected);
+ document.querySelectorAll('[data-theme-choice]').forEach(button=>{
+  const active=button.dataset.themeChoice===selected;
+  button.classList.toggle('selected',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+ try{localStorage.setItem('payruxa:theme',selected);}catch(error){}
+}
+let initialPayruxaTheme='light';
+try{initialPayruxaTheme=localStorage.getItem('payruxa:theme')==='dark'?'dark':'light';}catch(error){}
+applyPayruxaTheme(initialPayruxaTheme);
+document.querySelectorAll('[data-theme-choice]').forEach(button=>{
+ button.addEventListener('click',()=>applyPayruxaTheme(button.dataset.themeChoice));
+});
 const featureContent={
  leaderboard:{icon:'🏆',title:'E-Tournament Leaderboard',description:'Weekly ranking of the top 20 Payruxa recruiters, refreshed from verified referral registration records.',notice:'Your weekly direct-referral count and the top 20 recruiters are shown below. The tournament week runs Monday to Sunday in East Africa Time.'},
  voucher:{icon:'🎟️',title:'Voucher',description:'A place to view and redeem official Payruxa vouchers when voucher campaigns are available.',notice:'Voucher issuance and redemption are not enabled yet. Do not pay anyone for a voucher code or share your account password.'},
@@ -20179,5 +20203,208 @@ html body #menuButton{
   }
 }
 </style>
+
+<style id="payruxa-ios-drawer-and-theme-selector-v4">
+/* Final mobile drawer rules: keep it in the viewport and above the dim layer on iOS Safari. */
+html body #sidebar,
+html body #sidebar.open{
+  display:block!important;
+  position:fixed!important;
+  inset:0 auto 0 0!important;
+  width:min(300px,86vw)!important;
+  max-width:86vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:100vh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  padding:calc(68px + env(safe-area-inset-top) + 14px) 14px max(24px,env(safe-area-inset-bottom))!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  background:#FFFFFF!important;
+  background-color:#FFFFFF!important;
+  color:#111827!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  border:0!important;
+  border-right:1px solid #E5EAF2!important;
+  border-radius:0!important;
+  box-shadow:12px 0 32px rgba(17,24,39,.18)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  isolation:isolate!important;
+  z-index:2001!important;
+  transform:translate3d(-105%,0,0)!important;
+  -webkit-transform:translate3d(-105%,0,0)!important;
+  transition:transform .24s ease!important;
+  will-change:transform;
+}
+html body #sidebar.open{
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  transform:translate3d(0,0,0)!important;
+  -webkit-transform:translate3d(0,0,0)!important;
+}
+html body #sidebar:not(.open){
+  display:block!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+html body #sidebar .sidebar-brand,
+html body #sidebar .nav-label,
+html body #sidebar .nav-link,
+html body #sidebar .nav-dropdown-toggle,
+html body #sidebar .sidebar-footer{
+  visibility:visible!important;
+  opacity:1!important;
+}
+html body #sidebar .nav-link,
+html body #sidebar .nav-dropdown-toggle,
+html body #sidebar .nav-label,
+html body #sidebar .sidebar-footer,
+html body #sidebar .sidebar-brand-name{
+  color:#111827!important;
+  -webkit-text-fill-color:#111827!important;
+}
+html body #overlay{
+  position:fixed!important;
+  inset:calc(68px + env(safe-area-inset-top)) 0 0!important;
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  z-index:2000!important;
+}
+html body #overlay.show{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  background:rgba(15,23,42,.46)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body .topbar{
+  position:sticky!important;
+  top:0!important;
+  z-index:2010!important;
+}
+html body #menuButton{
+  display:grid!important;
+  position:relative!important;
+  z-index:2020!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+}
+@media(min-width:900px){
+ html body #sidebar,html body #sidebar.open{
+  inset:68px auto 0 0!important;width:260px!important;max-width:260px!important;
+  height:calc(100vh - 68px)!important;height:calc(100dvh - 68px)!important;
+  padding:20px 14px 24px!important;
+ }
+ html body #sidebar.open{transform:translate3d(0,0,0)!important;-webkit-transform:translate3d(0,0,0)!important}
+ html body #sidebar:not(.open){transform:translate3d(-105%,0,0)!important;-webkit-transform:translate3d(-105%,0,0)!important}
+ html body #overlay{display:none!important}
+}
+.payruxa-theme-picker{
+ margin:8px 4px 16px;padding:12px;border:1px solid #E5EAF2;border-radius:13px;
+ background:#F8FAFC!important;color:#172B4D!important;
+}
+.payruxa-theme-title{display:block;margin-bottom:9px;font-size:11px;font-weight:850;color:#475569!important}
+.payruxa-theme-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.payruxa-theme-option{
+ min-height:38px;padding:8px 7px;border:1px solid #DCE4EF;border-radius:9px;
+ background:#FFFFFF!important;color:#334155!important;font-size:12px;font-weight:800;
+ -webkit-appearance:none;appearance:none;
+}
+.payruxa-theme-option.selected{background:#EAF2FF!important;border-color:#2878D8!important;color:#164A91!important;box-shadow:0 0 0 2px rgba(40,120,216,.12)!important}
+html[data-payruxa-theme="dark"] body{background:#0B1220!important;color:#E5E7EB!important}
+html[data-payruxa-theme="dark"] body .topbar{background:#111C2E!important;color:#F8FAFC!important;border-bottom:1px solid #26364D!important}
+html[data-payruxa-theme="dark"] body .icon-btn{background:#24344B!important;color:#F8FAFC!important}
+html[data-payruxa-theme="dark"] body .main,
+html[data-payruxa-theme="dark"] body main{color:#E5E7EB!important}
+html[data-payruxa-theme="dark"] body .card,
+html[data-payruxa-theme="dark"] body .dashboard-insights-card,
+html[data-payruxa-theme="dark"] body .dashboard-profile-card,
+html[data-payruxa-theme="dark"] body .dashboard-schedule-card,
+html[data-payruxa-theme="dark"] body .dashboard-referral-card,
+html[data-payruxa-theme="dark"] body .expenses-card,
+html[data-payruxa-theme="dark"] body .profit-box,
+html[data-payruxa-theme="dark"] body .activity-card,
+html[data-payruxa-theme="dark"] body .feature-card,
+html[data-payruxa-theme="dark"] body .wallet-card,
+html[data-payruxa-theme="dark"] body .table-card{
+ background:#172338!important;color:#E5E7EB!important;border-color:#2B3B52!important;
+ box-shadow:0 5px 18px rgba(0,0,0,.18)!important;
+}
+html[data-payruxa-theme="dark"] body #dashboardPage .welcome-card{
+ background:linear-gradient(112deg,#183B58 0%,#303252 55%,#46432C 100%)!important;
+ border-color:#3A4B62!important;color:#F8FAFC!important;
+}
+html[data-payruxa-theme="dark"] body #dashboardPage .welcome-info h2,
+html[data-payruxa-theme="dark"] body #dashboardPage .welcome-info p,
+html[data-payruxa-theme="dark"] body #dashboardPage .welcome-info .welcome-tagline{color:#F1F5F9!important}
+html[data-payruxa-theme="dark"] body #dashboardPage .welcome-financials .profit-box,
+html[data-payruxa-theme="dark"] body #dashboardPage .welcome-financials .expenses-card,
+html[data-payruxa-theme="dark"] body #dashboardPage .balance-card,
+html[data-payruxa-theme="dark"] body #dashboardPage .dashboard-insights-card,
+html[data-payruxa-theme="dark"] body #dashboardPage .dashboard-referral-card,
+html[data-payruxa-theme="dark"] body #dashboardPage .dashboard-schedule-card,
+html[data-payruxa-theme="dark"] body #dashboardPage .dashboard-profile-card,
+html[data-payruxa-theme="dark"] body #dashboardPage .dashboard-app-promo,
+html[data-payruxa-theme="dark"] body #dashboardPage #tasks,
+html[data-payruxa-theme="dark"] body #dashboardPage #tasks .section-heading,
+html[data-payruxa-theme="dark"] body #dashboardPage #tasks .task-list,
+html[data-payruxa-theme="dark"] body #dashboardPage #tasks .task-row{
+ background:#172338!important;color:#E5E7EB!important;border-color:#2B3B52!important;
+}
+html[data-payruxa-theme="dark"] body #dashboardPage .balance-card strong,
+html[data-payruxa-theme="dark"] body #dashboardPage .balance-card small,
+html[data-payruxa-theme="dark"] body #dashboardPage .balance-card .balance-value,
+html[data-payruxa-theme="dark"] body #dashboardPage .dashboard-insights-head h2,
+html[data-payruxa-theme="dark"] body #dashboardPage .dashboard-profile-card .profile-row strong,
+html[data-payruxa-theme="dark"] body #dashboardPage #tasks .task-name,
+html[data-payruxa-theme="dark"] body #dashboardPage #tasks .section-heading h2,
+html[data-payruxa-theme="dark"] body #dashboardPage .profit-box strong,
+html[data-payruxa-theme="dark"] body #dashboardPage .expenses-value{color:#F8FAFC!important}
+html[data-payruxa-theme="dark"] body #dashboardPage .dashboard-profile-card .profile-row span,
+html[data-payruxa-theme="dark"] body #dashboardPage .dashboard-insights-head p,
+html[data-payruxa-theme="dark"] body #dashboardPage #tasks .section-heading small,
+html[data-payruxa-theme="dark"] body #dashboardPage .profit-box small,
+html[data-payruxa-theme="dark"] body #dashboardPage .expenses-title{color:#A9B8CC!important}
+html[data-payruxa-theme="dark"] body input,
+html[data-payruxa-theme="dark"] body select,
+html[data-payruxa-theme="dark"] body textarea{
+ background:#101B2C!important;color:#F8FAFC!important;border-color:#34465F!important;
+ color-scheme:dark;
+}
+html[data-payruxa-theme="dark"] body table th,
+html[data-payruxa-theme="dark"] body table td{background:#172338!important;color:#E5E7EB!important;border-color:#2B3B52!important}
+html[data-payruxa-theme="dark"] body #sidebar,
+html[data-payruxa-theme="dark"] body #sidebar.open{
+ background:#111C2E!important;background-color:#111C2E!important;color:#F8FAFC!important;border-color:#2B3B52!important;
+}
+html[data-payruxa-theme="dark"] body #sidebar .nav-link,
+html[data-payruxa-theme="dark"] body #sidebar .nav-dropdown-toggle,
+html[data-payruxa-theme="dark"] body #sidebar .nav-label,
+html[data-payruxa-theme="dark"] body #sidebar .sidebar-footer,
+html[data-payruxa-theme="dark"] body #sidebar .sidebar-brand-name{
+ color:#E5E7EB!important;-webkit-text-fill-color:#E5E7EB!important;
+}
+html[data-payruxa-theme="dark"] body .payruxa-theme-picker{background:#1B2A40!important;border-color:#34465F!important;color:#F8FAFC!important}
+html[data-payruxa-theme="dark"] body .payruxa-theme-title{color:#CBD5E1!important}
+html[data-payruxa-theme="dark"] body .payruxa-theme-option{background:#24344B!important;border-color:#3B4D66!important;color:#E5E7EB!important}
+html[data-payruxa-theme="dark"] body .payruxa-theme-option.selected{background:#244B78!important;border-color:#60A5FA!important;color:#FFFFFF!important}
+html[data-payruxa-theme="dark"] body .nav-submenu{background:#142137!important}
+@media(prefers-reduced-motion:reduce){html body #sidebar{transition:none!important}}
+</style>
+
 </body>
 </html>

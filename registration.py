@@ -199,7 +199,7 @@ footer{background:var(--gb-exact-gradient)!important;color:var(--gb-exact-ink)!i
 <body>
 <div class="card">
 
-<div class="logo">GENZBAG</div>
+<div class="logo">PAYRUXA</div>
 <div class="tagline">Earn Smart. Grow Together.</div>
 
 <h2>Create Your Account</h2>

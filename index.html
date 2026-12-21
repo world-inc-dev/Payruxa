@@ -10405,7 +10405,7 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
     </div>
     <div id="withdrawalRulesPanel" class="withdrawal-page" hidden>
       <header class="withdraw-page-heading"><div><span class="withdraw-page-kicker">GENZBAG WALLET</span><h2>Withdraw Funds</h2><p>Request a secure mobile-money payout.</p></div><span class="withdraw-heading-icon">↗</span></header>
-       <div class="withdraw-warning" id="withdrawBalanceWarning" role="status"><span class="withdraw-warning-icon">!</span><p>Your Available Balance of <strong id="withdrawWarningBalance">UGX 0</strong> must cover a gross withdrawal request of at least <strong>UGX 21,000</strong>. The 2.5% fee is taken from that request; the remaining 97.5% is sent to you. Spend-only wallet top-ups do not qualify for withdrawal.</p></div>
+       <div class="withdraw-warning" id="withdrawBalanceWarning" role="status"><span class="withdraw-warning-icon">!</span><p>Your Available Balance of <strong id="withdrawWarningBalance">UGX 0</strong> must cover the requested payout plus its separate 2.5% service fee (minimum total UGX 21,525). You receive the full amount requested. Spend-only wallet top-ups do not qualify for withdrawal.</p></div>
       <div class="withdraw-form-card">
         <div class="withdraw-section-title"><div><span class="withdraw-eyebrow">MOBILE MONEY</span><h3>Amount to Withdraw (UGX)</h3></div><span class="withdraw-live-pill">SECURE</span></div>
         <label class="withdraw-amount-field"><span class="withdraw-currency-label">UGX</span><input id="withdrawAmountInput" type="number" min="21000" step="1" inputmode="numeric" placeholder="Enter amount.."></label>
@@ -10418,12 +10418,12 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
           <div><span>Requested Amount</span><strong id="withdrawRequestedAmount">—</strong></div>
           <div class="withdraw-fee-row"><span>Service Fee (2.5%)</span><strong id="withdrawServiceFee">—</strong></div>
           <div class="withdraw-total-row"><span>Total Deducted from Balance</span><strong id="withdrawTotalDeducted">—</strong></div>
-          <div class="withdraw-net"><span>Requested payout before ObPay fee</span><strong id="withdrawNetReceive">—</strong></div>
+          <div class="withdraw-net"><span>Exact amount you will receive</span><strong id="withdrawNetReceive">—</strong></div>
         </div>
         <p id="withdrawEligibilityStatus" class="withdraw-status-line">Sign in to check eligibility.</p>
         <div class="withdraw-qualification"><span>Active direct referrals</span><strong id="withdrawDirectActiveCount">0 / 3</strong><small>3 active direct referrals are required.</small></div>
         <button class="activity-btn" id="withdrawRequestButton" type="button" disabled>➤ &nbsp; Submit Withdrawal Request</button>
-        <p id="withdrawRequestMessage" class="withdraw-small-note" role="status">The 2.5% Payruxa fee is calculated from your gross request and deducted from it. The net amount is sent to you; no extra service fee is deducted from your balance. Any ObPay provider fee is separate. Requests remain under manual review until automatic payouts are enabled.</p>
+        <p id="withdrawRequestMessage" class="withdraw-small-note" role="status">The 2.5% Payruxa service fee is charged separately from Available Balance. You receive the exact amount requested. Requests are checked automatically, then reviewed and paid manually by an administrator.</p>
       </div>
       <section class="withdraw-form-card" id="taskWithdrawalPanel" style="margin-top:18px">
         <div class="withdraw-section-title"><div><span class="withdraw-eyebrow">TASK EARNINGS · SEPARATE PAYOUTS</span><h3>Withdraw by Task</h3></div><span class="withdraw-live-pill">UGX 230,000 MINIMUM</span></div>
@@ -10431,7 +10431,7 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
         <div id="taskWithdrawalBalances" aria-live="polite"><p class="withdraw-status-line">Loading your task earnings…</p></div>
       </section>
       <div class="withdraw-info-card"><span>WALLET BALANCE</span><strong id="withdrawAvailableBalance">UGX 0</strong></div>
-      <div class="withdraw-info-grid"><div class="withdraw-info-card"><span>MINIMUM GROSS REQUEST</span><strong>UGX 21,000</strong></div><div class="withdraw-info-card"><span>FEE FROM GROSS REQUEST</span><strong>2.5%</strong></div></div>
+      <div class="withdraw-info-grid"><div class="withdraw-info-card"><span>MINIMUM PAYOUT</span><strong>UGX 21,000</strong></div><div class="withdraw-info-card"><span>SEPARATE BALANCE FEE</span><strong>2.5%</strong></div></div>
       <div class="withdraw-safety-card"><span class="withdraw-safety-icon">🔒</span><div><h3>Safety Note</h3><p>Funds will be sent to <strong id="withdrawSafetyPhone">the mobile-money number you enter above</strong>. Ensure this number is correct — payments to the wrong number cannot be reversed.</p></div></div>
       <section id="withdrawSuccessCard" class="withdraw-success-card" role="status" aria-live="polite" hidden>
         <div class="withdraw-success-heading"><span class="withdraw-success-check">✓</span><h3>Withdrawal Initiated Successfully</h3></div>
@@ -14656,7 +14656,7 @@ async function loadTaskWithdrawalBalances(member=currentMember,options={}){
    if(!phone||phone.replace(/[^0-9]/g,'').length<9||phone.replace(/[^0-9]/g,'').length>12){alert('Enter a valid MTN or Airtel mobile-money number.');return;}
    const taskFee=Math.round(amount*0.025),available=Number(currentWithdrawableBalance||0);
    if(taskFee>available){alert('Your Available Balance needs UGX '+taskFee.toLocaleString()+' to cover this task withdrawal service fee. The task payout amount will not be reduced.');return;}
-   if(!confirm('Request the full UGX '+amount.toLocaleString()+' from this task only? Task balance deduction: UGX '+amount.toLocaleString()+'. Separate 2.5% service fee from Available Balance: UGX '+taskFee.toLocaleString()+'. The requested payout remains UGX '+amount.toLocaleString()+' before any ObPay provider fee.'))return;
+   if(!confirm('Request the full UGX '+amount.toLocaleString()+' from this task only? Task balance deduction: UGX '+amount.toLocaleString()+'. Separate 2.5% service fee from Available Balance: UGX '+taskFee.toLocaleString()+'. The exact requested amount of UGX '+amount.toLocaleString()+' is paid manually by the administrator.'))return;
    button.disabled=true;button.textContent='Submitting…';
    try{
     const {data,error}=await supabaseClient.rpc('create_task_withdrawal_request',{p_task_id:button.dataset.taskWithdraw,p_amount:amount,p_network:network,p_mobile_number:phone});

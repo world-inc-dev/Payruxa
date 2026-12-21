@@ -20430,7 +20430,11 @@ html[data-payruxa-theme="dark"] body #payruxaThemeToggle{
 #dashboardPage .dashboard-currency-picker>span{display:inline!important;font-size:9px!important;font-weight:800!important;color:#53677f!important}
 #dashboardPage .dashboard-currency-picker select{max-width:100px!important;font-size:10px!important;color:#173B67!important}
 
-/* Force the welcome details into a true vertical stack: rank, then currency. */
+/* Align the currency selector with the left edge of the Active status badge,
+   while keeping it below the rank badge in the welcome panel. */
+#dashboardPage .welcome-top{
+ position:relative!important;
+}
 #dashboardPage .welcome-top>.welcome-info{
  display:flex!important;
  flex-direction:column!important;
@@ -20453,15 +20457,27 @@ html[data-payruxa-theme="dark"] body #payruxaThemeToggle{
  align-self:flex-start!important;
  justify-self:start!important;
  flex:none!important;
- width:max-content!important;
- max-width:100%!important;
+ box-sizing:border-box!important;
+ width:calc(100% + 55px)!important;
+ max-width:calc(100vw - 110px)!important;
+ min-width:170px!important;
  margin:5px 0 0!important;
+ padding:6px 10px!important;
  float:none!important;
  clear:both!important;
+ justify-content:space-between!important;
 }
 #dashboardPage .welcome-info>.dashboard-currency-picker select{
  width:auto!important;
- max-width:100px!important;
+ max-width:120px!important;
+ flex:0 1 auto!important;
+}
+@media(max-width:420px){
+ #dashboardPage .welcome-info>.dashboard-currency-picker{
+  width:calc(100% + 46px)!important;
+  max-width:calc(100vw - 94px)!important;
+  min-width:155px!important;
+ }
 }
 </style>
 

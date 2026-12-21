@@ -9209,13 +9209,10 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
  html body #sidebar .nav-submenu{
   visibility:visible!important;opacity:1!important;
  }
- html body #sidebar .nav-submenu{display:block!important}
- html body #sidebar #voucherSubmenu,
- html body #sidebar #withdrawSubmenu,
- html body #sidebar #teamSubmenu,
- html body #sidebar #teamLevel1Submenu,
- html body #sidebar #teamLevel2Submenu,
- html body #sidebar #teamLevel3Submenu{display:block!important}
+ html body #sidebar .nav-submenu{display:none}
+ html body #sidebar .nav-submenu.open{display:block!important}
+ html body #sidebar a.nav-link[href="#activityPage"],
+ html body #sidebar a.nav-link[href="#chatPage"]{display:flex!important}
  html body #dashboard,
  html body main.main{
   width:calc(100% - 260px)!important;max-width:none!important;

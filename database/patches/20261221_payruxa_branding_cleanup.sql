@@ -1,25 +1,25 @@
--- Payruxa branding cleanup for activation notifications and ledger descriptions.
--- Safe to re-run: only replaces legacy brand text in existing function definitions
--- and pending activation emails. No balances, references, pricing, or payout logic change.
+-- Payruxa branding cleanup for database-generated notifications and ledger descriptions.
+-- Safe to re-run: changes only the exact legacy brand text inside public function bodies
+-- and pending email-outbox content. It does not alter payment amounts, references,
+-- wallet balances, commissions, activation eligibility, or payout behavior.
 
 begin;
 
 do $$
 declare
+  r record;
   v_definition text;
-  v_signature regprocedure;
 begin
-  v_signature := 'public.process_obpay_activation_status(text,text,numeric,text)'::regprocedure;
-  v_definition := pg_get_functiondef(v_signature);
-  execute replace(v_definition, 'GenZBag', 'Payruxa');
-
-  v_signature := 'public.process_package_activation_verified()'::regprocedure;
-  v_definition := pg_get_functiondef(v_signature);
-  execute replace(v_definition, 'GenZBag', 'Payruxa');
-
-  v_signature := 'public.handle_genzbag_activation_verified()'::regprocedure;
-  v_definition := pg_get_functiondef(v_signature);
-  execute replace(v_definition, 'GenZBag', 'Payruxa');
+  for r in
+    select p.oid
+      from pg_proc p
+      join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public'
+       and p.prosrc like '%GenZBag%'
+  loop
+    v_definition := pg_get_functiondef(r.oid);
+    execute replace(v_definition, 'GenZBag', 'Payruxa');
+  end loop;
 end $$;
 
 update public.email_outbox

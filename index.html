@@ -9132,6 +9132,63 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
 }
 </style>
 
+
+<style id="payruxa-balance-cards-full-width-alignment">
+/* Keep every balance summary in one straight, full-width row. */
+#dashboardPage .balance-grid{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-auto-flow:row!important;
+ align-items:stretch!important;
+ justify-items:stretch!important;
+ gap:10px!important;
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ margin:0 0 15px!important;
+ padding:0!important;
+}
+#dashboardPage .balance-grid > .balance-card{
+ display:block!important;
+ position:relative!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ min-height:104px!important;
+ height:auto!important;
+ margin:0!important;
+ border-radius:15px!important;
+ padding:15px 18px!important;
+}
+#dashboardPage .balance-grid > .balance-card small{
+ display:block!important;
+ max-width:calc(100% - 42px)!important;
+ padding:0!important;
+ line-height:1.35!important;
+}
+#dashboardPage .balance-grid > .balance-card strong{
+ display:block!important;
+ margin-top:12px!important;
+ max-width:calc(100% - 42px)!important;
+ overflow-wrap:anywhere!important;
+}
+#dashboardPage .balance-grid > .balance-card .balance-icon{
+ right:18px!important;
+ top:50%!important;
+ transform:translateY(-50%)!important;
+ font-size:28px!important;
+}
+@media(max-width:560px){
+ #dashboardPage .balance-grid{gap:9px!important}
+ #dashboardPage .balance-grid > .balance-card{
+  width:100%!important;min-height:96px!important;padding:14px 15px!important;
+ }
+ #dashboardPage .balance-grid > .balance-card small{font-size:10px!important}
+ #dashboardPage .balance-grid > .balance-card strong{font-size:18px!important;margin-top:10px!important}
+}
+</style>
+
 </head>
 
 <body>

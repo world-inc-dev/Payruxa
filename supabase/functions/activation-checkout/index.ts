@@ -358,7 +358,7 @@ Deno.serve(async (req: Request) => {
         .select("username,contact_email")
         .eq("id", caller.id)
         .maybeSingle();
-      const customerName = String(profile?.username || caller.user_metadata?.username || "GenZBag Member").trim();
+      const customerName = String(profile?.username || caller.user_metadata?.username || "Payruxa Member").trim();
       const customerEmail = String(profile?.contact_email || caller.email || "").trim();
       const collectionController = new AbortController();
       const collectionTimeout = setTimeout(() => collectionController.abort(), 20_000);
@@ -380,8 +380,8 @@ Deno.serve(async (req: Request) => {
             customer_name: customerName,
             customer_email: customerEmail,
             callback_url: url.replace(/\/+$/, "") + "/functions/v1/obpay-webhook",
-            redirect_url: "https://world-inc-dev.github.io/GenZBag/",
-            description: String(attempt.package_code).toUpperCase() + " GenZBag activation",
+            redirect_url: "https://world-inc-dev.github.io/Payruxa/",
+            description: String(attempt.package_code).toUpperCase() + " Payruxa activation",
             metadata: { activation_attempt_id: attempt.attempt_id, user_id: caller.id },
           }),
           signal: collectionController.signal,

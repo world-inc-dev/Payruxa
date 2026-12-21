@@ -9059,6 +9059,47 @@ html body #withdrawSubmenu .nav-link{
 .payruxa-balance-grid .balance-icon,.payruxa-balance-grid .wave{display:none!important}
 @media(max-width:380px){.payruxa-balance-grid{gap:8px}.payruxa-balance-grid .balance-card{height:86px;min-height:86px;padding:9px 13px}.payruxa-balance-grid .card-top,.payruxa-balance-grid .card-amount{width:calc(100% - 82px);gap:8px}.payruxa-balance-grid .card-top{font-size:12px}.payruxa-balance-grid .watermark{right:12px;width:52px;height:52px;font-size:44px}.payruxa-balance-grid .card-amount .balance-value{font-size:clamp(16px,4.7vw,20px)}}
 </style>
+
+<style id="payruxa-horizontal-card-enforcement">
+/* Keep all five balance cards wide horizontal rectangles at every breakpoint. */
+html body #dashboardPage .balance-grid,
+html body #dashboard .payruxa-balance-grid,
+html body #dashboardPage .payruxa-balance-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  gap:9px!important;
+  width:100%!important;
+  align-items:stretch!important;
+}
+html body #dashboardPage .balance-grid .balance-card,
+html body #dashboard .payruxa-balance-grid .balance-card,
+html body #dashboardPage .payruxa-balance-grid .balance-card{
+  grid-column:1/-1!important;
+  width:100%!important;
+  height:88px!important;
+  min-height:88px!important;
+  max-height:88px!important;
+  aspect-ratio:auto!important;
+  box-sizing:border-box!important;
+  padding:10px 17px!important;
+  border-radius:15px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:7px!important;
+}
+@media(max-width:480px){
+ html body #dashboardPage .balance-grid .balance-card,
+ html body #dashboard .payruxa-balance-grid .balance-card,
+ html body #dashboardPage .payruxa-balance-grid .balance-card{
+  height:86px!important;min-height:86px!important;max-height:86px!important;
+  padding:9px 13px!important;
+ }
+}
+</style>
+
 </head>
 
 <body>

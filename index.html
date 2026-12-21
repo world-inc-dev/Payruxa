@@ -9652,9 +9652,7 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
         <path d="M4 6h16M4 12h16M4 18h16"/>
       </svg>
     </button>
-    <label class="currency-picker" title="Display dashboard amounts in"><span>Currency</span><select id="dashboardCurrency" aria-label="Dashboard display currency">
-        <option value="UGX">🇺🇬 UGX</option><option value="USD">🇺🇸 USD</option><option value="KES">🇰🇪 KES</option><option value="TZS">🇹🇿 TZS</option><option value="RWF">🇷🇼 RWF</option><option value="BIF">🇧🇮 BIF</option><option value="CDF">🇨🇩 CDF</option><option value="SSP">🇸🇸 SSP</option><option value="ETB">🇪🇹 ETB</option><option value="NGN">🇳🇬 NGN</option><option value="ZAR">🇿🇦 ZAR</option><option value="GHS">🇬🇭 GHS</option><option value="EUR">🇪🇺 EUR</option><option value="GBP">🇬🇧 GBP</option><option value="AED">🇦🇪 AED</option><option value="SAR">🇸🇦 SAR</option><option value="INR">🇮🇳 INR</option><option value="CNY">🇨🇳 CNY</option><option value="JPY">🇯🇵 JPY</option><option value="CAD">🇨🇦 CAD</option><option value="AUD">🇦🇺 AUD</option>
-      </select></label>
+
   </div>
   <div class="header-right">
     <button class="icon-btn" id="notificationsButton" type="button" aria-label="Notifications" title="Notifications">
@@ -9783,6 +9781,9 @@ html body #dashboardPage .payruxa-balance-grid .watermark{
         <h2>Hi Bridan</h2>
         <p class="welcome-greeting-line">Welcome back! Your next win starts here.</p>
         <span class="rank-badge welcome-rank-badge" id="memberRankBadge" aria-label="Current member rank: Starter"><span class="rank-symbol" id="rankSymbol" aria-hidden="true">🌱</span><strong id="memberRank">STARTER</strong></span>
+        <label class="currency-picker dashboard-currency-picker" title="Display dashboard amounts in"><span>Currency</span><select id="dashboardCurrency" aria-label="Dashboard display currency">
+          <option value="UGX">🇺🇬 UGX</option><option value="USD">🇺🇸 USD</option><option value="KES">🇰🇪 KES</option><option value="TZS">🇹🇿 TZS</option><option value="RWF">🇷🇼 RWF</option><option value="BIF">🇧🇮 BIF</option><option value="CDF">🇨🇩 CDF</option><option value="SSP">🇸🇸 SSP</option><option value="ETB">🇪🇹 ETB</option><option value="NGN">🇳🇬 NGN</option><option value="ZAR">🇿🇦 ZAR</option><option value="GHS">🇬🇭 GHS</option><option value="EUR">🇪🇺 EUR</option><option value="GBP">🇬🇧 GBP</option><option value="AED">🇦🇪 AED</option><option value="SAR">🇸🇦 SAR</option><option value="INR">🇮🇳 INR</option><option value="CNY">🇨🇳 CNY</option><option value="JPY">🇯🇵 JPY</option><option value="CAD">🇨🇦 CAD</option><option value="AUD">🇦🇺 AUD</option>
+        </select></label>
       </div>
 
       <span class="active-badge status-error" id="accountActivationBadge">Checking status</span>
@@ -20404,6 +20405,17 @@ html body #payruxaThemeToggle svg{display:block!important;width:20px!important;h
 html[data-payruxa-theme="dark"] body #payruxaThemeToggle{
  background:#24344B!important;color:#F8FAFC!important;border:1px solid #3B4D66!important;
 }
+
+/* Currency selector sits directly beneath the member rank in the welcome card. */
+#dashboardPage .dashboard-currency-picker{
+ display:inline-flex!important;align-items:center!important;gap:6px!important;
+ width:max-content!important;max-width:100%!important;margin:7px 0 0!important;
+ padding:5px 9px!important;border-radius:18px!important;
+ background:rgba(255,255,255,.78)!important;border:1px solid rgba(255,255,255,.92)!important;
+ color:#173B67!important;vertical-align:top!important;
+}
+#dashboardPage .dashboard-currency-picker>span{display:inline!important;font-size:9px!important;font-weight:800!important;color:#53677f!important}
+#dashboardPage .dashboard-currency-picker select{max-width:100px!important;font-size:10px!important;color:#173B67!important}
 </style>
 
 </body>

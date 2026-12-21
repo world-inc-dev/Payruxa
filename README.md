@@ -2,12 +2,12 @@
 
 **Discover Opportunities. Complete Tasks. Track Verified Rewards.**
 
-GenZBag is a mobile-first activities and rewards platform built for Uganda, Nigeria and the wider African market.
+Payruxa is a mobile-first activities and rewards platform built for Uganda, Nigeria and the wider African market.
 
 ## Live project
 
-- **Website:** https://world-inc-dev.github.io/GenZBag/
-- **Source repository:** https://github.com/world-inc-dev/GenZBag
+- **Website:** https://world-inc-dev.github.io/Payruxa/
+- **Source repository:** https://github.com/world-inc-dev/Payruxa
 - **Frontend hosting:** GitHub Pages
 - **Backend:** Supabase project (PostgreSQL, Auth, RLS and Edge Functions)
 
@@ -43,7 +43,7 @@ GenZBag is a mobile-first activities and rewards platform built for Uganda, Nige
 
 ## Account activation and referral commissions
 
-GenZBag currently presents one account activation option. For Uganda, the confirmed Basic activation fee is **UGX 18,000**. The confirmed Uganda referral commission allocations are **UGX 10,000 for Level 1, UGX 4,000 for Level 2 and UGX 2,000 for Level 3**. These values are stored in protected database configuration; the database is the source of truth. Do not hardcode old Basic/Standard/Premium prices or commission schedules into the frontend or operator instructions. For other countries and currencies, use only the values returned by the server-side activation options for that member's saved country configuration.
+Payruxa currently presents one account activation option. For Uganda, the confirmed Basic activation fee is **UGX 18,000**. The confirmed Uganda referral commission allocations are **UGX 10,000 for Level 1, UGX 4,000 for Level 2 and UGX 2,000 for Level 3**. These values are stored in protected database configuration; the database is the source of truth. Do not hardcode old Basic/Standard/Premium prices or commission schedules into the frontend or operator instructions. For other countries and currencies, use only the values returned by the server-side activation options for that member's saved country configuration.
 
 The member checkout obtains the available activation option, fee, currency and enabled payment channels from the server. For Uganda, the configured mobile-money channels are MTN and Airtel. A payment prompt, redirect, screenshot or submitted reference is not proof of payment. Activation must follow exact provider transaction verification for reference, collection type, amount and currency. Rejected manual bank-transfer submissions require a reason and must not activate an account.
 
@@ -94,7 +94,7 @@ Administrator access depends on the trusted Supabase Auth `app_metadata.role=adm
 
 The administrator console supports:
 - Operational overview with a dashboard introduction, exact seven-day signup trend, money-in/out comparison, server-calculated retained-before-expenses figure, explicit unavailable net-profit status, withdrawal-status diagram and direct review-queue links.
-- Responsive grouped navigation and a black terminal-style administrator sign-in with a rotating GenZBag mark, original browser-generated formant-filtered, pulsing robotic effects, a rapidly scrolling Python-style workspace boot stream (visual only; not executed), and inline credential prompts. Successful trusted-admin authentication shows an “Access granted” system screen; rejected credentials or roles show “Access denied” with a synthetic alarm and short robotic status voice when browser speech is available. Startup audio begins after an explicit click, there is no startup narration or skip control, and reduced-motion behavior is supported.
+- Responsive grouped navigation and a black terminal-style administrator sign-in with a rotating Payruxa mark, original browser-generated formant-filtered, pulsing robotic effects, a rapidly scrolling Python-style workspace boot stream (visual only; not executed), and inline credential prompts. Successful trusted-admin authentication shows an “Access granted” system screen; rejected credentials or roles show “Access denied” with a synthetic alarm and short robotic status voice when browser speech is available. Startup audio begins after an explicit click, there is no startup narration or skip control, and reduced-motion behavior is supported.
 - Guided task creation with organized task details, rewards, availability, member instructions and a searchable task library.
 - Submission review and reward approval.
 - Member management and activation review, including package/channel configuration, referral chain, payment verification, rejection and refund history.
@@ -149,14 +149,14 @@ The smoke workflow must not weaken launch gates, initiate payments or change Sup
 For a frontend regression, use an explicit and reviewed rollback: identify the bad commit, create a backup branch, revert only that commit with `git revert <bad-commit>`, push the revert to `main`, confirm the Pages and production health workflows pass, and then verify critical member/admin flows. For a Supabase Edge Function regression, redeploy the last reviewed function version only after comparing source and secrets; never infer rollback correctness from a build number alone. Database migrations are not automatically reversible. Use the verified schema/data backups and a separately reviewed restoration plan before any database rollback.
 
 In Supabase Authentication → URL Configuration, configure:
-- Site URL: `https://world-inc-dev.github.io/GenZBag/`
+- Site URL: `https://world-inc-dev.github.io/Payruxa/`
 - Allowed redirect URLs: include the same live URL.
 
 Confirm email delivery, password reset and signup redirects after any environment transfer.
 
 ## Known production-readiness requirements
 
-GenZBag is an active software project, not yet a verified profitable business or a fully production-certified financial service. Before operating at scale or completing a sale, the owner/buyer should:
+Payruxa is an active software project, not yet a verified profitable business or a fully production-certified financial service. Before operating at scale or completing a sale, the owner/buyer should:
 1. Enable Supabase leaked-password protection under Authentication → Sign In / Providers → Email → Prevent use of leaked passwords, if the project plan supports it (Supabase Pro and above), and review the remaining Auth security settings.
 2. Complete a function-by-function review of the authenticated SECURITY DEFINER functions. They are used by member workflows and must not be indiscriminately revoked.
 3. Run end-to-end tests with separate member and administrator accounts, including signup, referrals, challenges, task approvals, wallet reconciliation, voucher purchases, withdrawal rejection/refund and manual payout recording.

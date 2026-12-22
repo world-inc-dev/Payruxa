@@ -2342,6 +2342,89 @@ body{background:#f4f7f5;color:#172923}
 #adminPage .admin-action{background:#174b39!important;border-color:#174b39!important;color:#fff!important;border-radius:10px!important}
 #adminPage input,#adminPage select,#adminPage textarea{border:1px solid #dfe8e0!important;border-radius:10px!important;background:#fff!important;color:#21392c!important}
 @media(max-width:560px){#notificationsPage .notifications-heading{align-items:flex-start!important;flex-direction:column!important;padding:18px!important}#notificationsPage .notifications-heading h2{font-size:20px!important}#notificationsPage .notifications-list-wrap{padding:15px!important}#adminPage .admin-console-head{padding:18px!important}#adminPage .admin-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:12px!important;gap:8px!important}#adminPage .admin-metric{padding:12px!important}#adminPage .admin-metric strong{font-size:20px!important}#adminPage .admin-console-panel{padding:14px!important}}
+
+/* Compact the welcome panel and fit both financial tiles without excess height */
+@media(max-width:600px){
+  html body #dashboardPage .payruxa-lofthela-hero{
+    padding:10px!important;
+    margin-bottom:12px!important;
+    border-radius:18px!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .welcome-top{
+    padding:0!important;
+    gap:0!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .welcome-rank-row{
+    height:24px!important;
+    min-height:24px!important;
+    margin:0 0 3px!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .welcome-rank-badge,
+  html body #dashboardPage .payruxa-lofthela-hero .dashboard-currency-picker{
+    height:24px!important;
+    min-height:24px!important;
+    padding-top:0!important;
+    padding-bottom:0!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .exchange-rate{
+    height:13px!important;
+    min-height:13px!important;
+    line-height:13px!important;
+    margin:0 0 4px!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .welcome-info{
+    margin:0 0 5px!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .welcome-info h2{
+    height:23px!important;
+    min-height:23px!important;
+    line-height:23px!important;
+    font-size:18px!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .welcome-info p{
+    height:15px!important;
+    min-height:15px!important;
+    line-height:15px!important;
+    margin-top:1px!important;
+    font-size:10px!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .active-badge{
+    margin:0 0 6px!important;
+    padding:3px 7px!important;
+    font-size:8px!important;
+    line-height:12px!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .welcome-financials{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .profit-box,
+  html body #dashboardPage .payruxa-lofthela-hero .expenses-card{
+    height:70px!important;
+    min-height:70px!important;
+    padding:9px 10px!important;
+    border-radius:12px!important;
+    gap:5px!important;
+    justify-content:center!important;
+    overflow:hidden!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .profit-box small,
+  html body #dashboardPage .payruxa-lofthela-hero .expenses-title{
+    font-size:8px!important;
+    line-height:11px!important;
+    letter-spacing:.35px!important;
+  }
+  html body #dashboardPage .payruxa-lofthela-hero .profit-box strong,
+  html body #dashboardPage .payruxa-lofthela-hero .expenses-value{
+    font-size:clamp(14px,4vw,18px)!important;
+    line-height:20px!important;
+    overflow-wrap:anywhere!important;
+  }
+}
+
 </style>
 
 <style id="genzbag-full-screenshot-demo-v1">

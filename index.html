@@ -20887,25 +20887,74 @@ html body .welcome-financials .lofthela-financial-icon{background:#edf4ed!import
 </style>
 
 
-<style id="payruxa-remove-balance-circles">
-/* Balance cards: remove circular icon holders and decorative watermark shapes. */
-#dashboardPage .payruxa-balance-grid .balance-card .icon-circle,
-#dashboardPage .payruxa-balance-grid .balance-card .watermark,
-#dashboardPage .payruxa-balance-grid .balance-card .wave,
-#dashboardPage .payruxa-balance-grid .balance-card::before,
-#dashboardPage .payruxa-balance-grid .balance-card::after {
-  display:none!important; content:none!important; background:none!important;
-  box-shadow:none!important; border:0!important; opacity:0!important;
+
+<style id="payruxa-professional-dashboard-background">
+/* One calm, premium dashboard canvas. Remove leftover decorative textures and gradients. */
+html,body,#dashboard.main,#dashboardPage{
+  background:#f4f7f5!important;
+  background-image:none!important;
 }
-#dashboardPage .payruxa-balance-grid .balance-card .card-top {
-  display:flex!important; align-items:center!important; gap:12px!important;
+#dashboardPage .welcome-card,
+#dashboardPage .payruxa-lofthela-hero,
+#dashboardPage .network-card{
+  background:linear-gradient(125deg,#ffffff 0%,#f8faf8 68%,#edf4ef 100%)!important;
+  background-image:linear-gradient(125deg,#ffffff 0%,#f8faf8 68%,#edf4ef 100%)!important;
+  color:#18352a!important;border:1px solid #e2ebe4!important;
+  box-shadow:0 10px 28px rgba(27,57,42,.07)!important;
 }
-#dashboardPage .payruxa-balance-grid .balance-card .card-top > svg {
-  display:block!important; width:25px!important; height:25px!important;
-  flex:0 0 25px!important; background:transparent!important;
-  border:0!important; border-radius:0!important; box-shadow:none!important;
+#dashboardPage .welcome-card::before,
+#dashboardPage .welcome-card::after,
+#dashboardPage .payruxa-lofthela-hero::before,
+#dashboardPage .payruxa-lofthela-hero::after,
+#dashboardPage .balance-grid .balance-card::before,
+#dashboardPage .balance-grid .balance-card::after{
+  content:none!important;display:none!important;background:none!important;
+  background-image:none!important;opacity:0!important;box-shadow:none!important;
 }
+#dashboardPage .payruxa-balance-grid .balance-card,
+#dashboardPage .balance-grid article.balance-card{
+  background:#ffffff!important;background-image:none!important;
+  color:#18352a!important;border:1px solid #e3ebe5!important;
+  border-left:4px solid #83a992!important;border-radius:18px!important;
+  box-shadow:0 8px 24px rgba(27,57,42,.055)!important;
+}
+#dashboardPage .payruxa-balance-grid .balance-card.green{border-left-color:#4e8c6a!important}
+#dashboardPage .payruxa-balance-grid .balance-card.blue{border-left-color:#6d9db6!important}
+#dashboardPage .payruxa-balance-grid .balance-card.pink{border-left-color:#bd8996!important}
+#dashboardPage .payruxa-balance-grid .balance-card.orange{border-left-color:#b99a58!important}
+#dashboardPage .payruxa-balance-grid .balance-card.lightblue{border-left-color:#7e9eae!important}
+#dashboardPage .welcome-financials .profit-box,
+#dashboardPage .welcome-financials .expenses-card{
+  background:#ffffff!important;background-image:none!important;color:#18352a!important;
+  border:1px solid #e5ece6!important;border-radius:16px!important;
+  box-shadow:0 5px 18px rgba(27,57,42,.04)!important;
+}
+#dashboardPage .welcome-financials .profit-box strong,
+#dashboardPage .welcome-financials .expenses-card strong{color:#176044!important}
+#dashboardPage .welcome-financials .profit-box small,
+#dashboardPage .welcome-financials .expenses-card small{color:#718078!important}
+#dashboardPage .dashboard-app-promo,
+#dashboardPage .dashboard-referral-card,
+#dashboardPage .dashboard-schedule-card,
+#dashboardPage .dashboard-insights-card,
+#dashboardPage .dashboard-profile-card,
+#dashboardPage #tasks{
+  background:#ffffff!important;background-image:none!important;
+  border:1px solid #e3ebe5!important;border-radius:18px!important;
+  box-shadow:0 8px 24px rgba(27,57,42,.045)!important;
+}
+#dashboardPage .dashboard-app-promo .download-btn{background:#176044!important;color:#fff!important}
+#dashboardPage .dashboard-schedule-card .schedule-row.today{background:#eaf3ec!important;color:#176044!important;border:1px solid #d7e7d9!important;box-shadow:none!important}
+#dashboardPage .dashboard-schedule-card .schedule-row.today *{color:#176044!important}
+#dashboardPage .dashboard-referral-card .share-link{background:#176044!important;color:#fff!important}
+#dashboardPage .dashboard-referral-card .whatsapp{background:#258653!important;color:#fff!important}
+#dashboardPage .balance-card .pill{background:#edf4ed!important;color:#176044!important;border-radius:7px!important}
+#dashboardPage .balance-card .card-top span{color:#52645a!important}
+#dashboardPage .balance-card .balance-value{color:#18352a!important}
+#dashboardPage .dashboard-week-track{background:#e9efea!important}
+#dashboardPage .dashboard-week-bar{background:linear-gradient(180deg,#9dbca5,#397354)!important}
 </style>
+
 
 </body>
 </html>

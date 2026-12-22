@@ -20957,5 +20957,48 @@ html,body,#dashboard.main,#dashboardPage{
 </style>
 
 
+
+<style id="payruxa-full-card-icon-watermarks">
+/* Premium full-card icon watermark treatment — retain the original card icons and data. */
+#dashboardPage .payruxa-balance-grid .balance-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border-radius:18px!important;min-height:112px!important;height:auto!important;
+  box-shadow:0 7px 22px rgba(28,49,39,.055)!important;
+}
+#dashboardPage .payruxa-balance-grid .balance-card::before{content:none!important;display:none!important}
+#dashboardPage .payruxa-balance-grid .balance-card::after{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;
+  z-index:0!important;pointer-events:none!important;opacity:.14!important;
+  filter:blur(.25px)!important;background-repeat:no-repeat!important;
+  background-position:center!important;background-size:100% 100%!important;
+}
+#dashboardPage .payruxa-balance-grid .balance-card.green::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23176044' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 18h38a5 5 0 0 1 5 5v27a5 5 0 0 1-5 5H14a6 6 0 0 1-6-6V16a7 7 0 0 1 7-7h34'/%3E%3Cpath d='M42 29h16v16H42a8 8 0 0 1 0-16Z'/%3E%3Ccircle cx='45' cy='37' r='2.5' fill='%23176044'/%3E%3C/g%3E%3C/svg%3E")!important;
+}
+#dashboardPage .payruxa-balance-grid .balance-card.blue::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='m7 23 25-13 25 13H7Zm5 6h40M12 52h40M17 29v21m10-21v21m10-21v21m10-21v21M8 56h48' fill='none' stroke='%233f6f96' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+}
+#dashboardPage .payruxa-balance-grid .balance-card.pink::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%239d5968' stroke-width='2.8'/%3E%3Cpath d='M32 17v16l11 8' fill='none' stroke='%239d5968' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+}
+#dashboardPage .payruxa-balance-grid .balance-card.orange::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23927438' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='24' cy='21' r='9'/%3E%3Ccircle cx='45' cy='25' r='7'/%3E%3Cpath d='M7 53c1-11 7-17 17-17s16 6 17 17M39 39c9-2 16 4 18 13'/%3E%3C/g%3E%3C/svg%3E")!important;
+}
+#dashboardPage .payruxa-balance-grid .balance-card.lightblue::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 27h48v29H8zM5 18h54v10H5zM32 18v38M32 18H18a8 8 0 1 1 8-8c0 5 6 8 6 8Zm0 0h14a8 8 0 1 0-8-8c0 5-6 8-6 8Z' fill='none' stroke='%23416f8d' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+}
+#dashboardPage .payruxa-balance-grid .balance-card .card-top,
+#dashboardPage .payruxa-balance-grid .balance-card .card-amount{
+  position:relative!important;z-index:2!important;
+}
+#dashboardPage .payruxa-balance-grid .balance-card .card-top>svg{
+  position:relative!important;z-index:2!important;flex-shrink:0!important;
+}
+@media(prefers-reduced-motion:no-preference){
+  #dashboardPage .payruxa-balance-grid .balance-card{transition:box-shadow .2s ease,transform .2s ease}
+  #dashboardPage .payruxa-balance-grid .balance-card:hover{box-shadow:0 10px 26px rgba(28,49,39,.09)!important}
+}
+</style>
+
 </body>
 </html>

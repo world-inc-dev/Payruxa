@@ -310,3 +310,32 @@ input:focus,select:focus,textarea:focus{border-color:#80a58b!important;box-shado
 .notice{background:#faf4e5!important;border-color:#eee1c0!important;color:#78602c!important}
 .modal-card{background:#fffefa!important;border-color:#e5eae4!important}
 @media(prefers-reduced-motion:reduce){button,a,.activity-card,.task-row,.landing-feature-card,.landing-market-product{transition:none!important}}
+
+/* Final Payruxa dashboard correction: softer full-page honeycomb, clean cards. */
+body{background-color:#f4f7f3!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='90' viewBox='0 0 104 90'%3E%3Cg fill='none' stroke='%2395A99B' stroke-width='1.2' stroke-opacity='.12'%3E%3Cpath d='M26 0 52 15 52 45 26 60 0 45 0 15Z M78 0 104 15 104 45 78 60 52 45 52 15Z M52 45 78 60 78 90 52 105 26 90 26 60Z'/%3E%3C/g%3E%3C/svg%3E")!important;background-size:104px 90px!important;background-attachment:fixed!important}
+.welcome-card,.network-card{background:linear-gradient(115deg,rgba(255,255,255,.97),rgba(249,250,246,.95) 56%,rgba(238,247,239,.94))!important;color:#18251f!important;border:1px solid #e4ebe4!important;box-shadow:0 8px 26px rgba(25,48,36,.055)!important}
+.welcome-card h1,.welcome-card h2,.welcome-card h3,.welcome-card p,.network-card h1,.network-card h2,.network-card h3,.network-card p,.welcome-info h2,.welcome-info p,.network-card .subtitle{color:#18251f!important}
+.welcome-info p{color:#68766e!important}
+.welcome-card .avatar{background:#edf4ed!important;color:#176044!important;border:1px solid #dce8dc!important}
+.welcome-card .active-badge{background:#eaf3ec!important;color:#176044!important;border:1px solid #d7e7d9!important}
+.profit-box,.expenses-card{background:#fffefa!important;color:#18251f!important;border:1px solid #e5eae4!important;border-radius:16px!important;box-shadow:0 6px 20px rgba(25,48,36,.04)!important}
+.profit-box small,.expenses-title{color:#728078!important}
+.profit-box strong,.expenses-value{color:#176044!important}
+.lofthela-financial-icon,.expenses-card .icon-circle{background:#edf4ed!important;color:#176044!important;border-radius:12px!important}
+.balance-card{color:#18251f!important;background:#fffefa!important;border:1px solid #e4ebe4!important;border-left:4px solid #8eaf98!important;border-radius:17px!important;box-shadow:0 7px 22px rgba(25,48,36,.045)!important}
+.balance-card.green{background:#edf5ee!important;border-left-color:#438566!important}
+.balance-card.blue{background:#edf3f8!important;border-left-color:#5e8eae!important}
+.balance-card.pink{background:#f8eff0!important;border-left-color:#b77b87!important}
+.balance-card.orange{background:#f7f1e7!important;border-left-color:#b99a58!important}
+.balance-card.purple{background:#f1eef8!important;border-left-color:#9581b8!important}
+.balance-card.red{background:#f8eeee!important;border-left-color:#b97979!important}
+.balance-card.lightblue{background:#edf4f7!important;border-left-color:#7e9eae!important}
+.balance-card .card-top span,.balance-card small,.balance-card .pill{color:#52645a!important}
+.balance-card strong,.balance-card .balance-value{color:#176044!important}
+.balance-card .icon-circle{background:#e0ece2!important;color:#176044!important;border-radius:11px!important}
+.balance-card.blue .icon-circle{background:#e0ebf3!important;color:#477a9b!important}
+.balance-card.pink .icon-circle{background:#f1e1e5!important;color:#9d5968!important}
+.balance-card.orange .icon-circle{background:#eee5d3!important;color:#927438!important}
+.balance-card .watermark,.balance-card .wave{display:none!important}
+.balance-card::after,.balance-card::before{border-radius:0!important}
+@media(max-width:600px){.balance-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}.balance-card{min-height:112px!important;padding:16px!important}.balance-card .card-top{gap:12px!important}.balance-card .card-top span{font-size:14px!important;line-height:1.35!important;overflow-wrap:normal!important;word-break:normal!important}.balance-card .card-amount{margin-top:12px!important}}

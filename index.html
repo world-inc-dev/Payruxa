@@ -18289,7 +18289,7 @@ html body #dashboard .page-view#profile .profile-section,
 html body #dashboard .page-view#wallet .deposit-box,
 html body #dashboard #featureWorkspace .feature-detail-panel,
 html body #dashboard .page-view#marketplacePage .market-categories > *,
-html body #dashboard .page-view#marketplacePage .market-grid > *,
+html body #dashboard .page-view#marketplacePage .market-grid > *{
   background:rgba(var(--member-accent),.075)!important;
   border-color:rgba(var(--member-accent),.17)!important;
   box-shadow:0 7px 20px rgba(var(--member-accent),.055),inset 0 1px 0 rgba(255,255,255,.78)!important;
@@ -18332,6 +18332,70 @@ html body #dashboard #featureWorkspace .feature-detail-panel label{color:#344054
 /* Dashboard and all admin surfaces remain outside this member-only treatment. */
 
 
+
+
+/* DASHBOARD COLOUR RESTORE — final overrides after legacy dashboard rules.
+   Keep the outer welcome panel transparent glass; give each financial card a
+   clearly visible, softly blurred colour identity. */
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero{
+  background:rgba(255,255,255,.075)!important;
+  background-image:none!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(165%)!important;
+  backdrop-filter:blur(28px) saturate(165%)!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1){
+  background:linear-gradient(120deg,rgba(22,163,74,.40),rgba(255,255,255,.60))!important;
+  border:1px solid rgba(22,163,74,.42)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(160%)!important;
+  backdrop-filter:blur(22px) saturate(160%)!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(2){
+  background:linear-gradient(120deg,rgba(37,99,235,.36),rgba(255,255,255,.60))!important;
+  border:1px solid rgba(37,99,235,.40)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(160%)!important;
+  backdrop-filter:blur(22px) saturate(160%)!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(3){
+  background:linear-gradient(120deg,rgba(219,39,119,.34),rgba(255,255,255,.60))!important;
+  border:1px solid rgba(219,39,119,.38)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(160%)!important;
+  backdrop-filter:blur(22px) saturate(160%)!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(4){
+  background:linear-gradient(120deg,rgba(249,115,22,.38),rgba(255,255,255,.60))!important;
+  border:1px solid rgba(249,115,22,.40)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(160%)!important;
+  backdrop-filter:blur(22px) saturate(160%)!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(5){
+  background:linear-gradient(120deg,rgba(8,145,178,.36),rgba(255,255,255,.60))!important;
+  border:1px solid rgba(8,145,178,.40)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(160%)!important;
+  backdrop-filter:blur(22px) saturate(160%)!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .profit-box{
+  background:linear-gradient(125deg,rgba(236,72,153,.34),rgba(255,255,255,.58))!important;
+  border:1px solid rgba(219,39,119,.38)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+  backdrop-filter:blur(20px) saturate(155%)!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .expenses-card{
+  background:linear-gradient(125deg,rgba(248,113,113,.31),rgba(255,255,255,.60))!important;
+  border:1px solid rgba(220,38,38,.34)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+  backdrop-filter:blur(20px) saturate(155%)!important;
+}
+html body #dashboardPage:not([hidden]) #tasks.card{
+  background:linear-gradient(125deg,rgba(59,130,246,.18),rgba(255,255,255,.66) 65%,rgba(96,165,250,.13))!important;
+  border:1px solid rgba(59,130,246,.28)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+  backdrop-filter:blur(24px) saturate(160%)!important;
+}
+html body #dashboardPage:not([hidden]) #tasks .section-heading{
+  background:rgba(59,130,246,.15)!important;
+  border-bottom:1px solid rgba(59,130,246,.22)!important;
+}
 </style>
 
 </body>

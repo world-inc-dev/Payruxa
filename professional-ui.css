@@ -239,3 +239,22 @@ body.public-landing{background:var(--gz-canvas)!important;color:var(--gz-ink)!im
  .public-landing .landing-visual{min-width:0!important}
  .layout .side{position:sticky!important;top:66px!important;z-index:9!important}
 }
+
+
+/* Platform-wide honeycomb canvas: spans the full viewport and every page section. */
+html,body{min-height:100%;}
+body{position:relative;isolation:isolate;background-color:#f4f7fb!important;}
+body::before{
+ content:"";
+ position:fixed;
+ inset:-24px;
+ z-index:-1;
+ pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='62' viewBox='0 0 72 62'%3E%3Cpath d='M18 1 36 11.5V32.5L18 43 0 32.5V11.5Z M54 32 72 42.5V63.5L54 74 36 63.5V42.5Z' fill='none' stroke='%2394AFC3' stroke-width='1.15' stroke-opacity='.26'/%3E%3C/svg%3E");
+ background-size:72px 62px;
+ background-position:center top;
+ opacity:.78;
+ filter:blur(1.05px);
+}
+/* Keep the page-wide pattern visible through broad layout wrappers, not over cards/text. */
+body.public-landing,.public-landing .landing-main,.main,.page-view{background-color:transparent!important;}

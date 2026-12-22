@@ -4668,36 +4668,6 @@ html body #activityPage .tap-spin-panel .tap-spin-action{
   .admin-metric-grid{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
-<style id="genzbag-sidebar-hidden-until-menu-v2">
-/* The navigation drawer must not occupy or cover dashboard space until requested. */
-html body #sidebar:not(.open){
-  display:none!important;
-  visibility:hidden!important;
-  opacity:0!important;
-  pointer-events:none!important;
-  transform:translateX(-110%)!important;
-}
-html body #sidebar.open{
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  pointer-events:auto!important;
-  transform:translateX(0)!important;
-  position:fixed!important;
-  z-index:1200!important;
-}
-html body #overlay:not(.show){
-  display:none!important;
-  visibility:hidden!important;
-  pointer-events:none!important;
-}
-html body #overlay.show{
-  display:block!important;
-  visibility:visible!important;
-  pointer-events:auto!important;
-  z-index:1100!important;
-}
-</style>
 <style id="genzbag-hide-withdrawal-workspace-unless-open-v1">
 /* Keep the withdrawal workspace out of the dashboard until the user opens Withdraw Balance. */
 html body #featureWorkspace[hidden],
@@ -7472,11 +7442,7 @@ html body #publicLanding {
 
 <style id="payruxa-withdraw-sidebar-performance-fix-v1">
 /* Prevent the long Withdraw submenu from triggering expensive full-sidebar glass repaints. */
-html body #sidebar{
-  background:rgba(244,246,251,.96)!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
+html body #sidebar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html body #sidebar .nav-link,
 html body #sidebar .nav-dropdown-toggle,
 html body #sidebar .nav-link:hover,
@@ -10478,7 +10444,8 @@ const sidebar=document.getElementById('sidebar'),overlay=document.getElementById
 function closeMenu(){sidebar.classList.remove('open');document.body.classList.remove('px-sidebar-open');overlay.classList.remove('show');menuButton.setAttribute('aria-expanded','false');}
 function openMenu(){sidebar.classList.add('open');document.body.classList.add('px-sidebar-open');overlay.classList.toggle('show',window.matchMedia('(max-width:899px)').matches);menuButton.setAttribute('aria-expanded','true');}
 if(window.matchMedia('(min-width:900px)').matches){sidebar.classList.add('open');document.body.classList.add('px-sidebar-open');menuButton.setAttribute('aria-expanded','true');}
-menuButton.addEventListener('click',()=>sidebar.classList.contains('open')?closeMenu():openMenu());overlay.addEventListener('click',closeMenu);
+menuButton.addEventListener('click',()=>window.matchMedia('(min-width:900px)').matches?openMenu():(sidebar.classList.contains('open')?closeMenu():openMenu()));overlay.addEventListener('click',closeMenu);
+window.addEventListener('resize',()=>{if(window.matchMedia('(min-width:900px)').matches){openMenu();}else{closeMenu();}},{passive:true});
 function applyPayruxaTheme(theme){
  const selected=theme==='dark'?'dark':'light';
  document.documentElement.setAttribute('data-payruxa-theme',selected);
@@ -18334,6 +18301,122 @@ html body #dashboard #featureWorkspace .feature-detail-panel label{color:#344054
 
 
 
+</style>
+
+
+<style id="payruxa-unified-responsive-sidebar-v1">
+/* One responsive sidebar system: persistent on desktop, tap-to-open drawer on phones. */
+html body #sidebar,
+html body #sidebar.open{
+  box-sizing:border-box!important;
+  position:fixed!important;
+  top:66px!important;
+  bottom:0!important;
+  left:0!important;
+  right:auto!important;
+  width:260px!important;
+  max-width:260px!important;
+  height:calc(100vh - 66px)!important;
+  height:calc(100dvh - 66px)!important;
+  margin:0!important;
+  padding:20px 14px 24px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  border:1px solid rgba(255,255,255,.42)!important;
+  border-left:0!important;
+  border-radius:0 20px 20px 0!important;
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.20),rgba(255,255,255,.08) 48%,rgba(13,55,39,.20)),
+    rgba(18,55,40,.84)!important;
+  background-color:rgba(18,55,40,.84)!important;
+  color:#F4FAF6!important;
+  box-shadow:0 18px 42px rgba(19,55,39,.18),inset 0 1px 0 rgba(255,255,255,.30)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(155%)!important;
+  backdrop-filter:blur(24px) saturate(155%)!important;
+  isolation:isolate!important;
+  z-index:1300!important;
+  transition:transform .24s ease,opacity .18s ease!important;
+}
+html body #sidebar .sidebar-brand,
+html body #sidebar .sidebar-brand-name,
+html body #sidebar .sidebar-brand-name span,
+html body #sidebar .nav-label,
+html body #sidebar .nav-link,
+html body #sidebar .nav-dropdown-toggle,
+html body #sidebar .sidebar-footer{
+  color:#F0F7F2!important;
+  -webkit-text-fill-color:#F0F7F2!important;
+}
+html body #sidebar .nav-label{color:#BBD5C5!important}
+html body #sidebar .nav-link,
+html body #sidebar .nav-dropdown-toggle{background:transparent!important;border-color:transparent!important}
+html body #sidebar .nav-link:hover,
+html body #sidebar .nav-dropdown-toggle:hover{background:rgba(255,255,255,.13)!important}
+html body #sidebar .nav-link.active{
+  background:rgba(255,255,255,.18)!important;
+  border-left:3px solid #D8C58D!important;
+  color:#fff!important;
+}
+html body #sidebar .sidebar-footer{border-top-color:rgba(255,255,255,.20)!important;color:#C6DCCF!important}
+html body #overlay{z-index:1200!important}
+@media(min-width:900px){
+  html body #sidebar,
+  html body #sidebar:not(.open),
+  html body #sidebar.open{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+    transform:translate3d(0,0,0)!important;
+    -webkit-transform:translate3d(0,0,0)!important;
+  }
+  html body #overlay{display:none!important;visibility:hidden!important;pointer-events:none!important}
+  html body #dashboard.main:not([hidden]){
+    margin-left:260px!important;
+    width:calc(100% - 260px)!important;
+    max-width:none!important;
+  }
+}
+@media(max-width:899px){
+  html body #sidebar,
+  html body #sidebar:not(.open){
+    display:block!important;
+    visibility:hidden!important;
+    opacity:0!important;
+    pointer-events:none!important;
+    transform:translate3d(-105%,0,0)!important;
+    -webkit-transform:translate3d(-105%,0,0)!important;
+    width:min(84vw,300px)!important;
+    max-width:300px!important;
+    top:64px!important;
+    height:calc(100vh - 64px)!important;
+    height:calc(100dvh - 64px)!important;
+    border-radius:0 18px 18px 0!important;
+  }
+  html body #sidebar.open{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+    transform:translate3d(0,0,0)!important;
+    -webkit-transform:translate3d(0,0,0)!important;
+  }
+  html body #overlay{inset:64px 0 0!important;display:none!important}
+  html body #overlay.show{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+    background:rgba(10,28,21,.42)!important;
+    -webkit-backdrop-filter:blur(3px)!important;
+    backdrop-filter:blur(3px)!important;
+  }
+  html body #dashboard.main:not([hidden]){margin:0!important;width:100%!important;max-width:100%!important}
+}
+@media(prefers-reduced-transparency:reduce){
+  html body #sidebar,html body #sidebar.open{background:rgba(18,55,40,.98)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
 </style>
 
 </body>

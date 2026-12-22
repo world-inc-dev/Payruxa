@@ -241,38 +241,13 @@ body.public-landing{background:var(--gz-canvas)!important;color:var(--gz-ink)!im
 }
 
 
-/* Full-page honeycomb texture: continuous, quiet, and behind all content. */
-html,body{min-height:100%;}
-body{
-  position:relative;
-  isolation:isolate;
-  background-color:#f4f7fb!important;
-}
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background-color:#f4f7fb;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='72' viewBox='0 0 84 72'%3E%3Cg fill='none' stroke='%2393A9B9' stroke-width='1.1' stroke-opacity='.32'%3E%3Cpath d='M21 0 42 12 42 36 21 48 0 36 0 12Z M63 0 84 12 84 36 63 48 42 36 42 12Z M42 36 63 48 63 72 42 84 21 72 21 48Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:84px 72px;
-  background-position:center center;
-  opacity:.58;
-  filter:blur(.65px);
-}
-/* Keep large page wrappers transparent so the texture continues across the full canvas. */
-body.public-landing,.public-landing .landing-main,.main,.page-view{background-color:transparent!important;}
-
-/* Subtle honeycomb texture fills each dashboard card edge-to-edge. */
+/* Subtle honeycomb texture inside dashboard cards only; text and figures stay crisp above it. */
 .card,.metric,.panel,.balance-card,.profile-stat-card,.profile-row,
 .activity-card,.task-row,.schedule-row,.trivia-shell,.market-panel,
 .admin-console-panel,.landing-feature-card,.landing-market-product{
   position:relative!important;
   isolation:isolate!important;
   overflow:hidden!important;
-  background-color:rgba(255,255,255,.94)!important;
 }
 .card::before,.metric::before,.panel::before,.balance-card::before,
 .profile-stat-card::before,.profile-row::before,.activity-card::before,
@@ -282,11 +257,19 @@ body.public-landing,.public-landing .landing-main,.main,.page-view{background-co
   content:""!important;
   position:absolute!important;
   inset:0!important;
-  z-index:-1!important;
+  z-index:0!important;
   pointer-events:none!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='72' viewBox='0 0 84 72'%3E%3Cg fill='none' stroke='%2393A9B9' stroke-width='1.05' stroke-opacity='.25'%3E%3Cpath d='M21 0 42 12 42 36 21 48 0 36 0 12Z M63 0 84 12 84 36 63 48 42 36 42 12Z M42 36 63 48 63 72 42 84 21 72 21 48Z'/%3E%3C/g%3E%3C/svg%3E")!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='72' viewBox='0 0 84 72'%3E%3Cg fill='none' stroke='%2393A9B9' stroke-width='1.05' stroke-opacity='.23'%3E%3Cpath d='M21 0 42 12 42 36 21 48 0 36 0 12Z M63 0 84 12 84 36 63 48 42 36 42 12Z M42 36 63 48 63 72 42 84 21 72 21 48Z'/%3E%3C/g%3E%3C/svg%3E")!important;
   background-size:84px 72px!important;
   background-position:center!important;
-  opacity:.7!important;
-  filter:blur(.55px)!important;
+  opacity:.62!important;
+  filter:blur(.25px)!important;
+}
+/* Raise card contents above the pattern without changing their colors or layout. */
+.card>* ,.metric>* ,.panel>* ,.balance-card>* ,.profile-stat-card>* ,
+.profile-row>* ,.activity-card>* ,.task-row>* ,.schedule-row>* ,
+.trivia-shell>* ,.market-panel>* ,.admin-console-panel>* ,
+.landing-feature-card>* ,.landing-market-product>*{
+  position:relative;
+  z-index:1;
 }

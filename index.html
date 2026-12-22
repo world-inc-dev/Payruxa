@@ -7916,9 +7916,9 @@ html body #withdrawSubmenu .nav-link{
         <h2>Welcome, <span id="dashboardWelcomeName">Bridan</span> 👋</h2>
         <p class="welcome-greeting-line">Here is what’s happening with your Payruxa account today.</p>
       </div>
-      <span class="active-badge status-error" id="accountActivationBadge">Checking status</span>
+      <span class="active-badge status-error" id="accountActivationBadge" hidden>Checking status</span>
     </div>
-    <div class="dashboard-rate-row" aria-live="polite">1 USD = UGX <strong id="exchangeRateValue">3,700</strong><small id="exchangeRateUpdated"></small></div>
+    <div hidden aria-hidden="true"><strong id="exchangeRateValue">3,700</strong><small id="exchangeRateUpdated"></small></div>
     <div hidden aria-hidden="true">
       <strong id="rankProgressCount">0</strong><small id="rankProgressTarget">of 5</small>
       <strong id="rankProgressCount">0</strong><small id="rankProgressTarget">of 5</small>
@@ -7929,12 +7929,7 @@ html body #withdrawSubmenu .nav-link{
       <div class="profit-box"><div class="lofthela-financial-heading"><span class="lofthela-financial-icon" aria-hidden="true">↗</span><small>NET PROFITS</small></div><strong id="dashboardNetProfitsValue">—</strong></div>
       <div class="expenses-card" aria-live="polite"><div class="lofthela-financial-heading"><span class="lofthela-financial-icon" aria-hidden="true">↘</span><small class="expenses-title">EXPENSES</small></div><strong class="expenses-value" id="dashboardExpensesValue">UGX —</strong><span id="dashboardActivationStatusValue" hidden>Not activated</span></div>
     </div>
-    <nav class="welcome-actions" aria-label="Quick actions">
-      <a class="welcome-action" href="#withdraw"><span class="welcome-action-icon" aria-hidden="true">↗</span><span>Withdraw</span></a>
-      <a class="welcome-action" href="#deposit"><span class="welcome-action-icon" aria-hidden="true">＋</span><span>Deposit</span></a>
-      <a class="welcome-action" href="#globalChat"><span class="welcome-action-icon" aria-hidden="true">☏</span><span>Live Chat</span></a>
-      <a class="welcome-action" href="#wallet"><span class="welcome-action-icon" aria-hidden="true">▣</span><span>Wallets</span></a>
-    </nav>
+
     
   </section>
 

@@ -18038,6 +18038,103 @@ html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balan
 }
 
 
+
+/* PAYRUXA DASHBOARD — revert added colours and use transparent glass surfaces. */
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero{
+  background:rgba(255,255,255,.30)!important;
+  background-image:none!important;
+  color:#172033!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(155%)!important;
+  backdrop-filter:blur(22px) saturate(155%)!important;
+  box-shadow:0 10px 30px rgba(31,48,76,.08),inset 0 1px 0 rgba(255,255,255,.72)!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-top,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info h2,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info p,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-greeting-line{color:#172033!important}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info p{color:#526079!important}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-rank-badge{
+  background:rgba(255,255,255,.58)!important;color:#263548!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker{
+  background:rgba(255,255,255,.58)!important;color:#263548!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker span,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker select{color:#263548!important}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker select{background:transparent!important}
+
+/* Restore neutral financial tiles; remove the newly-added navy/white split. */
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .profit-box,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .expenses-card{
+  background:rgba(255,255,255,.48)!important;
+  color:#172033!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.78)!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box small,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box strong,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-title,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-value{color:#172033!important}
+
+/* Restore the original soft glass balance-card colours and simple icons. */
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1){
+  background:linear-gradient(105deg,rgba(22,163,74,.28),rgba(255,255,255,.54))!important;
+  border-color:rgba(22,163,74,.3)!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(2){
+  background:linear-gradient(105deg,rgba(37,99,235,.25),rgba(255,255,255,.54))!important;
+  border-color:rgba(37,99,235,.28)!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(3){
+  background:linear-gradient(105deg,rgba(219,39,119,.23),rgba(255,255,255,.54))!important;
+  border-color:rgba(219,39,119,.27)!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(4){
+  background:linear-gradient(105deg,rgba(249,115,22,.27),rgba(255,255,255,.54))!important;
+  border-color:rgba(249,115,22,.28)!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(5){
+  background:linear-gradient(105deg,rgba(8,145,178,.25),rgba(255,255,255,.54))!important;
+  border-color:rgba(8,145,178,.27)!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(-n+4) .card-top>svg{
+  width:33px!important;height:33px!important;flex:0 0 33px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#15283d!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(-n+4) .pill{
+  background:rgba(255,255,255,.66)!important;color:#263548!important;
+  border:1px solid rgba(255,255,255,.84)!important;border-radius:7px!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(-n+4) .balance-value{color:#080f19!important}
+
+/* Task Earnings: cool pale-blue glass, not a flat pale-blue fill. */
+html body #dashboardPage:not([hidden]) #tasks.card{
+  background:rgba(219,234,254,.34)!important;
+  background-image:none!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 10px 28px rgba(37,99,235,.08),inset 0 1px 0 rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+  backdrop-filter:blur(20px) saturate(155%)!important;
+}
+html body #dashboardPage:not([hidden]) #tasks .section-heading{
+  background:rgba(191,219,254,.38)!important;
+  border-bottom:1px solid rgba(255,255,255,.68)!important;
+}
+html body #dashboardPage:not([hidden]) #tasks .section-heading h2{color:#17365f!important}
+html body #dashboardPage:not([hidden]) #tasks .section-heading small{color:#526b8c!important}
+html body #dashboardPage:not([hidden]) #tasks .task-list{background:rgba(239,246,255,.24)!important}
+html body #dashboardPage:not([hidden]) #tasks .task-row{
+  background:rgba(255,255,255,.48)!important;
+  border-color:rgba(255,255,255,.78)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65)!important;
+}
+
 /* Keep the faded balance illustrations visible on desktop and mobile. */
 html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1)::before{
   content:""!important;

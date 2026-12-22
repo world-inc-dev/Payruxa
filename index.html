@@ -9263,6 +9263,37 @@ body{background:#edf2f6!important;color:#142544!important}
  #dashboardPage .payruxa-balance-grid .watermark{right:18px!important;font-size:64px!important}
 }
 </style>
+
+<style id="payruxa-lofthela-final-alignment">
+/* Final alignment pass: match the reference's two-tier hero and quick-action row. */
+#dashboardPage .payruxa-lofthela-hero{padding:0!important;overflow:hidden!important;background:linear-gradient(120deg,#b5d8f7 0%,#c6d4fa 38%,#d7c6fa 66%,#ece8d0 100%)!important}
+#dashboardPage .payruxa-lofthela-hero .welcome-top{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:24px 24px 17px!important}
+#dashboardPage .payruxa-lofthela-hero .welcome-rank-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;margin-bottom:28px!important}
+#dashboardPage .payruxa-lofthela-hero .welcome-rank-badge{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:11px 17px!important;background:#2477df!important;color:#fff!important;border-radius:12px!important;font-size:14px!important;white-space:nowrap!important}
+#dashboardPage .payruxa-lofthela-hero .dashboard-currency-picker{display:flex!important;align-items:center!important;gap:0!important;padding:5px!important;border:0!important;border-radius:40px!important;background:#0b1325!important;color:#fff!important}
+#dashboardPage .payruxa-lofthela-hero .dashboard-currency-picker>span{display:none!important}
+#dashboardPage .payruxa-lofthela-hero .dashboard-currency-picker select{width:auto!important;max-width:112px!important;min-width:86px!important;padding:10px 14px!important;border:0!important;border-radius:28px!important;background:#5264ee!important;color:#fff!important;font-size:14px!important;font-weight:850!important;appearance:none!important;text-align:center!important}
+#dashboardPage .payruxa-lofthela-hero .welcome-info{width:100%!important;flex:0 0 auto!important}
+#dashboardPage .payruxa-lofthela-hero .welcome-info h2{font-size:clamp(23px,4vw,32px)!important;line-height:1.25!important;color:#142544!important}
+#dashboardPage .payruxa-lofthela-hero .welcome-info p{max-width:620px!important;margin-top:12px!important;color:#35445d!important;font-size:clamp(14px,2.5vw,19px)!important;line-height:1.55!important}
+#dashboardPage .payruxa-lofthela-hero #accountActivationBadge{display:none!important}
+#dashboardPage .payruxa-lofthela-hero .welcome-financials{margin:0 24px!important}
+#dashboardPage .payruxa-lofthela-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;padding:22px 16px 25px!important;position:relative!important;z-index:2!important}
+#dashboardPage .payruxa-lofthela-actions a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:0!important;color:#142544!important;text-decoration:none!important;font-size:clamp(12px,2.4vw,17px)!important}
+#dashboardPage .payruxa-lofthela-actions a span{display:grid!important;place-items:center!important;width:58px!important;height:58px!important;border-radius:50%!important;background:#fff!important;border:2px solid rgba(255,255,255,.8)!important;box-shadow:0 5px 15px rgba(40,69,106,.1)!important;color:#2478e8!important;font-size:27px!important;font-weight:700!important}
+#dashboardPage .payruxa-lofthela-actions a:nth-child(2) span{color:#1db878!important}
+#dashboardPage .payruxa-lofthela-actions a:nth-child(3) span{color:#079eb7!important}
+#dashboardPage .payruxa-lofthela-actions a:nth-child(4) span{color:#ff9b2f!important}
+#dashboardPage .payruxa-lofthela-actions strong{font-weight:750!important;text-align:center!important}
+#dashboardPage .payruxa-lofthela-hero:before,#dashboardPage .payruxa-lofthela-hero:after{pointer-events:none!important}
+@media(max-width:600px){
+ #dashboardPage .payruxa-lofthela-hero .welcome-top{padding:22px 18px 15px!important}
+ #dashboardPage .payruxa-lofthela-hero .welcome-rank-row{margin-bottom:27px!important}
+ #dashboardPage .payruxa-lofthela-hero .welcome-financials{margin:0 14px!important}
+ #dashboardPage .payruxa-lofthela-actions{padding:20px 9px 24px!important;gap:3px!important}
+ #dashboardPage .payruxa-lofthela-actions a span{width:54px!important;height:54px!important;font-size:25px!important}
+}
+</style>
 </head>
 
 <body>
@@ -9855,6 +9886,12 @@ body{background:#edf2f6!important;color:#142544!important}
       <div class="profit-box"><small>NET PROFITS</small><strong id="dashboardNetProfitsValue">—</strong></div>
       <div class="expenses-card" aria-live="polite"><small class="expenses-title">ACTIVATION</small><strong class="expenses-value" id="dashboardActivationStatusValue">Not activated</strong></div>
     </div>
+    <nav class="payruxa-lofthela-actions" aria-label="Quick account actions">
+      <a href="#featureWorkspace" data-feature="withdraw-balance"><span aria-hidden="true">↗</span><strong>Withdraw</strong></a>
+      <a href="#featureWorkspace" data-feature="deposit"><span aria-hidden="true">＋</span><strong>Deposit</strong></a>
+      <a href="#chatPage"><span aria-hidden="true">♧</span><strong>Live Chat</strong></a>
+      <a href="#wallet"><span aria-hidden="true">▣</span><strong>Wallets</strong></a>
+    </nav>
   </section>
 
 

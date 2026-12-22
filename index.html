@@ -2509,105 +2509,6 @@ html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financial
 }
 
 
-/* MEMBER WORKSPACES: distinct blurred colour identities.
-   Admin Control Centre and the dashboard are intentionally excluded. */
-html body #dashboard .page-view#memberPlanPage{--member-accent:139,92,246;--member-ink:#39245f}
-html body #dashboard .page-view#activityPage{--member-accent:13,148,136;--member-ink:#124b46}
-html body #dashboard .page-view#notificationsPage{--member-accent:225,29,72;--member-ink:#641b32}
-html body #dashboard .page-view#chatPage{--member-accent:8,145,178;--member-ink:#16465a}
-html body #dashboard .page-view#uplinePage{--member-accent:79,70,229;--member-ink:#29245f}
-html body #dashboard .page-view#referrals{--member-accent:124,58,237;--member-ink:#40206c}
-html body #dashboard .page-view#profile{--member-accent:37,99,235;--member-ink:#183c70}
-html body #dashboard .page-view#wallet{--member-accent:22,163,74;--member-ink:#164b2d}
-html body #dashboard #featureWorkspace{--member-accent:217,119,6;--member-ink:#633b0d}
-html body #dashboard .page-view#marketplacePage{--member-accent:217,119,6;--member-ink:#633b0d}
-
-/* Soft colour wash on each member section's main surface. */
-html body #dashboard .page-view#memberPlanPage .member-plan-panel,
-html body #dashboard .page-view#activityPage #activityPageContent,
-html body #dashboard .page-view#notificationsPage>.card,
-html body #dashboard .page-view#chatPage>#globalChat,
-html body #dashboard .page-view#uplinePage>.card,
-html body #dashboard .page-view#referrals,
-html body #dashboard .page-view#profile,
-html body #dashboard .page-view#wallet,
-html body #dashboard #featureWorkspace,
-html body #dashboard .page-view#marketplacePage .market-hero{
-  background:linear-gradient(125deg,rgba(var(--member-accent),.13),rgba(255,255,255,.66) 62%,rgba(var(--member-accent),.07))!important;
-  border:1px solid rgba(var(--member-accent),.20)!important;
-  box-shadow:0 14px 34px rgba(var(--member-accent),.09),inset 0 1px 0 rgba(255,255,255,.88)!important;
-  -webkit-backdrop-filter:blur(24px) saturate(155%)!important;
-  backdrop-filter:blur(24px) saturate(155%)!important;
-  color:var(--member-ink)!important;
-  border-radius:20px!important
-}
-html body #dashboard .page-view#memberPlanPage .member-plan-heading,
-html body #dashboard .page-view#activityPage #activityPageContent>.section-heading,
-html body #dashboard .page-view#notificationsPage .notifications-heading,
-html body #dashboard .page-view#chatPage .chat-header,
-html body #dashboard .page-view#referrals .ref-header,
-html body #dashboard .page-view#profile .profile-page-intro,
-html body #dashboard .page-view#wallet .wallet-heading,
-html body #dashboard #featureWorkspace .feature-workspace-head,
-html body #dashboard .page-view#marketplacePage .market-section-title{
-  background:rgba(var(--member-accent),.09)!important;
-  border-color:rgba(var(--member-accent),.16)!important;
-  color:var(--member-ink)!important
-}
-
-/* Inner cards keep the same colour family, but remain lighter than the section. */
-html body #dashboard .page-view#memberPlanPage .member-plan-feature,
-html body #dashboard .page-view#activityPage .activity-item,
-html body #dashboard .page-view#notificationsPage .notification-item,
-html body #dashboard .page-view#chatPage .gb-chat-reward,
-html body #dashboard .page-view#uplinePage .gb-chat-convo-head,
-html body #dashboard .page-view#referrals .ref-body,
-html body #dashboard .page-view#profile .profile-section,
-html body #dashboard .page-view#wallet .deposit-box,
-html body #dashboard #featureWorkspace .feature-detail-panel,
-html body #dashboard .page-view#marketplacePage .market-category,
-html body #dashboard .page-view#marketplacePage .market-listing-card{
-  background:rgba(var(--member-accent),.075)!important;
-  border-color:rgba(var(--member-accent),.17)!important;
-  box-shadow:0 7px 20px rgba(var(--member-accent),.055),inset 0 1px 0 rgba(255,255,255,.78)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(145%)!important;
-  backdrop-filter:blur(16px) saturate(145%)!important
-}
-html body #dashboard .page-view#memberPlanPage h2,
-html body #dashboard .page-view#memberPlanPage h3,
-html body #dashboard .page-view#activityPage #activityPageContent h2,
-html body #dashboard .page-view#notificationsPage h2,
-html body #dashboard .page-view#chatPage h2,
-html body #dashboard .page-view#uplinePage h2,
-html body #dashboard .page-view#referrals h2,
-html body #dashboard .page-view#profile h2,
-html body #dashboard .page-view#wallet h2,
-html body #dashboard #featureWorkspace h2,
-html body #dashboard .page-view#marketplacePage h1,
-html body #dashboard .page-view#marketplacePage h2{
-  color:var(--member-ink)!important
-}
-html body #dashboard .page-view#memberPlanPage .member-plan-pill,
-html body #dashboard .page-view#activityPage .activity-filter.active,
-html body #dashboard .page-view#notificationsPage .notifications-mark-read,
-html body #dashboard .page-view#chatPage .global-chat-member-count,
-html body #dashboard .page-view#referrals .ref-header,
-html body #dashboard .page-view#profile .profile-brand-mark,
-html body #dashboard .page-view#wallet .wallet-heading,
-html body #dashboard #featureWorkspace .feature-status,
-html body #dashboard .page-view#marketplacePage .market-mode.active{
-  border-color:rgba(var(--member-accent),.25)!important;
-  box-shadow:0 5px 16px rgba(var(--member-accent),.10)!important
-}
-
-/* Keep the shared feature workspace's nested payment panels legible. */
-html body #dashboard #featureWorkspace .feature-detail-panel{color:#172033!important}
-html body #dashboard #featureWorkspace .feature-detail-panel h3{color:var(--member-ink)!important}
-html body #dashboard #featureWorkspace .feature-detail-panel p,
-html body #dashboard #featureWorkspace .feature-detail-panel label{color:#344054!important}
-
-/* Dashboard and all admin surfaces remain outside this member-only treatment. */
-
 </style>
 
 <style id="genzbag-full-screenshot-demo-v1">
@@ -18330,6 +18231,106 @@ html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balan
   content:""!important;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23101b28' stroke-width='4'/%3E%3Cpath d='M32 17v16l11 8' fill='none' stroke='%23101b28' stroke-width='4'/%3E%3C/svg%3E")!important;
 }
+
+/* MEMBER WORKSPACES: distinct blurred colour identities.
+   Admin Control Centre and the dashboard are intentionally excluded. */
+html body #dashboard .page-view#memberPlanPage{--member-accent:139,92,246;--member-ink:#39245f}
+html body #dashboard .page-view#activityPage{--member-accent:13,148,136;--member-ink:#124b46}
+html body #dashboard .page-view#notificationsPage{--member-accent:225,29,72;--member-ink:#641b32}
+html body #dashboard .page-view#chatPage{--member-accent:8,145,178;--member-ink:#16465a}
+html body #dashboard .page-view#uplinePage{--member-accent:79,70,229;--member-ink:#29245f}
+html body #dashboard .page-view#referrals{--member-accent:124,58,237;--member-ink:#40206c}
+html body #dashboard .page-view#profile{--member-accent:37,99,235;--member-ink:#183c70}
+html body #dashboard .page-view#wallet{--member-accent:22,163,74;--member-ink:#164b2d}
+html body #dashboard #featureWorkspace{--member-accent:217,119,6;--member-ink:#633b0d}
+html body #dashboard .page-view#marketplacePage{--member-accent:217,119,6;--member-ink:#633b0d}
+
+/* Soft colour wash on each member section's main surface. */
+html body #dashboard .page-view#memberPlanPage .member-plan-panel,
+html body #dashboard .page-view#activityPage #activityPageContent,
+html body #dashboard .page-view#notificationsPage>.card,
+html body #dashboard .page-view#chatPage>#globalChat,
+html body #dashboard .page-view#uplinePage>.card,
+html body #dashboard .page-view#referrals,
+html body #dashboard .page-view#profile,
+html body #dashboard .page-view#wallet,
+html body #dashboard #featureWorkspace,
+html body #dashboard .page-view#marketplacePage .market-hero{
+  background:linear-gradient(125deg,rgba(var(--member-accent),.13),rgba(255,255,255,.66) 62%,rgba(var(--member-accent),.07))!important;
+  border:1px solid rgba(var(--member-accent),.20)!important;
+  box-shadow:0 14px 34px rgba(var(--member-accent),.09),inset 0 1px 0 rgba(255,255,255,.88)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(155%)!important;
+  backdrop-filter:blur(24px) saturate(155%)!important;
+  color:var(--member-ink)!important;
+  border-radius:20px!important
+}
+html body #dashboard .page-view#memberPlanPage .member-plan-heading,
+html body #dashboard .page-view#activityPage #activityPageContent>.section-heading,
+html body #dashboard .page-view#notificationsPage .notifications-heading,
+html body #dashboard .page-view#chatPage .chat-header,
+html body #dashboard .page-view#referrals .ref-header,
+html body #dashboard .page-view#profile .profile-page-intro,
+html body #dashboard .page-view#wallet .wallet-heading,
+html body #dashboard #featureWorkspace .feature-workspace-head,
+html body #dashboard .page-view#marketplacePage .market-section-title{
+  background:rgba(var(--member-accent),.09)!important;
+  border-color:rgba(var(--member-accent),.16)!important;
+  color:var(--member-ink)!important
+}
+
+/* Inner cards keep the same colour family, but remain lighter than the section. */
+html body #dashboard .page-view#memberPlanPage .member-plan-feature,
+html body #dashboard .page-view#activityPage .activity-item,
+html body #dashboard .page-view#notificationsPage .notification-item,
+html body #dashboard .page-view#chatPage .gb-chat-reward,
+html body #dashboard .page-view#uplinePage .gb-chat-convo-head,
+html body #dashboard .page-view#referrals .ref-body,
+html body #dashboard .page-view#profile .profile-section,
+html body #dashboard .page-view#wallet .deposit-box,
+html body #dashboard #featureWorkspace .feature-detail-panel,
+html body #dashboard .page-view#marketplacePage .market-category,
+html body #dashboard .page-view#marketplacePage .market-listing-card{
+  background:rgba(var(--member-accent),.075)!important;
+  border-color:rgba(var(--member-accent),.17)!important;
+  box-shadow:0 7px 20px rgba(var(--member-accent),.055),inset 0 1px 0 rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(145%)!important;
+  backdrop-filter:blur(16px) saturate(145%)!important
+}
+html body #dashboard .page-view#memberPlanPage h2,
+html body #dashboard .page-view#memberPlanPage h3,
+html body #dashboard .page-view#activityPage #activityPageContent h2,
+html body #dashboard .page-view#notificationsPage h2,
+html body #dashboard .page-view#chatPage h2,
+html body #dashboard .page-view#uplinePage h2,
+html body #dashboard .page-view#referrals h2,
+html body #dashboard .page-view#profile h2,
+html body #dashboard .page-view#wallet h2,
+html body #dashboard #featureWorkspace h2,
+html body #dashboard .page-view#marketplacePage h1,
+html body #dashboard .page-view#marketplacePage h2{
+  color:var(--member-ink)!important
+}
+html body #dashboard .page-view#memberPlanPage .member-plan-pill,
+html body #dashboard .page-view#activityPage .activity-filter.active,
+html body #dashboard .page-view#notificationsPage .notifications-mark-read,
+html body #dashboard .page-view#chatPage .global-chat-member-count,
+html body #dashboard .page-view#referrals .ref-header,
+html body #dashboard .page-view#profile .profile-brand-mark,
+html body #dashboard .page-view#wallet .wallet-heading,
+html body #dashboard #featureWorkspace .feature-status,
+html body #dashboard .page-view#marketplacePage .market-mode.active{
+  border-color:rgba(var(--member-accent),.25)!important;
+  box-shadow:0 5px 16px rgba(var(--member-accent),.10)!important
+}
+
+/* Keep the shared feature workspace's nested payment panels legible. */
+html body #dashboard #featureWorkspace .feature-detail-panel{color:#172033!important}
+html body #dashboard #featureWorkspace .feature-detail-panel h3{color:var(--member-ink)!important}
+html body #dashboard #featureWorkspace .feature-detail-panel p,
+html body #dashboard #featureWorkspace .feature-detail-panel label{color:#344054!important}
+
+/* Dashboard and all admin surfaces remain outside this member-only treatment. */
+
 
 </style>
 

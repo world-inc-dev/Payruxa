@@ -7347,6 +7347,16 @@ html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card .card-
 @media(max-width:700px){html body #dashboardPage .balance-grid.payruxa-balance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card{min-height:100px!important;padding:12px!important}}
 @media(max-width:360px){html body #dashboardPage .balance-grid.payruxa-balance-grid{grid-template-columns:minmax(0,1fr)!important}html body #dashboardPage .payruxa-lofthela-hero .welcome-financials{gap:7px!important;padding-left:10px!important;padding-right:10px!important}html body #dashboardPage .payruxa-lofthela-hero .profit-box,html body #dashboardPage .payruxa-lofthela-hero .expenses-card{padding:11px!important;min-height:82px!important}}
 </style>
+
+<style id="payruxa-layout-fix-v3">
+/* User-requested dashboard layout: two equal financial cards side-by-side; balances start at left in a horizontal row. */
+html body #dashboardPage .payruxa-lofthela-hero .welcome-financials{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;width:100%!important;box-sizing:border-box!important;gap:12px!important;justify-content:stretch!important;align-items:stretch!important}
+html body #dashboardPage .payruxa-lofthela-hero .welcome-financials>.profit-box,html body #dashboardPage .payruxa-lofthela-hero .welcome-financials>.expenses-card{grid-column:auto!important;grid-row:auto!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
+html body #dashboardPage .balance-grid.payruxa-balance-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row!important;justify-content:start!important;justify-items:stretch!important;align-items:stretch!important;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;gap:12px!important;box-sizing:border-box!important}
+html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;box-sizing:border-box!important;justify-self:stretch!important}
+@media(max-width:760px){html body #dashboardPage .balance-grid.payruxa-balance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;justify-content:start!important}}
+@media(max-width:420px){html body #dashboardPage .payruxa-lofthela-hero .welcome-financials{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}html body #dashboardPage .balance-grid.payruxa-balance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}}
+</style>
 </head>
 
 <body>

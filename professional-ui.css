@@ -273,3 +273,40 @@ body.public-landing{background:var(--gz-canvas)!important;color:var(--gz-ink)!im
   position:relative;
   z-index:1;
 }
+
+/* Payruxa dashboard polish: elegant neutral surfaces, sage/emerald accents, and subtle gold details. */
+:root{--gz-ink:#18251f;--gz-muted:#728078;--gz-line:#e6ebe7;--gz-surface:#fffefa;--gz-canvas:#f5f6f2;--gz-brand:#176044;--gz-brand-2:#237451;--gz-accent:#b99a58;--gz-accent-soft:#f5efdf;--gz-success:#187a52;--gz-danger:#b94a4e;--gz-radius:18px;--gz-shadow:0 8px 26px rgba(25,48,36,.055)}
+body{background:var(--gz-canvas)!important;color:var(--gz-ink)!important}
+.topbar,.top{background:rgba(255,254,250,.96)!important;border-color:#e7ebe5!important;box-shadow:0 3px 18px rgba(25,48,36,.035)!important}
+.sidebar{background:linear-gradient(160deg,#173e2e 0%,#102e22 100%)!important}
+.side{background:#fffefa!important;border-right-color:#e7ebe5!important}
+.card,.metric,.panel,.profile-stat-card,.profile-row,.activity-card,.task-row,.schedule-row,.trivia-shell,.market-panel,.admin-console-panel,.landing-feature-card,.landing-market-product{background-color:#fffefa!important;border-color:#e5eae4!important;box-shadow:0 7px 24px rgba(25,48,36,.045)!important}
+.card,.panel{border-radius:20px!important}
+.metric,.profile-stat-card,.activity-card,.task-row,.schedule-row,.market-panel{border-radius:16px!important}
+.metric{background:linear-gradient(145deg,#fffefa 0%,#fdfcf7 100%)!important}
+.metric strong{color:#176044!important}
+.page-head h1,.card h1,.card h2,.card h3,.panel h2{color:#18251f!important}
+.page-head p,.muted,.metric small{color:#728078!important}
+.eyebrow,.page-head .eyebrow{color:#9a7b3d!important}
+.btn,.activity-btn,.trivia-primary,.auth-submit,.landing-cta{background:linear-gradient(135deg,#176044,#237451)!important;border-color:#176044!important;color:#fff!important;border-radius:11px!important;box-shadow:0 5px 13px rgba(23,96,68,.12)!important}
+.btn.secondary,.landing-secondary{background:#fffefa!important;color:#315342!important;border-color:#dfe6df!important;box-shadow:none!important}
+.btn.danger{background:#b94a4e!important;border-color:#b94a4e!important}
+button,a,.activity-card,.task-row,.landing-feature-card,.landing-market-product{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease!important}
+button:hover:not(:disabled){filter:none!important;transform:translateY(-1px)}
+.activity-card:hover,.task-row:hover,.landing-feature-card:hover,.landing-market-product:hover{border-color:#c9d9cd!important;box-shadow:0 12px 28px rgba(25,48,36,.075)!important;transform:translateY(-2px)!important}
+.nav-link.active{background:rgba(255,255,255,.13)!important;border-left-color:#c9ab68!important}
+.nav:hover,.nav.active{background:#edf3ed!important;border-color:#dce7dc!important;color:#176044!important}
+.icon-btn{background:#f2f5ef!important;color:#176044!important;border-color:#e2e9e0!important}
+.icon-btn:hover{background:#e8efe7!important}
+.activity-tag,.schedule-pill,.trivia-badge,.active-badge{background:#edf4ed!important;color:#176044!important;border-color:#dce8dc!important}
+.status.pending,.status.under_review{background:#f8f1df!important;color:#8b6b28!important;border-color:#eadfbe!important}
+.status.rejected{background:#fbefee!important;color:#a23d43!important;border-color:#eed7d5!important}
+.status.approved,.status.verified,.status.paid{background:#eaf3ec!important;color:#176044!important;border-color:#d7e7d9!important}
+th{background:#f5f6f1!important;color:#69766e!important}
+td{border-bottom-color:#edf0eb!important}
+tr:hover td{background:#fbfcf8!important}
+input,select,textarea,.search,.field input,.field select,.field textarea{border-color:#dfe6df!important;background:#fffefa!important;color:#18251f!important}
+input:focus,select:focus,textarea:focus{border-color:#80a58b!important;box-shadow:0 0 0 3px rgba(23,96,68,.10)!important}
+.notice{background:#faf4e5!important;border-color:#eee1c0!important;color:#78602c!important}
+.modal-card{background:#fffefa!important;border-color:#e5eae4!important}
+@media(prefers-reduced-motion:reduce){button,a,.activity-card,.task-row,.landing-feature-card,.landing-market-product{transition:none!important}}

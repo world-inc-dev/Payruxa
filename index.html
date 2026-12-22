@@ -2426,6 +2426,63 @@ body{background:#f4f7f5;color:#172923}
 }
 
 
+
+
+/* TRUE TRANSPARENT GLASS — dashboard welcome and Task Earnings only. */
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero{
+  background:rgba(255,255,255,.06)!important;
+  background-color:rgba(255,255,255,.06)!important;
+  background-image:none!important;
+  border:1px solid rgba(255,255,255,.34)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(145%)!important;
+  backdrop-filter:blur(28px) saturate(145%)!important;
+  box-shadow:0 8px 28px rgba(23,41,35,.045),inset 0 1px 0 rgba(255,255,255,.32)!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .profit-box,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .expenses-card{
+  background:rgba(255,255,255,.07)!important;
+  background-image:none!important;
+  border:1px solid rgba(255,255,255,.32)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28)!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info h2,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info p,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-greeting-line,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box small,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box strong,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-title,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-value{
+  color:#172923!important;
+}
+
+/* Select the real Task Earnings card by its task-list content, not a guessed ID. */
+html body #dashboardPage:not([hidden]) .card:has(> .task-list),
+html body #dashboardPage:not([hidden]) .card:has(.task-list){
+  background:rgba(219,234,254,.055)!important;
+  background-color:rgba(219,234,254,.055)!important;
+  background-image:none!important;
+  border:1px solid rgba(255,255,255,.38)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(145%)!important;
+  backdrop-filter:blur(26px) saturate(145%)!important;
+  box-shadow:0 8px 26px rgba(23,41,35,.045),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+html body #dashboardPage:not([hidden]) .card:has(.task-list) .section-heading{
+  background:rgba(219,234,254,.08)!important;
+  color:#17365f!important;
+  border-bottom:1px solid rgba(255,255,255,.3)!important;
+}
+html body #dashboardPage:not([hidden]) .card:has(.task-list) .section-heading h2,
+html body #dashboardPage:not([hidden]) .card:has(.task-list) .section-heading small{
+  color:#17365f!important;
+}
+html body #dashboardPage:not([hidden]) .card:has(.task-list) .task-list{
+  background:transparent!important;
+}
+html body #dashboardPage:not([hidden]) .card:has(.task-list) .task-row{
+  background:rgba(255,255,255,.045)!important;
+  border-color:rgba(255,255,255,.28)!important;
+}
+
 </style>
 
 <style id="genzbag-full-screenshot-demo-v1">

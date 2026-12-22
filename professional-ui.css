@@ -241,20 +241,26 @@ body.public-landing{background:var(--gz-canvas)!important;color:var(--gz-ink)!im
 }
 
 
-/* Platform-wide honeycomb canvas: spans the full viewport and every page section. */
+/* Full-page honeycomb texture: continuous, quiet, and behind all content. */
 html,body{min-height:100%;}
-body{position:relative;isolation:isolate;background-color:#f4f7fb!important;}
-body::before{
- content:"";
- position:fixed;
- inset:-24px;
- z-index:-1;
- pointer-events:none;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='62' viewBox='0 0 72 62'%3E%3Cpath d='M18 1 36 11.5V32.5L18 43 0 32.5V11.5Z M54 32 72 42.5V63.5L54 74 36 63.5V42.5Z' fill='none' stroke='%2394AFC3' stroke-width='1.15' stroke-opacity='.26'/%3E%3C/svg%3E");
- background-size:72px 62px;
- background-position:center top;
- opacity:.78;
- filter:blur(1.05px);
+body{
+  position:relative;
+  isolation:isolate;
+  background-color:#f4f7fb!important;
 }
-/* Keep the page-wide pattern visible through broad layout wrappers, not over cards/text. */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-color:#f4f7fb;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='72' viewBox='0 0 84 72'%3E%3Cg fill='none' stroke='%2393A9B9' stroke-width='1.1' stroke-opacity='.32'%3E%3Cpath d='M21 0 42 12 42 36 21 48 0 36 0 12Z M63 0 84 12 84 36 63 48 42 36 42 12Z M42 36 63 48 63 72 42 84 21 72 21 48Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:84px 72px;
+  background-position:center center;
+  opacity:.58;
+  filter:blur(.65px);
+}
+/* Keep large page wrappers transparent so the texture continues across the full canvas. */
 body.public-landing,.public-landing .landing-main,.main,.page-view{background-color:transparent!important;}

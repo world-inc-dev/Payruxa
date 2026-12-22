@@ -20578,8 +20578,11 @@ html,body{background:#edf2f6!important;color:#142544!important}
 <style id="payruxa-lofthela-implementation-v2">
 /* Dashboard recreation from supplied Lofthela mobile reference. */
 html,body{background:#edf2f6!important;color:#142544!important}
-#dashboard.main{display:block!important;width:100%!important;max-width:none!important;background:#edf2f6!important;padding:18px clamp(16px,4vw,34px) 40px!important;box-sizing:border-box!important}
-#dashboardPage{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+/* Respect the HTML hidden attribute used by login and page navigation. */
+#dashboard.main:not([hidden]){display:block!important;width:100%!important;max-width:none!important;background:#edf2f6!important;padding:18px clamp(16px,4vw,34px) 40px!important;box-sizing:border-box!important}
+#dashboard.main[hidden]{display:none!important}
+#dashboardPage:not([hidden]){display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+#dashboardPage[hidden]{display:none!important}
 #dashboardPage .payruxa-lofthela-hero{position:relative!important;isolation:isolate!important;display:block!important;overflow:hidden!important;width:100%!important;max-width:none!important;padding:24px 24px 0!important;margin:0 0 18px!important;border:0!important;border-radius:30px!important;background:linear-gradient(125deg,#b8d8fa 0%,#c6d4ff 35%,#d9c7fa 57%,#e7e4f0 77%,#f0edbb 100%)!important;box-shadow:0 16px 36px rgba(51,83,130,.13)!important;color:#142544!important;box-sizing:border-box!important}
 #dashboardPage .payruxa-lofthela-hero:before,#dashboardPage .payruxa-balance-grid .balance-card:before{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;opacity:.22!important;background-image:linear-gradient(30deg,transparent 24%,#fff 25%,#fff 26%,transparent 27%,transparent 74%,#fff 75%,#fff 76%,transparent 77%),linear-gradient(150deg,transparent 24%,#fff 25%,#fff 26%,transparent 27%,transparent 74%,#fff 75%,#fff 76%,transparent 77%)!important;background-size:88px 76px!important}
 #dashboardPage .payruxa-lofthela-hero .welcome-top{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:26px!important;padding:0 0 22px!important;margin:0!important}

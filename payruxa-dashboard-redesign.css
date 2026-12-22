@@ -61,3 +61,18 @@
  #dashboardPage .balance-grid{gap:14px!important}
  #dashboardPage .balance-grid .balance-card{padding:16px 18px!important}
 }
+
+/* Compact member header: menu + brand on the left, theme + profile on the right. */
+#dashboardPage{scroll-margin-top:12px}
+@media(max-width:640px){
+ html body .topbar{height:48px!important;min-height:48px!important;padding:0 16px!important;background:transparent!important;box-shadow:none!important;position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+ html body .topbar .header-left{display:flex!important;align-items:center!important;gap:10px!important}
+ html body .topbar .header-right{display:flex!important;align-items:center!important;gap:12px!important}
+ html body .topbar #notificationsButton,html body .topbar #messagesButton{display:none!important}
+ html body .topbar .brand-button{position:absolute!important;left:50px!important;top:8px!important;padding:0!important;background:transparent!important;color:#172b45!important;gap:8px!important}
+ html body .topbar .brand-logo{width:32px!important;height:32px!important;border-radius:50%!important;overflow:hidden!important}
+ html body .topbar .brand-wordmark{font-size:16px!important;font-weight:850!important}
+ html body .topbar .icon-btn{width:25px!important;height:25px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#26334b!important}
+ html body .topbar .icon-btn svg{width:23px!important;height:23px!important}
+ html body .topbar .topbar-profile{width:36px!important;height:36px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:#e9eef7!important;color:#1e3a66!important}
+}

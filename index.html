@@ -9294,6 +9294,60 @@ body{background:#edf2f6!important;color:#142544!important}
  #dashboardPage .payruxa-lofthela-actions a span{width:54px!important;height:54px!important;font-size:25px!important}
 }
 </style>
+
+<style id="payruxa-lofthela-honeycomb-icons">
+/* Screenshot-matched honeycomb texture, pastel surfaces and outlined pictograms. */
+#dashboardPage .payruxa-lofthela-hero{
+ background:linear-gradient(120deg,#b7d8f7 0%,#c7d5fa 37%,#d8c9fa 65%,#e9e9d1 100%)!important;
+}
+#dashboardPage .payruxa-lofthela-hero:before,
+#dashboardPage .payruxa-balance-grid .balance-card:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;opacity:.28!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='76' viewBox='0 0 88 76'%3E%3Cpath d='M22 1 43 13v25L22 50 1 38V13Z M66 1 87 13v25L66 50 45 38V13Z M44 39 65 51v24L44 87 23 75V51Z' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3C/svg%3E")!important;
+ background-size:88px 76px!important;background-position:0 0!important;
+}
+#dashboardPage .payruxa-lofthela-hero>*,
+#dashboardPage .payruxa-balance-grid .balance-card>*{position:relative;z-index:1}
+#dashboardPage .payruxa-balance-grid .balance-card{
+ min-height:228px!important;padding:28px 34px!important;border-radius:32px!important;overflow:hidden!important;
+}
+#dashboardPage .payruxa-balance-grid .card-top{gap:16px!important;font-size:clamp(18px,3.2vw,25px)!important;line-height:1.25!important}
+#dashboardPage .payruxa-balance-grid .icon-circle{
+ width:80px!important;height:80px!important;flex:0 0 80px!important;border-radius:50%!important;
+ border:0!important;box-shadow:0 0 0 11px rgba(255,255,255,.20)!important;
+ color:#fff!important;font-size:0!important;
+}
+#dashboardPage .payruxa-balance-grid .icon-circle svg{display:block!important;width:43px!important;height:43px!important;max-width:none!important}
+#dashboardPage .payruxa-balance-grid .watermark{
+ width:130px!important;height:130px!important;right:24px!important;top:50%!important;transform:translateY(-50%)!important;
+ display:grid!important;place-items:center!important;opacity:1!important;color:rgba(255,255,255,.48)!important;font-size:0!important;
+}
+#dashboardPage .payruxa-balance-grid .watermark svg{width:100%!important;height:100%!important;stroke-width:2!important}
+#dashboardPage .payruxa-balance-grid .card-amount{margin-top:13px!important;gap:13px!important}
+#dashboardPage .payruxa-balance-grid .pill{box-shadow:0 5px 12px rgba(16,62,76,.13)!important}
+#dashboardPage .lofthela-financial-heading{display:flex!important;align-items:center!important;gap:14px!important}
+#dashboardPage .lofthela-financial-icon{
+ display:grid!important;place-items:center!important;width:56px!important;height:56px!important;flex:0 0 56px!important;
+ border-radius:17px!important;background:#fff!important;color:#2478e8!important;font-size:29px!important;font-weight:800!important;
+}
+#dashboardPage .expenses-card .lofthela-financial-icon{background:#2478e8!important;color:#fff!important}
+#dashboardPage .welcome-financials .profit-box small,
+#dashboardPage .welcome-financials .expenses-title{font-size:clamp(15px,2.8vw,20px)!important;font-weight:800!important;letter-spacing:0!important}
+#dashboardPage .welcome-financials .profit-box{gap:13px!important}
+#dashboardPage .welcome-financials .expenses-card{gap:13px!important}
+@media(max-width:600px){
+ #dashboardPage .payruxa-balance-grid .balance-card{min-height:220px!important;padding:25px 24px!important;border-radius:29px!important}
+ #dashboardPage .payruxa-balance-grid .icon-circle{width:76px!important;height:76px!important;flex-basis:76px!important}
+ #dashboardPage .payruxa-balance-grid .icon-circle svg{width:41px!important;height:41px!important}
+ #dashboardPage .payruxa-balance-grid .watermark{width:108px!important;height:108px!important;right:17px!important}
+ #dashboardPage .lofthela-financial-icon{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:15px!important}
+}
+@media(max-width:390px){
+ #dashboardPage .payruxa-balance-grid .balance-card{padding:22px 18px!important}
+ #dashboardPage .payruxa-balance-grid .watermark{opacity:.65!important;right:9px!important}
+ #dashboardPage .payruxa-balance-grid .card-top{font-size:17px!important}
+}
+</style>
 </head>
 
 <body>
@@ -9883,8 +9937,8 @@ body{background:#edf2f6!important;color:#142544!important}
       <span id="totalReferralCount">0</span><span id="qualifiedReferralCount">0</span><p id="dailyReferralTargetNote"></p>
     </div>
     <div class="welcome-financials">
-      <div class="profit-box"><small>NET PROFITS</small><strong id="dashboardNetProfitsValue">—</strong></div>
-      <div class="expenses-card" aria-live="polite"><small class="expenses-title">ACTIVATION</small><strong class="expenses-value" id="dashboardActivationStatusValue">Not activated</strong></div>
+      <div class="profit-box"><div class="lofthela-financial-heading"><span class="lofthela-financial-icon" aria-hidden="true">↗</span><small>NET PROFITS</small></div><strong id="dashboardNetProfitsValue">—</strong></div>
+      <div class="expenses-card" aria-live="polite"><div class="lofthela-financial-heading"><span class="lofthela-financial-icon" aria-hidden="true">▤</span><small class="expenses-title">ACTIVATION</small></div><strong class="expenses-value" id="dashboardActivationStatusValue">Not activated</strong></div>
     </div>
     <nav class="payruxa-lofthela-actions" aria-label="Quick account actions">
       <a href="#featureWorkspace" data-feature="withdraw-balance"><span aria-hidden="true">↗</span><strong>Withdraw</strong></a>
@@ -9907,33 +9961,33 @@ body{background:#edf2f6!important;color:#142544!important}
   <section class="balance-grid payruxa-balance-grid" aria-label="Account balances">
 
     <article class="balance-card green">
-      <div class="card-top"><div class="icon-circle">👛</div><span>Available Balance</span></div>
+      <div class="card-top"><div class="icon-circle"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12 18h38a5 5 0 0 1 5 5v27a5 5 0 0 1-5 5H14a6 6 0 0 1-6-6V16a7 7 0 0 1 7-7h34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 29h16v16H42a8 8 0 0 1 0-16Z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="45" cy="37" r="2.5" fill="currentColor"/></svg></div><span>Available Balance</span></div>
       <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
-      <div class="watermark" aria-hidden="true">👛</div>
+      <div class="watermark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12 18h38a5 5 0 0 1 5 5v27a5 5 0 0 1-5 5H14a6 6 0 0 1-6-6V16a7 7 0 0 1 7-7h34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 29h16v16H42a8 8 0 0 1 0-16Z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="45" cy="37" r="2.5" fill="currentColor"/></svg></div>
     </article>
 
     <article class="balance-card blue">
-      <div class="card-top"><div class="icon-circle">🏦</div><span>Total Withdrawals</span></div>
+      <div class="card-top"><div class="icon-circle"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="m7 23 25-13 25 13H7Zm5 6h40M12 52h40M17 29v21m10-21v21m10-21v21m10-21v21M8 56h48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Total Withdrawals</span></div>
       <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
-      <div class="watermark" aria-hidden="true">🏦</div>
+      <div class="watermark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="m7 23 25-13 25 13H7Zm5 6h40M12 52h40M17 29v21m10-21v21m10-21v21m10-21v21M8 56h48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </article>
 
     <article class="balance-card pink">
-      <div class="card-top"><div class="icon-circle">🕐</div><span>Pending Withdrawals</span></div>
+      <div class="card-top"><div class="icon-circle"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 17v16l11 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Pending Withdrawals</span></div>
       <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
-      <div class="watermark" aria-hidden="true">🕐</div>
+      <div class="watermark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 17v16l11 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </article>
 
     <article class="balance-card orange">
-      <div class="card-top"><div class="icon-circle">👥</div><span>Team Earnings</span></div>
+      <div class="card-top"><div class="icon-circle"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="24" cy="21" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="45" cy="25" r="7" fill="none" stroke="currentColor" stroke-width="4"/><path d="M7 53c1-11 7-17 17-17s16 6 17 17M39 39c9-2 16 4 18 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div><span>Team Earnings</span></div>
       <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
-      <div class="watermark" aria-hidden="true">👥</div>
+      <div class="watermark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="24" cy="21" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="45" cy="25" r="7" fill="none" stroke="currentColor" stroke-width="4"/><path d="M7 53c1-11 7-17 17-17s16 6 17 17M39 39c9-2 16 4 18 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
     </article>
 
     <article class="balance-card lightblue">
-      <div class="card-top"><div class="icon-circle">🎁</div><span>Welcome Bonus</span></div>
+      <div class="card-top"><div class="icon-circle"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 27h48v29H8zM5 18h54v10H5zM32 18v38M32 18H18a8 8 0 1 1 8-8c0 5 6 8 6 8Zm0 0h14a8 8 0 1 0-8-8c0 5-6 8-6 8Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Welcome Bonus</span></div>
       <div class="card-amount"><span class="pill">UGX</span><strong class="balance-value">—</strong></div>
-      <div class="watermark" aria-hidden="true">🎁</div>
+      <div class="watermark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 27h48v29H8zM5 18h54v10H5zM32 18v38M32 18H18a8 8 0 1 1 8-8c0 5 6 8 6 8Zm0 0h14a8 8 0 1 0-8-8c0 5-6 8-6 8Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </article>
 
   </section>

@@ -625,3 +625,15 @@ html body #profile .profile-logout-button:active{transform:translateY(1px)}
 @media(max-width:480px){
  html body #profile .profile-page-actions{width:100%!important;justify-content:flex-start!important}
 }
+
+
+/* Top-right profile dropdown: compact, touch-friendly account actions. */
+html body .topbar .topbar-profile-wrap{position:relative;display:flex!important;align-items:center!important;flex:0 0 auto!important;z-index:120!important}
+html body .topbar .topbar-profile{width:39px!important;height:39px!important;min-width:39px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#F1F5FF!important;color:#0A2A6B!important;display:grid!important;place-items:center!important;cursor:pointer!important;box-shadow:0 1px 3px rgba(10,42,107,.08)!important;position:relative!important}
+html body .topbar .topbar-profile svg{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body .topbar .topbar-profile-dropdown{position:absolute!important;top:calc(100% + 10px)!important;right:0!important;z-index:10000!important;width:176px!important;padding:6px!important;border:1px solid #E4EAF2!important;border-radius:13px!important;background:#fff!important;box-shadow:0 14px 34px rgba(18,39,70,.18)!important;display:grid!important;gap:3px!important}
+html body .topbar .topbar-profile-dropdown[hidden]{display:none!important}
+html body .topbar .topbar-profile-menu-item{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:42px!important;padding:9px 11px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#243653!important;text-align:left!important;font:700 12px/1.2 Inter,"Segoe UI",Arial,sans-serif!important;cursor:pointer!important}
+html body .topbar .topbar-profile-menu-item:hover,html body .topbar .topbar-profile-menu-item:focus-visible{background:#F1F5FA!important;outline:none!important}
+html body .topbar .topbar-profile-menu-item.is-logout{color:#B42332!important;border-top:1px solid #F0E6E7!important;border-radius:0 0 9px 9px!important}
+@media(max-width:600px){html body .topbar .topbar-profile{width:36px!important;height:36px!important;min-width:36px!important}html body .topbar .topbar-profile-dropdown{top:calc(100% + 8px)!important;right:0!important;width:168px!important}}

@@ -474,3 +474,18 @@ html body #dashboardPage:not([hidden]) .dashboard-profile-card .profile-row stro
  html body #dashboardPage:not([hidden]) .dashboard-profile-card .profile-details{grid-template-columns:1fr!important}
  html body #dashboardPage:not([hidden]) .dashboard-profile-card .profile-row{min-height:54px!important}
 }
+
+/* Remove legacy honeycomb pseudo-layers from the newly composed section tiles. */
+html body #dashboardPage:not([hidden]) #tasks .task-row::before,
+html body #dashboardPage:not([hidden]) #tasks .task-row::after,
+html body #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-row::before,
+html body #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-row::after,
+html body #schedule.page-view .schedule-row::before,
+html body #schedule.page-view .schedule-row::after,
+html body #dashboardPage:not([hidden]) .dashboard-profile-card .profile-row::before,
+html body #dashboardPage:not([hidden]) .dashboard-profile-card .profile-row::after{
+ content:none!important;display:none!important;background:none!important;background-image:none!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info{
+ opacity:1!important;visibility:visible!important;animation:none!important;transition:none!important;
+}

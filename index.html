@@ -7958,7 +7958,7 @@ html body #withdrawSubmenu .nav-link{
         </select></div>
       </div>
       <div class="welcome-info">
-        <h2>Welcome, <span id="dashboardWelcomeName">Bridan</span> 👋</h2>
+        <h2>Hi, <span id="dashboardWelcomeName">Bridan</span> 👋</h2>
         <p class="welcome-greeting-line">Here is what’s happening with your Payruxa account today.</p>
       </div>
       <span class="active-badge status-error" id="accountActivationBadge" hidden>Checking status</span>
@@ -18628,5 +18628,65 @@ html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balan
   line-height:1.3!important;
 }
 </style>
+
+<style id="payruxa-dashboard-single-surface-schedule-profile-v1">
+/* Keep each section as one card; schedule days and account fields are plain content. */
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-live{
+  background:transparent!important;background-color:transparent!important;
+  border-bottom:1px solid rgba(105,128,145,.18)!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-list{
+  padding:8px 18px 14px!important;background:transparent!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-list>.schedule-row,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-list>.schedule-row.today{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;width:100%!important;margin:0!important;padding:11px 0!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-bottom:1px solid rgba(105,128,145,.16)!important;
+  border-radius:0!important;box-shadow:none!important;outline:0!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-list>.schedule-row:last-child{
+  border-bottom:0!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-list .day{
+  flex:0 0 42px!important;width:42px!important;font-size:11px!important;font-weight:850!important;
+  color:inherit!important;background:transparent!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-list .schedule-pill,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-list .schedule-row.today .schedule-pill{
+  flex:1 1 auto!important;min-width:0!important;padding:0!important;margin:0!important;
+  text-align:right!important;font-size:11px!important;font-weight:650!important;line-height:1.45!important;
+  color:inherit!important;background:transparent!important;background-color:transparent!important;
+  background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  outline:0!important;white-space:normal!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-list .schedule-row.today .day{
+  color:inherit!important;font-weight:950!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-profile-card .profile-details{
+  padding:8px 18px 14px!important;background:transparent!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-profile-card .profile-details>.profile-row{
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  gap:14px!important;width:100%!important;margin:0!important;padding:12px 0!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-bottom:1px solid rgba(105,128,145,.16)!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-profile-card .profile-details>.profile-row:last-child{
+  border-bottom:0!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-profile-card .profile-details>.profile-row>span:first-child{
+  flex:0 0 112px!important;color:inherit!important;font-size:11px!important;font-weight:650!important;
+  background:transparent!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-profile-card .profile-details>.profile-row>strong{
+  flex:1 1 auto!important;min-width:0!important;text-align:right!important;overflow-wrap:anywhere!important;
+  color:inherit!important;font-size:11px!important;font-weight:750!important;
+  background:transparent!important;
+}
+</style>
+
 </body>
 </html>

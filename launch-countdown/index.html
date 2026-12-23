@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b49">
+  <meta name="description" content="Payruxa is launching soon. Join the launch list and receive one email when the platform goes live.">
+  <title>Payruxa — Launching Soon</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy:#071b49; --deep:#04112f; --blue:#1748a0;
+      --pink:#ff3d91; --orange:#ff9b36; --white:#f7f9ff;
+      --muted:#a9b9dc; --line:rgba(255,255,255,.13);
+    }
+    *{box-sizing:border-box}
+    html{min-height:100%;scroll-behavior:smooth}
+    body{
+      margin:0;min-height:100vh;padding:24px 18px 20px;overflow-x:hidden;
+      color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+      background:
+        radial-gradient(ellipse at 14% 18%,rgba(255,61,145,.19),transparent 34%),
+        radial-gradient(ellipse at 88% 78%,rgba(255,155,54,.15),transparent 31%),
+        radial-gradient(ellipse at 50% -10%,rgba(46,105,219,.38),transparent 45%),
+        linear-gradient(145deg,var(--navy),var(--deep) 76%);
+    }
+    body:before,body:after{content:"";position:fixed;z-index:0;border:1px solid rgba(255,255,255,.045);border-radius:50%;pointer-events:none}
+    body:before{width:390px;height:390px;right:-220px;top:-210px;box-shadow:0 0 0 38px rgba(255,255,255,.014),0 0 0 76px rgba(255,255,255,.01)}
+    body:after{width:440px;height:440px;left:-280px;bottom:-260px;box-shadow:0 0 0 42px rgba(255,255,255,.012)}
+    .page{width:min(100%,940px);margin:auto;position:relative;z-index:1}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 auto clamp(36px,7vh,66px)}
+    .brand{display:flex;align-items:center;gap:11px;color:#fff;font-size:18px;font-weight:950;letter-spacing:1.5px}
+    .brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:linear-gradient(140deg,var(--pink),#8b55e9 58%,#477be7);box-shadow:0 7px 26px rgba(255,61,145,.25);font-size:20px}
+    .top-label{color:#c6d3ee;font-size:10px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}
+    main{text-align:center}
+    .hero{position:relative;isolation:isolate;padding:10px 0 0}
+    .orbital-stage{position:absolute;z-index:-1;width:min(82vw,570px);height:min(82vw,570px);max-height:570px;max-width:570px;left:50%;top:50%;transform:translate(-50%,-48%);pointer-events:none;opacity:.68}
+    .orbit{position:absolute;inset:8%;border:1px solid rgba(113,160,255,.16);border-radius:50%;box-shadow:0 0 32px rgba(57,117,255,.06),inset 0 0 25px rgba(57,117,255,.04)}
+    .orbit:nth-child(2){inset:19%;border-color:rgba(255,61,145,.2);transform:rotateX(68deg) rotateZ(-18deg)}
+    .orbit:nth-child(3){inset:27%;border-color:rgba(255,155,54,.2);transform:rotateY(67deg) rotateZ(28deg)}
+    .wire{position:absolute;left:50%;top:50%;width:100%;height:1px;transform-origin:center;background:linear-gradient(90deg,transparent,rgba(255,61,145,.0),rgba(255,61,145,.75),rgba(105,151,255,.8),transparent);filter:drop-shadow(0 0 5px rgba(105,151,255,.8));animation:wire-spin 16s linear infinite}
+    .wire.w2{transform:rotate(58deg);animation-duration:21s;animation-direction:reverse;background:linear-gradient(90deg,transparent,rgba(255,155,54,.75),rgba(115,150,255,.65),transparent)}
+    .wire.w3{transform:rotate(-57deg);animation-duration:25s;background:linear-gradient(90deg,transparent,rgba(255,61,145,.7),rgba(255,155,54,.5),transparent)}
+    .node{position:absolute;width:8px;height:8px;border-radius:50%;background:#ff9b36;box-shadow:0 0 18px 4px rgba(255,155,54,.55);top:22%;left:20%;animation:node-pulse 2.8s ease-in-out infinite}
+    .node.n2{top:67%;left:78%;width:6px;height:6px;background:#ff3d91;box-shadow:0 0 16px 4px rgba(255,61,145,.6);animation-delay:.8s}
+    .node.n3{top:82%;left:31%;width:5px;height:5px;background:#80aaff;box-shadow:0 0 16px 4px rgba(128,170,255,.6);animation-delay:1.4s}
+    @keyframes wire-spin{to{rotate:360deg}}
+    @keyframes node-pulse{0%,100%{opacity:.55;scale:.8}50%{opacity:1;scale:1.35}}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(255,255,255,.06);color:#e4eaff;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;backdrop-filter:blur(12px)}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:#ff9b36;box-shadow:0 0 12px rgba(255,155,54,.9);animation:live-pulse 1.6s ease-in-out infinite}
+    @keyframes live-pulse{50%{opacity:.35;box-shadow:0 0 3px rgba(255,155,54,.4)}}
+    h1{max-width:800px;margin:25px auto 16px;font-size:clamp(43px,8.4vw,82px);line-height:.98;letter-spacing:-4px;font-weight:950;text-wrap:balance}
+    h1 span{background:linear-gradient(95deg,#fff 8%,#ffc1dc 48%,#ffb65f 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro{max-width:560px;margin:0 auto;color:var(--muted);font-size:clamp(14px,2.2vw,17px);line-height:1.75}
+    .timer-wrap{position:relative;margin:42px auto 0;padding:clamp(19px,4vw,31px);max-width:740px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.035));box-shadow:0 28px 90px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(18px)}
+    .timer-heading{margin:0 0 22px;color:#c5d2ee;font-size:10px;font-weight:900;letter-spacing:2.2px;text-transform:uppercase}
+    .timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,16px)}
+    .unit{min-width:0;padding:clamp(15px,3vw,24px) 8px 17px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(4,17,47,.42)}
+    .number{display:block;font-variant-numeric:tabular-nums;font-size:clamp(34px,8vw,66px);line-height:1;font-weight:900;letter-spacing:-2px;color:#fff}
+    .unit-label{display:block;margin-top:12px;color:#aebfe2;font-size:9px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
+    .state{display:inline-flex;align-items:center;gap:9px;margin-top:22px;color:#ffcf9e;font-size:10px;font-weight:900;letter-spacing:1.2px}
+    .state-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px rgba(255,155,54,.6)}
+    .note{max-width:510px;margin:18px auto 0;color:#9eafd2;font-size:12px;line-height:1.7}
+    .subscribe{max-width:620px;margin:28px auto 0;padding:clamp(21px,4vw,30px);text-align:left;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035));box-shadow:0 20px 65px rgba(0,0,0,.18);backdrop-filter:blur(16px)}
+    .subscribe-head{text-align:center;margin-bottom:21px}
+    .subscribe-kicker{margin:0 0 8px;color:#ff9fc9;font-size:9px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    .subscribe h2{margin:0;color:#fff;font-size:clamp(21px,4vw,27px);letter-spacing:-.7px}
+    .subscribe-copy{max-width:440px;margin:9px auto 0;text-align:center;color:#a9b9dc;font-size:12px;line-height:1.65}
+    .field-label{display:block;margin:0 0 8px;color:#dce6fb;font-size:11px;font-weight:800;letter-spacing:.3px}
+    .email-row{display:flex;gap:10px}
+    .email-input{width:100%;min-width:0;height:50px;padding:0 15px;border:1px solid rgba(255,255,255,.17);border-radius:13px;outline:none;background:rgba(3,15,42,.62);color:#fff;font:inherit;font-size:14px;transition:border-color .2s,box-shadow .2s}
+    .email-input::placeholder{color:#778bad}
+    .email-input:focus{border-color:#ff75b0;box-shadow:0 0 0 3px rgba(255,61,145,.13)}
+    .submit{flex:0 0 auto;min-height:50px;padding:0 20px;border:0;border-radius:13px;background:linear-gradient(105deg,#ff3d91,#a64fe2 58%,#477be7);color:#fff;font:inherit;font-size:12px;font-weight:900;letter-spacing:.2px;cursor:pointer;box-shadow:0 9px 25px rgba(255,61,145,.22);transition:transform .2s,filter .2s}
+    .submit:hover{transform:translateY(-1px);filter:brightness(1.08)}
+    .submit:disabled{opacity:.65;cursor:wait;transform:none}
+    .consent{display:flex;align-items:flex-start;gap:9px;margin-top:14px;color:#a9b9dc;font-size:10px;line-height:1.55}
+    .consent input{accent-color:#ff3d91;margin:2px 0 0;flex:0 0 auto}
+    .privacy{margin:10px 0 0;color:#8094ba;font-size:10px;line-height:1.55}
+    .form-status{min-height:18px;margin:12px 0 0;font-size:11px;line-height:1.5;color:#b9c9e8}
+    .form-status.success{color:#9df0c5}.form-status.error{color:#ffb0c8}
+    .website-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+    .management{margin:42px auto 0;text-align:center}
+    .management-name{color:#fff;font-size:11px;font-weight:950;letter-spacing:2.6px}
+    .management-caption{margin-top:7px;color:#8fa3ca;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .footer{display:flex;align-items:center;justify-content:center;gap:9px;margin:27px auto 0;color:#7288b2;font-size:9px;letter-spacing:1px}
+    .footer-mark{color:var(--pink);font-size:13px}
+    @media(max-width:520px){
+      body{padding:19px 13px 25px}
+      .topbar{margin-bottom:34px}
+      .brand{font-size:16px}.brand-mark{width:36px;height:36px}
+      .top-label{font-size:8px;letter-spacing:1px}
+      h1{letter-spacing:-2.6px}
+      .timer-wrap{margin-top:32px;border-radius:22px}
+      .unit{border-radius:14px;padding-left:3px;padding-right:3px}
+      .unit-label{font-size:8px;letter-spacing:1px}
+      .email-row{flex-direction:column}
+      .submit{width:100%}
+      .subscribe{border-radius:20px}
+      .orbital-stage{width:110vw;height:110vw;top:46%}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .page{animation:reveal .7s ease-out both}
+      @keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand" aria-label="Payruxa"><span class="brand-mark" aria-hidden="true">P</span><span>PAYRUXA</span></div>
+      <div class="top-label">A new chapter is approaching</div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="orbital-stage" aria-hidden="true">
+          <span class="orbit"></span><span class="orbit"></span><span class="orbit"></span>
+          <span class="wire"></span><span class="wire w2"></span><span class="wire w3"></span>
+          <span class="node"></span><span class="node n2"></span><span class="node n3"></span>
+        </div>
+        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Launch sequence standing by</div>
+        <h1 id="headline">The future is<br><span>almost here.</span></h1>
+        <p class="intro">A smarter Payruxa experience is getting ready. Be among the first to know when the platform officially opens its doors.</p>
+      </section>
+
+      <section class="timer-wrap" aria-label="Launch countdown preview">
+        <p class="timer-heading">The launch countdown</p>
+        <div class="timer" aria-label="Fourteen days prepared, countdown paused">
+          <div class="unit"><span class="number">14</span><span class="unit-label">Days</span></div>
+          <div class="unit"><span class="number">00</span><span class="unit-label">Hours</span></div>
+          <div class="unit"><span class="number">00</span><span class="unit-label">Minutes</span></div>
+          <div class="unit"><span class="number">00</span><span class="unit-label">Seconds</span></div>
+        </div>
+        <div class="state"><span class="state-dot" aria-hidden="true"></span> COUNTDOWN NOT STARTED</div>
+        <p class="note">The 14-day launch timer is prepared and paused. It will begin only when the launch is officially activated.</p>
+      </section>
+
+      <section class="subscribe" aria-labelledby="subscribe-title">
+        <div class="subscribe-head">
+          <p class="subscribe-kicker">Be first in line</p>
+          <h2 id="subscribe-title">Get the launch announcement</h2>
+          <p class="subscribe-copy">Leave your email and we’ll send you one message when Payruxa goes live, with a link to get started and create your account.</p>
+        </div>
+        <form id="launch-form" novalidate>
+          <label class="field-label" for="launch-email">Email address</label>
+          <div class="email-row">
+            <input class="email-input" id="launch-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+            <button class="submit" id="launch-submit" type="submit">Notify me on launch <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="website-field" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <label class="consent"><input id="launch-consent" type="checkbox" required><span>I agree to receive one Payruxa launch-day email at this address. I understand I can ignore it if I change my mind.</span></label>
+          <p class="privacy">Your email is used only for this launch notification. It is not displayed publicly or used for unrelated platform messages.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="management" aria-label="Management">
+        <div class="management-name">LIFETECH MANAGEMENT</div>
+        <div class="management-caption">Launching Soon</div>
+      </section>
+    </main>
+    <footer class="footer"><span class="footer-mark">✦</span> BUILT FOR WHAT’S NEXT <span class="footer-mark">✦</span></footer>
+  </div>
+  <script>
+    (() => {
+      const SUPABASE_URL = "https://pihesnxftmrzmsoikvfz.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S";
+      const form = document.getElementById("launch-form");
+      const email = document.getElementById("launch-email");
+      const consent = document.getElementById("launch-consent");
+      const website = document.getElementById("website");
+      const submit = document.getElementById("launch-submit");
+      const status = document.getElementById("form-status");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        status.className = "form-status";
+        status.textContent = "";
+        if (!email.checkValidity()) {
+          email.reportValidity();
+          return;
+        }
+        if (!consent.checked) {
+          status.classList.add("error");
+          status.textContent = "Please confirm that you want a launch-day email.";
+          consent.focus();
+          return;
+        }
+        submit.disabled = true;
+        submit.textContent = "Adding you…";
+        try {
+          const response = await fetch(SUPABASE_URL + "/functions/v1/launch-notify-signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY },
+            body: JSON.stringify({ email: email.value.trim(), consent: true, website: website.value })
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || !result.ok) throw new Error(result.error || "We couldn't save your email. Please try again.");
+          status.classList.add("success");
+          status.textContent = result.alreadySubscribed ? "You're already on the list. We'll email you when Payruxa launches." : "You're on the list. We'll email you when Payruxa launches.";
+          form.reset();
+        } catch (error) {
+          status.classList.add("error");
+          status.textContent = error.message || "Connection issue. Please try again.";
+        } finally {
+          submit.disabled = false;
+          submit.innerHTML = 'Notify me on launch <span aria-hidden="true">→</span>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

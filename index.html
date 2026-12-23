@@ -9668,7 +9668,7 @@ async function showDashboard(){
     }catch(error){console.warn('Final activation access check:',error);}
    }
   }
-  if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id)return false;
+  if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id){if(entryVersion===dashboardEntryVersion)hidePayruxaDashboardLoader();return false;}
   if(dashboard)dashboard.hidden=!ready;
   if(publicLanding)publicLanding.hidden=!!ready||!!member.id;
   hidePayruxaDashboardLoader();

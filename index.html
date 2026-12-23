@@ -18702,5 +18702,52 @@ html body #dashboardPage:not([hidden]) .dashboard-app-promo{
 }
 </style>
 
+
+<style id="payruxa-financial-card-specificity-fix-v1">
+<!-- Payruxa financial cards: final high-specificity correction -->
+/* Match and supersede the older unified-green rule that was forcing both tiles
+   to the same flat green surface with no border or radius. */
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;padding:0 20px 20px!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .profit-box{
+  background:linear-gradient(112deg,#075A35 0%,#12804B 58%,#4C9B70 100%)!important;
+  background-color:#075A35!important;background-image:linear-gradient(112deg,#075A35 0%,#12804B 58%,#4C9B70 100%)!important;
+  color:#FFFFFF!important;border:1px solid rgba(181,255,210,.78)!important;
+  border-left:4px solid #39C477!important;border-radius:15px!important;
+  box-shadow:0 9px 22px rgba(0,45,25,.22),inset 0 1px 0 rgba(255,255,255,.24)!important;
+  min-width:0!important;min-height:88px!important;padding:15px 16px!important;
+  -webkit-backdrop-filter:blur(10px) saturate(135%)!important;backdrop-filter:blur(10px) saturate(135%)!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .expenses-card{
+  background:linear-gradient(112deg,#761E32 0%,#A82E45 58%,#C66A75 100%)!important;
+  background-color:#761E32!important;background-image:linear-gradient(112deg,#761E32 0%,#A82E45 58%,#C66A75 100%)!important;
+  color:#FFFFFF!important;border:1px solid rgba(255,195,200,.82)!important;
+  border-left:4px solid #F08089!important;border-radius:15px!important;
+  box-shadow:0 9px 22px rgba(65,8,22,.22),inset 0 1px 0 rgba(255,255,255,.24)!important;
+  min-width:0!important;min-height:88px!important;padding:15px 16px!important;
+  -webkit-backdrop-filter:blur(10px) saturate(135%)!important;backdrop-filter:blur(10px) saturate(135%)!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .profit-box *,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .expenses-card *{
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.18)!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .profit-box:after,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .expenses-card:after{
+  content:none!important;display:none!important;
+}
+@media(max-width:600px){
+ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials{
+  gap:9px!important;padding:0 13px 14px!important;
+ }
+ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .profit-box,
+ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .expenses-card{
+  min-height:82px!important;padding:13px 12px!important;
+ }
+}
+</style>
+
 </body>
 </html>

@@ -8423,7 +8423,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
   <section class="card dashboard-referral-card">
     <div class="ref-header"><h2>Refer & Earn 💰</h2><p>Share your personal Payruxa invitation link with friends.</p></div>
     <div class="ref-body"><label for="dashboardRefLink">YOUR UNIQUE REFERRAL LINK</label>
-      <div class="ref-input-row"><input id="dashboardRefLink" type="text" readonly value="Sign in to load your referral link"><button class="copy-btn" id="dashboardCopyButton" type="button">Copy</button></div>
+      <div class="ref-input-row"><input id="dashboardRefLink" type="text" readonly value="Loading your personal referral link…"><button class="copy-btn" id="dashboardCopyButton" type="button">Copy</button></div>
       <div class="share-buttons"><button class="share-btn whatsapp" id="dashboardWhatsappButton" type="button">WhatsApp</button><button class="share-btn share-link" id="dashboardShareButton" type="button">Share Link</button></div>
       <p class="copy-feedback" id="dashboardCopyFeedback" aria-live="polite"></p>
     </div>
@@ -8722,7 +8722,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
         <input
           id="refLink"
           type="text"
-          value="https://genzbag.com/register?ref=YOURNAME"
+          value="Loading your personal referral link…"
           readonly
         >
         <button class="copy-btn" id="copyButton" type="button">Copy</button>
@@ -8742,7 +8742,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
     </div>
     <section class="card referral-commission-history">
       <div class="ref-header"><h3>Referral commission history</h3><p>Individual commission amounts appear here, not on your main dashboard.</p></div>
-      <div id="referralCommissionHistory" class="empty-state" aria-live="polite">Sign in to load your commission history.</div>
+      <div id="referralCommissionHistory" class="empty-state" aria-live="polite">Open Refer & Earn to load your commission history.</div>
     </section>
   </section>
 
@@ -8790,7 +8790,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
       </div>
       <div class="profile-referral-link-block">
         <label for="profileReferralLink">Your unique referral link</label>
-        <div class="profile-referral-link-row"><input id="profileReferralLink" type="text" readonly value="Sign in to load your referral link"><button type="button" id="profileCopyReferralButton">Copy link</button></div>
+        <div class="profile-referral-link-row"><input id="profileReferralLink" type="text" readonly value="Loading your personal referral link…"><button type="button" id="profileCopyReferralButton">Copy link</button></div>
         <p id="profileReferralFeedback" class="profile-form-message" aria-live="polite"></p>
       </div>
     </section>
@@ -11104,7 +11104,7 @@ document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',asy
  const feature=featureKey?featureContent[featureKey]:null;
  const targetId=(a.getAttribute('href')||'').replace(/^#/,'');
  const target=document.getElementById(targetId);
- if(!target){closeMenu();return;}if(targetId==='profile')loadMemberNetwork();
+ if(!target){closeMenu();return;}if(targetId==='profile')loadMemberNetwork();if(targetId==='referrals')void loadReferralWorkspace();
  if(targetId==='chatPage')loadGlobalChat();
  if(targetId==='notificationsPage')loadNotifications();
  if(targetId==='uplinePage')loadUplineConversation();
@@ -11262,7 +11262,7 @@ document.getElementById('claimDirectReferralBonusButton')?.addEventListener('cli
 const referralInput=document.getElementById('refLink'),feedback=document.getElementById('copyFeedback');
 const dashboardReferralInput=document.getElementById('dashboardRefLink'),dashboardReferralFeedback=document.getElementById('dashboardCopyFeedback');
 function syncReferralLinks(value){[referralInput,dashboardReferralInput].forEach(el=>{if(el)el.value=value;});}
-async function copyReferralValue(input,feedbackEl){const v=input?.value||'';if(!v||v.startsWith('Sign in')){if(feedbackEl)feedbackEl.textContent='Sign in to load your personal referral link.';return;}try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(v);else{input.focus();input.select();input.setSelectionRange(0,v.length);if(!document.execCommand('copy'))throw Error('Copy failed');}if(feedbackEl)feedbackEl.textContent='Referral link copied successfully!';}catch(e){input.focus();input.select();if(feedbackEl)feedbackEl.textContent='Select and copy your referral link.';}}
+async function copyReferralValue(input,feedbackEl){const v=input?.value||'';if(!/^https?:\/\//i.test(v)){if(feedbackEl)feedbackEl.textContent='Your personal referral link is still loading. Please wait and try again.';return;}try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(v);else{input.focus();input.select();input.setSelectionRange(0,v.length);if(!document.execCommand('copy'))throw Error('Copy failed');}if(feedbackEl)feedbackEl.textContent='Referral link copied successfully!';}catch(e){input.focus();input.select();if(feedbackEl)feedbackEl.textContent='Select and copy your referral link.';}}
 async function copyReferralLink(){return copyReferralValue(referralInput,feedback);}
 document.getElementById('copyButton').addEventListener('click',copyReferralLink);
 document.getElementById('whatsappButton').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent('Join me on Payruxa! A home of Digital Income. '+referralInput.value),'_blank','noopener,noreferrer'));
@@ -11291,8 +11291,10 @@ function renderRankUnavailable(label='SYNCING',symbol='↻'){
 function renderNetwork(total,qualified){const rank=rankFor(qualified),next=RANKS[rank.index+1];const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};setText('memberRank',rank.name);setText('rankSymbol',rank.symbol);const badge=document.getElementById('memberRankBadge');if(badge){badge.setAttribute('aria-label','Current member rank: '+rank.name.charAt(0)+rank.name.slice(1).toLowerCase());badge.dataset.rankState='verified';}setText('rankNextLabel',next?'NEXT: '+next.name:'TOP RANK');setText('totalReferralCount',Number(total).toLocaleString());setText('qualifiedReferralCount',Number(qualified).toLocaleString());const left=next?Math.max(0,next.min-qualified):0;setText('networkMessage',next?(left?'You need '+left+' more qualified '+(left===1?'referral':'referrals')+' to reach '+next.name+'.':'You have reached '+rank.name+'. Keep growing your network!'):'Congratulations! You have reached the highest Payruxa member rank.');}
 async function loadMemberReferralCommissions(member=currentMember){
  const host=document.getElementById('referralCommissionHistory');
- if(!host||!member?.id)return;
+ if(!host)return;
+ if(!member?.id){host.textContent='Your secure session is reconnecting. Please retry to load your commission history.';return;}
  host.textContent='Loading your referral commission history…';
+ try{
  const [commissionResult,ledgerResult]=await Promise.all([
   supabaseClient.from('activation_commission_transactions').select('transaction_id,activation_submission_id,commission_level,event_type,amount_ugx,created_at').eq('recipient_user_id',member.id).order('created_at',{ascending:false}).limit(100),
   supabaseClient.from('reward_ledger').select('id,entry_type,direction,amount,currency,reference_type,reference_id,idempotency_key,note,created_at').eq('user_id',member.id).eq('entry_type','referral_commission').order('created_at',{ascending:false}).limit(100)
@@ -11341,6 +11343,30 @@ async function loadMemberReferralCommissions(member=currentMember){
   body.appendChild(row);
  });
  table.appendChild(body);host.appendChild(table);
+ }catch(error){
+  host.textContent='Commission history could not be loaded. Please check your connection and retry.';
+  console.warn('Referral commission history request failed:',error);
+ }
+}
+async function loadReferralWorkspace(){
+ const host=document.getElementById('referralCommissionHistory');
+ if(host)host.textContent='Connecting securely to load your referral information…';
+ if(!supabaseClient){if(host)host.textContent='The referral service is temporarily unavailable. Refresh and try again.';return;}
+ try{
+  const member=await ensureMemberSession();
+  if(!member?.id){if(host)host.textContent='Your secure sign-in session could not be restored. Please sign in again to load your referral information.';return;}
+  currentMember=member;
+  await Promise.all([loadMemberNetwork(),loadMemberReferralCommissions(member)]);
+  if(currentMember?.id!==member.id)return;
+  const referralLink=document.getElementById('refLink');
+  const linkFeedback=document.getElementById('copyFeedback');
+  if(referralLink&&!/^https?:\/\//i.test(referralLink.value)){
+   if(linkFeedback)linkFeedback.textContent='Your personal referral link could not be loaded from your member profile. Please refresh and try again.';
+  }else if(linkFeedback){linkFeedback.textContent='';}
+ }catch(error){
+  if(host)host.textContent='Your referral information could not be refreshed. Please try again.';
+  console.warn('Refer & Earn workspace load failed:',error);
+ }
 }
 function renderAccountActivationStatus(record,error,country){
  renderDashboardActivationStatus(record,error,country);

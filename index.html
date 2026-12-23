@@ -11587,7 +11587,7 @@ async function loadMemberNetwork() {
  currentMember = user;
  renderRankUnavailable('SYNCING','↻');
  // Set identity from this authenticated session immediately; never show another member's fallback name.
- setMemberName(user.user_metadata?.username || (user.email ? user.email.split('@')[0] : 'Member'));
+ setMemberName(user.user_metadata?.username || '');
  restoreCachedWalletSnapshot(user.id);
 
  const [profileResult, totalResult, qualifiedResult, uplineResult, activationResult, dailyTargetResult] = await Promise.all([
@@ -13504,7 +13504,7 @@ function renderDashboardActivationExpense(record,error,memberId){
  if(error){if(!restoreCachedActivationExpense(memberId))node.textContent='UGX —';console.warn('Verified activation fee could not be loaded from Supabase:',error);return;}
  const verified=String(record?.status||'').toLowerCase()==='verified',currency=String(record?.currency||'').toUpperCase(),accountingAmount=Number(record?.accounting_amount_ugx),recordedAmount=Number(record?.amount);
  const amount=verified?(Number.isFinite(accountingAmount)&&accountingAmount>0?accountingAmount:(currency==='UGX'&&Number.isFinite(recordedAmount)&&recordedAmount>0?recordedAmount:null)):null;
- if(amount===null){if(!restoreCachedActivationExpense(memberId))node.textContent='UGX —';return;}
+ if(amount===null){try{localStorage.removeItem(activationExpenseCacheKey(memberId));}catch(cacheError){}node.textContent='UGX —';return;}
  node.textContent=Math.max(0,amount).toLocaleString(undefined,{maximumFractionDigits:2});
  try{localStorage.setItem(activationExpenseCacheKey(memberId),JSON.stringify({amount,updatedAt:Date.now()}));}catch(cacheError){}
 }

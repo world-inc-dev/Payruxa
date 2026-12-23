@@ -587,3 +587,23 @@ html body #schedule.page-view .schedule-row.today .day{
 html body #dashboardPage>.card,
 html body #dashboardPage>.balance-grid,
 html body #dashboardPage>.dashboard-quick-actions{flex:0 0 auto!important}
+
+
+/* Compact live FX quote displayed beside dashboard currency selection. */
+html body #dashboardPage:not([hidden]) .dashboard-fx-rate{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:wrap!important;gap:3px 10px!important;margin:5px 0 0!important;
+ padding:5px 9px!important;border:1px solid rgba(255,255,255,.22)!important;
+ border-radius:9px!important;background:rgba(255,255,255,.10)!important;
+ color:#eaf2ff!important;line-height:1.25!important;
+}
+html body #dashboardPage:not([hidden]) .dashboard-fx-rate strong{
+ color:inherit!important;font-size:9px!important;font-weight:850!important;
+}
+html body #dashboardPage:not([hidden]) .dashboard-fx-rate small{
+ color:rgba(234,242,255,.82)!important;font-size:8px!important;
+}
+html body #dashboardPage:not([hidden]) .dashboard-fx-rate .rate-dot{
+ display:inline-block!important;width:6px!important;height:6px!important;
+ margin-right:4px!important;border-radius:50%!important;background:#49D6A1!important;
+}

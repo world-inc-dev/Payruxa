@@ -1,4 +1,4 @@
-const CACHE_NAME = 'payruxa-shell-v69';
+const CACHE_NAME = 'payruxa-shell-v70';
 const BASE_URL = new URL('./', self.location.href);
 const SHELL_URLS = [
   BASE_URL.href,

@@ -8369,6 +8369,13 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
   <div class="sidebar-footer">Payruxa · A home of Digital Income.</div>
 </aside>
 
+<div id="payruxaDashboardLoader" role="status" aria-live="polite" aria-label="Loading your Payruxa dashboard" hidden>
+ <div class="payruxa-loader-content">
+  <div class="payruxa-loader-brand"><span>Payruxa</span></div>
+  <div class="payruxa-loader-dots" aria-hidden="true"><span class="payruxa-loader-dot"></span><span class="payruxa-loader-dot"></span><span class="payruxa-loader-dot"></span></div>
+  <div class="payruxa-loader-caption">Preparing your dashboard…</div>
+ </div>
+</div>
 <main class="main" id="dashboard" hidden>
   <section class="page-view" id="dashboardPage">
 
@@ -9595,7 +9602,10 @@ async function startDashboardDataLoads(session){
  dashboardDataLoadPromise=load;
  return load;
 }
+function showPayruxaDashboardLoader(){const loader=document.getElementById('payruxaDashboardLoader');if(loader)loader.hidden=false;}
+function hidePayruxaDashboardLoader(){const loader=document.getElementById('payruxaDashboardLoader');if(loader)loader.hidden=true;}
 async function showDashboard(){
+ showPayruxaDashboardLoader();
  const requestedUserId=currentMember?.id||'';
  if(dashboardEntryPromise&&dashboardEntryUserId===requestedUserId)return dashboardEntryPromise;
  const entryVersion=++dashboardEntryVersion;
@@ -9613,7 +9623,7 @@ async function showDashboard(){
   // getSession() supplies the stored session; ensureMemberSession() verifies its user with Auth.
   const verifiedMember=await ensureMemberSession();
   const member=verifiedMember||(hasRecentAuthGrace()&&requestedUserId&&currentMember?.id===requestedUserId?currentMember:null);
-  if(!member?.id||entryVersion!==dashboardEntryVersion||(requestedUserId&&member.id!==requestedUserId))return false;
+  if(!member?.id||entryVersion!==dashboardEntryVersion||(requestedUserId&&member.id!==requestedUserId)){hidePayruxaDashboardLoader();return false;}
   currentMember=member;
   if(activeDashboardUserId&&activeDashboardUserId!==member.id)clearDashboardMemberPresentation();
   activeDashboardUserId=member.id;
@@ -9661,6 +9671,7 @@ async function showDashboard(){
   if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id)return false;
   if(dashboard)dashboard.hidden=!ready;
   if(publicLanding)publicLanding.hidden=!!ready||!!member.id;
+  hidePayruxaDashboardLoader();
   setPublicShellInert(!ready);
   document.documentElement.classList.remove('genz-app-booting');
   return ready;
@@ -9668,7 +9679,7 @@ async function showDashboard(){
  try{return await dashboardEntryPromise;}
  finally{if(entryVersion===dashboardEntryVersion){dashboardEntryPromise=null;dashboardEntryUserId='';}}
 }
-function requireAuth(){document.documentElement.classList.remove('payruxa-returning-member');try{sessionStorage.removeItem(LAST_AUTH_USER_KEY);}catch(_){}const dashboard=document.getElementById('dashboard');if(dashboard)dashboard.hidden=true;if(publicLanding)publicLanding.hidden=true;setPublicShellInert(true);hideActivationGate();document.documentElement.classList.remove('genz-app-booting');authGate.style.visibility='';authGate.classList.remove('hidden');}
+function requireAuth(){hidePayruxaDashboardLoader();document.documentElement.classList.remove('payruxa-returning-member');try{sessionStorage.removeItem(LAST_AUTH_USER_KEY);}catch(_){}const dashboard=document.getElementById('dashboard');if(dashboard)dashboard.hidden=true;if(publicLanding)publicLanding.hidden=true;setPublicShellInert(true);hideActivationGate();document.documentElement.classList.remove('genz-app-booting');authGate.style.visibility='';authGate.classList.remove('hidden');}
 function normalizeCountryName(country){return String(country||'').trim().toLowerCase();}
 function updateSignupActivationFee(){
  const feeLabel=document.getElementById('signupActivationFee');
@@ -20687,6 +20698,22 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.car
   pointer-events:auto!important;
  }
 }
+
+/* Branded three-dot loader shown while the authenticated dashboard is being prepared. */
+#payruxaDashboardLoader{position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#f4f3ff 0%,#f8f7ff 52%,#fff5fa 100%);opacity:1;visibility:visible;transition:opacity .2s ease,visibility .2s ease}
+#payruxaDashboardLoader[hidden]{display:none!important}
+#payruxaDashboardLoader .payruxa-loader-content{display:flex;flex-direction:column;align-items:center;gap:17px;min-width:150px}
+#payruxaDashboardLoader .payruxa-loader-brand{font-size:20px;line-height:1;font-weight:850;letter-spacing:-.7px;color:#30205f}
+#payruxaDashboardLoader .payruxa-loader-brand span{background:linear-gradient(100deg,#ed3192 0%,#8b45d8 52%,#30205f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#payruxaDashboardLoader .payruxa-loader-dots{display:flex;align-items:center;justify-content:center;gap:9px;height:18px}
+#payruxaDashboardLoader .payruxa-loader-dot{width:9px;height:9px;border-radius:50%;animation:payruxaDotPulse 1.05s ease-in-out infinite;transform:scale(.72);opacity:.48}
+#payruxaDashboardLoader .payruxa-loader-dot:nth-child(1){background:#ed3192;animation-delay:0ms}
+#payruxaDashboardLoader .payruxa-loader-dot:nth-child(2){background:#8b45d8;animation-delay:160ms}
+#payruxaDashboardLoader .payruxa-loader-dot:nth-child(3){background:#173f35;animation-delay:320ms}
+#payruxaDashboardLoader .payruxa-loader-caption{font-size:12px;font-weight:650;letter-spacing:.1px;color:#687087}
+@keyframes payruxaDotPulse{0%,65%,100%{transform:translateY(0) scale(.72);opacity:.48}32%{transform:translateY(-5px) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#payruxaDashboardLoader .payruxa-loader-dot{animation:none;transform:none;opacity:1}}
+
 </style>
 
 </body>

@@ -12098,7 +12098,7 @@ function renderTeamMembers(){
    const level=Number(member.member_level)||0;
    const joined=member.joined_at||member.registered_at||member.created_at;
    const date=joined?new Date(joined).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
-   const invited=member.invited_by_username||member.inviter_username||member.referrer_username||(level===1?'You':'—');
+   const invited=member.invited_by_username||member.inviter_username||member.referrer_username||member.upline_username||member.invited_by_name||(level===1?'You':'—');
    const follow=(!member.is_active&&member.phone)?'<button type="button" class="team-remind-button" data-team-remind="'+escapeText(teamMemberId(member))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20l.9-4.8a8.4 8.4 0 1 1 16.6-3.5Z"/><path d="M8.2 8.2c.5 2.4 2.1 4 4.5 4.7"/></svg>Remind</button>':'—';
    return '<tr><td>'+(start+index+1)+'</td><td><span class="team-table-member">'+escapeText(member.username||'Payruxa member')+'</span></td><td><span class="team-level-badge">Level '+level+'</span></td><td>'+escapeText(member.phone||'—')+'</td><td>'+escapeText(member.country||'—')+'</td><td>'+escapeText(invited)+'</td><td>'+escapeText(date)+'</td><td>'+follow+'</td></tr>';
   }).join('');
@@ -12144,11 +12144,20 @@ async function loadTeamCommissionLedger(member){
  teamCommissionLedger=[];teamCommissionLedgerLoaded=false;teamCommissionLedgerFailed=false;
  if(!supabaseClient||!member?.id){teamCommissionLedgerFailed=true;return;}
  try{
-  const {data,error}=await supabaseClient.from('activation_commission_transactions')
-   .select('commission_level,event_type,amount_ugx,created_at')
-   .eq('recipient_user_id',member.id).order('created_at',{ascending:false}).limit(1000);
-  if(error)throw error;
-  teamCommissionLedger=Array.isArray(data)?data:[];
+  const pageSize=500;
+  let offset=0,allRows=[];
+  while(true){
+   const {data,error}=await supabaseClient.from('activation_commission_transactions')
+    .select('commission_level,event_type,amount_ugx,created_at')
+    .eq('recipient_user_id',member.id).order('created_at',{ascending:false}).order('id',{ascending:true})
+    .range(offset,offset+pageSize-1);
+   if(error)throw error;
+   const batch=Array.isArray(data)?data:[];
+   allRows=allRows.concat(batch);
+   if(batch.length<pageSize)break;
+   offset+=pageSize;
+  }
+  teamCommissionLedger=allRows;
   teamCommissionLedgerLoaded=true;
  }catch(error){
   console.warn('Team commission totals could not load:',error);

@@ -7519,6 +7519,65 @@ html body :is(h1,h2,h3,h4):not(#dashboard *){line-height:1.25}
 #featureWorkspace.withdraw-mode #withdrawSuccessCard p{font-size:12px!important;line-height:1.45!important}
 @media(max-width:520px){#featureWorkspace.withdraw-mode #withdrawalRulesPanel{padding:9px 10px 20px!important}#featureWorkspace.withdraw-mode .withdraw-form-card{padding:12px!important}#featureWorkspace.withdraw-mode .withdraw-input-row{grid-template-columns:1fr!important}#featureWorkspace.withdraw-mode .withdraw-info-grid{gap:7px!important}}
 </style>
+<style id="payruxa-my-team-v2">
+#teamWorkspace{display:block!important;box-sizing:border-box!important;width:100%;padding:20px 16px 96px!important;margin:0!important;background:linear-gradient(180deg,#E8EBFF,#DCE3FF 55%,#D3DCFF)!important;color:#111827!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif!important;min-height:100vh!important}
+#teamWorkspace[hidden]{display:none!important}
+#teamWorkspace,#teamWorkspace *{box-sizing:border-box}
+#teamWorkspace .team-page-heading h1{font-family:inherit!important;font-size:22px!important;font-weight:700!important;line-height:1.25!important;color:#111827!important;margin:0 0 10px!important}
+#teamWorkspace .team-breadcrumb{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 14px;margin:0 0 16px;border-radius:999px;background:rgba(255,255,255,.65);font-size:13px;font-weight:600;color:#374151}
+#teamWorkspace .team-breadcrumb-home{display:inline-flex;width:15px;height:15px}
+#teamWorkspace .team-breadcrumb svg,#teamWorkspace .team-controls-card svg,#teamWorkspace .team-search-wrap svg,#teamWorkspace .team-remind-button svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#teamWorkspace .team-breadcrumb-sep{color:#9CA3AF}
+#teamWorkspace .team-level-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 14px}
+#teamWorkspace .team-level-card,#teamWorkspace .team-controls-card,#teamWorkspace .team-members-card{background:#fff!important;padding:18px!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(15,23,42,.08)!important;border:0!important;margin:0!important;color:#374151!important}
+#teamWorkspace .team-level-card{display:flex;align-items:center;gap:14px;min-width:0}
+#teamWorkspace .team-level-icon{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:#EEF2FF;color:#0B7A5C;display:flex;align-items:center;justify-content:center;padding:13px}
+#teamWorkspace .team-level-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#teamWorkspace .team-level-main{flex:1;min-width:0}
+#teamWorkspace .team-level-main small{display:block;font-size:13px;font-weight:600;color:#6B7280;line-height:1.35;margin-bottom:5px}
+#teamWorkspace .team-level-main>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#teamWorkspace .team-level-main strong{font-size:22px;font-weight:700;color:#111827;line-height:1.1}
+#teamWorkspace .team-level-main span{font-size:14px;font-weight:400;color:#374151}
+#teamWorkspace .team-level-earned{flex:0 0 auto;padding:8px 12px;border-radius:10px;background:#DCFCE7;color:#0B7A5C;font-size:14px;font-weight:700;white-space:nowrap}
+#teamWorkspace .team-controls-card{padding:14px!important;margin-bottom:14px!important}
+#teamWorkspace .team-controls-inner{background:#EEF2FF;border-radius:16px;padding:14px}
+#teamWorkspace .team-status-tabs{display:flex;flex-direction:column;gap:10px}
+#teamWorkspace .team-status-tab{display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border:0;border-radius:999px;background:transparent;color:#0B7A5C;font-family:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer}
+#teamWorkspace .team-status-tab svg{width:19px;height:19px;flex:0 0 19px}
+#teamWorkspace .team-status-tab.is-selected{background:#0B7A5C;color:#fff}
+#teamWorkspace .team-count-badge{margin-left:auto;padding:2px 10px;border-radius:8px;background:#0B7A5C;color:#fff;font-size:13px;font-weight:700}
+#teamWorkspace .team-status-tab.is-selected .team-count-badge{background:#F59E0B;color:#fff}
+#teamWorkspace .team-search-wrap{height:52px;width:100%;display:flex;align-items:center;gap:10px;margin-top:14px;padding:0 18px;border:1px solid rgba(15,23,42,.12);border-radius:16px;background:#fff;color:#6B7280}
+#teamWorkspace .team-search-wrap svg{width:19px;height:19px;flex:0 0 19px}
+#teamWorkspace .team-search-wrap input{height:100%;width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#111827!important;font-family:inherit!important;font-size:15px!important;box-shadow:none!important;padding:0!important}
+#teamWorkspace .team-search-wrap input::placeholder{color:#9CA3AF}
+#teamWorkspace .team-members-heading h2{font-family:inherit!important;font-size:16px!important;font-weight:700!important;color:#111827!important;margin:0!important}
+#teamWorkspace .team-members-heading p{font-family:inherit!important;font-size:13px!important;font-weight:400!important;color:#6B7280!important;margin:4px 0 14px!important}
+#teamWorkspace .team-level-filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+#teamWorkspace .team-level-filter{display:inline-flex;align-items:center;padding:10px 14px;border:0;border-radius:12px;background:#EEF2FF;color:#0B7A5C;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#teamWorkspace .team-level-filter span{margin-left:8px;padding:2px 8px;border-radius:6px;background:#fff;color:#111827;font-size:13px;font-weight:700}
+#teamWorkspace .team-level-filter.is-selected{background:#0B7A5C;color:#fff}
+#teamWorkspace .team-entries-row{display:flex;align-items:center;gap:8px;margin-bottom:14px;color:#374151;font-size:14px}
+#teamWorkspace .team-entries-row label{font-family:inherit;font-size:14px;font-weight:400;color:#374151}
+#teamWorkspace .team-entries-row select{height:40px;padding:0 10px;border:1px solid rgba(15,23,42,.15);border-radius:10px;background:#fff;color:#111827;font-family:inherit;font-size:14px}
+#teamWorkspace .team-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#teamWorkspace .team-table{width:100%;min-width:560px;border-collapse:collapse;font-family:inherit;font-size:14px}
+#teamWorkspace .team-table thead tr{border-bottom:1px solid rgba(15,23,42,.12)}
+#teamWorkspace .team-table th{padding:12px 10px;text-align:left;font-size:13px;font-weight:700;color:#111827;white-space:nowrap}
+#teamWorkspace .team-table tbody tr{border-bottom:1px solid rgba(15,23,42,.08)}
+#teamWorkspace .team-table td{padding:14px 10px;color:#374151;font-size:14px;font-weight:400;line-height:1.4;white-space:nowrap;vertical-align:middle}
+#teamWorkspace .team-table .team-table-member{font-weight:700;color:#111827}
+#teamWorkspace .team-level-badge{display:inline-flex;padding:4px 10px;border-radius:999px;background:#EEF2FF;color:#0B7A5C;font-size:12px;font-weight:700}
+#teamWorkspace .team-remind-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border:0;border-radius:10px;background:#22C55E;color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#teamWorkspace .team-remind-button svg{width:16px;height:16px;flex:0 0 16px}
+#teamWorkspace .team-table-message{text-align:center!important;padding:28px 14px!important;color:#6B7280!important;white-space:normal!important}
+#teamWorkspace .team-pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;color:#6B7280;font-size:13px}
+#teamWorkspace .team-pagination>div{display:flex;gap:8px}
+#teamWorkspace .team-pagination button{height:40px;padding:0 16px;border:0;border-radius:10px;background:#EEF2FF;color:#0B7A5C;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#teamWorkspace .team-pagination button:disabled{opacity:.5;cursor:not-allowed}
+@media(min-width:680px){#teamWorkspace .team-level-cards{grid-template-columns:repeat(3,minmax(0,1fr))}#teamWorkspace .team-level-card{padding:16px!important;gap:10px}#teamWorkspace .team-level-earned{padding:7px 9px;font-size:12px}#teamWorkspace .team-status-tabs{flex-direction:row}#teamWorkspace .team-status-tab{width:auto;flex:1;justify-content:center;padding:10px 12px;font-size:14px}#teamWorkspace .team-count-badge{margin-left:0}}
+@media(max-width:420px){#teamWorkspace{padding:16px 12px 96px!important}#teamWorkspace .team-level-card{gap:10px;padding:15px!important}#teamWorkspace .team-level-icon{width:46px;height:46px;flex-basis:46px}#teamWorkspace .team-level-main small{font-size:12px}#teamWorkspace .team-level-main strong{font-size:20px}#teamWorkspace .team-level-main span{font-size:12px}#teamWorkspace .team-level-earned{padding:7px 9px;font-size:12px}#teamWorkspace .team-pagination{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 
 <body>
@@ -8043,6 +8102,7 @@ html body :is(h1,h2,h3,h4):not(#dashboard *){line-height:1.25}
 
   <button class="nav-dropdown-toggle" id="teamMenuToggle" type="button" aria-expanded="false" aria-controls="teamSubmenu"><span class="nav-icon">👥</span>Team <span class="nav-chevron" aria-hidden="true">▾</span></button>
   <div class="nav-submenu" id="teamSubmenu">
+    <a class="nav-link" href="#teamWorkspace" data-team-open><span class="nav-icon">👥</span>My team</a>
     <button class="nav-dropdown-toggle team-level-toggle" id="teamLevel1Toggle" type="button" aria-expanded="false" aria-controls="teamLevel1Submenu"><span class="nav-icon">🥇</span>Level 1 <span class="nav-chevron" aria-hidden="true">▾</span></button>
     <div class="nav-submenu team-level-submenu" id="teamLevel1Submenu">
       <a class="nav-link" href="#teamWorkspace" data-team-level="1" data-team-view="inactive"><span class="nav-icon">⏸️</span>Inactive Team</a>
@@ -8877,19 +8937,61 @@ html body :is(h1,h2,h3,h4):not(#dashboard *){line-height:1.25}
  </section>
  <p class="market-muted">Marketplace rules: no weapons, intoxicants, gambling services, illegal goods, counterfeit products or other age-restricted items. Listings are subject to review and local law.</p>
 </section>
-  <section class="feature-workspace page-view" id="teamWorkspace" aria-live="polite" hidden>
-    <div class="feature-icon">👥</div>
-    <div class="feature-workspace-head"><h2 id="teamPageTitle">My Team · Overview</h2><span class="feature-status">LIVE TEAM DATA</span></div>
-    <p id="teamPageDescription">Your referral network across three generations.</p>
-    <label class="feature-field team-search-field">Search your referrals by username, phone number or email<input id="teamSearchInput" type="search" maxlength="120" placeholder="Enter username, phone number or email"></label>
-    <div class="team-level-cards">
-      <div><small>LEVEL 1 · DIRECT</small><strong id="teamLevel1Count">0</strong><span id="teamLevel1Commission">Loading Admin Dashboard rates…</span></div>
-      <div><small>LEVEL 2</small><strong id="teamLevel2Count">0</strong><span id="teamLevel2Commission">Loading Admin Dashboard rates…</span></div>
-      <div><small>LEVEL 3</small><strong id="teamLevel3Count">0</strong><span id="teamLevel3Commission">Loading Admin Dashboard rates…</span></div>
-    </div>
-    <p class="activity-note">Commission amounts follow the package selected by each activated member and the current rates configured in your Admin Dashboard.</p>
-    <div class="feature-detail-panel" id="teamCommissionPanel"><h3>Your referral commissions</h3><div class="feature-stat-grid"><div><small>TOTAL CREDITED</small><strong id="teamCommissionCredited">Loading…</strong></div><div><small>NET COMMISSION</small><strong id="teamCommissionNet">Loading…</strong></div><div><small>COMMISSION ENTRIES</small><strong id="teamCommissionCount">—</strong></div></div><div id="teamCommissionHistory" class="activity-empty">Loading your commission history…</div></div>
-    <div id="teamMembersList" class="team-members-list"><div class="activity-empty">Choose a team level to load your members.</div></div>
+  <section class="page-view" id="teamWorkspace" aria-live="polite" hidden>
+    <header class="team-page-heading">
+      <h1 id="teamPageTitle">My team</h1>
+      <nav class="team-breadcrumb" aria-label="Breadcrumb">
+        <span class="team-breadcrumb-home" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
+        <span>Home</span><span class="team-breadcrumb-sep">›</span><span>Team &amp; Rewards</span><span class="team-breadcrumb-sep">›</span><span aria-current="page">My team</span>
+      </nav>
+    </header>
+
+    <section class="team-level-cards" aria-label="Referral levels">
+      <article class="team-level-card">
+        <span class="team-level-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19v-1.2a5.5 5.5 0 0 1 11 0V19M16 5.2a3.2 3.2 0 0 1 0 6.1M17 14a4.6 4.6 0 0 1 3.5 4.5V19"/></svg></span>
+        <div class="team-level-main"><small id="teamLevel1Rate">Level 1 · Loading rate…</small><div><strong id="teamLevel1Count">0</strong><span id="teamLevel1Credited">0 activated</span></div></div>
+        <span class="team-level-earned" id="teamLevel1Earned">UGX 0</span>
+      </article>
+      <article class="team-level-card">
+        <span class="team-level-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19v-1.2a5.5 5.5 0 0 1 11 0V19M16 5.2a3.2 3.2 0 0 1 0 6.1M17 14a4.6 4.6 0 0 1 3.5 4.5V19"/></svg></span>
+        <div class="team-level-main"><small id="teamLevel2Rate">Level 2 · Loading rate…</small><div><strong id="teamLevel2Count">0</strong><span id="teamLevel2Credited">0 activated</span></div></div>
+        <span class="team-level-earned" id="teamLevel2Earned">UGX 0</span>
+      </article>
+      <article class="team-level-card">
+        <span class="team-level-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19v-1.2a5.5 5.5 0 0 1 11 0V19M16 5.2a3.2 3.2 0 0 1 0 6.1M17 14a4.6 4.6 0 0 1 3.5 4.5V19"/></svg></span>
+        <div class="team-level-main"><small id="teamLevel3Rate">Level 3 · Loading rate…</small><div><strong id="teamLevel3Count">0</strong><span id="teamLevel3Credited">0 activated</span></div></div>
+        <span class="team-level-earned" id="teamLevel3Earned">UGX 0</span>
+      </article>
+    </section>
+
+    <section class="team-controls-card" aria-label="Team member filters">
+      <div class="team-controls-inner">
+        <div class="team-status-tabs" role="group" aria-label="Member status">
+          <button type="button" class="team-status-tab is-selected" data-team-status="active"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Active members</span><span class="team-count-badge" id="teamActiveTabCount">0</span></button>
+          <button type="button" class="team-status-tab" data-team-status="inactive"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Not active yet</span><span class="team-count-badge" id="teamInactiveTabCount">0</span></button>
+          <button type="button" class="team-status-tab" data-team-status="all"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a4 4 0 0 1 3 4v1"/></svg><span>All members</span><span class="team-count-badge" id="teamAllTabCount">0</span></button>
+        </div>
+      </div>
+      <label class="team-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="teamSearchInput" type="search" maxlength="120" placeholder="Search username, phone ..." autocomplete="off"></label>
+    </section>
+
+    <section class="team-members-card" aria-label="Team members">
+      <div class="team-members-heading"><h2 id="teamMembersTitle">Active members</h2><p id="teamMembersSubtitle">Members in your referral network.</p></div>
+      <div class="team-level-filters" role="group" aria-label="Filter by level">
+        <button type="button" class="team-level-filter is-selected" data-team-filter-level="0">All <span id="teamFilterAllCount">0</span></button>
+        <button type="button" class="team-level-filter" data-team-filter-level="1">Level 1 <span id="teamFilterLevel1Count">0</span></button>
+        <button type="button" class="team-level-filter" data-team-filter-level="2">Level 2 <span id="teamFilterLevel2Count">0</span></button>
+        <button type="button" class="team-level-filter" data-team-filter-level="3">Level 3 <span id="teamFilterLevel3Count">0</span></button>
+      </div>
+      <div class="team-entries-row"><label for="teamPageSize">Show</label><select id="teamPageSize"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select><span>entries</span></div>
+      <div class="team-table-wrap">
+        <table class="team-table">
+          <thead><tr><th>#</th><th>Member</th><th>Level</th><th>Mobile</th><th>Country</th><th>Invited by</th><th>Registered</th><th>Follow up</th></tr></thead>
+          <tbody id="teamTableBody"><tr><td colspan="8" class="team-table-message">Loading your team…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="team-pagination"><span id="teamPaginationInfo">Showing 0 to 0 of 0 entries</span><div><button type="button" id="teamPreviousPage" disabled>Previous</button><button type="button" id="teamNextPage" disabled>Next</button></div></div>
+    </section>
   </section>
 
   <!-- APP DOWNLOAD -->
@@ -11897,7 +11999,7 @@ const adminPanelEl=document.getElementById('adminActivityPanel');
 let currentActivityFilter='all',currentActivitySearch='',currentActivityChallenge='',activityRows=[],activitySubmissionMap={},currentMember=null,globalChatChannel=null;
 const GENZBAG_PRELAUNCH_ZERO_DASHBOARD=false; // Show live customer wallet figures.
 let currentAvailableBalance=0,currentWithdrawableBalance=0,currentDirectActiveReferrals=0;
-let teamRows=[],currentTeamLevel=1,currentTeamView='overview';
+let teamRows=[],currentTeamLevel=0,currentTeamView='active',currentTeamPage=1,currentTeamPageSize=25,teamCommissionLedger=[],teamCommissionLedgerLoaded=false,teamCommissionLedgerFailed=false;
 
 function genzbagScheduledDay(search,title,category){
  const q=(String(search||'')+' '+String(title||'')).toLowerCase(),c=String(category||'').toLowerCase();
@@ -11937,93 +12039,147 @@ const genzbagCreditNoticeObserver=new MutationObserver(()=>{
  });
 });
 genzbagCreditNoticeObserver.observe(activityListEl,{childList:true,subtree:true});
-function renderTeamMembers(){
- const list=document.getElementById('teamMembersList'),q=(document.getElementById('teamSearchInput')?.value||'').trim().toLowerCase();
- let rows=teamRows.filter(x=>Number(x.member_level)===Number(currentTeamLevel)); if(currentTeamView==='active')rows=rows.filter(x=>x.is_active);
- if(currentTeamView==='inactive')rows=rows.filter(x=>!x.is_active);
- if(q)rows=rows.filter(x=>String(x.username||'').toLowerCase().includes(q)||String(x.phone||'').toLowerCase().includes(q)||String(x.contact_email||'').toLowerCase().includes(q));
- if(!rows.length){list.innerHTML='<div class="activity-empty">No matching referrals found. Try a username, phone number or email address.</div>';return;}
- list.innerHTML=rows.map(x=>'<article class="team-member-row"><div style="min-width:0"><strong>'+escapeText(x.username||'Payruxa member')+'</strong><small style="display:block;overflow-wrap:anywhere">'+escapeText(x.contact_email||'Email not provided')+'<br>'+escapeText(x.phone||'Phone not provided')+' · '+escapeText(x.country||'Country not set')+'<br>Joined '+escapeText(x.joined_at?new Date(x.joined_at).toLocaleDateString():'—')+'</small></div><span class="team-member-state '+(x.is_active?'active':'inactive')+'">'+(x.is_active?'ACTIVE':'INACTIVE')+'</span></article>').join('');
+function teamMoney(value){return 'UGX '+Number(value||0).toLocaleString('en-UG',{maximumFractionDigits:0});}
+function teamLevelRows(level){return teamRows.filter(row=>Number(row.member_level)===Number(level));}
+function teamStatusRows(){
+ return teamRows.filter(row=>currentTeamView==='all'||(currentTeamView==='active'?!!row.is_active:!row.is_active));
 }
-document.getElementById('teamSearchInput').addEventListener('input',renderTeamMembers);
-let referralCommissionOptionsCache=null,referralCommissionOptionsUserId='';
-function renderReferralCommissionRates(packages){
- const names={basic:'Basic',standard:'Standard',premium:'Premium'};
+function teamFilteredRows(){
+ const query=(document.getElementById('teamSearchInput')?.value||'').trim().toLowerCase();
+ let rows=teamStatusRows();
+ if(currentTeamLevel)rows=rows.filter(row=>Number(row.member_level)===currentTeamLevel);
+ if(query)rows=rows.filter(row=>String(row.username||'').toLowerCase().includes(query)||String(row.phone||'').toLowerCase().includes(query));
+ return rows;
+}
+function teamRateLabel(level){
+ const values=(referralCommissionOptionsCache||[]).map(item=>Number(item['commission_l'+level+'_ugx'])).filter(value=>Number.isFinite(value)&&value>=0);
+ if(!values.length)return 'Level '+level+' · Rate unavailable';
+ const low=Math.min(...values),high=Math.max(...values);
+ return 'Level '+level+' · '+(low===high?teamMoney(low):teamMoney(low)+'–'+teamMoney(high))+' each';
+}
+function renderTeamSummary(){
+ const active=teamRows.filter(row=>!!row.is_active).length,inactive=teamRows.length-active;
+ document.getElementById('teamActiveTabCount').textContent=active.toLocaleString();
+ document.getElementById('teamInactiveTabCount').textContent=inactive.toLocaleString();
+ document.getElementById('teamAllTabCount').textContent=teamRows.length.toLocaleString();
  [1,2,3].forEach(level=>{
-  const host=document.getElementById('teamLevel'+level+'Commission');
-  if(!host)return;
-  const field='commission_l'+level+'_ugx';
-  const lines=(packages||[]).filter(item=>Number.isFinite(Number(item[field]))).map(item=>
-   (names[item.package_code]||String(item.package_code||'').toUpperCase())+': UGX '+Number(item[field]).toLocaleString('en-UG',{maximumFractionDigits:0})
-  );
-  host.textContent=lines.length?lines.join(' · ')+' per qualified activation':'Admin Dashboard commission rates are unavailable.';
+  const group=teamLevelRows(level),activeGroup=group.filter(row=>!!row.is_active);
+  const levelTransactions=teamCommissionLedger.filter(entry=>Number(entry.commission_level)===level);
+  const credited=levelTransactions.filter(entry=>entry.event_type==='credit');
+  const total=levelTransactions.reduce((sum,entry)=>sum+(entry.event_type==='credit'?Number(entry.amount_ugx||0):entry.event_type==='reversal'?-Number(entry.amount_ugx||0):0),0);
+  const count=document.getElementById('teamLevel'+level+'Count');
+  const activated=document.getElementById('teamLevel'+level+'Credited');
+  const rate=document.getElementById('teamLevel'+level+'Rate');
+  const earned=document.getElementById('teamLevel'+level+'Earned');
+  if(count)count.textContent=group.length.toLocaleString();
+  if(activated)activated.textContent=activeGroup.length.toLocaleString()+' activated';
+  if(rate)rate.textContent=teamRateLabel(level);
+  if(earned)earned.textContent=teamCommissionLedgerFailed?'Unavailable':teamMoney(total);
  });
+ const statusRows=teamStatusRows();
+ document.getElementById('teamFilterAllCount').textContent=statusRows.length.toLocaleString();
+ [1,2,3].forEach(level=>{document.getElementById('teamFilterLevel'+level+'Count').textContent=statusRows.filter(row=>Number(row.member_level)===level).length.toLocaleString();});
 }
+function renderTeamMembers(){
+ const body=document.getElementById('teamTableBody');
+ const rows=teamFilteredRows();
+ const total=rows.length,pages=Math.max(1,Math.ceil(total/currentTeamPageSize));
+ currentTeamPage=Math.min(Math.max(1,currentTeamPage),pages);
+ const start=(currentTeamPage-1)*currentTeamPageSize,visible=rows.slice(start,start+currentTeamPageSize);
+ const title=currentTeamView==='active'?'Active members':currentTeamView==='inactive'?'Not active yet':'All members';
+ document.getElementById('teamMembersTitle').textContent=title;
+ document.getElementById('teamMembersSubtitle').textContent=currentTeamView==='inactive'?'Registered in your team but not yet activated.':'Members in your referral network.';
+ document.querySelectorAll('[data-team-status]').forEach(button=>{const selected=button.dataset.teamStatus===currentTeamView;button.classList.toggle('is-selected',selected);button.setAttribute('aria-pressed',String(selected));});
+ document.querySelectorAll('[data-team-filter-level]').forEach(button=>{const selected=Number(button.dataset.teamFilterLevel)===currentTeamLevel;button.classList.toggle('is-selected',selected);button.setAttribute('aria-pressed',String(selected));});
+ if(!visible.length){
+  body.innerHTML='<tr><td colspan="8" class="team-table-message">No results found.</td></tr>';
+ }else{
+  body.innerHTML=visible.map((member,index)=>{
+   const level=Number(member.member_level)||0;
+   const joined=member.joined_at||member.registered_at||member.created_at;
+   const date=joined?new Date(joined).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
+   const invited=member.invited_by_username||member.inviter_username||member.referrer_username||(level===1?'You':'—');
+   const follow=(!member.is_active&&member.phone)?'<button type="button" class="team-remind-button" data-team-remind="'+escapeText(member.id||'')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20l.9-4.8a8.4 8.4 0 1 1 16.6-3.5Z"/><path d="M8.2 8.2c.5 2.4 2.1 4 4.5 4.7"/></svg>Remind</button>':'—';
+   return '<tr><td>'+(start+index+1)+'</td><td><span class="team-table-member">'+escapeText(member.username||'Payruxa member')+'</span></td><td><span class="team-level-badge">Level '+level+'</span></td><td>'+escapeText(member.phone||'—')+'</td><td>'+escapeText(member.country||'—')+'</td><td>'+escapeText(invited)+'</td><td>'+escapeText(date)+'</td><td>'+follow+'</td></tr>';
+  }).join('');
+ }
+ const from=total?start+1:0,to=Math.min(start+currentTeamPageSize,total);
+ document.getElementById('teamPaginationInfo').textContent='Showing '+from+' to '+to+' of '+total.toLocaleString()+' entries';
+ document.getElementById('teamPreviousPage').disabled=currentTeamPage<=1;
+ document.getElementById('teamNextPage').disabled=currentTeamPage>=pages;
+ document.getElementById('teamPreviousPage').style.opacity=currentTeamPage<=1?'.5':'1';
+ document.getElementById('teamNextPage').style.opacity=currentTeamPage>=pages?'.5':'1';
+}
+function openTeamReminder(memberId){
+ const member=teamRows.find(row=>String(row.id)===String(memberId));
+ if(!member||member.is_active||!member.phone)return;
+ const phone=String(member.phone).replace(/[^0-9]/g,'');
+ if(!phone)return;
+ const message='Hi '+String(member.username||'there')+', just checking whether you would still like help with activating your Payruxa account. You can review the activation details in the app whenever convenient. No pressure.';
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+}
+document.getElementById('teamTableBody')?.addEventListener('click',event=>{
+ const button=event.target.closest('[data-team-remind]');
+ if(button)openTeamReminder(button.dataset.teamRemind);
+});
+document.getElementById('teamSearchInput')?.addEventListener('input',()=>{currentTeamPage=1;renderTeamMembers();});
+document.querySelectorAll('[data-team-status]').forEach(button=>button.addEventListener('click',()=>{currentTeamView=button.dataset.teamStatus;currentTeamPage=1;renderTeamSummary();renderTeamMembers();}));
+document.querySelectorAll('[data-team-filter-level]').forEach(button=>button.addEventListener('click',()=>{currentTeamLevel=Number(button.dataset.teamFilterLevel);currentTeamPage=1;renderTeamSummary();renderTeamMembers();}));
+document.getElementById('teamPageSize')?.addEventListener('change',event=>{currentTeamPageSize=Number(event.target.value)||25;currentTeamPage=1;renderTeamMembers();});
+document.getElementById('teamPreviousPage')?.addEventListener('click',()=>{if(currentTeamPage>1){currentTeamPage--;renderTeamMembers();}});
+document.getElementById('teamNextPage')?.addEventListener('click',()=>{currentTeamPage++;renderTeamMembers();});
+let referralCommissionOptionsCache=null,referralCommissionOptionsUserId='';
 async function loadReferralCommissionRates(member){
  if(!member?.id)return;
- if(referralCommissionOptionsCache&&referralCommissionOptionsUserId===member.id){
-  renderReferralCommissionRates(referralCommissionOptionsCache);return;
- }
- [1,2,3].forEach(level=>{
-  const host=document.getElementById('teamLevel'+level+'Commission');
-  if(host)host.textContent='Loading Admin Dashboard rates…';
- });
+ if(referralCommissionOptionsCache&&referralCommissionOptionsUserId===member.id)return;
  try{
   const options=await callActivationCheckout({action:'get_options'});
   if(currentMember?.id!==member.id)return;
   referralCommissionOptionsCache=Array.isArray(options.packages)?options.packages:[];
   referralCommissionOptionsUserId=member.id;
-  renderReferralCommissionRates(referralCommissionOptionsCache);
- }catch(error){
-  console.warn('Referral commission settings:',error);
-  [1,2,3].forEach(level=>{
-   const host=document.getElementById('teamLevel'+level+'Commission');
-   if(host)host.textContent='Could not load current Admin Dashboard rates. Refresh to retry.';
-  });
- }
+ }catch(error){console.warn('Referral commission settings:',error);referralCommissionOptionsCache=[];}
 }
-async function loadMyReferralCommissionHistory(){
- const credited=document.getElementById('teamCommissionCredited'),net=document.getElementById('teamCommissionNet'),count=document.getElementById('teamCommissionCount'),history=document.getElementById('teamCommissionHistory');
- if(!credited||!history||!supabaseClient)return;
- credited.textContent='Loading…';net.textContent='Loading…';count.textContent='—';history.innerHTML='<div class="activity-empty">Loading your commission history…</div>';
+async function loadTeamCommissionLedger(member){
+ teamCommissionLedger=[];teamCommissionLedgerLoaded=false;teamCommissionLedgerFailed=false;
+ if(!supabaseClient||!member?.id){teamCommissionLedgerFailed=true;return;}
  try{
-  const [summaryResult,historyResult]=await Promise.all([supabaseClient.rpc('get_my_referral_commission_summary'),supabaseClient.rpc('get_my_referral_commission_history')]);
-  if(summaryResult.error)throw summaryResult.error;
-  if(historyResult.error)throw historyResult.error;
-  const summary=Array.isArray(summaryResult.data)?summaryResult.data[0]:summaryResult.data;
-  credited.textContent=money(Number(summary?.total_credited||0));
-  net.textContent=money(Number(summary?.net_commission||0));
-  count.textContent=Number(summary?.commission_count||0).toLocaleString();
-  const entries=historyResult.data||[];
-  history.innerHTML=entries.length?'<h4>Recent commission activity</h4>'+entries.map(entry=>'<article class="team-member-row"><div style="min-width:0"><strong>'+escapeText(entry.note||'Referral commission')+'</strong><small>'+escapeText(entry.created_at?new Date(entry.created_at).toLocaleString('en-GB',{timeZone:'Africa/Kampala'}):'Date unavailable')+'</small></div><strong>'+((entry.direction==='debit'?'-':'+')+escapeText(money(Number(entry.amount||0))))+'</strong></article>').join(''):'<div class="activity-empty">No referral commission entries have been recorded yet.</div>';
+  const {data,error}=await supabaseClient.from('activation_commission_transactions')
+   .select('commission_level,event_type,amount_ugx,created_at')
+   .eq('recipient_user_id',member.id).order('created_at',{ascending:false}).limit(1000);
+  if(error)throw error;
+  teamCommissionLedger=Array.isArray(data)?data:[];
+  teamCommissionLedgerLoaded=true;
  }catch(error){
-  console.error('Referral commission history:',error);
-  credited.textContent='Unavailable';net.textContent='Unavailable';count.textContent='—';
-  history.innerHTML='<div class="activity-empty">Your commission history could not load. '+escapeText(error.message||'Please refresh and try again.')+'</div>';
+  console.warn('Team commission totals could not load:',error);
+  teamCommissionLedgerFailed=true;
  }
 }
 async function loadTeamView(level,view){
  const member=await ensureMemberSession();
- currentTeamLevel=Number(level);currentTeamView=view;
- const page=document.getElementById('teamWorkspace'),list=document.getElementById('teamMembersList');
+ currentTeamLevel=Number(level)||0;
+ currentTeamView=['active','inactive','all'].includes(view)?view:(view==='overview'?'all':'active');
+ currentTeamPage=1;
+ const page=document.getElementById('teamWorkspace'),body=document.getElementById('teamTableBody');
  page.hidden=false;
- document.getElementById('teamPageTitle').textContent='Level '+level+' Team · '+(view==='overview'?'Overview':view==='active'?'Active Team':'Inactive Team');
- document.getElementById('teamPageDescription').textContent='Members in generation '+level+'. Active status is based on verified activation payments.';
- list.innerHTML='<div class="activity-empty">Loading your team…</div>';
- if(!member){list.innerHTML='<div class="activity-empty">Reconnect to restore your secure session and load your team.</div>';return;}
- await loadReferralCommissionRates(member);
- await loadMyReferralCommissionHistory();
- const {data,error}=await supabaseClient.rpc('get_my_referral_team');
- if(error){console.error('Team load:',error);list.innerHTML='<div class="activity-empty">Team data could not load. '+escapeText(error.message)+'</div>';return;}
- teamRows=data||[];
- [1,2,3].forEach(n=>{
-  const group=teamRows.filter(x=>Number(x.member_level)===n);
-  const el=document.getElementById('teamLevel'+n+'Count');
-  if(el)el.textContent=group.length+' · '+group.filter(x=>x.is_active).length+' active';
- });
- renderTeamMembers();
+ document.getElementById('teamPageTitle').textContent='My team';
+ body.innerHTML='<tr><td colspan="8" class="team-table-message">Loading your team…</td></tr>';
+ if(!member){body.innerHTML='<tr><td colspan="8" class="team-table-message">Reconnect to restore your secure session and load your team.</td></tr>';return;}
+ currentMember=member;
+ try{
+  const [teamResult]=await Promise.all([supabaseClient.rpc('get_my_referral_team'),loadReferralCommissionRates(member),loadTeamCommissionLedger(member)]);
+  if(teamResult.error)throw teamResult.error;
+  if(currentMember?.id!==member.id)return;
+  teamRows=Array.isArray(teamResult.data)?teamResult.data:[];
+  renderTeamSummary();
+  renderTeamMembers();
+ }catch(error){
+  console.error('Team load:',error);
+  body.innerHTML='<tr><td colspan="8" class="team-table-message">Team data could not load. '+escapeText(error.message||'Please refresh and try again.')+'</td></tr>';
+ }
 }
-document.querySelectorAll('[data-team-level][data-team-view]').forEach(a=>a.addEventListener('click',()=>loadTeamView(a.dataset.teamLevel,a.dataset.teamView)));
+document.querySelectorAll('[data-team-level][data-team-view]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();loadTeamView(link.dataset.teamLevel,link.dataset.teamView);}));
+document.querySelectorAll('[data-team-open]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();loadTeamView(0,'active');}));
+
 
 const activityCategoryNames={music:'Music',video:'Video',game:'Game',challenge:'Challenge',learning:'Learning',sponsored:'Sponsored',general:'General'};
 function currentUser(){return currentMember;}

@@ -10882,7 +10882,7 @@ function renderRankUnavailable(label='SYNCING',symbol='↻'){
  }
  if(nextLabel)nextLabel.textContent=label==='SIGN IN'?'SIGN IN TO VIEW':'WAITING FOR SUPABASE';
 }
-function renderNetwork(total,qualified){const rank=rankFor(qualified),next=RANKS[rank.index+1];const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};setText('memberRank',rank.name);setText('rankSymbol',rank.symbol);const badge=document.getElementById('memberRankBadge');if(badge)badge.setAttribute('aria-label','Current member rank: '+rank.name.charAt(0)+rank.name.slice(1).toLowerCase());setText('rankNextLabel',next?'NEXT: '+next.name:'TOP RANK');setText('totalReferralCount',Number(total).toLocaleString());setText('qualifiedReferralCount',Number(qualified).toLocaleString());const left=next?Math.max(0,next.min-qualified):0;setText('networkMessage',next?(left?'You need '+left+' more qualified '+(left===1?'referral':'referrals')+' to reach '+next.name+'.':'You have reached '+rank.name+'. Keep growing your network!'):'Congratulations! You have reached the highest Payruxa member rank.');}
+function renderNetwork(total,qualified){const rank=rankFor(qualified),next=RANKS[rank.index+1];const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};setText('memberRank',rank.name);setText('rankSymbol',rank.symbol);const badge=document.getElementById('memberRankBadge');if(badge){badge.setAttribute('aria-label','Current member rank: '+rank.name.charAt(0)+rank.name.slice(1).toLowerCase());badge.dataset.rankState='verified';}setText('rankNextLabel',next?'NEXT: '+next.name:'TOP RANK');setText('totalReferralCount',Number(total).toLocaleString());setText('qualifiedReferralCount',Number(qualified).toLocaleString());const left=next?Math.max(0,next.min-qualified):0;setText('networkMessage',next?(left?'You need '+left+' more qualified '+(left===1?'referral':'referrals')+' to reach '+next.name+'.':'You have reached '+rank.name+'. Keep growing your network!'):'Congratulations! You have reached the highest Payruxa member rank.');}
 async function loadMemberReferralCommissions(member=currentMember){
  const host=document.getElementById('referralCommissionHistory');
  if(!host||!member?.id)return;
@@ -20041,7 +20041,7 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.car
   opacity:1!important;filter:none!important;text-shadow:none!important;
 }
 html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-row > .rank-badge.welcome-rank-badge[data-rank-state="unavailable"]{
-  background:#FFF4E5!important;border-color:#E8C98F!important;color:#704A12!important;
+  background:#FFF4E5!important;background-color:#FFF4E5!important;border-color:#E8C98F!important;color:#704A12!important;-webkit-text-fill-color:#704A12!important;
 }
 
 </style>

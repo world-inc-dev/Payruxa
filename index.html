@@ -19422,3 +19422,224 @@ html body #dashboard #app.app-promo:not([hidden])>#appInstallHelp{
   text-align:center!important;
 }
 </style>
+
+
+<!-- PAYRUXA MEMBER PAGES: UNIFIED DASHBOARD GLASS THEME -->
+<style id="payruxa-unified-member-activity-theme-v1">
+html body .main,
+html body #dashboard,
+html body #dashboard .page-view,
+html body #dashboard #featureWorkspace,
+html body #dashboard #teamWorkspace{
+  background:transparent!important;background-color:transparent!important;
+  color:#153b2c!important;box-sizing:border-box!important;
+}
+html body #dashboard .page-view:not(#dashboardPage){
+  min-height:calc(100vh - 86px)!important;padding:0 0 28px!important;
+}
+
+/* Sidebar matches the dashboard's deep-green primary surface. */
+html body #sidebar.sidebar{
+  background:linear-gradient(155deg,#042f24 0%,#0a4b38 58%,#0d5a42 100%)!important;
+  color:#f5fbf7!important;border:1px solid rgba(255,255,255,.13)!important;
+  box-shadow:14px 0 36px rgba(8,47,36,.20)!important;
+}
+html body #sidebar .sidebar-brand,
+html body #sidebar .sidebar-brand-name{color:#ffffff!important}
+html body #sidebar .nav-label{color:#b9d9c8!important}
+html body #sidebar .nav-link,
+html body #sidebar .nav-dropdown-toggle{
+  color:#edf8f1!important;background:transparent!important;border-color:transparent!important;
+}
+html body #sidebar .nav-link:hover,
+html body #sidebar .nav-link.active,
+html body #sidebar .nav-dropdown-toggle:hover,
+html body #sidebar .nav-dropdown-toggle.open{
+  color:#ffffff!important;background:rgba(255,255,255,.15)!important;border-color:rgba(255,255,255,.13)!important;
+}
+html body #sidebar .nav-link.active{border-left:3px solid #b9e5c9!important}
+html body #sidebar .nav-icon{color:#d9f2e2!important}
+html body #sidebar .sidebar-footer{color:#c5dfcf!important;border-top-color:rgba(255,255,255,.18)!important}
+html body #sidebar .nav-submenu{background:rgba(0,0,0,.10)!important}
+
+/* Rank label: dark-green lettering on a solid, high-contrast light surface. */
+html body #dashboard #memberRankBadge,
+html body #dashboard .welcome-rank-badge{
+  background:#e8f4ec!important;border:1px solid #a9cfb8!important;color:#073d2d!important;
+  box-shadow:0 3px 12px rgba(4,47,36,.12)!important;
+}
+html body #dashboard #memberRankBadge strong,
+html body #dashboard .welcome-rank-badge strong{
+  color:#073d2d!important;-webkit-text-fill-color:#073d2d!important;opacity:1!important;
+}
+html body #dashboard #memberRankBadge .rank-symbol,
+html body #dashboard .welcome-rank-badge .rank-symbol{
+  background:#0b5a43!important;color:#ffffff!important;
+}
+
+/* Shared glass surfaces for every member activity/page. */
+html body #dashboard .page-view:not(#dashboardPage)>.card,
+html body #dashboard .page-view:not(#dashboardPage)>.market-hero,
+html body #dashboard .page-view:not(#dashboardPage)>.market-panel,
+html body #dashboard .page-view:not(#dashboardPage)>#profile,
+html body #dashboard .page-view:not(#dashboardPage)>#referrals,
+html body #dashboard .page-view:not(#dashboardPage)>#wallet,
+html body #dashboard #featureWorkspace,
+html body #dashboard #teamWorkspace{
+  background:rgba(255,255,255,.74)!important;background-image:none!important;color:#173b2d!important;
+  border:1px solid rgba(255,255,255,.92)!important;border-radius:20px!important;
+  box-shadow:0 14px 34px rgba(24,55,43,.085),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;backdrop-filter:blur(18px) saturate(145%)!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :where(.section-heading,.section-title,.market-section-title,.notifications-heading,.profile-page-intro,.wallet-heading,.feature-workspace-head){
+  background:rgba(221,239,227,.62)!important;border-color:rgba(139,181,153,.35)!important;
+  color:#123d2c!important;border-radius:14px!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :where(.activity-list,.activity-empty,.market-categories,.market-grid,.profile-section,.feature-detail-panel,.team-members-list){
+  background:rgba(255,255,255,.42)!important;color:#214735!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :where(h1,h2,h3,h4,.section-heading h2,.market-section-title h2){
+  color:#123d2c!important;-webkit-text-fill-color:#123d2c!important;text-shadow:none!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :where(p,small,label,li,dt,dd,.market-muted,.activity-empty){
+  color:#496454!important;-webkit-text-fill-color:#496454!important;opacity:1!important;
+}
+
+/* Activities: replace the conflicting navy panel with the dashboard glass treatment. */
+html body #dashboard #activityPage #activityPageContent{
+  background:rgba(255,255,255,.76)!important;background-image:none!important;
+  border:1px solid rgba(255,255,255,.92)!important;color:#173b2d!important;
+  box-shadow:0 14px 34px rgba(24,55,43,.08)!important;
+}
+html body #dashboard #activityPage #activityPageContent>.section-heading{
+  background:rgba(221,239,227,.72)!important;border:1px solid rgba(139,181,153,.32)!important;
+}
+html body #dashboard #activityPage #activityPageContent>.section-heading h2{color:#123d2c!important}
+html body #dashboard #activityPage #activityPageContent>.section-heading small{color:#286247!important}
+html body #dashboard #activityPage .activity-list{background:transparent!important}
+html body #dashboard #activityPage .activity-filter{
+  color:#174a35!important;background:rgba(255,255,255,.76)!important;border:1px solid #c9dfd0!important;
+}
+html body #dashboard #activityPage .activity-filter.active{
+  color:#ffffff!important;background:#0b5a43!important;border-color:#0b5a43!important;
+}
+
+/* Foreign chat: retain live chat structure and message contrast, unify its surfaces. */
+html body #dashboard #chatPage>#globalChat{
+  background:rgba(255,255,255,.76)!important;border:1px solid rgba(255,255,255,.94)!important;
+  box-shadow:0 14px 34px rgba(24,55,43,.08)!important;
+}
+html body #dashboard #globalChat .chat-header,
+html body #dashboard #globalChat .gb-chat-section-head,
+html body #dashboard #globalChat .gb-chat-convo-head{
+  background:rgba(221,239,227,.78)!important;border-color:#c9dfd0!important;
+}
+html body #dashboard #globalChat :where(.chat-header h2,.gb-chat-section-head h3,.gb-chat-convo-head h3,.gb-chat-reward h3){
+  color:#123d2c!important;-webkit-text-fill-color:#123d2c!important;
+}
+html body #dashboard #globalChat :where(.chat-header p,.gb-chat-section-head p,.gb-chat-convo-head p,.gb-chat-reward p,.gb-chat-person-copy small){
+  color:#496454!important;-webkit-text-fill-color:#496454!important;
+}
+html body #dashboard #globalChat .global-chat-kicker,
+html body #dashboard #globalChat .gb-chat-kicker{color:#26704d!important}
+html body #dashboard #globalChat .gb-chat-reward,
+html body #dashboard #globalChat .gb-chat-directory,
+html body #dashboard #globalChat .gb-chat-conversation,
+html body #dashboard #globalChat .gb-chat-person,
+html body #dashboard #globalChat .gb-chat-compose{
+  background:rgba(255,255,255,.72)!important;border:1px solid #cfe1d5!important;color:#173b2d!important;
+}
+html body #dashboard #globalChat .gb-chat-history{background:#f3f8f4!important;border:1px solid #c9dfd0!important}
+html body #dashboard #globalChat .gb-chat-bubble{
+  background:#e5f1e8!important;border:1px solid #c8dfd0!important;color:#173b2d!important;
+}
+html body #dashboard #globalChat .gb-chat-bubble p{color:#173b2d!important;-webkit-text-fill-color:#173b2d!important}
+html body #dashboard #globalChat .gb-chat-bubble.mine{
+  background:#0b5a43!important;border-color:#0b5a43!important;color:#ffffff!important;
+}
+html body #dashboard #globalChat .gb-chat-bubble.mine p{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html body #dashboard #globalChat .gb-chat-compose textarea{
+  background:#ffffff!important;color:#173b2d!important;border:1px solid #b9d3c2!important;
+}
+html body #dashboard #globalChat .gb-chat-compose textarea::placeholder{color:#718579!important}
+html body #dashboard #globalChat .gb-chat-send,
+html body #dashboard #globalChat .chat-send{background:#0b5a43!important;color:#ffffff!important;border-color:#0b5a43!important}
+
+/* Marketplace: one consistent glass hero, filters, cards and seller panels. */
+html body #dashboard #marketplacePage .market-hero,
+html body #dashboard #marketplacePage .market-panel,
+html body #dashboard #marketplacePage .market-card{
+  background:rgba(255,255,255,.76)!important;background-image:none!important;color:#173b2d!important;
+  border:1px solid rgba(255,255,255,.94)!important;box-shadow:0 10px 26px rgba(24,55,43,.07)!important;
+}
+html body #dashboard #marketplacePage .market-hero h1,
+html body #dashboard #marketplacePage .market-hero p,
+html body #dashboard #marketplacePage .market-kicker,
+html body #dashboard #marketplacePage .market-card h3,
+html body #dashboard #marketplacePage .market-card p,
+html body #dashboard #marketplacePage .market-price{color:#173b2d!important}
+html body #dashboard #marketplacePage .market-chip,
+html body #dashboard #marketplacePage .market-mode{
+  color:#174a35!important;background:rgba(255,255,255,.82)!important;border:1px solid #c9dfd0!important;
+}
+html body #dashboard #marketplacePage .market-chip.active,
+html body #dashboard #marketplacePage .market-mode.active{
+  color:#ffffff!important;background:#0b5a43!important;border-color:#0b5a43!important;
+}
+html body #dashboard #marketplacePage :where(input,select,textarea){
+  color:#173b2d!important;background:#ffffff!important;border-color:#c4d9ca!important;
+}
+html body #dashboard #marketplacePage .market-button{
+  color:#ffffff!important;background:#0b5a43!important;border-color:#0b5a43!important;
+}
+
+/* Notifications, profile, referrals, wallet, schedule and feature workspaces. */
+html body #dashboard #notificationsPage .notifications-panel,
+html body #dashboard #notificationsPage .notifications-heading,
+html body #dashboard #uplinePage>.card,
+html body #dashboard #profile,
+html body #dashboard #referrals,
+html body #dashboard #wallet,
+html body #dashboard #schedule,
+html body #dashboard #memberPlanPage .member-plan-panel,
+html body #dashboard #featureWorkspace,
+html body #dashboard #teamWorkspace{
+  background:rgba(255,255,255,.76)!important;background-image:none!important;color:#173b2d!important;
+  border:1px solid rgba(255,255,255,.94)!important;box-shadow:0 14px 34px rgba(24,55,43,.08)!important;
+}
+html body #dashboard #notificationsPage .notifications-heading{border-bottom:1px solid #cfe1d5!important}
+html body #dashboard #notificationsPage .notifications-heading :where(h2,p,span),
+html body #dashboard #notificationsPage .notification-item :where(h3,p,span,small){
+  color:#173b2d!important;-webkit-text-fill-color:#173b2d!important;
+}
+html body #dashboard #notificationsPage .notification-item{
+  background:rgba(255,255,255,.72)!important;border:1px solid #d5e5da!important;
+}
+html body #dashboard #profile :where(h1,h2,h3,h4,p,span,small,label),
+html body #dashboard #referrals :where(h1,h2,h3,h4,p,span,small,label),
+html body #dashboard #wallet :where(h1,h2,h3,h4,p,span,small,label),
+html body #dashboard #schedule :where(h1,h2,h3,h4,p,span,small,label),
+html body #dashboard #uplinePage :where(h1,h2,h3,h4,p,span,small,label){
+  color:#173b2d!important;-webkit-text-fill-color:#173b2d!important;
+}
+html body #dashboard #featureWorkspace .feature-workspace-head,
+html body #dashboard #featureWorkspace .feature-detail-panel{
+  background:rgba(255,255,255,.72)!important;border:1px solid #d5e5da!important;color:#173b2d!important;
+}
+html body #dashboard #featureWorkspace .feature-workspace-head h2,
+html body #dashboard #featureWorkspace .feature-detail-panel h3{color:#123d2c!important}
+
+/* Keep the bold typography requested across every member page. */
+html body #dashboard :where(.page-view,#featureWorkspace,#teamWorkspace),
+html body #dashboard :where(.page-view,#featureWorkspace,#teamWorkspace) *{font-weight:700!important}
+html body #dashboard :where(.page-view,#featureWorkspace,#teamWorkspace) input::placeholder,
+html body #dashboard :where(.page-view,#featureWorkspace,#teamWorkspace) textarea::placeholder{
+  font-weight:700!important;opacity:1!important;
+}
+@media(max-width:640px){
+  html body #dashboard .page-view:not(#dashboardPage){padding-bottom:24px!important}
+  html body #dashboard .page-view:not(#dashboardPage)>.card,
+  html body #dashboard #featureWorkspace,
+  html body #dashboard #teamWorkspace{border-radius:17px!important}
+}
+</style>

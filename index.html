@@ -8752,7 +8752,7 @@ html body :is(h1,h2,h3,h4):not(#dashboard *){line-height:1.25}
     </div>
     <div id="withdrawalRulesPanel" class="withdrawal-page" hidden>
       <header class="withdraw-page-heading"><div><span class="withdraw-page-kicker">GENZBAG WALLET</span><h2>Withdraw Funds</h2><p>Request a secure mobile-money payout.</p></div><span class="withdraw-heading-icon">↗</span></header>
-       <div class="withdraw-warning" id="withdrawBalanceWarning" role="status"><span class="withdraw-warning-icon">!</span><p>Available balance must cover your payout plus the 2.5% fee. Minimum payout: UGX 21,000 (UGX 21,525 total). Spend-only top-ups are not withdrawable.</p></div>
+       <div class="withdraw-warning" id="withdrawBalanceWarning" role="status"><span class="withdraw-warning-icon">!</span><p>Available balance (<strong id="withdrawWarningBalance">UGX 0</strong>) must cover your payout plus the 2.5% fee. Minimum payout: UGX 21,000 (UGX 21,525 total). Spend-only top-ups are not withdrawable.</p></div>
       <div class="withdraw-form-card">
         <div class="withdraw-section-title"><div><span class="withdraw-eyebrow">MOBILE MONEY</span><h3>Amount to Withdraw (UGX)</h3></div><span class="withdraw-live-pill">SECURE</span></div>
         <label class="withdraw-amount-field"><span class="withdraw-currency-label">UGX</span><input id="withdrawAmountInput" type="number" min="21000" step="1" inputmode="numeric" placeholder="Enter amount.."></label>

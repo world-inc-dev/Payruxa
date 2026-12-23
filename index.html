@@ -9534,16 +9534,21 @@ async function showDashboard(){
   removeSessionNotice();
   authGate.classList.add('hidden');
   // getSession() supplies the stored session; ensureMemberSession() verifies its user with Auth.
-  const member=await ensureMemberSession();
+  const verifiedMember=await ensureMemberSession();
+  const member=verifiedMember||(hasRecentAuthGrace()&&requestedUserId&&currentMember?.id===requestedUserId?currentMember:null);
   if(!member?.id||entryVersion!==dashboardEntryVersion||(requestedUserId&&member.id!==requestedUserId))return false;
   currentMember=member;
   if(activeDashboardUserId&&activeDashboardUserId!==member.id)clearDashboardMemberPresentation();
   activeDashboardUserId=member.id;
   // Fetch this exact member's profile before showing the dashboard. Never paint a
   // cached/default username or another member's profile while the request is pending.
-  const {data:profile,error:profileError}=await supabaseClient.from('profiles').select('username').eq('id',member.id).maybeSingle();
-  if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id)return false;
-  if(profileError)console.warn('Dashboard identity profile could not be loaded:',profileError.message);
+  let profile=null,profileError=null;
+  if(verifiedMember){
+   const profileResult=await supabaseClient.from('profiles').select('username').eq('id',member.id).maybeSingle();
+   profile=profileResult.data;profileError=profileResult.error;
+   if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id)return false;
+   if(profileError)console.warn('Dashboard identity profile could not be loaded:',profileError.message);
+  }
   const displayName=String(profile?.username||member.user_metadata?.username||member.user_metadata?.user_name||member.email?.split('@')[0]||'Member').trim()||'Member';
   setMemberName(displayName);
   // Cached figures are user-keyed and are restored only after the Auth identity is verified.
@@ -9573,7 +9578,7 @@ async function showDashboard(){
   }
   if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id)return false;
   if(dashboard)dashboard.hidden=!ready;
-  if(publicLanding)publicLanding.hidden=!!ready;
+  if(publicLanding)publicLanding.hidden=!!ready||!!member.id;
   setPublicShellInert(!ready);
   document.documentElement.classList.remove('genz-app-booting');
   return ready;
@@ -14154,7 +14159,7 @@ if(supabaseClient){
             const refreshed=await refreshSessionSafely();
             if(!refreshed.error&&refreshed.data?.session){currentMember=refreshed.data.session.user;markSessionAlive(refreshed.data.session);const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(refreshed.data.session);}
             else if(isInvalidStoredSessionError(refreshed.error)){await clearInvalidLocalSession();}
-            else if(!beginAuthGrace()){currentMember=null;renderRankUnavailable('SIGN IN','🔒');initialiseMemberFeatures(null);setAuthMode('login');requireAuth();}
+            else if(!beginAuthGrace()){currentMember=null;activeDashboardUserId='';dashboardEntryVersion++;dashboardEntryPromise=null;dashboardEntryUserId='';renderRankUnavailable('SIGN IN','🔒');initialiseMemberFeatures(null);setAuthMode('login');requireAuth();}
           }catch(e){if(!beginAuthGrace()){currentMember=null;setAuthMode('login');requireAuth();}}
           finally{authRecoveryInProgress=false;}
         },0);

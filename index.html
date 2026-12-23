@@ -7870,7 +7870,7 @@ html body #withdrawSubmenu .nav-link{
 
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-brand"><span class="sidebar-brand-mark" aria-hidden="true"><img src="./app-icon.svg?v=12" alt="" width="100%" height="100%" decoding="async" /></span><span class="sidebar-brand-name">Payruxa</span></div>
-  <a class="nav-link active" href="#dashboardPage"><span class="nav-icon">🏠</span>Dashboard</a>
+  <a class="nav-link" href="#dashboardPage"><span class="nav-icon" aria-hidden="true">🏠</span>Dashboard</a>
 
   <div class="nav-label">ACCOUNT &amp; REWARDS</div>
   <a class="nav-link" href="#profile"><span class="nav-icon">👤</span>Accounts</a>
@@ -19101,3 +19101,165 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-
 
 </body>
 </html>
+<!-- PAYRUXA GLOBAL IPHONE UI + SIDEBAR DESIGN -->
+<style id="payruxa-global-iphone-menu-design">
+:root{
+  --px-font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --px-page-bg:linear-gradient(180deg,#E8EBFF 0%,#DCE3FF 55%,#D3DCFF 100%);
+  --px-green:#0B7A5C;
+  --px-title:#111827;
+  --px-body:#374151;
+  --px-label:#6B7280;
+  --px-card:#fff;
+  --px-radius:20px;
+  --px-card-shadow:0 8px 24px rgba(15,23,42,0.08);
+}
+html,body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif!important;
+  background:var(--px-page-bg)!important;background-color:#DCE3FF!important;
+  min-height:100vh!important;color:var(--px-body)!important;
+  font-synthesis:none!important;-webkit-font-smoothing:antialiased!important;
+}
+body,body *{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif!important;
+  font-synthesis:none!important;
+}
+h1,.page-title,.page-view h1{
+  font-size:22px!important;font-weight:700!important;letter-spacing:-.2px!important;
+  line-height:1.3!important;color:#111827!important;
+}
+h2,.section-title,.section-heading h2,.page-view h2{
+  font-size:16px!important;font-weight:700!important;letter-spacing:normal!important;
+  line-height:1.4!important;color:#111827!important;
+}
+body p,body .description,body .helper-text{
+  font-size:14px!important;font-weight:400!important;line-height:1.5!important;color:#374151!important;
+}
+label,.field-label,.muted-label{
+  font-size:13px!important;font-weight:600!important;line-height:1.4!important;color:#6B7280!important;
+}
+.main,#dashboard,#dashboardPage,.page-view,#featureWorkspace,#teamWorkspace,#activityPage,#marketplacePage,
+#profile,#wallet,#schedule,#app,#chatPage,#notificationsPage,#uplinePage{
+  background:transparent!important;min-height:100vh!important;
+}
+.main,#dashboard{
+  box-sizing:border-box!important;padding:20px 16px 96px!important;
+}
+#dashboardPage,.page-view,#featureWorkspace,#teamWorkspace,#activityPage,#marketplacePage,
+#profile,#wallet,#schedule,#app,#chatPage,#notificationsPage,#uplinePage{
+  display:block;box-sizing:border-box!important;padding:0!important;
+}
+.card,.page-view .card,.feature-workspace,.wallet-heading,.wallet-body,.profile-member-card,
+.profile-stat-card,.team-level-cards>div,.team-member-row,.dashboard-insights-card,
+.dashboard-schedule-card,.dashboard-profile-card,.dashboard-referral-card,
+#featureWorkspace .feature-card,#profile .card,#wallet .card,#activityPage .card,
+#marketplacePage .card,#notificationsPage .card,#chatPage .card,#uplinePage .card{
+  background:#fff!important;background-image:none!important;color:#374151!important;
+  padding:18px!important;border-radius:20px!important;
+  box-shadow:0 8px 24px rgba(15,23,42,0.08)!important;
+  margin-bottom:14px!important;border:0!important;
+}
+.sidebar{
+  position:fixed!important;top:0!important;bottom:0!important;left:0!important;
+  width:280px!important;max-width:85vw!important;height:100vh!important;height:100dvh!important;
+  box-sizing:border-box!important;padding:24px 16px!important;
+  border-radius:0 24px 24px 0!important;background:#fff!important;color:#374151!important;
+  box-shadow:8px 0 32px rgba(15,23,42,0.12)!important;
+  border:0!important;overflow-y:auto!important;z-index:1000!important;
+  transform:translateX(-105%);transition:transform .25s ease!important;
+}
+.sidebar.open{transform:translateX(0)!important}
+.sidebar-brand{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  margin:0 0 24px!important;padding:0 8px!important;
+  color:#111827!important;font-size:20px!important;font-weight:700!important;
+}
+.sidebar-brand-name,.sidebar-brand span{color:#111827!important}
+.sidebar-brand-mark{width:32px!important;height:32px!important;flex:0 0 32px!important}
+.nav-label{
+  margin:24px 12px 10px!important;padding:0!important;
+  font-size:11px!important;font-weight:700!important;letter-spacing:1.2px!important;
+  line-height:1.4!important;color:#9CA3AF!important;
+}
+.nav-link,.nav-dropdown-toggle{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  box-sizing:border-box!important;width:100%!important;height:52px!important;min-height:52px!important;
+  padding:0 12px!important;margin:0 0 4px!important;border:0!important;border-radius:14px!important;
+  background:transparent!important;color:#374151!important;
+  font-size:15px!important;font-weight:600!important;line-height:1.4!important;
+  text-align:left!important;text-decoration:none!important;white-space:nowrap!important;
+  box-shadow:none!important;transition:background .16s ease,color .16s ease!important;
+}
+.nav-link{flex:1 1 auto!important}
+.nav-link:hover,.nav-link:focus-visible,.nav-link:active,
+.nav-dropdown-toggle:hover,.nav-dropdown-toggle:focus-visible,.nav-dropdown-toggle.open{
+  background:#F3F6FF!important;color:#374151!important;border:0!important;
+}
+.nav-link.active,.nav-dropdown-toggle.active{
+  background:#0B7A5C!important;color:#fff!important;border:0!important;
+}
+.nav-link .nav-icon,.nav-dropdown-toggle .nav-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important;
+  border-radius:50%!important;background:#EEF2FF!important;color:#0B7A5C!important;
+  font-size:0!important;line-height:1!important;text-align:center!important;position:relative!important;
+}
+/* A consistent simple line icon treatment replaces emoji glyph rendering without changing menu actions. */
+.nav-link .nav-icon::before,.nav-dropdown-toggle .nav-icon::before{
+  content:""!important;display:block!important;width:18px!important;height:18px!important;
+  background-repeat:no-repeat!important;background-position:center!important;background-size:18px 18px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%230B7A5C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5 12 5l8 7.5'/%3E%3Cpath d='M6.5 11.5V20h11v-8.5M10 20v-5h4v5'/%3E%3C/svg%3E")!important;
+}
+.nav-link.active .nav-icon,.nav-dropdown-toggle.active .nav-icon{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.nav-link.active .nav-icon::before,.nav-dropdown-toggle.active .nav-icon::before{
+  filter:brightness(0) invert(1)!important;
+}
+.nav-link .nav-chevron,.nav-dropdown-toggle .nav-chevron{
+  margin-left:auto!important;color:#9CA3AF!important;font-size:16px!important;
+}
+.nav-link.active .nav-chevron,.nav-dropdown-toggle.active .nav-chevron{color:#fff!important}
+.nav-link>span:not(.nav-icon):not(.nav-count):not(.nav-chevron){flex:1 1 auto!important;white-space:nowrap!important}
+.nav-dropdown-toggle{cursor:pointer!important}
+.nav-submenu{padding-left:0!important}
+.nav-submenu .nav-link,.nav-submenu .nav-dropdown-toggle{height:48px!important;min-height:48px!important}
+.sidebar-footer{margin-top:24px!important;padding:16px 12px!important;border-top:1px solid #E5E7EB!important;color:#9CA3AF!important;font-size:12px!important}
+.overlay{
+  position:fixed!important;inset:0!important;background:rgba(15,23,42,0.35)!important;
+  z-index:900!important;display:none!important;
+}
+.overlay.show{display:block!important}
+@media(min-width:900px){
+  .sidebar{transform:translateX(0)!important}
+  .overlay{display:none!important}
+  .main,#dashboard{margin-left:280px!important;width:calc(100% - 280px)!important;max-width:none!important}
+}
+@media(max-width:899px){
+  .main,#dashboard{width:100%!important;max-width:100%!important;margin:0!important;padding:20px 16px 96px!important}
+  .sidebar{max-width:85vw!important}
+}
+/* Bottom navigation, where present, shares the same active/inactive system. */
+.bottom-nav,.bottom-navigation,.mobile-bottom-nav,.app-bottom-nav{
+  position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:850!important;
+  display:flex!important;align-items:center!important;justify-content:space-around!important;
+  height:72px!important;padding:8px 16px!important;
+  background:#fff!important;border-top:1px solid rgba(15,23,42,.08)!important;
+  box-shadow:0 -6px 22px rgba(15,23,42,.06)!important;
+}
+.bottom-nav a,.bottom-navigation a,.mobile-bottom-nav a,.app-bottom-nav a,
+.bottom-nav button,.bottom-navigation button,.mobile-bottom-nav button,.app-bottom-nav button{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;background:transparent!important;border:0!important;box-shadow:none!important;
+  color:#9CA3AF!important;font-size:11px!important;font-weight:600!important;
+}
+.bottom-nav .active,.bottom-navigation .active,.mobile-bottom-nav .active,.app-bottom-nav .active{color:#0B7A5C!important}
+.bottom-nav svg,.bottom-navigation svg,.mobile-bottom-nav svg,.app-bottom-nav svg{width:22px!important;height:22px!important}
+button.primary,.btn-primary,.primary-button,.primary-btn,[type="submit"]{
+  background:#0B7A5C!important;color:#fff!important;height:52px!important;min-height:52px!important;
+  border:0!important;border-radius:14px!important;font-size:15px!important;font-weight:700!important;
+}
+button.secondary,.btn-secondary,.secondary-button,.secondary-btn{
+  background:#fff!important;color:#111827!important;height:52px!important;min-height:52px!important;
+  border:1px solid #E5E7EB!important;border-radius:14px!important;font-size:15px!important;font-weight:700!important;
+}
+input,select,textarea{font-size:14px!important;color:#111827!important}
+</style>

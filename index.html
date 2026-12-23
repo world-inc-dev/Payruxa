@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0A2A6B">
+<meta name="theme-color" content="#D3DCFF">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://pihesnxftmrzmsoikvfz.supabase.co">
 <meta name="description" content="Payruxa — Your digital activities and marketplace, together in one place.">
@@ -7874,6 +7874,7 @@ html body #withdrawSubmenu .nav-link{
 
   <div class="nav-label">ACCOUNT &amp; REWARDS</div>
   <a class="nav-link" href="#profile"><span class="nav-icon">👤</span>Accounts</a>
+  <a class="nav-link" href="#referrals"><span class="nav-icon">↗️</span>Refer &amp; Earn</a>
   <button class="nav-dropdown-toggle" id="voucherMenuToggle" type="button" aria-expanded="false" aria-controls="voucherSubmenu"><span class="nav-icon">🎟️</span>Vouchers <span class="nav-chevron" aria-hidden="true">▾</span></button>
   <div class="nav-submenu" id="voucherSubmenu">
     <a class="nav-link" href="#featureWorkspace" data-feature="voucher-buy"><span class="nav-icon">🎫</span>Buy Voucher</a>
@@ -7898,7 +7899,7 @@ html body #withdrawSubmenu .nav-link{
     <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-colour"><span class="nav-icon">🎨</span>Withdraw Colour Challenge</a>
     <a class="nav-link" href="#featureWorkspace" data-feature="withdraw-ads"><span class="nav-icon">📢</span>Withdraw Ads</a>
   </div>
- <div class="nav-label">MAIN MENU</div>
+ <div class="nav-label">DISCOVER &amp; TEAM</div>
   <a class="nav-link" href="#featureWorkspace" data-feature="sports-predictions"><span class="nav-icon">🏟️</span>Sports Predictions</a>
   <a class="nav-link" href="#featureWorkspace" data-feature="forex-learning"><span class="nav-icon">📈</span>Forex Learning</a>
 
@@ -7935,7 +7936,7 @@ html body #withdrawSubmenu .nav-link{
   <a class="nav-link" href="#activityPage" data-activity-category="game" data-activity-search="math" data-activity-title="Math Challenge"><span class="nav-icon">➗</span>Math Challenge</a>
   <a class="nav-link" href="#activityPage" data-activity-category="sponsored"  data-activity-title="Ad Tasks"><span class="nav-icon">📢</span>Ad Tasks</a>
   <a class="nav-link" href="#activityPage" data-activity-category="general" data-activity-search="like comment" data-activity-title="Social Likes &amp; Comments"><span class="nav-icon">💬</span>Social Likes &amp; Comments</a>
-<div class="nav-label">SETTING</div>
+<div class="nav-label">ACCOUNT &amp; SUPPORT</div>
   <a class="nav-link" href="#notificationsPage" id="notificationsNav"><span class="nav-icon">🔔</span>Notifications</a>
   <a class="nav-link" href="#uplinePage" id="textUplineNav"><span class="nav-icon">📨</span>Text Upline</a>
   <a class="nav-link" href="#chatPage"><span class="nav-icon">✉️</span>Read Messages<span class="nav-count" id="sidebarMessageCount" hidden>0</span></a>
@@ -8277,7 +8278,14 @@ html body #withdrawSubmenu .nav-link{
 
   <section class="page-view" id="activityPage" hidden>
   <!-- LIVE ACTIVITY PAGE -->  <section class="card" id="activityPageContent">
-    <div class="section-heading"><h2 id="activityPageTitle">Activities</h2><small id="activityCount">Loading activities…</small></div><p id="activityPageDescription" hidden></p>
+    <header class="section-heading activity-page-header">
+      <div class="activity-page-heading-copy">
+        <span class="page-kicker">PAYRUXA ACTIVITY HUB</span>
+        <h2 id="activityPageTitle">Activities</h2>
+        <p id="activityPageDescription" hidden>Browse the activities currently available to your account.</p>
+      </div>
+      <span class="activity-count-pill"><small id="activityCount">Loading activities…</small></span>
+    </header>
     <div id="videoPlatformIntro" style="display:none;margin:0 15px 14px;padding:16px;border:1px solid #243b63;border-radius:16px;background:linear-gradient(135deg,#101d35,#172b4d);color:#eaf2ff;box-shadow:0 10px 26px rgba(5,12,28,.18)"></div>
     <div class="activity-toolbar" id="activityFilters" hidden aria-hidden="true">
       <button class="activity-filter active" type="button" data-filter="all">All</button>
@@ -8315,7 +8323,7 @@ html body #withdrawSubmenu .nav-link{
   <section class="page-view" id="chatPage" hidden>
   <section class="card" id="globalChat">
     <div class="chat-header">
-      <div><span class="global-chat-kicker">GENZBAG GLOBAL COMMUNITY</span><h2>🌍 Chat with Foreigners</h2><p>Meet and chat privately with real registered Payruxa members from other countries.</p></div>
+      <div><span class="global-chat-kicker">PAYRUXA GLOBAL COMMUNITY</span><h2>🌍 Chat with Foreigners</h2><p>Meet and chat privately with real registered Payruxa members from other countries.</p></div>
       <div class="global-chat-head-actions"><span class="global-chat-member-count" id="globalChatMembersCount">● Live members</span><button type="button" id="globalChatRefresh" class="global-chat-refresh" aria-label="Refresh online members">↻</button></div>
     </div>
     <div class="global-chat-guideline">🤝 Be respectful. Never share passwords, verification codes, or private financial information. Only real registered members appear here.</div>
@@ -8684,9 +8692,9 @@ html body #withdrawSubmenu .nav-link{
   </section>
 
   <section class="page-view" id="marketplacePage" hidden>
- <div class="genzbag-christmas-promo" role="region" aria-label="Christmas shopping promotions"><div class="christmas-promo-track"><span>🎄 MORE FOR CHRISTMAS — SHOP WITH GENZBAG</span><b>✨</b><span>🎁 Discover festive deals and seasonal finds</span><b>❄️</b><span>🛍️ Find gifts, fashion, gadgets and more</span><b>🎄</b><span aria-hidden="true">🎄 MORE FOR CHRISTMAS — SHOP WITH GENZBAG</span><b aria-hidden="true">✨</b><span aria-hidden="true">🎁 Discover festive deals and seasonal finds</span><b aria-hidden="true">❄️</b><span aria-hidden="true">🛍️ Find gifts, fashion, gadgets and more</span><b aria-hidden="true">🎄</b></div></div>
+ <div class="genzbag-christmas-promo" role="region" aria-label="Christmas shopping promotions"><div class="christmas-promo-track"><span>🎄 MORE FOR CHRISTMAS — SHOP WITH PAYRUXA</span><b>✨</b><span>🎁 Discover festive deals and seasonal finds</span><b>❄️</b><span>🛍️ Find gifts, fashion, gadgets and more</span><b>🎄</b><span aria-hidden="true">🎄 MORE FOR CHRISTMAS — SHOP WITH PAYRUXA</span><b aria-hidden="true">✨</b><span aria-hidden="true">🎁 Discover festive deals and seasonal finds</span><b aria-hidden="true">❄️</b><span aria-hidden="true">🛍️ Find gifts, fashion, gadgets and more</span><b aria-hidden="true">🎄</b></div></div>
  <header class="market-hero">
-  <span class="market-kicker">GENZBAG MARKETPLACE · SHOP · SELL · DISCOVER</span><h1>Find what you need. Sell what you love.</h1><p>Explore products from local shops, discover second-hand finds and connect with people offering useful services. Individuals and businesses can apply to list items on Payruxa.</p><div class="market-trust-points"><span>✓ Shop products</span><span>✓ Discover local listings</span><span>✓ Sell as an individual or business</span></div>
+  <span class="market-kicker">PAYRUXA MARKETPLACE · SHOP · SELL · DISCOVER</span><h1>Find what you need. Sell what you love.</h1><p>Explore products from local shops, discover second-hand finds and connect with people offering useful services. Individuals and businesses can apply to list items on Payruxa.</p><div class="market-trust-points"><span>✓ Shop products</span><span>✓ Discover local listings</span><span>✓ Sell as an individual or business</span></div>
   <div class="market-toolbar market-toolbar-main"><label class="market-search-box"><span aria-hidden="true">⌕</span><input id="marketSearch" type="search" placeholder="Search phones, fashion, home, cars and more" aria-label="Search marketplace"></label><label class="market-sort-label">Sort by <select id="marketSort" aria-label="Sort listings"><option value="newest">Newest first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div><nav class="market-mode-tabs" aria-label="Marketplace listing type"><button type="button" class="market-mode active" data-market-mode="all" aria-pressed="true">All listings</button><button type="button" class="market-mode" data-market-mode="physical" aria-pressed="false">Shop &amp; classifieds</button><button type="button" class="market-mode" data-market-mode="digital" aria-pressed="false">Digital &amp; learning</button><button type="button" class="market-mode" data-market-mode="service" aria-pressed="false">Services</button></nav>
  </header>
  <div class="market-section-title"><h2>Explore categories</h2><span class="market-muted" id="marketCategoryCount">Loading…</span></div>
@@ -19368,8 +19376,7 @@ html body textarea::placeholder{
 }
 </style>
 
-</body>
-</html>
+
 
 
 <!-- PAYRUXA GET APP SECTION: PRECISE CENTERED VERTICAL ALIGNMENT -->
@@ -19425,221 +19432,563 @@ html body #dashboard #app.app-promo:not([hidden])>#appInstallHelp{
 
 
 <!-- PAYRUXA MEMBER PAGES: UNIFIED DASHBOARD GLASS THEME -->
-<style id="payruxa-unified-member-activity-theme-v1">
-html body .main,
-html body #dashboard,
-html body #dashboard .page-view,
-html body #dashboard #featureWorkspace,
-html body #dashboard #teamWorkspace{
-  background:transparent!important;background-color:transparent!important;
-  color:#153b2c!important;box-sizing:border-box!important;
+
+<style id="payruxa-platform-unified-reorganization-v1">
+
+/* PAYRUXA PLATFORM-WIDE DESIGN SYSTEM — single final authority.
+   Shared canvas follows the approved dashboard gradient. Existing data, routes and actions remain untouched. */
+:root{
+  --payruxa-canvas:linear-gradient(180deg,#E8EBFF 0%,#DCE3FF 55%,#D3DCFF 100%);
+  --payruxa-ink:#172B24;
+  --payruxa-muted:#61736A;
+  --payruxa-green:#0B5A43;
+  --payruxa-green-deep:#042F24;
+  --payruxa-line:rgba(255,255,255,.88);
+  --payruxa-glass:rgba(255,255,255,.76);
+  --payruxa-shadow:0 14px 34px rgba(24,55,43,.085),inset 0 1px 0 rgba(255,255,255,.88);
 }
-html body #dashboard .page-view:not(#dashboardPage){
-  min-height:calc(100vh - 86px)!important;padding:0 0 28px!important;
+html:not([data-payruxa-theme="dark"]),
+html:not([data-payruxa-theme="dark"]) body{
+  background:var(--payruxa-canvas)!important;
+  background-color:#D3DCFF!important;
+}
+html:not([data-payruxa-theme="dark"]) body{
+  color:var(--payruxa-ink)!important;
+  background-attachment:fixed!important;
+}
+html.genz-app-booting:before{background:var(--payruxa-canvas)!important;color:#173B2D!important}
+html:not([data-payruxa-theme="dark"]) body #dashboard.main:not([hidden]){
+  background:var(--payruxa-canvas)!important;background-color:#D3DCFF!important;
+}
+html:not([data-payruxa-theme="dark"]) body #dashboard .page-view:not(#dashboardPage),
+html:not([data-payruxa-theme="dark"]) body #dashboard .page-view:not(#dashboardPage):not([hidden]){
+  background:transparent!important;background-color:transparent!important;
+}
+html:not([data-payruxa-theme="dark"]) body #publicLanding,
+html:not([data-payruxa-theme="dark"]) body .public-landing,
+html:not([data-payruxa-theme="dark"]) body #authGate.auth-gate,
+html:not([data-payruxa-theme="dark"]) body #genzActivationGate.genz-activation-gate{
+  background:var(--payruxa-canvas)!important;background-color:#D3DCFF!important;
+  color:var(--payruxa-ink)!important;
+}
+html:not([data-payruxa-theme="dark"]) body #publicLanding,
+html:not([data-payruxa-theme="dark"]) body .public-landing{
+  background-image:var(--payruxa-canvas)!important;
+  background-attachment:fixed!important;
+}
+html:not([data-payruxa-theme="dark"]) body #authGate.auth-gate{
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+}
+html:not([data-payruxa-theme="dark"]) body #genzActivationGate.genz-activation-gate{
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+}
+html:not([data-payruxa-theme="dark"]) body #genzActivationGate .gb-activate,
+html:not([data-payruxa-theme="dark"]) body #authGate .auth-panel{
+  color:var(--payruxa-ink)!important;
+  background:rgba(255,255,255,.82)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.70))!important;
+  border:1px solid rgba(255,255,255,.96)!important;border-radius:24px!important;
+  box-shadow:0 24px 64px rgba(34,53,83,.13),inset 0 1px 0 #fff!important;
+  -webkit-backdrop-filter:blur(24px) saturate(145%)!important;backdrop-filter:blur(24px) saturate(145%)!important;
+}
+html:not([data-payruxa-theme="dark"]) body #authGate .auth-brand,
+html:not([data-payruxa-theme="dark"]) body #authGate .auth-brand *,
+html:not([data-payruxa-theme="dark"]) body #authGate #authTitle{color:#123D2C!important;-webkit-text-fill-color:#123D2C!important}
+html:not([data-payruxa-theme="dark"]) body #authGate .auth-intro,
+html:not([data-payruxa-theme="dark"]) body #authGate .auth-message{color:#61736A!important}
+html:not([data-payruxa-theme="dark"]) body #authGate .auth-form label{color:#345244!important;font-weight:750!important}
+html:not([data-payruxa-theme="dark"]) body #authGate .auth-form :is(input,select){
+  background:rgba(248,251,249,.96)!important;color:#173B2D!important;border:1px solid #C9DCCF!important;
+  border-radius:12px!important;min-height:46px!important;
+}
+html:not([data-payruxa-theme="dark"]) body #authGate .auth-submit,
+html:not([data-payruxa-theme="dark"]) body #genzActivationGate :is(button,.gb-activate-primary){
+  background:linear-gradient(105deg,#064E3B,#0B7A5C)!important;color:#fff!important;
+  border:1px solid #0B5A43!important;border-radius:13px!important;box-shadow:0 8px 18px rgba(11,90,67,.16)!important;
+}
+html:not([data-payruxa-theme="dark"]) body #genzActivationGate .gb-activate-header{
+  background:rgba(255,255,255,.60)!important;border-bottom:1px solid rgba(130,164,145,.22)!important;
+  color:#173B2D!important;
+}
+html:not([data-payruxa-theme="dark"]) body #genzActivationGate :is(h1,h2,h3,p,label,small,.gb-activate-kicker){
+  color:#173B2D!important;-webkit-text-fill-color:#173B2D!important;
+}
+html:not([data-payruxa-theme="dark"]) body #genzActivationGate .gb-activate-fee,
+html:not([data-payruxa-theme="dark"]) body #genzActivationGate .gb-activate-status{
+  background:rgba(226,241,231,.78)!important;border:1px solid #C9DFD0!important;border-radius:16px!important;
+  color:#174A35!important;
+}
+html:not([data-payruxa-theme="dark"]) body #genzActivationGate :is(input,select,textarea){
+  background:#fff!important;color:#173B2D!important;border:1px solid #C4D9CA!important;border-radius:11px!important;
 }
 
-/* Sidebar matches the dashboard's deep-green primary surface. */
+/* Landing page uses the same canvas and the same quiet glass language. */
+html:not([data-payruxa-theme="dark"]) body #publicLanding .landing-header{
+  background:rgba(255,255,255,.70)!important;border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 8px 28px rgba(24,55,43,.07)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%)!important;backdrop-filter:blur(22px) saturate(145%)!important;
+}
+html:not([data-payruxa-theme="dark"]) body #publicLanding :is(.landing-hero,.landing-features,.landing-marketplace-section,.landing-how,.landing-faq,.landing-final-cta){
+  background:transparent!important;background-color:transparent!important;
+}
+html:not([data-payruxa-theme="dark"]) body #publicLanding :is(.landing-visual,.landing-demo-visual,.landing-demo-frame,.landing-feature-card,.landing-market-card,.landing-faq-item){
+  background:rgba(255,255,255,.72)!important;border:1px solid rgba(255,255,255,.92)!important;
+  border-radius:20px!important;box-shadow:var(--payruxa-shadow)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important;
+}
+html:not([data-payruxa-theme="dark"]) body #publicLanding :is(h1,h2,h3,h4){color:#153B2D!important;-webkit-text-fill-color:#153B2D!important}
+html:not([data-payruxa-theme="dark"]) body #publicLanding :is(p,small,.landing-proof-points){color:#52685C!important;-webkit-text-fill-color:#52685C!important}
+html:not([data-payruxa-theme="dark"]) body #publicLanding .landing-footer{
+  background:linear-gradient(120deg,#042F24,#0B5A43)!important;color:#F1F8F3!important;
+}
+
+/* Member shell and sidebar: consistent spacing, clear hierarchy and active states. */
 html body #sidebar.sidebar{
-  background:linear-gradient(155deg,#042f24 0%,#0a4b38 58%,#0d5a42 100%)!important;
-  color:#f5fbf7!important;border:1px solid rgba(255,255,255,.13)!important;
+  background:linear-gradient(155deg,#042F24 0%,#0A4B38 58%,#0D5A42 100%)!important;
+  color:#F5FBF7!important;border:1px solid rgba(255,255,255,.13)!important;
   box-shadow:14px 0 36px rgba(8,47,36,.20)!important;
 }
-html body #sidebar .sidebar-brand,
-html body #sidebar .sidebar-brand-name{color:#ffffff!important}
-html body #sidebar .nav-label{color:#b9d9c8!important}
+html body #sidebar .sidebar-brand{display:flex!important;align-items:center!important;gap:11px!important;padding:8px 12px 20px!important}
+html body #sidebar .sidebar-brand-name{color:#fff!important;font-size:19px!important;font-weight:900!important;letter-spacing:-.35px!important}
+html body #sidebar .nav-label{
+  margin:17px 7px 7px!important;padding:12px 9px 7px!important;
+  border-top:1px solid rgba(255,255,255,.13)!important;color:#B9D9C8!important;
+  font-size:9px!important;font-weight:900!important;letter-spacing:1.35px!important;
+}
 html body #sidebar .nav-link,
 html body #sidebar .nav-dropdown-toggle{
-  color:#edf8f1!important;background:transparent!important;border-color:transparent!important;
+  min-height:41px!important;display:flex!important;align-items:center!important;gap:11px!important;
+  margin:2px 0!important;padding:9px 11px!important;border:1px solid transparent!important;
+  border-radius:11px!important;background:transparent!important;color:#EDF8F1!important;
+  font-size:12px!important;font-weight:750!important;line-height:1.25!important;text-decoration:none!important;
 }
+html body #sidebar .nav-icon{width:21px!important;min-width:21px!important;text-align:center!important;font-size:16px!important;color:#D9F2E2!important}
 html body #sidebar .nav-link:hover,
 html body #sidebar .nav-link.active,
 html body #sidebar .nav-dropdown-toggle:hover,
 html body #sidebar .nav-dropdown-toggle.open{
-  color:#ffffff!important;background:rgba(255,255,255,.15)!important;border-color:rgba(255,255,255,.13)!important;
+  color:#fff!important;background:rgba(255,255,255,.15)!important;border-color:rgba(255,255,255,.13)!important;
 }
-html body #sidebar .nav-link.active{border-left:3px solid #b9e5c9!important}
-html body #sidebar .nav-icon{color:#d9f2e2!important}
-html body #sidebar .sidebar-footer{color:#c5dfcf!important;border-top-color:rgba(255,255,255,.18)!important}
-html body #sidebar .nav-submenu{background:rgba(0,0,0,.10)!important}
+html body #sidebar .nav-link.active{border-left:3px solid #B9E5C9!important;padding-left:9px!important}
+html body #sidebar .nav-chevron{margin-left:auto!important;color:#B9D9C8!important}
+html body #sidebar .nav-submenu{
+  margin:3px 0 7px 9px!important;padding:5px 5px 5px 8px!important;
+  border-left:1px solid rgba(211,242,222,.25)!important;border-radius:0 10px 10px 0!important;
+  background:rgba(0,0,0,.10)!important;
+}
+html body #sidebar .nav-submenu .nav-link,
+html body #sidebar .nav-submenu .nav-dropdown-toggle{min-height:36px!important;padding:7px 9px!important;font-size:11px!important}
+html body #sidebar .sidebar-footer{
+  margin-top:20px!important;padding:15px 12px!important;border-top:1px solid rgba(255,255,255,.18)!important;
+  color:#C5DFCF!important;font-size:10px!important;
+}
+html body #dashboard.main:not([hidden]){
+  width:100%!important;max-width:100%!important;min-height:100vh!important;
+  background:var(--payruxa-canvas)!important;background-color:#D3DCFF!important;
+}
+html body #dashboard .page-view:not(#dashboardPage):not([hidden]){
+  width:100%!important;max-width:1200px!important;min-width:0!important;
+  min-height:calc(100vh - 82px)!important;margin:0 auto!important;padding:8px 0 34px!important;
+  background:transparent!important;color:var(--payruxa-ink)!important;
+}
+html body #dashboard .page-view[hidden],
+html body #dashboard [hidden],
+html body #featureWorkspace [hidden]{display:none!important}
+html body #dashboard .page-view:not(#dashboardPage) :is(h1,h2,h3,h4){
+  color:#153B2D!important;-webkit-text-fill-color:#153B2D!important;
+  letter-spacing:-.25px!important;text-shadow:none!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :is(p,small,label,li,dt,dd){
+  color:#52685C!important;-webkit-text-fill-color:#52685C!important;line-height:1.55!important;opacity:1!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :is(input,select,textarea){
+  min-height:42px!important;background:rgba(255,255,255,.94)!important;color:#173B2D!important;
+  border:1px solid #C8DCCF!important;border-radius:11px!important;box-shadow:none!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :is(input,select,textarea)::placeholder{color:#84958B!important;opacity:1!important}
+html body #dashboard .page-view:not(#dashboardPage) :is(button,.activity-btn,.market-button){
+  border-radius:11px!important;font-weight:800!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :is(.card,.feature-workspace,.market-panel,.market-hero,.notifications-panel,#globalChat,#profile,#referrals,#wallet,#schedule,#uplinePage>.card,#teamWorkspace,#memberPlanPanel){
+  background:var(--payruxa-glass)!important;background-image:none!important;color:var(--payruxa-ink)!important;
+  border:1px solid var(--payruxa-line)!important;border-radius:20px!important;box-shadow:var(--payruxa-shadow)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(145%)!important;backdrop-filter:blur(20px) saturate(145%)!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :is(.section-heading,.chat-header,.notifications-heading,.market-section-title,.profile-page-intro,.wallet-heading,.schedule-header,.member-plan-heading,.feature-workspace-head){
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;
+  padding:20px 22px!important;margin:0 0 16px!important;
+  background:linear-gradient(110deg,rgba(222,239,228,.84),rgba(241,248,243,.72))!important;
+  border:1px solid rgba(157,192,168,.30)!important;border-radius:16px!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :is(.section-heading h2,.chat-header h2,.notifications-heading h2,.market-section-title h2,.profile-page-intro h1,.wallet-heading h2,.schedule-header h2,.feature-workspace-head h2){
+  margin:0!important;color:#123D2C!important;font-size:clamp(18px,2.2vw,23px)!important;font-weight:900!important;line-height:1.25!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :is(.section-heading p,.chat-header p,.notifications-heading p,.profile-page-intro p,.wallet-heading p,.schedule-header p){
+  margin:5px 0 0!important;color:#5C7164!important;font-size:12px!important;font-weight:650!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) .page-kicker{
+  display:block!important;margin:0 0 5px!important;color:#26704D!important;font-size:9px!important;
+  font-weight:900!important;letter-spacing:1.35px!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :is(.activity-count-pill,.global-chat-member-count,.market-tag,.feature-status,.member-plan-pill){
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:7px 11px!important;border:1px solid #C7DFCF!important;border-radius:999px!important;
+  background:#EAF5ED!important;color:#1A6040!important;font-size:10px!important;font-weight:850!important;white-space:nowrap!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) :is(.activity-list,.notifications-list,.market-categories,.market-grid,.profile-section,.feature-detail-panel,.team-members-list){
+  background:transparent!important;color:#214735!important;
+}
+html body #dashboard .page-view:not(#dashboardPage) .activity-empty{
+  margin:8px 0!important;padding:22px!important;border:1px dashed #BDD5C5!important;border-radius:14px!important;
+  background:rgba(255,255,255,.54)!important;color:#52685C!important;text-align:center!important;font-size:12px!important;
+}
 
-/* Rank label: dark-green lettering on a solid, high-contrast light surface. */
-html body #dashboard #memberRankBadge,
-html body #dashboard .welcome-rank-badge{
-  background:#e8f4ec!important;border:1px solid #a9cfb8!important;color:#073d2d!important;
-  box-shadow:0 3px 12px rgba(4,47,36,.12)!important;
-}
-html body #dashboard #memberRankBadge strong,
-html body #dashboard .welcome-rank-badge strong{
-  color:#073d2d!important;-webkit-text-fill-color:#073d2d!important;opacity:1!important;
-}
-html body #dashboard #memberRankBadge .rank-symbol,
-html body #dashboard .welcome-rank-badge .rank-symbol{
-  background:#0b5a43!important;color:#ffffff!important;
-}
-
-/* Shared glass surfaces for every member activity/page. */
-html body #dashboard .page-view:not(#dashboardPage)>.card,
-html body #dashboard .page-view:not(#dashboardPage)>.market-hero,
-html body #dashboard .page-view:not(#dashboardPage)>.market-panel,
-html body #dashboard .page-view:not(#dashboardPage)>#profile,
-html body #dashboard .page-view:not(#dashboardPage)>#referrals,
-html body #dashboard .page-view:not(#dashboardPage)>#wallet,
-html body #dashboard #featureWorkspace,
-html body #dashboard #teamWorkspace{
-  background:rgba(255,255,255,.74)!important;background-image:none!important;color:#173b2d!important;
-  border:1px solid rgba(255,255,255,.92)!important;border-radius:20px!important;
-  box-shadow:0 14px 34px rgba(24,55,43,.085),inset 0 1px 0 rgba(255,255,255,.9)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;backdrop-filter:blur(18px) saturate(145%)!important;
-}
-html body #dashboard .page-view:not(#dashboardPage) :where(.section-heading,.section-title,.market-section-title,.notifications-heading,.profile-page-intro,.wallet-heading,.feature-workspace-head){
-  background:rgba(221,239,227,.62)!important;border-color:rgba(139,181,153,.35)!important;
-  color:#123d2c!important;border-radius:14px!important;
-}
-html body #dashboard .page-view:not(#dashboardPage) :where(.activity-list,.activity-empty,.market-categories,.market-grid,.profile-section,.feature-detail-panel,.team-members-list){
-  background:rgba(255,255,255,.42)!important;color:#214735!important;
-}
-html body #dashboard .page-view:not(#dashboardPage) :where(h1,h2,h3,h4,.section-heading h2,.market-section-title h2){
-  color:#123d2c!important;-webkit-text-fill-color:#123d2c!important;text-shadow:none!important;
-}
-html body #dashboard .page-view:not(#dashboardPage) :where(p,small,label,li,dt,dd,.market-muted,.activity-empty){
-  color:#496454!important;-webkit-text-fill-color:#496454!important;opacity:1!important;
-}
-
-/* Activities: replace the conflicting navy panel with the dashboard glass treatment. */
+/* Activities: proper page heading, category filters, and a consistent activity-card grid. */
 html body #dashboard #activityPage #activityPageContent{
-  background:rgba(255,255,255,.76)!important;background-image:none!important;
-  border:1px solid rgba(255,255,255,.92)!important;color:#173b2d!important;
-  box-shadow:0 14px 34px rgba(24,55,43,.08)!important;
+  padding:0!important;overflow:hidden!important;background:rgba(255,255,255,.78)!important;
+  border:1px solid rgba(255,255,255,.94)!important;border-radius:22px!important;box-shadow:var(--payruxa-shadow)!important;
 }
-html body #dashboard #activityPage #activityPageContent>.section-heading{
-  background:rgba(221,239,227,.72)!important;border:1px solid rgba(139,181,153,.32)!important;
+html body #dashboard #activityPage #activityPageContent>.activity-page-header{
+  min-height:100px!important;margin:0 0 14px!important;padding:22px 24px!important;
 }
-html body #dashboard #activityPage #activityPageContent>.section-heading h2{color:#123d2c!important}
-html body #dashboard #activityPage #activityPageContent>.section-heading small{color:#286247!important}
-html body #dashboard #activityPage .activity-list{background:transparent!important}
+html body #dashboard #activityPage .activity-page-heading-copy{display:grid!important;gap:3px!important;min-width:0!important}
+html body #dashboard #activityPage .activity-page-header h2{margin:0!important}
+html body #dashboard #activityPage #activityFilters:not([hidden]){
+  display:flex!important;flex-wrap:wrap!important;gap:8px!important;
+  margin:0!important;padding:0 22px 16px!important;border-bottom:1px solid rgba(124,157,135,.18)!important;
+}
 html body #dashboard #activityPage .activity-filter{
-  color:#174a35!important;background:rgba(255,255,255,.76)!important;border:1px solid #c9dfd0!important;
+  min-height:34px!important;padding:8px 13px!important;border:1px solid #C8DCCF!important;border-radius:999px!important;
+  background:rgba(255,255,255,.86)!important;color:#315C45!important;font-size:10px!important;font-weight:800!important;
 }
 html body #dashboard #activityPage .activity-filter.active{
-  color:#ffffff!important;background:#0b5a43!important;border-color:#0b5a43!important;
+  background:#0B5A43!important;border-color:#0B5A43!important;color:#fff!important;
+  box-shadow:0 4px 10px rgba(11,90,67,.14)!important;
 }
+html body #dashboard #activityPage #videoPlatformIntro,
+html body #dashboard #activityPage #dailyVideoLimit{
+  margin:0 22px 14px!important;padding:14px 16px!important;border:1px solid #C9DFD0!important;
+  border-radius:14px!important;background:rgba(233,245,236,.86)!important;color:#214735!important;
+  box-shadow:none!important;font-size:12px!important;line-height:1.55!important;
+}
+html body #dashboard #activityPage #activityList{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;
+  padding:18px 22px 22px!important;background:transparent!important;
+}
+html body #dashboard #activityPage #activityList .activity-card{
+  min-width:0!important;padding:17px!important;border:1px solid #DCE9DF!important;border-radius:16px!important;
+  background:rgba(255,255,255,.88)!important;box-shadow:0 7px 20px rgba(24,55,43,.055)!important;
+}
+html body #dashboard #activityPage #activityList .activity-card h3{font-size:14px!important;font-weight:900!important;color:#173B2D!important}
+html body #dashboard #activityPage #activityList .activity-card p{font-size:12px!important;color:#596E61!important;line-height:1.55!important}
+html body #dashboard #activityPage #activityList .activity-tag{background:#EAF4EC!important;color:#286247!important;border:1px solid #D2E5D7!important}
+html body #dashboard #activityPage #activityList .activity-reward{color:#16734B!important;font-size:12px!important;font-weight:900!important}
+html body #dashboard #activityPage #activityList .activity-state{background:#FFF5DE!important;color:#8B651C!important;border:1px solid #F0E2BC!important}
+html body #dashboard #activityPage #activityList .activity-btn{
+  min-height:38px!important;padding:9px 13px!important;background:#0B5A43!important;color:#fff!important;border:1px solid #0B5A43!important;
+}
+html body #dashboard #activityPage #activityList .activity-btn.secondary{
+  background:#EAF2EC!important;color:#205B3F!important;border:1px solid #D1E2D6!important;
+}
+html body #dashboard #activityPage #activityList .activity-proof{
+  border-top:1px solid #DCE9DF!important;padding-top:13px!important;
+}
+html body #dashboard #activityPage #activityList .activity-proof :is(input,textarea,select){
+  width:100%!important;background:#FBFDFC!important;border:1px solid #C8DCCF!important;color:#173B2D!important;
+}
+html body #dashboard #activityPage #activityList .activity-note{color:#64776B!important;font-size:10px!important}
 
-/* Foreign chat: retain live chat structure and message contrast, unify its surfaces. */
-html body #dashboard #chatPage>#globalChat{
-  background:rgba(255,255,255,.76)!important;border:1px solid rgba(255,255,255,.94)!important;
-  box-shadow:0 14px 34px rgba(24,55,43,.08)!important;
+/* Foreign chat: readable, balanced directory + conversation workspace. */
+html body #dashboard #globalChat{
+  padding:0!important;overflow:hidden!important;background:rgba(255,255,255,.80)!important;
 }
-html body #dashboard #globalChat .chat-header,
-html body #dashboard #globalChat .gb-chat-section-head,
-html body #dashboard #globalChat .gb-chat-convo-head{
-  background:rgba(221,239,227,.78)!important;border-color:#c9dfd0!important;
+html body #dashboard #globalChat .chat-header{margin:0!important;border-radius:0!important}
+html body #dashboard #globalChat .chat-header>div:first-child{min-width:0!important}
+html body #dashboard #globalChat .chat-header .global-chat-kicker,
+html body #dashboard #globalChat .gb-chat-kicker{color:#28724F!important;font-size:9px!important;font-weight:900!important;letter-spacing:1.3px!important}
+html body #dashboard #globalChat .chat-header h2{font-size:clamp(18px,2.2vw,23px)!important}
+html body #dashboard #globalChat .chat-header p{max-width:620px!important}
+html body #dashboard #globalChat .global-chat-guideline{
+  margin:0 22px 14px!important;padding:12px 14px!important;border:1px solid #D7E6DB!important;border-radius:13px!important;
+  background:#F3F8F4!important;color:#42614E!important;font-size:11px!important;line-height:1.5!important;
 }
-html body #dashboard #globalChat :where(.chat-header h2,.gb-chat-section-head h3,.gb-chat-convo-head h3,.gb-chat-reward h3){
-  color:#123d2c!important;-webkit-text-fill-color:#123d2c!important;
+html body #dashboard #globalChat .gb-chat-reward{
+  grid-template-columns:minmax(0,1fr) auto!important;gap:12px!important;align-items:center!important;
+  margin:0 22px 16px!important;padding:16px!important;border:1px solid #BFDCC9!important;border-radius:16px!important;
+  background:linear-gradient(115deg,#E5F3E9,#F4FAF5)!important;color:#173B2D!important;box-shadow:none!important;
 }
-html body #dashboard #globalChat :where(.chat-header p,.gb-chat-section-head p,.gb-chat-convo-head p,.gb-chat-reward p,.gb-chat-person-copy small){
-  color:#496454!important;-webkit-text-fill-color:#496454!important;
+html body #dashboard #globalChat .gb-chat-reward h3{color:#145338!important;font-size:16px!important;font-weight:900!important}
+html body #dashboard #globalChat .gb-chat-reward p,
+html body #dashboard #globalChat .gb-chat-reward small{color:#526B5B!important}
+html body #dashboard #globalChat .gb-chat-progress strong{color:#0B704A!important;font-size:22px!important}
+html body #dashboard #globalChat .gb-chat-claim{background:#0B5A43!important;color:#fff!important;border-radius:11px!important}
+html body #dashboard #globalChat .gb-chat-layout{
+  display:grid!important;grid-template-columns:minmax(230px,.85fr) minmax(0,1.4fr)!important;
+  gap:14px!important;padding:0 22px 22px!important;
 }
-html body #dashboard #globalChat .global-chat-kicker,
-html body #dashboard #globalChat .gb-chat-kicker{color:#26704d!important}
-html body #dashboard #globalChat .gb-chat-reward,
-html body #dashboard #globalChat .gb-chat-directory,
-html body #dashboard #globalChat .gb-chat-conversation,
-html body #dashboard #globalChat .gb-chat-person,
-html body #dashboard #globalChat .gb-chat-compose{
-  background:rgba(255,255,255,.72)!important;border:1px solid #cfe1d5!important;color:#173b2d!important;
+html body #dashboard #globalChat :is(.gb-chat-directory,.gb-chat-conversation){
+  min-width:0!important;padding:15px!important;border:1px solid #D8E6DC!important;border-radius:16px!important;
+  background:rgba(248,252,249,.94)!important;color:#173B2D!important;box-shadow:none!important;
 }
-html body #dashboard #globalChat .gb-chat-history{background:#f3f8f4!important;border:1px solid #c9dfd0!important}
+html body #dashboard #globalChat :is(.gb-chat-section-head,.gb-chat-convo-head){
+  padding:0 0 12px!important;margin:0 0 12px!important;border-bottom:1px solid #E1ECE4!important;
+}
+html body #dashboard #globalChat :is(.gb-chat-section-head h3,.gb-chat-convo-head h3){color:#173B2D!important;font-size:13px!important;font-weight:900!important}
+html body #dashboard #globalChat :is(.gb-chat-section-head p,.gb-chat-convo-head p,.gb-chat-person-copy small){color:#687D70!important}
+html body #dashboard #globalChat .gb-chat-person{
+  padding:10px!important;border:1px solid #DCE9DF!important;border-radius:12px!important;
+  background:#fff!important;color:#173B2D!important;
+}
+html body #dashboard #globalChat .gb-chat-person:hover{border-color:#9BC8AA!important;background:#F5FAF6!important}
+html body #dashboard #globalChat .gb-chat-history{
+  min-height:280px!important;height:clamp(240px,42vh,480px)!important;max-height:480px!important;
+  padding:13px!important;border:1px solid #DCE9DF!important;border-radius:13px!important;background:#F5F9F6!important;
+}
 html body #dashboard #globalChat .gb-chat-bubble{
-  background:#e5f1e8!important;border:1px solid #c8dfd0!important;color:#173b2d!important;
+  max-width:84%!important;padding:10px 12px!important;border:1px solid #D5E5DA!important;
+  border-radius:13px 13px 13px 4px!important;background:#EAF3EC!important;color:#173B2D!important;
 }
-html body #dashboard #globalChat .gb-chat-bubble p{color:#173b2d!important;-webkit-text-fill-color:#173b2d!important}
+html body #dashboard #globalChat .gb-chat-bubble p{color:#173B2D!important;font-size:12px!important}
 html body #dashboard #globalChat .gb-chat-bubble.mine{
-  background:#0b5a43!important;border-color:#0b5a43!important;color:#ffffff!important;
+  background:#0B5A43!important;border-color:#0B5A43!important;color:#fff!important;
+  border-radius:13px 13px 4px 13px!important;
 }
-html body #dashboard #globalChat .gb-chat-bubble.mine p{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html body #dashboard #globalChat .gb-chat-bubble.mine p,
+html body #dashboard #globalChat .gb-chat-bubble.mine small{color:#fff!important}
+html body #dashboard #globalChat .gb-chat-compose{display:flex!important;gap:9px!important;align-items:flex-end!important}
 html body #dashboard #globalChat .gb-chat-compose textarea{
-  background:#ffffff!important;color:#173b2d!important;border:1px solid #b9d3c2!important;
+  flex:1 1 auto!important;min-height:44px!important;max-height:120px!important;padding:11px!important;
+  background:#fff!important;color:#173B2D!important;border:1px solid #C8DCCF!important;border-radius:12px!important;
 }
-html body #dashboard #globalChat .gb-chat-compose textarea::placeholder{color:#718579!important}
-html body #dashboard #globalChat .gb-chat-send,
-html body #dashboard #globalChat .chat-send{background:#0b5a43!important;color:#ffffff!important;border-color:#0b5a43!important}
+html body #dashboard #globalChat :is(.gb-chat-send,.chat-send){
+  min-height:42px!important;padding:10px 15px!important;background:#0B5A43!important;color:#fff!important;border:1px solid #0B5A43!important;
+}
+html body #dashboard #globalChat .chat-presence{margin-top:9px!important;color:#657A6D!important;font-size:10px!important}
 
-/* Marketplace: one consistent glass hero, filters, cards and seller panels. */
-html body #dashboard #marketplacePage .market-hero,
-html body #dashboard #marketplacePage .market-panel,
-html body #dashboard #marketplacePage .market-card{
-  background:rgba(255,255,255,.76)!important;background-image:none!important;color:#173b2d!important;
-  border:1px solid rgba(255,255,255,.94)!important;box-shadow:0 10px 26px rgba(24,55,43,.07)!important;
+/* Notifications and member support pages. */
+html body #dashboard #notificationsPage .notifications-panel{padding:0!important;overflow:hidden!important}
+html body #dashboard #notificationsPage .notifications-heading{margin:0!important;border-radius:0!important}
+html body #dashboard #notificationsPage .notifications-list-wrap{padding:0 22px 22px!important}
+html body #dashboard #notificationsPage .notifications-list-title{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+  padding:15px 0 12px!important;border-bottom:1px solid #E1ECE4!important;
 }
-html body #dashboard #marketplacePage .market-hero h1,
-html body #dashboard #marketplacePage .market-hero p,
-html body #dashboard #marketplacePage .market-kicker,
-html body #dashboard #marketplacePage .market-card h3,
-html body #dashboard #marketplacePage .market-card p,
-html body #dashboard #marketplacePage .market-price{color:#173b2d!important}
-html body #dashboard #marketplacePage .market-chip,
-html body #dashboard #marketplacePage .market-mode{
-  color:#174a35!important;background:rgba(255,255,255,.82)!important;border:1px solid #c9dfd0!important;
-}
-html body #dashboard #marketplacePage .market-chip.active,
-html body #dashboard #marketplacePage .market-mode.active{
-  color:#ffffff!important;background:#0b5a43!important;border-color:#0b5a43!important;
-}
-html body #dashboard #marketplacePage :where(input,select,textarea){
-  color:#173b2d!important;background:#ffffff!important;border-color:#c4d9ca!important;
-}
-html body #dashboard #marketplacePage .market-button{
-  color:#ffffff!important;background:#0b5a43!important;border-color:#0b5a43!important;
-}
-
-/* Notifications, profile, referrals, wallet, schedule and feature workspaces. */
-html body #dashboard #notificationsPage .notifications-panel,
-html body #dashboard #notificationsPage .notifications-heading,
-html body #dashboard #uplinePage>.card,
-html body #dashboard #profile,
-html body #dashboard #referrals,
-html body #dashboard #wallet,
-html body #dashboard #schedule,
-html body #dashboard #memberPlanPage .member-plan-panel,
-html body #dashboard #featureWorkspace,
-html body #dashboard #teamWorkspace{
-  background:rgba(255,255,255,.76)!important;background-image:none!important;color:#173b2d!important;
-  border:1px solid rgba(255,255,255,.94)!important;box-shadow:0 14px 34px rgba(24,55,43,.08)!important;
-}
-html body #dashboard #notificationsPage .notifications-heading{border-bottom:1px solid #cfe1d5!important}
-html body #dashboard #notificationsPage .notifications-heading :where(h2,p,span),
-html body #dashboard #notificationsPage .notification-item :where(h3,p,span,small){
-  color:#173b2d!important;-webkit-text-fill-color:#173b2d!important;
+html body #dashboard #notificationsPage .notifications-list-title strong{color:#173B2D!important;font-size:13px!important}
+html body #dashboard #notificationsPage .notifications-list-title span{color:#718477!important;font-size:10px!important}
+html body #dashboard #notificationsPage .notifications-mark-read{
+  min-height:38px!important;padding:9px 13px!important;border-radius:11px!important;background:#0B5A43!important;color:#fff!important;
 }
 html body #dashboard #notificationsPage .notification-item{
-  background:rgba(255,255,255,.72)!important;border:1px solid #d5e5da!important;
+  margin:10px 0!important;padding:15px!important;border:1px solid #DCE9DF!important;border-radius:14px!important;
+  background:rgba(255,255,255,.86)!important;box-shadow:0 5px 15px rgba(24,55,43,.04)!important;
 }
-html body #dashboard #profile :where(h1,h2,h3,h4,p,span,small,label),
-html body #dashboard #referrals :where(h1,h2,h3,h4,p,span,small,label),
-html body #dashboard #wallet :where(h1,h2,h3,h4,p,span,small,label),
-html body #dashboard #schedule :where(h1,h2,h3,h4,p,span,small,label),
-html body #dashboard #uplinePage :where(h1,h2,h3,h4,p,span,small,label){
-  color:#173b2d!important;-webkit-text-fill-color:#173b2d!important;
+html body #dashboard #notificationsPage .notification-item.is-unread{
+  background:#F0F7F1!important;border-color:#A9CDB4!important;box-shadow:inset 3px 0 #287052!important;
 }
-html body #dashboard #featureWorkspace .feature-workspace-head,
-html body #dashboard #featureWorkspace .feature-detail-panel{
-  background:rgba(255,255,255,.72)!important;border:1px solid #d5e5da!important;color:#173b2d!important;
+html body #dashboard #notificationsPage .notification-item :is(h3,p,strong,span,small){color:#365443!important}
+html body #dashboard #uplinePage>.card{max-width:920px!important;margin:0 auto!important;padding:0!important;overflow:hidden!important}
+html body #dashboard #uplinePage .chat-header{margin:0!important}
+html body #dashboard #uplinePage .global-chat-guideline{
+  margin:0 22px 14px!important;padding:12px 14px!important;background:#F1F7F2!important;
+  border:1px solid #D6E6DA!important;border-radius:13px!important;color:#45614F!important;
 }
-html body #dashboard #featureWorkspace .feature-workspace-head h2,
-html body #dashboard #featureWorkspace .feature-detail-panel h3{color:#123d2c!important}
+html body #dashboard #uplinePage #uplineInboxList,
+html body #dashboard #uplinePage #uplineChatHistory,
+html body #dashboard #uplinePage .gb-chat-convo-head,
+html body #dashboard #uplinePage .gb-chat-compose{margin-left:22px!important;margin-right:22px!important}
+html body #dashboard #uplinePage #uplineChatHistory{margin-bottom:12px!important;background:#F5F9F6!important;border:1px solid #DCE9DF!important;border-radius:13px!important;padding:12px!important}
+html body #dashboard #uplinePage .gb-chat-compose{margin-bottom:22px!important}
+html body #dashboard #uplinePage .gb-chat-convo-head{padding:12px!important;background:#EDF5EF!important;border:1px solid #D8E6DC!important;border-radius:12px!important}
 
-/* Keep the bold typography requested across every member page. */
-html body #dashboard :where(.page-view,#featureWorkspace,#teamWorkspace),
-html body #dashboard :where(.page-view,#featureWorkspace,#teamWorkspace) *{font-weight:700!important}
-html body #dashboard :where(.page-view,#featureWorkspace,#teamWorkspace) input::placeholder,
-html body #dashboard :where(.page-view,#featureWorkspace,#teamWorkspace) textarea::placeholder{
-  font-weight:700!important;opacity:1!important;
+/* Marketplace: clean discovery header, category controls, listing cards and seller forms. */
+html body #dashboard #marketplacePage{display:block!important}
+html body #dashboard #marketplacePage .genzbag-christmas-promo{
+  margin:0 0 14px!important;border:1px solid rgba(255,255,255,.86)!important;border-radius:13px!important;
+  background:rgba(255,255,255,.48)!important;color:#315B45!important;overflow:hidden!important;
 }
-@media(max-width:640px){
-  html body #dashboard .page-view:not(#dashboardPage){padding-bottom:24px!important}
-  html body #dashboard .page-view:not(#dashboardPage)>.card,
-  html body #dashboard #featureWorkspace,
-  html body #dashboard #teamWorkspace{border-radius:17px!important}
+html body #dashboard #marketplacePage .market-hero{
+  padding:22px!important;margin:0 0 18px!important;overflow:hidden!important;
+  background:rgba(255,255,255,.80)!important;border-radius:22px!important;
 }
+html body #dashboard #marketplacePage .market-kicker{display:block!important;margin-bottom:8px!important;color:#28724F!important;font-size:9px!important;font-weight:900!important;letter-spacing:1.3px!important}
+html body #dashboard #marketplacePage .market-hero h1{margin:0 0 8px!important;color:#153B2D!important;font-size:clamp(22px,3vw,30px)!important;font-weight:900!important;line-height:1.2!important}
+html body #dashboard #marketplacePage .market-hero>p{max-width:760px!important;color:#596F62!important;font-size:12px!important;line-height:1.6!important}
+html body #dashboard #marketplacePage .market-trust-points{display:flex!important;flex-wrap:wrap!important;gap:8px 16px!important;margin:14px 0!important}
+html body #dashboard #marketplacePage .market-trust-points span{color:#286247!important;font-size:10px!important;font-weight:800!important}
+html body #dashboard #marketplacePage .market-toolbar-main{display:grid!important;grid-template-columns:minmax(0,1fr) 180px!important;gap:10px!important;margin:16px 0 12px!important}
+html body #dashboard #marketplacePage .market-search-box,
+html body #dashboard #marketplacePage .market-sort-label{
+  display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;padding:0 12px!important;
+  border:1px solid #D2E2D7!important;border-radius:12px!important;background:#fff!important;color:#536B5C!important;
+}
+html body #dashboard #marketplacePage .market-search-box input,
+html body #dashboard #marketplacePage .market-sort-label select{width:100%!important;min-width:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+html body #dashboard #marketplacePage .market-mode-tabs{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:12px!important}
+html body #dashboard #marketplacePage .market-mode,
+html body #dashboard #marketplacePage .market-chip{
+  min-height:35px!important;padding:8px 13px!important;border:1px solid #C8DCCF!important;border-radius:999px!important;
+  background:#fff!important;color:#315C45!important;font-size:10px!important;font-weight:800!important;
+}
+html body #dashboard #marketplacePage .market-mode.active,
+html body #dashboard #marketplacePage .market-chip.active{background:#0B5A43!important;color:#fff!important;border-color:#0B5A43!important}
+html body #dashboard #marketplacePage .market-section-title{
+  margin:22px 0 11px!important;padding:0 2px!important;background:transparent!important;border:0!important;
+}
+html body #dashboard #marketplacePage .market-section-title h2{margin:0!important;color:#153B2D!important;font-size:17px!important;font-weight:900!important}
+html body #dashboard #marketplacePage .market-categories{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+html body #dashboard #marketplacePage .market-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+html body #dashboard #marketplacePage .market-card,
+html body #dashboard #marketplacePage .market-panel{
+  min-width:0!important;padding:16px!important;border:1px solid #DCE9DF!important;border-radius:17px!important;
+  background:rgba(255,255,255,.88)!important;box-shadow:0 8px 22px rgba(24,55,43,.055)!important;
+}
+html body #dashboard #marketplacePage .market-card img{width:100%!important;height:160px!important;object-fit:cover!important;border-radius:12px!important}
+html body #dashboard #marketplacePage .market-card h3{color:#173B2D!important;font-size:14px!important;font-weight:900!important}
+html body #dashboard #marketplacePage .market-card p{color:#5B7063!important;font-size:11px!important;line-height:1.55!important}
+html body #dashboard #marketplacePage .market-price{color:#0B6848!important;font-size:16px!important;font-weight:900!important}
+html body #dashboard #marketplacePage .market-form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+html body #dashboard #marketplacePage .market-field{display:grid!important;gap:6px!important;color:#365443!important;font-size:11px!important;font-weight:800!important}
+html body #dashboard #marketplacePage .market-field :is(input,select,textarea){width:100%!important;min-width:0!important;padding:11px!important;background:#FBFDFC!important}
+html body #dashboard #marketplacePage .market-field textarea{min-height:96px!important}
+html body #dashboard #marketplacePage .market-button{min-height:42px!important;padding:10px 15px!important;background:#0B5A43!important;color:#fff!important;border:1px solid #0B5A43!important}
+html body #dashboard #marketplacePage .market-muted{color:#64796C!important;font-size:11px!important;line-height:1.55!important}
+html body #dashboard #marketplacePage .market-feedback{margin:10px 0!important;padding:11px 13px!important;border:1px solid #D8E8DC!important;border-radius:11px!important;background:#F3F8F4!important;color:#42614E!important;font-size:11px!important}
+
+/* Profile, referrals, wallet, schedule, team and membership workspaces. */
+html body #dashboard #referrals,
+html body #dashboard #wallet,
+html body #dashboard #schedule{padding:0!important;overflow:hidden!important}
+html body #dashboard #referrals .ref-header,
+html body #dashboard #wallet .wallet-heading,
+html body #dashboard #schedule .schedule-header{
+  padding:20px 22px!important;margin:0!important;background:linear-gradient(110deg,#DDEFE3,#F1F8F3)!important;
+  border-bottom:1px solid #D7E7DB!important;
+}
+html body #dashboard #referrals .ref-header h2,
+html body #dashboard #wallet .wallet-heading h2,
+html body #dashboard #schedule .schedule-header h2{margin:0!important;color:#153B2D!important;font-size:20px!important;font-weight:900!important}
+html body #dashboard #referrals .ref-body,
+html body #dashboard #wallet .wallet-body{padding:20px 22px!important;background:transparent!important}
+html body #dashboard #referrals .ref-body label{color:#43614F!important;font-size:10px!important;letter-spacing:.8px!important}
+html body #dashboard #referrals .ref-input-row{display:flex!important;gap:9px!important;align-items:center!important}
+html body #dashboard #referrals .ref-input-row input{flex:1 1 auto!important;min-width:0!important}
+html body #dashboard #referrals :is(.copy-btn,.share-btn){min-height:40px!important;padding:9px 14px!important;border-radius:11px!important}
+html body #dashboard #referrals .referral-commission-history{margin:0 22px 22px!important;padding:16px!important;background:rgba(255,255,255,.78)!important}
+html body #dashboard #profile{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body #dashboard #profile .profile-page-topbar,
+html body #dashboard #profile .profile-page-intro{
+  margin:0 0 14px!important;padding:17px 20px!important;border:1px solid rgba(255,255,255,.90)!important;
+  border-radius:17px!important;background:rgba(255,255,255,.76)!important;box-shadow:0 8px 22px rgba(24,55,43,.055)!important;
+}
+html body #dashboard #profile .profile-page-intro{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important}
+html body #dashboard #profile .profile-page-intro h1{margin:3px 0 4px!important;font-size:23px!important;font-weight:900!important}
+html body #dashboard #profile .profile-page-intro p{margin:0!important;color:#607469!important;font-size:11px!important}
+html body #dashboard #profile :is(.profile-member-card,.profile-stat-card,.profile-section,.card){
+  margin:0 0 14px!important;padding:17px!important;border:1px solid #DCE9DF!important;border-radius:17px!important;
+  background:rgba(255,255,255,.84)!important;box-shadow:0 8px 22px rgba(24,55,43,.05)!important;
+}
+html body #dashboard #profile :is(.profile-member-card,.profile-stat-card) h2,
+html body #dashboard #profile :is(.profile-member-card,.profile-stat-card) h3{color:#173B2D!important}
+html body #dashboard #profile .profile-page-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+html body #dashboard #schedule .schedule-live{
+  display:flex!important;align-items:center!important;gap:12px!important;margin:16px 20px 10px!important;padding:13px 15px!important;
+  border:1px solid #D6E7DB!important;border-radius:14px!important;background:#F2F8F3!important;
+}
+html body #dashboard #schedule .schedule-live strong{color:#176344!important;font-size:12px!important}
+html body #dashboard #schedule .schedule-live span:not(.schedule-live-dot){color:#60796A!important;font-size:10px!important}
+html body #dashboard #schedule .schedule-live time{margin-left:auto!important;color:#1769A6!important;font-size:10px!important;font-weight:850!important}
+html body #dashboard #schedule .schedule-list{display:grid!important;gap:8px!important;padding:10px 20px 20px!important;background:transparent!important}
+html body #dashboard #schedule .schedule-row{
+  display:flex!important;align-items:center!important;gap:12px!important;min-height:44px!important;padding:8px 10px!important;
+  border:1px solid #E0EBE3!important;border-radius:12px!important;background:rgba(255,255,255,.78)!important;
+}
+html body #dashboard #schedule .schedule-row .day{display:grid!important;place-items:center!important;flex:0 0 42px!important;height:30px!important;border-radius:9px!important;background:#E7F1E9!important;color:#246244!important;font-size:10px!important;font-weight:900!important}
+html body #dashboard #schedule .schedule-pill{flex:1 1 auto!important;font-size:11px!important;font-weight:800!important}
+html body #dashboard #wallet .deposit-box{padding:16px!important;border:1px solid #D4E5D9!important;border-radius:14px!important;background:#F1F8F3!important}
+html body #dashboard #wallet .deposit-box strong{color:#14583B!important;font-size:21px!important;font-weight:900!important}
+html body #dashboard #wallet .wallet-buttons{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin-top:14px!important}
+html body #dashboard #wallet .wallet-btn{min-height:42px!important;padding:10px 15px!important;border-radius:11px!important;font-weight:850!important}
+html body #dashboard #teamWorkspace{
+  padding:20px!important;background:rgba(255,255,255,.80)!important;
+}
+html body #dashboard #teamWorkspace .team-level-cards{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:16px 0!important;
+}
+html body #dashboard #teamWorkspace .team-level-cards>div{
+  min-width:0!important;padding:15px!important;border:1px solid #D9E8DD!important;border-radius:14px!important;
+  background:#F5FAF6!important;box-shadow:none!important;
+}
+html body #dashboard #teamWorkspace .team-level-cards strong{display:block!important;color:#0B6848!important;font-size:22px!important;font-weight:900!important}
+html body #dashboard #memberPlanPage .member-plan-panel{
+  padding:0!important;overflow:hidden!important;background:rgba(255,255,255,.80)!important;
+}
+html body #dashboard #memberPlanPage .member-plan-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+  padding:20px 22px!important;background:linear-gradient(110deg,#DDEFE3,#F1F8F3)!important;
+}
+html body #dashboard #memberPlanPage .member-plan-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:18px 22px!important;
+}
+html body #dashboard #memberPlanPage .member-plan-feature{
+  padding:14px!important;border:1px solid #DCE9DF!important;border-radius:14px!important;background:#F8FBF8!important;
+}
+html body #dashboard #featureWorkspace{
+  padding:20px!important;background:rgba(255,255,255,.82)!important;overflow:hidden!important;
+}
+html body #dashboard #featureWorkspace .feature-workspace-head{
+  margin:0 0 12px!important;padding:15px 17px!important;background:#EDF5EF!important;border:1px solid #D7E7DB!important;
+}
+html body #dashboard #featureWorkspace .feature-detail-panel,
+html body #dashboard #featureWorkspace .feature-notice{
+  margin:12px 0!important;padding:16px!important;border:1px solid #D9E7DD!important;border-radius:14px!important;
+  background:rgba(247,251,248,.94)!important;color:#355443!important;
+}
+html body #dashboard #featureWorkspace .feature-detail-panel h3{color:#173B2D!important;font-size:15px!important;font-weight:900!important}
+html body #dashboard #featureWorkspace .feature-detail-panel :is(p,label,small){color:#536B5C!important}
+html body #dashboard #featureWorkspace .feature-detail-panel :is(input,select,textarea){width:100%!important;background:#fff!important;color:#173B2D!important}
+html body #dashboard #featureWorkspace .feature-detail-panel :is(button,.activity-btn){background:#0B5A43!important;color:#fff!important;border-color:#0B5A43!important}
+
+/* Consistent text weight and spacing across member pages without flattening hierarchy. */
+html body #dashboard .page-view:not(#dashboardPage) :is(h1,h2,h3,h4,strong,b,button,label){font-weight:850!important}
+html body #dashboard .page-view:not(#dashboardPage) :is(p,li,small,span){font-weight:650!important}
+html body #dashboard .page-view:not(#dashboardPage) :is(.activity-card,.market-card,.market-panel,.notification-item,.profile-section,.feature-detail-panel){line-height:1.5!important}
+html body #dashboard .page-view:not(#dashboardPage) :is(.activity-card,.market-card,.notification-item,.profile-section,.feature-detail-panel){margin-bottom:0!important}
+html body #dashboard .page-view:not(#dashboardPage) :is(.activity-card,.market-card,.notification-item,.profile-section,.feature-detail-panel) :is(h3,h4){margin:0 0 7px!important}
+@media(max-width:760px){
+  html body #dashboard .page-view:not(#dashboardPage):not([hidden]){padding:6px 0 26px!important}
+  html body #dashboard #activityPage #activityList{grid-template-columns:1fr!important;padding:14px!important}
+  html body #dashboard #activityPage #activityFilters{padding:0 14px 14px!important}
+  html body #dashboard #activityPage #activityPageContent>.activity-page-header{padding:18px 16px!important}
+  html body #dashboard #globalChat .chat-header,
+  html body #dashboard .page-view:not(#dashboardPage) :is(.chat-header,.notifications-heading,.market-section-title,.profile-page-intro,.wallet-heading,.schedule-header){padding:17px 16px!important}
+  html body #dashboard #globalChat .global-chat-guideline,
+  html body #dashboard #globalChat .gb-chat-reward{margin-left:14px!important;margin-right:14px!important}
+  html body #dashboard #globalChat .gb-chat-layout{grid-template-columns:1fr!important;padding:0 14px 16px!important}
+  html body #dashboard #globalChat .gb-chat-history{height:240px!important;min-height:220px!important}
+  html body #dashboard #marketplacePage .market-hero{padding:17px!important}
+  html body #dashboard #marketplacePage .market-toolbar-main{grid-template-columns:1fr!important}
+  html body #dashboard #marketplacePage .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body #dashboard #marketplacePage .market-form{grid-template-columns:1fr!important}
+  html body #dashboard #marketplacePage .market-span-2{grid-column:auto!important}
+  html body #dashboard #teamWorkspace .team-level-cards{grid-template-columns:1fr!important}
+  html body #dashboard #memberPlanPage .member-plan-grid{grid-template-columns:1fr!important;padding:14px!important}
+  html body #dashboard #uplinePage #uplineChatHistory{max-height:45vh!important}
+}
+@media(max-width:430px){
+  html body #dashboard #marketplacePage .market-grid{grid-template-columns:1fr!important}
+  html body #dashboard #referrals .ref-input-row{align-items:stretch!important;flex-direction:column!important}
+  html body #dashboard #schedule .schedule-live{align-items:flex-start!important;flex-wrap:wrap!important;margin:12px 14px 8px!important}
+  html body #dashboard #schedule .schedule-live time{margin-left:0!important}
+  html body #dashboard #schedule .schedule-list,
+  html body #dashboard #wallet .wallet-body,
+  html body #dashboard #referrals .ref-body{padding-left:14px!important;padding-right:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #dashboard .page-view:not(#dashboardPage) *,
+  html body #sidebar *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
 </style>
+
+</body>
+</html>

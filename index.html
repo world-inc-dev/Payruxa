@@ -22,6 +22,18 @@
 <meta name="twitter:description" content="Explore digital activities, community opportunities and the Payruxa marketplace.">
 <meta name="twitter:image" content="https://world-inc-dev.github.io/Payruxa/payruxa-social-preview.svg">
 <title>Payruxa | Digital Activities &amp; Marketplace</title>
+<script id="payruxa-returning-session-hint">
+/* A same-tab refresh may reveal the dashboard shell immediately, but never trusts this hint for data access. */
+try{
+ const rememberedUser=sessionStorage.getItem('payruxa:last-auth-user-id');
+ const storedAuth=JSON.parse(localStorage.getItem('payruxa-member-auth-v1')||'null');
+ const storedUser=storedAuth?.user?.id||storedAuth?.currentSession?.user?.id||storedAuth?.session?.user?.id||'';
+ if(rememberedUser&&storedUser&&rememberedUser===storedUser){
+  document.documentElement.classList.add('payruxa-returning-member');
+  document.documentElement.classList.remove('genz-app-booting','genz-app-shell-hidden');
+ }
+}catch(_){}
+</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -75,6 +87,8 @@ html.genz-app-booting:before {
 html.genz-app-shell-hidden .topbar,
 html.genz-app-shell-hidden #sidebar,
 html.genz-app-shell-hidden #overlay { display:none!important; }
+html.payruxa-returning-member #publicLanding{display:none!important;}
+html.payruxa-returning-member #dashboard[hidden]{display:block!important;}
 
 button,input {font:inherit}
 button {cursor:pointer}
@@ -9418,7 +9432,7 @@ function refreshSessionSafely(){
  payruxaRefreshPromise=supabaseClient.auth.refreshSession().finally(()=>{payruxaRefreshPromise=null;});
  return payruxaRefreshPromise;
 }
-const AUTH_GRACE_MS=300000,LAST_AUTH_KEY='genzbag:last-authenticated-at';let lastAuthenticatedAt=(()=>{try{return Number(sessionStorage.getItem(LAST_AUTH_KEY)||0);}catch(e){return 0;}})(),authGraceTimer=null,authGraceInterval=null,intentionalSignOut=false,authRecoveryInProgress=false;
+const AUTH_GRACE_MS=300000,LAST_AUTH_KEY='genzbag:last-authenticated-at',LAST_AUTH_USER_KEY='payruxa:last-auth-user-id';let lastAuthenticatedAt=(()=>{try{return Number(sessionStorage.getItem(LAST_AUTH_KEY)||0);}catch(e){return 0;}})(),authGraceTimer=null,authGraceInterval=null,intentionalSignOut=false,authRecoveryInProgress=false;
 const authGate=document.getElementById('authGate'),authForm=document.getElementById('authForm'),authMessage=document.getElementById('authMessage'),authSubmit=document.getElementById('authSubmit'),publicLanding=document.getElementById('publicLanding');
 let authMode='login';
 function updateSignupReferralInvite(){
@@ -9470,6 +9484,9 @@ function setAuthMode(mode){authMode=mode;authGate.dataset.authMode=mode;const s=
  window.genzbagSetAuthMode=setAuthMode;
 function setPublicShellInert(inert){document.documentElement.classList.toggle('genz-app-shell-hidden',inert);['.topbar','#sidebar','#overlay'].forEach(selector=>{const el=document.querySelector(selector);if(!el)return;if(inert)el.setAttribute('inert','');else el.removeAttribute('inert');});}
 function showPublicLanding(){
+  /* Clear the visual fast-path hint whenever the account is confirmed signed out. */
+  document.documentElement.classList.remove('payruxa-returning-member');
+  try{sessionStorage.removeItem(LAST_AUTH_USER_KEY);}catch(_){}
   /* A stale startup getSession() response must never send a newly signed-in member back to the public landing page. */
   if(window.__genzbagAuthenticatedUserId||currentMember?.id){
    if(currentMember?.id){window.__genzbagAuthenticatedUserId=currentMember.id;void showDashboard();return;}
@@ -9499,7 +9516,9 @@ async function startDashboardDataLoads(session){
  if(!expectedUser?.id||(activeDashboardUserId&&activeDashboardUserId!==expectedUser.id))return;
  // Resolve/refresh the Supabase session before launching parallel dashboard
  // queries. A stale cached user object must never fall back to the anon role.
- const verifiedUser=await ensureMemberSession();
+ const verifiedUser=activeDashboardUserId===expectedUser.id&&currentMember?.id===expectedUser.id
+  ?currentMember
+  :await ensureMemberSession();
  if(!verifiedUser||verifiedUser.id!==expectedUser.id){
   console.warn('Dashboard data refresh paused: a valid signed-in session is unavailable.');
   return;
@@ -9528,9 +9547,12 @@ async function showDashboard(){
  dashboardEntryUserId=requestedUserId;
  dashboardEntryPromise=(async()=>{
   const dashboard=document.getElementById('dashboard');
-  if(dashboard)dashboard.hidden=true;
+  const fastRefreshShell=!!requestedUserId&&document.documentElement.classList.contains('payruxa-returning-member')&&(()=>{
+   try{return sessionStorage.getItem(LAST_AUTH_USER_KEY)===requestedUserId;}catch(_){return false;}
+  })();
+  if(dashboard&&!fastRefreshShell)dashboard.hidden=true;
   if(publicLanding)publicLanding.hidden=true;
-  setPublicShellInert(true);
+  if(!fastRefreshShell)setPublicShellInert(true);
   removeSessionNotice();
   authGate.classList.add('hidden');
   // getSession() supplies the stored session; ensureMemberSession() verifies its user with Auth.
@@ -9540,8 +9562,13 @@ async function showDashboard(){
   currentMember=member;
   if(activeDashboardUserId&&activeDashboardUserId!==member.id)clearDashboardMemberPresentation();
   activeDashboardUserId=member.id;
-  // Fetch this exact member's profile before showing the dashboard. Never paint a
-  // cached/default username or another member's profile while the request is pending.
+  // Reveal the authenticated dashboard shell as soon as the session is verified.
+  // Member-specific values remain placeholders until this member's Supabase reads finish.
+  if(dashboard)dashboard.hidden=false;
+  if(publicLanding)publicLanding.hidden=true;
+  setPublicShellInert(false);
+  document.documentElement.classList.remove('genz-app-booting','payruxa-returning-member');
+  // Fetch this exact member's profile before painting their name.
   let profile=null,profileError=null;
   if(verifiedMember){
    const profileResult=await supabaseClient.from('profiles').select('username').eq('id',member.id).maybeSingle();
@@ -9586,7 +9613,7 @@ async function showDashboard(){
  try{return await dashboardEntryPromise;}
  finally{if(entryVersion===dashboardEntryVersion){dashboardEntryPromise=null;dashboardEntryUserId='';}}
 }
-function requireAuth(){const dashboard=document.getElementById('dashboard');if(dashboard)dashboard.hidden=true;if(publicLanding)publicLanding.hidden=true;setPublicShellInert(true);hideActivationGate();document.documentElement.classList.remove('genz-app-booting');authGate.style.visibility='';authGate.classList.remove('hidden');}
+function requireAuth(){document.documentElement.classList.remove('payruxa-returning-member');try{sessionStorage.removeItem(LAST_AUTH_USER_KEY);}catch(_){}const dashboard=document.getElementById('dashboard');if(dashboard)dashboard.hidden=true;if(publicLanding)publicLanding.hidden=true;setPublicShellInert(true);hideActivationGate();document.documentElement.classList.remove('genz-app-booting');authGate.style.visibility='';authGate.classList.remove('hidden');}
 function normalizeCountryName(country){return String(country||'').trim().toLowerCase();}
 function updateSignupActivationFee(){
  const feeLabel=document.getElementById('signupActivationFee');
@@ -10594,7 +10621,7 @@ function showSessionNotice(message){
  if(text)text.textContent=message;
  if(reconnect)reconnect.hidden=!currentMember?.id&&!hasRecentAuthGrace();
 }
-function markSessionAlive(session){if(!session)return;lastAuthenticatedAt=Date.now();try{sessionStorage.setItem(LAST_AUTH_KEY,String(lastAuthenticatedAt));}catch(e){}removeSessionNotice();}
+function markSessionAlive(session){if(!session)return;lastAuthenticatedAt=Date.now();try{sessionStorage.setItem(LAST_AUTH_KEY,String(lastAuthenticatedAt));if(session.user?.id)sessionStorage.setItem(LAST_AUTH_USER_KEY,String(session.user.id));}catch(e){}removeSessionNotice();}
 function hasRecentAuthGrace(){return !!lastAuthenticatedAt&&(Date.now()-lastAuthenticatedAt)<AUTH_GRACE_MS;}
 let memberSessionCheck=null,networkSessionRetryTimer=null;
 const waitForSessionRestore=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -10607,6 +10634,7 @@ function isInvalidStoredSessionError(error){
 async function clearInvalidLocalSession(){
  if(!supabaseClient)return;
  intentionalSignOut=true;
+ try{sessionStorage.removeItem(LAST_AUTH_USER_KEY);}catch(_){}
  currentMember=null;
  window.__genzbagAuthenticatedUserId=null;
  lastAuthenticatedAt=0;
@@ -14137,19 +14165,9 @@ authGate.style.visibility='hidden';
 setAuthMode('login');
 renderRankUnavailable('SIGN IN','🔒');
 if(supabaseClient){
-  /* Keep the branded boot screen visible until the saved session is resolved.
-     This prevents the public landing page flashing before an authenticated member's
-     dashboard or activation screen is ready. A bounded fallback avoids an endless wait. */
-  let startupSessionResolved=false;
-  const startupFallbackTimer=window.setTimeout(()=>{
-    if(!startupSessionResolved&&!currentMember?.id&&!intentionalSignOut){
-      showPublicLanding();
-      document.documentElement.classList.remove('genz-app-booting');
-    }
-  },8000);
+  /* Resolve the persisted session directly. Do not send a returning member to the
+     public landing page on a timer while Supabase is still restoring their session. */
   supabaseClient.auth.getSession().then(async({data,error})=>{
-    startupSessionResolved=true;
-    window.clearTimeout(startupFallbackTimer);
     if(error)console.warn('Supabase session check:',error);
     if(data?.session){currentMember=data.session.user;markSessionAlive(data.session);const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(data.session);}
     else if(hasRecentAuthGrace()){showDashboard();showSessionNotice('Reconnecting to your secure session. Your dashboard will remain open briefly.');beginAuthGrace();}
@@ -14168,7 +14186,7 @@ if(supabaseClient){
     if(event==='PASSWORD_RECOVERY'){requireAuth();document.getElementById('authForm').classList.add('auth-hidden-field');document.getElementById('authSwitchLine').classList.add('auth-hidden-field');document.getElementById('forgotPassword').classList.add('auth-hidden-field');document.getElementById('forgotPasswordPanel').classList.add('auth-hidden-field');document.getElementById('newPasswordPanel').classList.remove('auth-hidden-field');showAuthMessage('Secure link verified. Set your new password below.','success');}
     if(event==='SIGNED_OUT'){
       if(intentionalSignOut){
-        currentMember=null;activeDashboardUserId='';dashboardEntryVersion++;dashboardEntryPromise=null;dashboardEntryUserId='';window.__genzbagAuthenticatedUserId=null;renderRankUnavailable('SIGN IN','🔒');initialiseMemberFeatures(null);intentionalSignOut=false;lastAuthenticatedAt=0;
+        currentMember=null;try{sessionStorage.removeItem(LAST_AUTH_USER_KEY);}catch(_){}activeDashboardUserId='';dashboardEntryVersion++;dashboardEntryPromise=null;dashboardEntryUserId='';window.__genzbagAuthenticatedUserId=null;renderRankUnavailable('SIGN IN','🔒');initialiseMemberFeatures(null);intentionalSignOut=false;lastAuthenticatedAt=0;
         try{sessionStorage.removeItem(LAST_AUTH_KEY);}catch(e){}
         removeSessionNotice();setAuthMode('login');requireAuth();
       }else if(!authRecoveryInProgress){

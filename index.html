@@ -18975,6 +18975,17 @@ html body #dashboardPage:not([hidden]) .activation-access-note{
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important
  }
 }
+
+/* Dashboard canvas: match the Account centre intro-card gradient exactly.
+   Keep the existing translucent dashboard cards and their individual colours. */
+html body #dashboard.main:not([hidden]){
+  background:linear-gradient(115deg,#123e70,#087d8a)!important;
+  background-color:#123e70!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage{
+  background:transparent!important;
+  background-color:transparent!important;
+}
 </style>
 
 </body>

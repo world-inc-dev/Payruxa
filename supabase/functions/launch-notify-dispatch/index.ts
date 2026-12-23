@@ -76,12 +76,14 @@ Deno.serve(async (req: Request) => {
   }));
 
   const ids = pending.map((subscriber: { id: string }) => subscriber.id);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ids.join(",")));
+  const idempotencyHash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
   const sendRes = await fetch("https://api.resend.com/emails/batch", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${resendKey}`,
       "Content-Type": "application/json",
-      "Idempotency-Key": `payruxa-launch-${ids.join("-")}`,
+      "Idempotency-Key": `payruxa-launch-${idempotencyHash}`,
     },
     body: JSON.stringify(emails),
   });

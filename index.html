@@ -8049,19 +8049,17 @@ html body #withdrawSubmenu .nav-link{
       </div>
     </div>
 
-    
-  </section>
-
-  <!-- Dashboard quick actions: exactly Withdraw and Wallets. -->
-  <section class="dashboard-quick-actions" aria-label="Quick actions">
-    <a class="dashboard-action nav-link" href="#featureWorkspace" data-feature="withdraw-balance">
-      <span class="dashboard-action-icon" aria-hidden="true">↗</span>
-      <strong>Withdraw</strong>
-    </a>
-    <a class="dashboard-action nav-link" href="#wallet">
-      <span class="dashboard-action-icon" aria-hidden="true">▣</span>
-      <strong>Wallets</strong>
-    </a>
+    <!-- Existing quick-action links stay inside the hero; destinations and actions are unchanged. -->
+    <section class="dashboard-quick-actions" aria-label="Quick actions">
+      <a class="dashboard-action nav-link" href="#featureWorkspace" data-feature="withdraw-balance">
+        <span class="dashboard-action-icon" aria-hidden="true">↗</span>
+        <strong>Withdraw</strong>
+      </a>
+      <a class="dashboard-action nav-link" href="#wallet">
+        <span class="dashboard-action-icon" aria-hidden="true">▣</span>
+        <strong>Wallets</strong>
+      </a>
+    </section>
   </section>
 
   <section class="activation-access-note" id="activationAccessNote" aria-live="polite">
@@ -13105,11 +13103,11 @@ async function loadMemberWalletInternal(member=currentMember){
  if(strong[0])strong[0].textContent=dashboardDisplayMoney(balance).replace(/^UGX\s*/,'');
  if(strong[3])strong[3].textContent=dashboardDisplayMoney(teamEarnings).replace(/^UGX\s*/,'');
  if(strong[4])strong[4].textContent=dashboardDisplayMoney(welcomeBonus).replace(/^UGX\s*/,'');const profileBalance=document.getElementById('profileAccountBalance');if(profileBalance)profileBalance.textContent=money(balance);
- const profit=document.getElementById('dashboardNetProfitsValue');if(profit)profit.textContent=dashboardDisplayMoney(earned);
-  const expenses=ugx.filter(x=>x.direction==='debit').reduce((n,x)=>n+Math.max(0,Number(x.amount)||0),0);const expensesEl=document.getElementById('dashboardExpensesValue');if(expensesEl)expensesEl.textContent=dashboardDisplayMoney(expenses);
+ const profit=document.getElementById('dashboardNetProfitsValue');if(profit)profit.textContent=dashboardDisplayMoney(earned).replace(/^UGX\\s*/,'');
+  const expenses=ugx.filter(x=>x.direction==='debit').reduce((n,x)=>n+Math.max(0,Number(x.amount)||0),0);const expensesEl=document.getElementById('dashboardExpensesValue');if(expensesEl)expensesEl.textContent=dashboardDisplayMoney(expenses).replace(/^UGX\\s*/,'');
  // Keep activation status separate from wallet totals.
  const withdrawals=initialWithdrawalsRead.rows,withdrawalError=initialWithdrawalsRead.error;
- if(!withdrawalError){const pending=withdrawals.filter(x=>x.currency==='UGX'&&['pending','under_review','approved','processing'].includes(x.status)).reduce((n,x)=>n+Number(x.amount||0),0);const paid=withdrawals.filter(x=>x.currency==='UGX'&&x.status==='paid').reduce((n,x)=>n+Number(x.amount||0),0);if(strong[1])strong[1].textContent=dashboardDisplayMoney(paid);if(strong[2])strong[2].textContent=dashboardDisplayMoney(pending);}else{console.warn('Dashboard withdrawals refresh failed; retaining the last confirmed withdrawal figures:',withdrawalError);}
+ if(!withdrawalError){const pending=withdrawals.filter(x=>x.currency==='UGX'&&['pending','under_review','approved','processing'].includes(x.status)).reduce((n,x)=>n+Number(x.amount||0),0);const paid=withdrawals.filter(x=>x.currency==='UGX'&&x.status==='paid').reduce((n,x)=>n+Number(x.amount||0),0);if(strong[1])strong[1].textContent=dashboardDisplayMoney(paid).replace(/^UGX\\s*/,'');if(strong[2])strong[2].textContent=dashboardDisplayMoney(pending).replace(/^UGX\\s*/,'');}else{console.warn('Dashboard withdrawals refresh failed; retaining the last confirmed withdrawal figures:',withdrawalError);}
  const topupCredits=ugx.filter(x=>x.entry_type==='wallet_topup'&&x.direction==='credit').reduce((n,x)=>n+Number(x.amount||0),0);
  const deposit=document.querySelector('#wallet .deposit-box strong');if(deposit)deposit.textContent=money(topupCredits);
  renderWithdrawalEligibility();
@@ -18997,5 +18995,128 @@ html body #dashboardPage:not([hidden]){
   color:#263746!important;
 }
 </style>
+
+<style id="payruxa-final-dashboard-design-v1">
+/* Final dashboard-only presentation. No balance calculations, data sources or actions changed. */
+html body #dashboard.main:not([hidden]){
+  min-height:100vh!important;
+  background:linear-gradient(180deg,#E8EBFF 0%,#DCE3FF 55%,#D3DCFF 100%)!important;
+}
+html body #dashboardPage:not([hidden]){
+  min-height:100vh!important;
+  background:linear-gradient(180deg,#E8EBFF 0%,#DCE3FF 55%,#D3DCFF 100%)!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero{
+  box-sizing:border-box!important;width:100%!important;padding:18px!important;
+  border:0!important;border-radius:20px!important;
+  background:linear-gradient(90deg,#064E3B,#0B7A5C)!important;
+  color:#fff!important;box-shadow:0 8px 24px rgba(15,23,42,.12)!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero *{
+  color:#fff;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-rank-badge{
+  background:rgba(255,255,255,.18)!important;color:#fff!important;border:0!important;border-radius:999px!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker{
+  background:#fff!important;border-radius:999px!important;color:#173b2d!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker span,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker select{
+  color:#173b2d!important;-webkit-text-fill-color:#173b2d!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials{
+  display:flex!important;gap:0!important;width:100%!important;padding:0!important;margin:16px 0 14px!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.profit-box,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.expenses-card{
+  box-sizing:border-box!important;display:flex!important;flex:1 1 50%!important;width:50%!important;
+  height:96px!important;min-height:96px!important;padding:16px!important;
+  justify-content:center!important;gap:7px!important;border:0!important;border-radius:0!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.profit-box{
+  background:#042F24!important;color:#fff!important;border-radius:14px 0 0 14px!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.expenses-card{
+  background:#fff!important;color:#172033!important;border-radius:0 14px 14px 0!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box small,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box strong{color:#fff!important}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-title{color:#64748b!important}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-value{color:#172033!important;font-weight:900!important}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .lofthela-financial-icon{display:none!important}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-quick-actions{
+  display:flex!important;align-items:flex-start!important;justify-content:space-around!important;
+  width:100%!important;gap:0!important;margin:0!important;padding:2px 0 0!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-quick-actions .dashboard-action{
+  display:flex!important;flex:1 1 50%!important;width:50%!important;min-width:0!important;
+  flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+  gap:6px!important;padding:0!important;margin:0!important;border:0!important;
+  background:transparent!important;box-shadow:none!important;text-align:center!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-action-icon{
+  display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
+  flex:0 0 44px!important;border-radius:50%!important;background:#fff!important;
+  color:#0B7A5C!important;font-size:20px!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-action strong{
+  color:#fff!important;font-size:12px!important;font-weight:800!important;text-align:center!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid{gap:14px!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card{
+  box-sizing:border-box!important;position:relative!important;overflow:hidden!important;
+  min-height:112px!important;height:112px!important;padding:18px!important;border-radius:20px!important;
+  box-shadow:0 8px 24px rgba(15,23,42,.08)!important;border:0!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1){background:linear-gradient(105deg,#8FE3B8 0%,#E8F8EF 100%)!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(2){background:linear-gradient(105deg,#7FD4EA 0%,#DFF3FA 100%)!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(3){background:linear-gradient(105deg,#FF9E9E 0%,#FFE3E3 100%)!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(4){background:linear-gradient(105deg,#FFC978 0%,#FFF0D6 100%)!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(-n+4) .card-top{
+  display:flex!important;align-items:center!important;gap:10px!important;position:relative!important;z-index:2!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(-n+4) .card-top span{
+  color:#263746!important;font-size:14px!important;font-weight:700!important;text-shadow:none!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(-n+4) .card-top>svg{
+  display:block!important;width:44px!important;height:44px!important;flex:0 0 44px!important;
+  box-sizing:border-box!important;padding:10px!important;border-radius:50%!important;color:#fff!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1) .card-top>svg{background:#10A37F!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(2) .card-top>svg{background:#1B8FBF!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(3) .card-top>svg{background:#F04B5A!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(4) .card-top>svg{background:#F97316!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(-n+4) .card-amount{
+  display:flex!important;align-items:center!important;gap:8px!important;position:relative!important;z-index:2!important;margin-top:8px!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(-n+4) .balance-value{
+  color:#172033!important;-webkit-text-fill-color:#172033!important;font-size:26px!important;
+  font-weight:900!important;text-shadow:none!important;line-height:1.1!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1) .pill{background:#0B7A5C!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(2) .pill{background:#146C94!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(3) .pill{background:#C81E3A!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(4) .pill{background:#B45309!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(-n+4) .pill{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;border-radius:999px!important;
+  padding:4px 10px!important;font-size:10px!important;font-weight:850!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(-n+4)::before{
+  position:absolute!important;right:18px!important;top:50%!important;transform:translateY(-50%)!important;
+  width:64px!important;height:64px!important;opacity:.22!important;pointer-events:none!important;
+  z-index:1!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card .card-top,
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card .card-amount{position:relative!important;z-index:2!important}
+@media(max-width:600px){
+ html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials{gap:0!important}
+ html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.profit-box,
+ html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.expenses-card{height:96px!important;min-height:96px!important;padding:16px!important}
+ html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-quick-actions{gap:0!important}
+}
+</style>
+
 </body>
 </html>

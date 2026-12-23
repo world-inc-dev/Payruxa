@@ -41,8 +41,8 @@ try{
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Payruxa">
-<link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=12">
-<link rel="apple-touch-icon" href="./app-icon.svg?v=12">
+<link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=13">
+<link rel="apple-touch-icon" href="./app-icon.svg?v=13">
 <style>
 :root {
   --blue:#0A2A6B;
@@ -7786,13 +7786,48 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
 }
 </style>
 
+
+<style id="payruxa-app-brand-and-safe-area-v1">
+/* Use the same Payruxa signature across the installed app's sign-in and launch surfaces. */
+.auth-wordmark{width:148px;height:38px;object-fit:contain;display:block}
+.gb-intro-mark{display:grid;place-items:center}
+.gb-intro-mark img{width:100%;height:100%;object-fit:contain}
+/* iOS home-screen / installed PWA: keep the navigation bar below the status area and pinned onscreen. */
+@media (display-mode:standalone), (display-mode:fullscreen){
+ html,body{min-height:100%;overscroll-behavior-y:none}
+ body{padding-top:calc(64px + env(safe-area-inset-top, 0px))!important}
+ html body .topbar{
+  position:fixed!important;top:0!important;left:0!important;right:0!important;
+  width:100%!important;height:calc(64px + env(safe-area-inset-top, 0px))!important;
+  min-height:calc(64px + env(safe-area-inset-top, 0px))!important;
+  box-sizing:border-box!important;padding-top:env(safe-area-inset-top, 0px)!important;
+  z-index:10000!important;transform:none!important;
+ }
+ html body .sidebar{
+  position:fixed!important;top:calc(64px + env(safe-area-inset-top, 0px))!important;
+  bottom:0!important;height:auto!important;max-height:none!important;
+  overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;
+  z-index:9999!important;
+ }
+ html body .overlay{
+  position:fixed!important;top:calc(64px + env(safe-area-inset-top, 0px))!important;
+  bottom:0!important;z-index:9998!important;
+ }
+}
+@media (display-mode:standalone) and (max-width:560px), (display-mode:fullscreen) and (max-width:560px){
+ body{padding-top:calc(64px + env(safe-area-inset-top, 0px))!important}
+ html body .topbar{height:calc(64px + env(safe-area-inset-top, 0px))!important}
+ html body .sidebar{top:calc(64px + env(safe-area-inset-top, 0px))!important}
+}
+</style>
+
 </head>
 
 <body>
 <div id="genzbagVideoIntro" hidden role="dialog" aria-modal="true" aria-labelledby="gbIntroTitle">
  <div class="gb-welcome-orbit" aria-hidden="true"></div>
  <div class="gb-intro-content">
-  <span class="gb-intro-mark"><img src="./app-icon.svg?v=12" alt="Payruxa glass shopping bag logo" width="100%" height="100%" decoding="async"></span>
+  <span class="gb-intro-mark"><img src="./app-icon.svg?v=13" alt="Payruxa glass shopping bag logo" width="100%" height="100%" decoding="async"></span>
   <h1 id="gbIntroTitle">Welcome to Payruxa</h1>
   <p>Your Journey to Financial Freedom.</p>
   <button class="gb-intro-enter" id="gbIntroEnter" type="button">EXPLORE PAYRUXA&nbsp; →</button>
@@ -8131,7 +8166,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
 </div>
 <div class="auth-gate hidden" id="authGate" data-auth-mode="login" role="dialog" aria-modal="true" aria-labelledby="authTitle">
  <div class="auth-panel auth-panel-live">
-  <div class="auth-brand"><span class="auth-brand-mark auth-g-live"><img src="./app-icon.svg?v=12" alt="Payruxa shopping bag logo" width="43" height="43" decoding="async"></span><span>Payruxa</span><span class="auth-live-pill"><i></i> LIVE</span></div>
+  <div class="auth-brand"><img class="payruxa-signature auth-wordmark" src="./payruxa-wordmark.svg" alt="Payruxa" decoding="async"><span class="auth-live-pill"><i></i> LIVE</span></div>
   <div class="auth-welcome-art" aria-hidden="true"><span class="auth-orbit orbit-one"></span><span class="auth-orbit orbit-two"></span><span class="auth-art-g">G</span><span class="auth-art-spark spark-one">✦</span><span class="auth-art-spark spark-two">✧</span></div>
   <h1 id="authTitle">Welcome to Payruxa</h1>
   <p class="auth-intro" id="authIntro">Sign in to continue your digital income journey.</p>

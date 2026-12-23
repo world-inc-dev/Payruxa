@@ -25,10 +25,13 @@
 <script id="payruxa-returning-session-hint">
 /* A same-tab refresh may reveal the dashboard shell immediately, but never trusts this hint for data access. */
 try{
- const rememberedUser=sessionStorage.getItem('payruxa:last-auth-user-id');
  const storedAuth=JSON.parse(localStorage.getItem('payruxa-member-auth-v1')||'null');
- const storedUser=storedAuth?.user?.id||storedAuth?.currentSession?.user?.id||storedAuth?.session?.user?.id||'';
- if(rememberedUser&&storedUser&&rememberedUser===storedUser){
+ const storedSession=storedAuth?.currentSession||storedAuth?.session||storedAuth;
+ const storedUser=storedSession?.user?.id||'';
+ const storedToken=storedSession?.access_token||'';
+ if(storedUser&&storedToken){
+  /* This token snapshot is only a visual hint; the app still verifies it with Supabase before any member data is read. */
+  sessionStorage.setItem('payruxa:last-auth-user-id',storedUser);
   document.documentElement.classList.add('payruxa-returning-member');
   document.documentElement.classList.remove('genz-app-booting','genz-app-shell-hidden');
  }

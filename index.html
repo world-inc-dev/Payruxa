@@ -7963,7 +7963,7 @@ html body #withdrawSubmenu .nav-link{
       </div>
       <span class="active-badge status-error" id="accountActivationBadge" hidden>Checking status</span>
     </div>
-    <div hidden aria-hidden="true"><strong id="exchangeRateValue">3,700</strong><small id="exchangeRateUpdated"></small></div>
+    <div class="dashboard-fx-rate" aria-live="polite"><strong id="exchangeRateValue">Loading current exchange rate…</strong><small id="exchangeRateUpdated">Fetching published market rates</small></div>
     <div hidden aria-hidden="true">
       <strong id="rankProgressCount">0</strong><small id="rankProgressTarget">of 5</small>
       <strong id="rankProgressCount">0</strong><small id="rankProgressTarget">of 5</small>
@@ -11274,8 +11274,9 @@ function loadExchangeRate(){
  })().finally(()=>{dashboardFxLoadPromise=null;});
  return dashboardFxLoadPromise;
 }
+void loadExchangeRate();
 function refreshDashboardExchangeRateIfStale(){
- if(document.visibilityState==='visible'&&getDashboardCurrency()!=='UGX'&&Date.now()-Math.max(dashboardFxLastLoadedAt,dashboardFxLastAttemptAt)>=30*60*1000)void loadExchangeRate();
+ if(document.visibilityState==='visible'&&Date.now()-Math.max(dashboardFxLastLoadedAt,dashboardFxLastAttemptAt)>=30*60*1000)void loadExchangeRate();
 }
 setInterval(refreshDashboardExchangeRateIfStale,30*60*1000);
 document.addEventListener('visibilitychange',refreshDashboardExchangeRateIfStale);

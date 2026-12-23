@@ -36,25 +36,23 @@ self.addEventListener('fetch', event => {
 
   // Serve the current shell/assets from cache immediately, then refresh the cache
   // in the background. A fresh service-worker version precaches the new release.
+  const networkUpdate = fetch(request, { cache: 'no-cache' }).then(async response => {
+    if (response && response.ok) {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request, response.clone()).catch(error => {
+        console.warn('[Payruxa] Cache write failed.', error);
+      });
+    }
+    return response;
+  }).catch(error => {
+    console.warn('[Payruxa] Network refresh failed; using cached content when available.', error);
+    return null;
+  });
+  event.waitUntil(networkUpdate.then(() => undefined));
+
   event.respondWith((async () => {
     const cached = await caches.match(request);
-    const networkUpdate = fetch(request, { cache: 'no-cache' }).then(async response => {
-      if (response && response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(request, response.clone()).catch(error => {
-          console.warn('[Payruxa] Cache write failed.', error);
-        });
-      }
-      return response;
-    }).catch(error => {
-      console.warn('[Payruxa] Network refresh failed; using cached content when available.', error);
-      return null;
-    });
-
-    if (cached) {
-      event.waitUntil(networkUpdate);
-      return cached;
-    }
+    if (cached) return cached;
 
     const fresh = await networkUpdate;
     if (fresh) return fresh;

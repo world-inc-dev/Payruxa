@@ -11651,8 +11651,8 @@ async function loadMemberNetwork() {
  signInButton?.classList.remove('visible');
  currentMember = user;
  renderRankUnavailable('SYNCING','↻');
- // Set identity from this authenticated session immediately; never show another member's fallback name.
- setMemberName(user.user_metadata?.username || '');
+ // Never paint the greeting from Auth metadata; wait for the verified profiles.username query below.
+ setMemberName('');
  restoreCachedWalletSnapshot(user.id);
 
  const [profileResult, totalResult, qualifiedResult, uplineResult, activationResult, dailyTargetResult] = await Promise.all([
@@ -11685,7 +11685,8 @@ async function loadMemberNetwork() {
   window.dailyReferralTargetTimer = setInterval(refreshDailyReferralTarget, 60000);
  }
  renderWithdrawalEligibility();
- setMemberName(profile.username || (user.email ? user.email.split('@')[0] : 'Member'));
+ // The dashboard greeting and member identity are sourced only from profiles.username.
+ setMemberName(String(profile.username || '').trim());
 
  const setText = (id, value) => {
   const element = document.getElementById(id);

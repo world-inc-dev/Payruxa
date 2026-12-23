@@ -18419,5 +18419,59 @@ html body #overlay{z-index:1200!important}
 }
 </style>
 
+
+<style id="payruxa-card-palette-restoration-v1">
+/* Restore the approved PR #78 dashboard palette after the later glass-surface overrides.
+   Colour-only correction: preserve card dimensions, alignment, typography and data logic. */
+html body #dashboardPage .payruxa-lofthela-hero .welcome-financials .profit-box{
+  background:
+    radial-gradient(140% 120% at 0% 0%,rgba(255,255,255,.92) 0%,rgba(255,255,255,0) 54%),
+    linear-gradient(135deg,#FCE8E8 0%,#F8D6D8 52%,#F4C7CB 100%)!important;
+  border:1px solid rgba(190,55,68,.20)!important;
+  color:#7F2631!important;
+}
+html body #dashboardPage .payruxa-lofthela-hero .welcome-financials .expenses-card{
+  background:
+    radial-gradient(140% 120% at 100% 0%,rgba(255,255,255,.94) 0%,rgba(255,255,255,0) 54%),
+    linear-gradient(135deg,#FBE2EF 0%,#F6D1E4 52%,#F1C1DA 100%)!important;
+  border:1px solid rgba(190,55,125,.20)!important;
+  color:#76264F!important;
+}
+html body #dashboardPage .payruxa-lofthela-hero .welcome-financials .profit-box small,
+html body #dashboardPage .payruxa-lofthela-hero .welcome-financials .profit-box strong{color:#7F2631!important}
+html body #dashboardPage .payruxa-lofthela-hero .welcome-financials .expenses-card small,
+html body #dashboardPage .payruxa-lofthela-hero .welcome-financials .expenses-value{color:#76264F!important}
+html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1){
+  background:radial-gradient(130% 110% at 0% 0%,rgba(255,255,255,.96) 0%,rgba(255,255,255,0) 52%),linear-gradient(135deg,#DDF7E8 0%,#C5EED5 54%,#B4E5C9 100%)!important;
+  border-color:rgba(30,135,82,.22)!important;
+}
+html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card:nth-child(2){
+  background:radial-gradient(130% 110% at 0% 0%,rgba(255,255,255,.96) 0%,rgba(255,255,255,0) 52%),linear-gradient(135deg,#E1F0FF 0%,#CDE3FA 54%,#BBD8F5 100%)!important;
+  border-color:rgba(49,112,184,.22)!important;
+}
+html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card:nth-child(3){
+  background:radial-gradient(130% 110% at 0% 0%,rgba(255,255,255,.96) 0%,rgba(255,255,255,0) 52%),linear-gradient(135deg,#FDE7E7 0%,#F8D2D3 54%,#F3C1C4 100%)!important;
+  border-color:rgba(188,62,68,.22)!important;
+}
+html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card:nth-child(4){
+  background:radial-gradient(130% 110% at 0% 0%,rgba(255,255,255,.99) 0%,rgba(255,255,255,0) 56%),linear-gradient(135deg,#FFFFFF 0%,#F7F9FC 56%,#EDF1F7 100%)!important;
+  border-color:rgba(107,123,148,.20)!important;
+}
+html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card:nth-child(5){
+  background:radial-gradient(130% 110% at 0% 0%,rgba(255,255,255,.96) 0%,rgba(255,255,255,0) 52%),linear-gradient(135deg,#E5F2FF 0%,#D4E8FC 54%,#C4DDF7 100%)!important;
+  border-color:rgba(53,116,186,.22)!important;
+}
+html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card .card-top span,
+html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card .balance-value{color:#1C2C40!important}
+html body #dashboardPage #tasks.card{
+  background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.95),transparent 55%),linear-gradient(135deg,#E7F2FF 0%,#DCEBFC 62%,#D1E4FA 100%)!important;
+  border:1px solid rgba(59,130,246,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 10px 24px rgba(36,91,155,.075)!important;
+}
+html body #dashboardPage #tasks .section-heading{
+  background:rgba(59,130,246,.10)!important;border-bottom:1px solid rgba(59,130,246,.16)!important;
+}
+</style>
+
 </body>
 </html>

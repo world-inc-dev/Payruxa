@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0A2A6B">
+<meta name="theme-color" content="#D3DCFF">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://pihesnxftmrzmsoikvfz.supabase.co">
 <meta name="description" content="Payruxa — Your digital activities and marketplace, together in one place.">
@@ -19653,7 +19653,7 @@ html body #dashboard #activityPage #activityPageContent>.activity-page-header{
 }
 html body #dashboard #activityPage .activity-page-heading-copy{display:grid!important;gap:3px!important;min-width:0!important}
 html body #dashboard #activityPage .activity-page-header h2{margin:0!important}
-html body #dashboard #activityPage #activityFilters{
+html body #dashboard #activityPage #activityFilters:not([hidden]){
   display:flex!important;flex-wrap:wrap!important;gap:8px!important;
   margin:0!important;padding:0 22px 16px!important;border-bottom:1px solid rgba(124,157,135,.18)!important;
 }
@@ -19960,7 +19960,7 @@ html body #dashboard .page-view:not(#dashboardPage) :is(.activity-card,.market-c
   html body #dashboard #activityPage #activityFilters{padding:0 14px 14px!important}
   html body #dashboard #activityPage #activityPageContent>.activity-page-header{padding:18px 16px!important}
   html body #dashboard #globalChat .chat-header,
-  html body #dashboard #dashboard .page-view:not(#dashboardPage) :is(.chat-header,.notifications-heading,.market-section-title,.profile-page-intro,.wallet-heading,.schedule-header){padding:17px 16px!important}
+  html body #dashboard .page-view:not(#dashboardPage) :is(.chat-header,.notifications-heading,.market-section-title,.profile-page-intro,.wallet-heading,.schedule-header){padding:17px 16px!important}
   html body #dashboard #globalChat .global-chat-guideline,
   html body #dashboard #globalChat .gb-chat-reward{margin-left:14px!important;margin-right:14px!important}
   html body #dashboard #globalChat .gb-chat-layout{grid-template-columns:1fr!important;padding:0 14px 16px!important}
@@ -19970,7 +19970,7 @@ html body #dashboard .page-view:not(#dashboardPage) :is(.activity-card,.market-c
   html body #dashboard #marketplacePage .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   html body #dashboard #marketplacePage .market-form{grid-template-columns:1fr!important}
   html body #dashboard #marketplacePage .market-span-2{grid-column:auto!important}
-  html body #dashboard #dashboard #teamWorkspace .team-level-cards{grid-template-columns:1fr!important}
+  html body #dashboard #teamWorkspace .team-level-cards{grid-template-columns:1fr!important}
   html body #dashboard #memberPlanPage .member-plan-grid{grid-template-columns:1fr!important;padding:14px!important}
   html body #dashboard #uplinePage #uplineChatHistory{max-height:45vh!important}
 }

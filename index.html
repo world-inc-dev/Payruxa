@@ -8049,17 +8049,18 @@ html body #withdrawSubmenu .nav-link{
       </div>
     </div>
 
-    <!-- Existing quick-action links stay inside the hero; destinations and actions are unchanged. -->
-    <section class="dashboard-quick-actions" aria-label="Quick actions">
-      <a class="dashboard-action nav-link" href="#featureWorkspace" data-feature="withdraw-balance">
-        <span class="dashboard-action-icon" aria-hidden="true">↗</span>
-        <strong>Withdraw</strong>
-      </a>
-      <a class="dashboard-action nav-link" href="#wallet">
-        <span class="dashboard-action-icon" aria-hidden="true">▣</span>
-        <strong>Wallets</strong>
-      </a>
-    </section>
+  </section>
+
+  <!-- Dashboard quick actions restored to their original position below the hero. -->
+  <section class="dashboard-quick-actions" aria-label="Quick actions">
+    <a class="dashboard-action nav-link" href="#featureWorkspace" data-feature="withdraw-balance">
+      <span class="dashboard-action-icon" aria-hidden="true">↗</span>
+      <strong>Withdraw</strong>
+    </a>
+    <a class="dashboard-action nav-link" href="#wallet">
+      <span class="dashboard-action-icon" aria-hidden="true">▣</span>
+      <strong>Wallets</strong>
+    </a>
   </section>
 
   <section class="activation-access-note" id="activationAccessNote" aria-live="polite">
@@ -18027,12 +18028,6 @@ html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box small,
 html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box strong{color:#fff!important}
 html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-title{color:#64748b!important}
 html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-value{color:#172033!important;font-weight:900!important}
-
-/* Exactly two centered quick actions. */
-html body #dashboardPage:not([hidden]) .dashboard-quick-actions{display:flex!important;align-items:flex-start!important;justify-content:space-around!important;gap:18px!important;width:100%!important;margin:0 0 18px!important}
-html body #dashboardPage:not([hidden]) .dashboard-quick-actions .dashboard-action{display:flex!important;flex:1 1 50%!important;width:50%!important;min-width:0!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important}
-html body #dashboardPage:not([hidden]) .dashboard-quick-actions .dashboard-action-icon{display:grid!important;place-items:center!important;width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:50%!important;background:#fff!important;color:#2563EB!important;font-size:20px!important}
-html body #dashboardPage:not([hidden]) .dashboard-quick-actions .dashboard-action strong{color:#fff!important;font-size:12px!important;font-weight:800!important;text-align:center!important}
 
 /* Balance card gradients, solid icon circles and UGX pills. */
 html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1){background:linear-gradient(105deg,#8FE3B8,#E8F8EF)!important}

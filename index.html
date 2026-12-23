@@ -13456,7 +13456,8 @@ function restoreCachedWalletSnapshot(memberId){
   const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
   put(cards[0],zeroDashboard??snapshot.available);put(cards[1],zeroDashboard??snapshot.withdrawn);put(cards[2],zeroDashboard??snapshot.pending);put(cards[3],zeroDashboard??snapshot.team);put(cards[4],zeroDashboard??snapshot.welcome);
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??snapshot.profit);
-   put(document.getElementById('dashboardExpensesValue'),zeroDashboard??snapshot.expenses??'UGX —');
+  // Expenses are never restored from a potentially stale local snapshot; Supabase is authoritative.
+  const expensesNode=document.getElementById('dashboardExpensesValue');if(expensesNode)expensesNode.textContent='Loading…';
   const taskEls=document.querySelectorAll('#tasks .task-row .task-amount');(snapshot.tasks||[]).forEach((value,index)=>put(taskEls[index],value));
   if(snapshot.availableRaw!==undefined){currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);}
   return true;
@@ -13590,7 +13591,8 @@ async function loadMemberWalletInternal(member=currentMember){
   const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
   put(cards[0],zeroDashboard??(snapshot.available||'UGX 0'));put(cards[1],zeroDashboard??(snapshot.withdrawn||'UGX 0'));put(cards[2],zeroDashboard??(snapshot.pending||'UGX 0'));put(cards[3],zeroDashboard??(snapshot.team||'UGX 0'));put(cards[4],zeroDashboard??(snapshot.welcome||'UGX 0'));
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??(snapshot.profit||'UGX 0'));
-   put(document.getElementById('dashboardExpensesValue'),zeroDashboard??(snapshot.expenses||'UGX —'));
+  // The activation fee is loaded fresh from the member's own Supabase record below.
+  const expensesNode=document.getElementById('dashboardExpensesValue');if(expensesNode)expensesNode.textContent='Loading…';
   const tasks=document.querySelectorAll('#tasks .task-row .task-amount');(snapshot.tasks||[]).forEach((value,index)=>put(tasks[index],value));
   currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);
  };
@@ -13632,7 +13634,7 @@ async function loadMemberWalletInternal(member=currentMember){
  };
  const [withdrawProfile,activationPayment,initialLedgerRead,commissionSummaryResult,initialWithdrawalsRead]=await Promise.all([
   supabaseClient.from('profiles').select('phone,country').eq('id',member.id).maybeSingle(),
-  supabaseClient.from('activation_payment_submissions').select('amount,currency,package_code,status').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle(),
+  supabaseClient.from('activation_payment_submissions').select('amount,currency,accounting_amount_ugx,package_code,status').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle(),
   readMemberLedger(),
   supabaseClient.rpc('get_my_referral_commission_summary'),
   readMemberWithdrawals()
@@ -13645,6 +13647,23 @@ async function loadMemberWalletInternal(member=currentMember){
  }
  renderDashboardActivationStatus(activationPayment.data,activationPayment.error,withdrawProfile.data?.country,activationPricing);
  renderMemberPlanDashboard(activationPayment.data);
+ const expensesEl=document.getElementById('dashboardExpensesValue');
+ if(expensesEl){
+  if(activationPayment.error){expensesEl.textContent='UGX —';console.warn('Activation fee could not be loaded for dashboard expenses:',activationPayment.error);}
+  else{
+   const activationRecord=activationPayment.data;
+   const verified=String(activationRecord?.status||'').toLowerCase()==='verified';
+   const currency=String(activationRecord?.currency||'').toUpperCase();
+   const accountingAmount=Number(activationRecord?.accounting_amount_ugx);
+   const recordedAmount=Number(activationRecord?.amount);
+   const activationExpense=verified
+    ?(Number.isFinite(accountingAmount)&&accountingAmount>0?accountingAmount:(currency==='UGX'&&Number.isFinite(recordedAmount)&&recordedAmount>0?recordedAmount:null))
+    :0;
+   // This is the actual recorded activation fee, not the reward-ledger debit total
+   // or a cached dashboard figure. Do not apply the prelaunch zero-display override.
+   expensesEl.textContent=activationExpense===null?'UGX —':money(activationExpense).replace(/^UGX\s*/,'');
+  }
+ }
  const savedPhone=withdrawProfile.data?.phone||member.user_metadata?.phone||member.phone||'';
  if(payoutEl)payoutEl.textContent=savedPhone||'No phone number saved';
  const phoneInput=document.getElementById('withdrawMobileNumber');if(phoneInput&&!phoneInput.value&&savedPhone)phoneInput.value=savedPhone;
@@ -13704,7 +13723,7 @@ async function loadMemberWalletInternal(member=currentMember){
  if(strong[3])strong[3].textContent=dashboardDisplayMoney(teamEarnings).replace(/^UGX\s*/,'');
  if(strong[4])strong[4].textContent=dashboardDisplayMoney(welcomeBonus).replace(/^UGX\s*/,'');const profileBalance=document.getElementById('profileAccountBalance');if(profileBalance)profileBalance.textContent=money(balance);
  const profit=document.getElementById('dashboardNetProfitsValue');if(profit)profit.textContent=dashboardDisplayMoney(earned).replace(/^UGX\s*/,'');
-  const expenses=ugx.filter(x=>x.direction==='debit').reduce((n,x)=>n+Math.max(0,Number(x.amount)||0),0);const expensesEl=document.getElementById('dashboardExpensesValue');if(expensesEl)expensesEl.textContent=dashboardDisplayMoney(expenses).replace(/^UGX\s*/,'');
+  const expenses=(()=>{const value=document.getElementById('dashboardExpensesValue')?.textContent||'';const numeric=Number(value.replace(/[^0-9.]/g,''));return Number.isFinite(numeric)?numeric:0;})();
  // Keep activation status separate from wallet totals.
  const withdrawals=initialWithdrawalsRead.rows,withdrawalError=initialWithdrawalsRead.error;
  if(!withdrawalError){const pending=withdrawals.filter(x=>x.currency==='UGX'&&['pending','under_review','approved','processing'].includes(x.status)).reduce((n,x)=>n+Number(x.amount||0),0);const paid=withdrawals.filter(x=>x.currency==='UGX'&&x.status==='paid').reduce((n,x)=>n+Number(x.amount||0),0);if(strong[1])strong[1].textContent=dashboardDisplayMoney(paid).replace(/^UGX\s*/,'');if(strong[2])strong[2].textContent=dashboardDisplayMoney(pending).replace(/^UGX\s*/,'');}else{console.warn('Dashboard withdrawals refresh failed; retaining the last confirmed withdrawal figures:',withdrawalError);}

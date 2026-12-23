@@ -11240,10 +11240,10 @@ const dashboardMoneyRoot=document.body;
 if(dashboardMoneyRoot)dashboardMoneyObserver.observe(dashboardMoneyRoot,{subtree:true,childList:true,characterData:true});
 dashboardCurrencySelect?.addEventListener('change',async()=>{
  try{localStorage.setItem('genzbag:display-currency',getDashboardCurrency());}catch(e){}
+ const currency=getDashboardCurrency(),hadRate=Boolean(dashboardFxRates[currency]);
+ if(currency!=='UGX'&&!hadRate)await loadExchangeRate();
  refreshDashboardCurrency();
- const currency=getDashboardCurrency();
- if(currency!=='UGX'&&(!dashboardFxRates[currency]||Date.now()-dashboardFxLastLoadedAt>30*60*1000))await loadExchangeRate();
- refreshDashboardCurrency();
+ if(currency!=='UGX'&&hadRate&&Date.now()-dashboardFxLastLoadedAt>30*60*1000)void loadExchangeRate();
 });
 try{const savedCurrency=localStorage.getItem('genzbag:display-currency');if(savedCurrency&&dashboardCurrencySelect?.querySelector('option[value="'+savedCurrency+'"]'))dashboardCurrencySelect.value=savedCurrency;}catch(e){}
 function loadExchangeRate(){

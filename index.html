@@ -9492,11 +9492,11 @@ function showPublicLanding(){
   setPublicShellInert(true);if(publicLanding)publicLanding.hidden=false;
   document.documentElement.classList.remove('genz-app-booting');
 }
-let dashboardEntryPromise=null;
+let dashboardEntryPromise=null,dashboardEntryUserId='',dashboardEntryVersion=0,activeDashboardUserId='';
 let dashboardDataLoadPromise=null,dashboardDataLoadUserId='';
 async function startDashboardDataLoads(session){
  const expectedUser=session?.user||currentMember;
- if(!expectedUser?.id)return;
+ if(!expectedUser?.id||(activeDashboardUserId&&activeDashboardUserId!==expectedUser.id))return;
  // Resolve/refresh the Supabase session before launching parallel dashboard
  // queries. A stale cached user object must never fall back to the anon role.
  const verifiedUser=await ensureMemberSession();
@@ -9505,6 +9505,7 @@ async function startDashboardDataLoads(session){
   return;
  }
  const user=verifiedUser;
+ if(currentMember?.id!==user.id||(activeDashboardUserId&&activeDashboardUserId!==user.id))return;
  if(dashboardDataLoadPromise&&dashboardDataLoadUserId===user.id)return dashboardDataLoadPromise;
  dashboardDataLoadUserId=user.id;
  if(getDashboardCurrency()!=='UGX'&&!dashboardFxRates[getDashboardCurrency()])void loadExchangeRate();
@@ -9515,35 +9516,54 @@ async function startDashboardDataLoads(session){
  ]).catch(error=>{
   console.warn('Dashboard data could not be fully loaded:',error);
  }).finally(()=>{
-  if(dashboardDataLoadPromise===load)dashboardDataLoadPromise=null;
+  if(dashboardDataLoadPromise===load){dashboardDataLoadPromise=null;dashboardDataLoadUserId='';}
  });
  dashboardDataLoadPromise=load;
  return load;
 }
 async function showDashboard(){
- if(dashboardEntryPromise)return dashboardEntryPromise;
+ const requestedUserId=currentMember?.id||'';
+ if(dashboardEntryPromise&&dashboardEntryUserId===requestedUserId)return dashboardEntryPromise;
+ const entryVersion=++dashboardEntryVersion;
+ dashboardEntryUserId=requestedUserId;
  dashboardEntryPromise=(async()=>{
-  const member=currentMember;
   const dashboard=document.getElementById('dashboard');
   if(dashboard)dashboard.hidden=true;
   if(publicLanding)publicLanding.hidden=true;
   setPublicShellInert(true);
   removeSessionNotice();
   authGate.classList.add('hidden');
+  // getSession() supplies the stored session; ensureMemberSession() verifies its user with Auth.
+  const verifiedMember=await ensureMemberSession();
+  const member=verifiedMember||(hasRecentAuthGrace()&&requestedUserId&&currentMember?.id===requestedUserId?currentMember:null);
+  if(!member?.id||entryVersion!==dashboardEntryVersion||(requestedUserId&&member.id!==requestedUserId))return false;
+  currentMember=member;
+  if(activeDashboardUserId&&activeDashboardUserId!==member.id)clearDashboardMemberPresentation();
+  activeDashboardUserId=member.id;
+  // Fetch this exact member's profile before showing the dashboard. Never paint a
+  // cached/default username or another member's profile while the request is pending.
+  let profile=null,profileError=null;
+  if(verifiedMember){
+   const profileResult=await supabaseClient.from('profiles').select('username').eq('id',member.id).maybeSingle();
+   profile=profileResult.data;profileError=profileResult.error;
+   if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id)return false;
+   if(profileError)console.warn('Dashboard identity profile could not be loaded:',profileError.message);
+  }
+  const displayName=String(profile?.username||member.user_metadata?.username||member.user_metadata?.user_name||member.email?.split('@')[0]||'Member').trim()||'Member';
+  setMemberName(displayName);
+  // Cached figures are user-keyed and are restored only after the Auth identity is verified.
+  restoreCachedWalletSnapshot(member.id);
   let ready=false;
-  if(member?.app_metadata?.role==='admin'){
+  if(member.app_metadata?.role==='admin'){
    hideActivationGate();
    ready=true;
-  }else if(member?.id){
-   /* A realtime activation refresh can supersede the first check while login is completing.
-      Retry once for the same member so a verified account is not stranded on the public screen. */
+  }else{
    ready=await refreshActivationGate();
-   if(!ready&&currentMember?.id===member.id){
+   if(!ready&&currentMember?.id===member.id&&entryVersion===dashboardEntryVersion){
     await Promise.resolve();
     ready=await refreshActivationGate();
    }
-   /* Final authoritative read: activation status is the access gate, not cached UI state. */
-   if(!ready&&currentMember?.id===member.id){
+   if(!ready&&currentMember?.id===member.id&&entryVersion===dashboardEntryVersion){
     try{
      const {data,error}=await supabaseClient.from('activation_payment_submissions')
       .select('status,admin_note,created_at,reviewed_at,activated_at,package_code,amount,currency,payment_method,payment_reference,payment_provider,provider_transaction_id')
@@ -9556,17 +9576,15 @@ async function showDashboard(){
     }catch(error){console.warn('Final activation access check:',error);}
    }
   }
-  if(currentMember?.id!==member?.id&&member?.id)return false;
-  // Populate the authenticated member's greeting before the dashboard's first visible paint.
-  if(ready&&member?.id)setMemberName(member.user_metadata?.username || (member.email ? member.email.split('@')[0] : 'Member'));
+  if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id)return false;
   if(dashboard)dashboard.hidden=!ready;
-  if(publicLanding)publicLanding.hidden=!!ready||!!member?.id;
+  if(publicLanding)publicLanding.hidden=!!ready||!!member.id;
   setPublicShellInert(!ready);
   document.documentElement.classList.remove('genz-app-booting');
   return ready;
  })();
  try{return await dashboardEntryPromise;}
- finally{dashboardEntryPromise=null;}
+ finally{if(entryVersion===dashboardEntryVersion){dashboardEntryPromise=null;dashboardEntryUserId='';}}
 }
 function requireAuth(){const dashboard=document.getElementById('dashboard');if(dashboard)dashboard.hidden=true;if(publicLanding)publicLanding.hidden=true;setPublicShellInert(true);hideActivationGate();document.documentElement.classList.remove('genz-app-booting');authGate.style.visibility='';authGate.classList.remove('hidden');}
 function normalizeCountryName(country){return String(country||'').trim().toLowerCase();}
@@ -11430,6 +11448,13 @@ function renderAccountActivationStatus(record,error,country){
  setProfileState('inactive','Activation required','Your account is registered, but no verified activation is recorded yet.','○',submittedAt);
 }
 function setMemberName(name){const fullName=String(name||'Member').trim()||'Member',first=fullName.split(/[._\s-]/)[0]||'Member',initial=first.charAt(0).toUpperCase();const welcomeName=document.getElementById('dashboardWelcomeName'),p=document.querySelector('#profile .profile-header h2'),a=document.querySelector('.welcome-top .avatar'),b=document.querySelector('#profile .profile-header .avatar'),dn=document.getElementById('dashboardProfileName'),da=document.getElementById('dashboardProfileAvatar');if(welcomeName)welcomeName.textContent=first;if(p)p.textContent=fullName;if(a)a.textContent=initial;if(b)b.textContent=initial;if(dn)dn.textContent=fullName;if(da)da.textContent=initial;}
+function clearDashboardMemberPresentation(){
+ setMemberName('Member');
+ document.querySelectorAll('.balance-grid .balance-value,#dashboardNetProfitsValue,#dashboardExpensesValue,#tasks .task-row .task-amount').forEach(el=>{el.textContent='—';});
+ ['profileEmail','profilePhone','profileCountry','profileUpline','profileWhatsAppDisplay','profileJoiningDate','profileActiveReferrals','profileMemberName','profileMemberRole','dashboardProfileEmail','dashboardProfilePhone','dashboardProfileCountry','dashboardProfileSince','dashboardProfileReferrals'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='—';});
+ const link=document.getElementById('dashboardRefLink');if(link)link.value='Loading your personal referral link…';
+ const profileLink=document.getElementById('profileReferralLink');if(profileLink)profileLink.value='';
+}
 
 function getWeeklyTournamentBounds(){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
@@ -11497,10 +11522,12 @@ function refreshMemberTenureCounters(){
  document.querySelectorAll('[data-member-joined]').forEach(el=>{el.textContent=formatMemberTenure(el.dataset.memberJoined);});
  if(!window.memberTenureTimer)window.memberTenureTimer=setInterval(()=>document.querySelectorAll('[data-member-joined]').forEach(el=>{el.textContent=formatMemberTenure(el.dataset.memberJoined);}),60000);
 }
-let memberNetworkLoading = false;
+let memberNetworkLoading = false,memberNetworkLoadingUserId='';
 async function loadMemberNetwork() {
- if (!supabaseClient || memberNetworkLoading) return;
- memberNetworkLoading = true;
+ if (!supabaseClient) return;
+ const requestedUserId=currentMember?.id||'';
+ if(memberNetworkLoading&&memberNetworkLoadingUserId===requestedUserId)return;
+ memberNetworkLoading=true;memberNetworkLoadingUserId=requestedUserId;
  const message = document.getElementById('networkMessage');
  const signInButton = document.getElementById('networkSignInButton');
  try {
@@ -11523,6 +11550,7 @@ async function loadMemberNetwork() {
   }
   return;
  }
+ if ((requestedUserId&&user.id!==requestedUserId) || (activeDashboardUserId&&activeDashboardUserId!==user.id)) return;
 
  signInButton?.classList.remove('visible');
  currentMember = user;
@@ -11541,6 +11569,7 @@ async function loadMemberNetwork() {
    .eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle(),
   supabaseClient.rpc('get_daily_referral_target_progress'),
  ]);
+ if(currentMember?.id!==user.id||(activeDashboardUserId&&activeDashboardUserId!==user.id))return;
  renderAccountActivationStatus(activationResult.data, activationResult.error, profileResult.data?.country);
 
  const profile = profileResult.error ? {} : (profileResult.data || {});
@@ -11654,7 +11683,7 @@ async function loadMemberNetwork() {
  if (profileUpdated) profileUpdated.textContent = 'Could not refresh · try again';
  signInButton?.classList.remove('visible');
  } finally {
-  memberNetworkLoading = false;
+  if(memberNetworkLoadingUserId===requestedUserId){memberNetworkLoading=false;memberNetworkLoadingUserId='';}
  }
 }
 let dashboardFxRates={UGX:1},dashboardFxUpdated=null,dashboardFxLastLoadedAt=0,dashboardFxLastAttemptAt=0,dashboardFxLoadPromise=null,dashboardCurrencyRenderBusy=false;
@@ -13427,7 +13456,8 @@ function restoreCachedWalletSnapshot(memberId){
   const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
   put(cards[0],zeroDashboard??snapshot.available);put(cards[1],zeroDashboard??snapshot.withdrawn);put(cards[2],zeroDashboard??snapshot.pending);put(cards[3],zeroDashboard??snapshot.team);put(cards[4],zeroDashboard??snapshot.welcome);
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??snapshot.profit);
-   put(document.getElementById('dashboardExpensesValue'),zeroDashboard??snapshot.expenses??'UGX —');
+  // Expenses are never restored from a potentially stale local snapshot; Supabase is authoritative.
+  const expensesNode=document.getElementById('dashboardExpensesValue');if(expensesNode)expensesNode.textContent='Loading…';
   const taskEls=document.querySelectorAll('#tasks .task-row .task-amount');(snapshot.tasks||[]).forEach((value,index)=>put(taskEls[index],value));
   if(snapshot.availableRaw!==undefined){currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);}
   return true;
@@ -13561,17 +13591,19 @@ async function loadMemberWalletInternal(member=currentMember){
   const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
   put(cards[0],zeroDashboard??(snapshot.available||'UGX 0'));put(cards[1],zeroDashboard??(snapshot.withdrawn||'UGX 0'));put(cards[2],zeroDashboard??(snapshot.pending||'UGX 0'));put(cards[3],zeroDashboard??(snapshot.team||'UGX 0'));put(cards[4],zeroDashboard??(snapshot.welcome||'UGX 0'));
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??(snapshot.profit||'UGX 0'));
-   put(document.getElementById('dashboardExpensesValue'),zeroDashboard??(snapshot.expenses||'UGX —'));
+  // The activation fee is loaded fresh from the member's own Supabase record below.
+  const expensesNode=document.getElementById('dashboardExpensesValue');if(expensesNode)expensesNode.textContent='Loading…';
   const tasks=document.querySelectorAll('#tasks .task-row .task-amount');(snapshot.tasks||[]).forEach((value,index)=>put(tasks[index],value));
   currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);
  };
- try{const cached=localStorage.getItem(walletCacheKey);if(cached)paintWalletSnapshot(JSON.parse(cached));}catch(cacheError){}
  const verifiedMember=await ensureMemberSession();
  if(!verifiedMember||verifiedMember.id!==member.id){
   console.warn('Wallet refresh paused: a valid signed-in session is unavailable.');
   return;
  }
  member=verifiedMember;
+ if(currentMember?.id!==member.id||(activeDashboardUserId&&activeDashboardUserId!==member.id))return;
+ try{const cached=localStorage.getItem(walletCacheKey);if(cached)paintWalletSnapshot(JSON.parse(cached));}catch(cacheError){}
  // Run scheduled task-credit maintenance in the background. Wallet totals must
  // refresh immediately and must never wait for this unrelated maintenance RPC.
  void supabaseClient.rpc('release_scheduled_task_credits')
@@ -13602,11 +13634,12 @@ async function loadMemberWalletInternal(member=currentMember){
  };
  const [withdrawProfile,activationPayment,initialLedgerRead,commissionSummaryResult,initialWithdrawalsRead]=await Promise.all([
   supabaseClient.from('profiles').select('phone,country').eq('id',member.id).maybeSingle(),
-  supabaseClient.from('activation_payment_submissions').select('amount,currency,package_code,status').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle(),
+  supabaseClient.from('activation_payment_submissions').select('amount,currency,accounting_amount_ugx,package_code,status').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle(),
   readMemberLedger(),
   supabaseClient.rpc('get_my_referral_commission_summary'),
   readMemberWithdrawals()
  ]);
+ if(currentMember?.id!==member.id||(activeDashboardUserId&&activeDashboardUserId!==member.id))return;
  let activationPricing=null;
  if(!activationPayment.error&&String(activationPayment.data?.status||'').toLowerCase()==='verified'){
   try{activationPricing=await loadMemberActivationPricing(member);}
@@ -13614,6 +13647,23 @@ async function loadMemberWalletInternal(member=currentMember){
  }
  renderDashboardActivationStatus(activationPayment.data,activationPayment.error,withdrawProfile.data?.country,activationPricing);
  renderMemberPlanDashboard(activationPayment.data);
+ const expensesEl=document.getElementById('dashboardExpensesValue');
+ if(expensesEl){
+  if(activationPayment.error){expensesEl.textContent='UGX —';console.warn('Activation fee could not be loaded for dashboard expenses:',activationPayment.error);}
+  else{
+   const activationRecord=activationPayment.data;
+   const verified=String(activationRecord?.status||'').toLowerCase()==='verified';
+   const currency=String(activationRecord?.currency||'').toUpperCase();
+   const accountingAmount=Number(activationRecord?.accounting_amount_ugx);
+   const recordedAmount=Number(activationRecord?.amount);
+   const activationExpense=verified
+    ?(Number.isFinite(accountingAmount)&&accountingAmount>0?accountingAmount:(currency==='UGX'&&Number.isFinite(recordedAmount)&&recordedAmount>0?recordedAmount:null))
+    :0;
+   // This is the actual recorded activation fee, not the reward-ledger debit total
+   // or a cached dashboard figure. Do not apply the prelaunch zero-display override.
+   expensesEl.textContent=activationExpense===null?'UGX —':Math.max(0,activationExpense).toLocaleString(undefined,{maximumFractionDigits:2});
+  }
+ }
  const savedPhone=withdrawProfile.data?.phone||member.user_metadata?.phone||member.phone||'';
  if(payoutEl)payoutEl.textContent=savedPhone||'No phone number saved';
  const phoneInput=document.getElementById('withdrawMobileNumber');if(phoneInput&&!phoneInput.value&&savedPhone)phoneInput.value=savedPhone;
@@ -13673,7 +13723,7 @@ async function loadMemberWalletInternal(member=currentMember){
  if(strong[3])strong[3].textContent=dashboardDisplayMoney(teamEarnings).replace(/^UGX\s*/,'');
  if(strong[4])strong[4].textContent=dashboardDisplayMoney(welcomeBonus).replace(/^UGX\s*/,'');const profileBalance=document.getElementById('profileAccountBalance');if(profileBalance)profileBalance.textContent=money(balance);
  const profit=document.getElementById('dashboardNetProfitsValue');if(profit)profit.textContent=dashboardDisplayMoney(earned).replace(/^UGX\s*/,'');
-  const expenses=ugx.filter(x=>x.direction==='debit').reduce((n,x)=>n+Math.max(0,Number(x.amount)||0),0);const expensesEl=document.getElementById('dashboardExpensesValue');if(expensesEl)expensesEl.textContent=dashboardDisplayMoney(expenses).replace(/^UGX\s*/,'');
+  const expenses=(()=>{const value=document.getElementById('dashboardExpensesValue')?.textContent||'';const numeric=Number(value.replace(/[^0-9.]/g,''));return Number.isFinite(numeric)?numeric:0;})();
  // Keep activation status separate from wallet totals.
  const withdrawals=initialWithdrawalsRead.rows,withdrawalError=initialWithdrawalsRead.error;
  if(!withdrawalError){const pending=withdrawals.filter(x=>x.currency==='UGX'&&['pending','under_review','approved','processing'].includes(x.status)).reduce((n,x)=>n+Number(x.amount||0),0);const paid=withdrawals.filter(x=>x.currency==='UGX'&&x.status==='paid').reduce((n,x)=>n+Number(x.amount||0),0);if(strong[1])strong[1].textContent=dashboardDisplayMoney(paid).replace(/^UGX\s*/,'');if(strong[2])strong[2].textContent=dashboardDisplayMoney(pending).replace(/^UGX\s*/,'');}else{console.warn('Dashboard withdrawals refresh failed; retaining the last confirmed withdrawal figures:',withdrawalError);}
@@ -14069,11 +14119,16 @@ document.getElementById('adminSubmissionList').addEventListener('click',async e=
  if(data?.credit&&!data.credit.credited)alert('Submission approved. The member’s reward is scheduled for '+data.credit.credit_day+'.');await loadAdminActivityTools();await loadActivities();await loadMemberWallet();
 });
 async function initialiseMemberFeatures(session){
- currentMember=session?.user||await ensureMemberSession()||null;
+ const requestedUserId=session?.user?.id||currentMember?.id||'';
+ if(requestedUserId&&activeDashboardUserId&&requestedUserId!==activeDashboardUserId)return;
+ const member=session?.user||await ensureMemberSession()||null;
+ if(member?.id&&activeDashboardUserId&&member.id!==activeDashboardUserId)return;
+ currentMember=member;
  if(!currentMember){clearActivationQuote(true);if(memberLiveChannel){supabaseClient.removeChannel(memberLiveChannel);memberLiveChannel=null;memberLiveChannelUser=null;}if(memberLiveRefreshTimer){clearInterval(memberLiveRefreshTimer);memberLiveRefreshTimer=null;}setLiveBadge('notificationCount',0);setLiveBadge('messageCount',0);setLiveBadge('sidebarMessageCount',0);activityRows=[];activitySubmissionMap={};setActivityMessage('Sign in with an activated account to view activities.');chatMessagesEl.innerHTML='<div class="activity-empty">Sign in with an activated account to join the global lounge.</div>';if(globalChatChannel){supabaseClient.removeChannel(globalChatChannel);globalChatChannel=null;}adminPanelEl.classList.remove('visible');adminPanelEl.hidden=true;adminPanelEl.style.display='none';if(adminConsoleNav)adminConsoleNav.hidden=true;return;}
  const roleAndAdminTools=refreshAdminRoleClaim().then(()=>loadAdminActivityTools());
  setupMemberLiveCounters();
  await Promise.all([loadActivities(),loadMemberInboxCounters(),roleAndAdminTools]);
+ if(currentMember?.id!==member.id||(activeDashboardUserId&&activeDashboardUserId!==member.id))return;
  setupAdminConsole();
 }
 
@@ -14096,7 +14151,7 @@ if(supabaseClient){
     startupSessionResolved=true;
     window.clearTimeout(startupFallbackTimer);
     if(error)console.warn('Supabase session check:',error);
-    if(data?.session){currentMember=data.session.user;markSessionAlive(data.session);restoreCachedWalletSnapshot(currentMember.id);const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(data.session);}
+    if(data?.session){currentMember=data.session.user;markSessionAlive(data.session);const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(data.session);}
     else if(hasRecentAuthGrace()){showDashboard();showSessionNotice('Reconnecting to your secure session. Your dashboard will remain open briefly.');beginAuthGrace();}
     else{showPublicLanding();}
   }).catch(error=>{
@@ -14108,12 +14163,12 @@ if(supabaseClient){
     else{showPublicLanding();}
   });
   supabaseClient.auth.onAuthStateChange((event,session)=>{
-    if((event==='SIGNED_IN'||event==='INITIAL_SESSION')&&session){currentMember=session.user;window.__genzbagAuthenticatedUserId=session.user.id;markSessionAlive(session);restoreCachedWalletSnapshot(session.user.id);if(window.__genzbagSignupCelebrationInProgress)return;setTimeout(async()=>{const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(session);},0);}
+    if((event==='SIGNED_IN'||event==='INITIAL_SESSION')&&session){currentMember=session.user;window.__genzbagAuthenticatedUserId=session.user.id;markSessionAlive(session);if(window.__genzbagSignupCelebrationInProgress)return;setTimeout(async()=>{const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(session);},0);}
     if(event==='TOKEN_REFRESHED'&&session){currentMember=session.user;markSessionAlive(session);}
     if(event==='PASSWORD_RECOVERY'){requireAuth();document.getElementById('authForm').classList.add('auth-hidden-field');document.getElementById('authSwitchLine').classList.add('auth-hidden-field');document.getElementById('forgotPassword').classList.add('auth-hidden-field');document.getElementById('forgotPasswordPanel').classList.add('auth-hidden-field');document.getElementById('newPasswordPanel').classList.remove('auth-hidden-field');showAuthMessage('Secure link verified. Set your new password below.','success');}
     if(event==='SIGNED_OUT'){
       if(intentionalSignOut){
-        currentMember=null;window.__genzbagAuthenticatedUserId=null;renderRankUnavailable('SIGN IN','🔒');initialiseMemberFeatures(null);intentionalSignOut=false;lastAuthenticatedAt=0;
+        currentMember=null;activeDashboardUserId='';dashboardEntryVersion++;dashboardEntryPromise=null;dashboardEntryUserId='';window.__genzbagAuthenticatedUserId=null;renderRankUnavailable('SIGN IN','🔒');initialiseMemberFeatures(null);intentionalSignOut=false;lastAuthenticatedAt=0;
         try{sessionStorage.removeItem(LAST_AUTH_KEY);}catch(e){}
         removeSessionNotice();setAuthMode('login');requireAuth();
       }else if(!authRecoveryInProgress){
@@ -14123,7 +14178,7 @@ if(supabaseClient){
             const refreshed=await refreshSessionSafely();
             if(!refreshed.error&&refreshed.data?.session){currentMember=refreshed.data.session.user;markSessionAlive(refreshed.data.session);const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(refreshed.data.session);}
             else if(isInvalidStoredSessionError(refreshed.error)){await clearInvalidLocalSession();}
-            else if(!beginAuthGrace()){currentMember=null;renderRankUnavailable('SIGN IN','🔒');initialiseMemberFeatures(null);setAuthMode('login');requireAuth();}
+            else if(!beginAuthGrace()){currentMember=null;activeDashboardUserId='';dashboardEntryVersion++;dashboardEntryPromise=null;dashboardEntryUserId='';renderRankUnavailable('SIGN IN','🔒');initialiseMemberFeatures(null);setAuthMode('login');requireAuth();}
           }catch(e){if(!beginAuthGrace()){currentMember=null;setAuthMode('login');requireAuth();}}
           finally{authRecoveryInProgress=false;}
         },0);

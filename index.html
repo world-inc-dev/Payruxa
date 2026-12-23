@@ -18988,5 +18988,22 @@ html body #dashboard.main:not([hidden]) #dashboardPage{
 }
 </style>
 
+
+<style id="payruxa-dashboard-refer-earn-canvas">
+/* Match the dashboard canvas to the Refer & Earn card's final glass-white gradient.
+   The opaque white underlay keeps the page bright instead of letting the darker
+   body background show through the translucent gradient. Cards remain unchanged. */
+html body #dashboard.main:not([hidden]){
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.84),rgba(255,255,255,.56) 62%,rgba(247,250,252,.48)),
+    #fff!important;
+  background-color:#fff!important;
+  color:#263746!important;
+}
+html body #dashboardPage:not([hidden]){
+  background:transparent!important;
+  background-color:transparent!important;
+}
+</style>
 </body>
 </html>

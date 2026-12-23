@@ -607,3 +607,21 @@ html body #dashboardPage:not([hidden]) .dashboard-fx-rate .rate-dot{
  display:inline-block!important;width:6px!important;height:6px!important;
  margin-right:4px!important;border-radius:50%!important;background:#49D6A1!important;
 }
+
+
+/* Account centre actions: keep refresh and log out clear and aligned. */
+html body #profile .profile-page-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex-wrap:wrap!important;gap:8px!important;
+}
+html body #profile .profile-logout-button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;min-height:36px!important;padding:8px 13px!important;
+ border:1px solid rgba(190,48,48,.22)!important;border-radius:10px!important;
+ background:rgba(190,48,48,.08)!important;color:#a52b35!important;
+ font:800 11px/1.2 inherit!important;cursor:pointer!important;
+}
+html body #profile .profile-logout-button:active{transform:translateY(1px)}
+@media(max-width:480px){
+ html body #profile .profile-page-actions{width:100%!important;justify-content:flex-start!important}
+}

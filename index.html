@@ -7578,6 +7578,178 @@ html body :is(h1,h2,h3,h4):not(#dashboard *){line-height:1.25}
 @media(min-width:680px){#teamWorkspace .team-level-cards{grid-template-columns:repeat(3,minmax(0,1fr))}#teamWorkspace .team-level-card{padding:16px!important;gap:10px}#teamWorkspace .team-level-earned{padding:7px 9px;font-size:12px}#teamWorkspace .team-status-tabs{flex-direction:row}#teamWorkspace .team-status-tab{width:auto;flex:1;justify-content:center;padding:10px 12px;font-size:14px}#teamWorkspace .team-count-badge{margin-left:0}}
 @media(max-width:420px){#teamWorkspace{padding:16px 12px 96px!important}#teamWorkspace .team-level-card{gap:10px;padding:15px!important}#teamWorkspace .team-level-icon{width:46px;height:46px;flex-basis:46px}#teamWorkspace .team-level-main small{font-size:12px}#teamWorkspace .team-level-main strong{font-size:20px}#teamWorkspace .team-level-main span{font-size:12px}#teamWorkspace .team-level-earned{padding:7px 9px;font-size:12px}#teamWorkspace .team-pagination{align-items:flex-start;flex-direction:column}}
 </style>
+
+<style id="payruxa-withdraw-match-wallet-clean-v1">
+/* Clean Withdraw workspace: mirror the restrained My Wallet page surfaces. */
+html body #featureWorkspace.withdraw-mode{
+  box-sizing:border-box!important;
+  max-width:100%!important;
+  margin:12px auto!important;
+  padding:clamp(12px,2.2vw,22px)!important;
+  color:#173b2d!important;
+  background:rgba(255,255,255,.74)!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+  border-radius:20px!important;
+  box-shadow:0 14px 34px rgba(24,55,43,.08),inset 0 1px 0 rgba(255,255,255,.82)!important;
+  backdrop-filter:blur(16px) saturate(135%)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(135%)!important;
+  overflow:visible!important;
+}
+html body #featureWorkspace.withdraw-mode:before{display:none!important}
+html body #featureWorkspace.withdraw-mode>.feature-icon,
+html body #featureWorkspace.withdraw-mode>.feature-workspace-head{display:none!important}
+html body #featureWorkspace.withdraw-mode #withdrawalRulesPanel{
+  width:100%!important;max-width:680px!important;margin:0 auto!important;
+  padding:0!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-page-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;margin:0 0 12px!important;padding:20px 22px!important;
+  border:1px solid #e2ebe2!important;border-radius:18px!important;
+  background:linear-gradient(115deg,#eaf3ec,#f8f7ed)!important;
+  box-shadow:none!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-page-heading h2{
+  margin:0!important;color:#173b2d!important;font-size:clamp(20px,3vw,25px)!important;
+  font-weight:650!important;letter-spacing:-.5px!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-page-heading p{
+  margin:4px 0 0!important;color:#718078!important;font-size:12px!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-page-kicker,
+html body #featureWorkspace.withdraw-mode .withdraw-eyebrow{
+  color:#718078!important;font-size:9px!important;letter-spacing:.8px!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-heading-icon{
+  display:grid!important;place-items:center!important;flex:0 0 38px!important;
+  width:38px!important;height:38px!important;border-radius:12px!important;
+  color:#174b39!important;background:#e5efe7!important;border:1px solid #d7e5d9!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-warning{
+  margin:0 0 12px!important;padding:12px 14px!important;
+  border:1px solid #eadfbd!important;border-radius:13px!important;
+  background:#fbf8ed!important;color:#66552d!important;box-shadow:none!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-warning p,
+html body #featureWorkspace.withdraw-mode .withdraw-warning strong{color:#66552d!important;font-size:11px!important;line-height:1.5!important}
+html body #featureWorkspace.withdraw-mode .withdraw-warning-icon{color:#92742e!important;border-color:#d9c98f!important}
+html body #featureWorkspace.withdraw-mode .withdraw-stat-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;margin:0 0 12px!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-stat-card{
+  min-width:0!important;padding:13px 15px!important;border:1px solid #e2ebe2!important;
+  border-radius:14px!important;background:linear-gradient(130deg,#174b39,#2f7152)!important;
+  box-shadow:none!important;display:flex!important;flex-direction:column!important;gap:5px!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-stat-card span,
+html body #featureWorkspace.withdraw-mode .withdraw-stat-card small{color:#d5e7d9!important;font-size:9px!important}
+html body #featureWorkspace.withdraw-mode .withdraw-stat-card strong{color:#fff!important;font-size:clamp(17px,3vw,22px)!important;overflow-wrap:anywhere!important}
+html body #featureWorkspace.withdraw-mode .withdraw-form-card,
+html body #featureWorkspace.withdraw-mode .withdraw-success-card,
+html body #featureWorkspace.withdraw-mode .withdraw-history-item{
+  margin:0 0 12px!important;padding:16px!important;border:1px solid #e7eee8!important;
+  border-radius:16px!important;background:rgba(255,255,255,.94)!important;
+  color:#173b2d!important;box-shadow:0 5px 18px rgba(23,59,45,.045)!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-section-title{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;margin:0 0 12px!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-section-title h3{
+  margin:3px 0 0!important;color:#173b2d!important;font-size:16px!important;font-weight:650!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-live-pill{
+  padding:5px 9px!important;border:1px solid #dce9de!important;border-radius:20px!important;
+  background:#edf5ef!important;color:#37624d!important;font-size:9px!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-amount-field{
+  display:flex!important;align-items:center!important;gap:9px!important;
+  min-height:54px!important;padding:8px 12px!important;border:1px solid #dfe9e0!important;
+  border-radius:12px!important;background:#f7faf7!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-currency-label{
+  flex:0 0 auto!important;padding:6px 8px!important;border-radius:8px!important;
+  background:#e8f1e9!important;color:#37624d!important;font-size:11px!important;font-weight:700!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-amount-field input{
+  min-width:0!important;width:100%!important;border:0!important;outline:0!important;
+  background:transparent!important;color:#173b2d!important;font-size:19px!important;
+}
+html body #featureWorkspace.withdraw-mode .feature-field{
+  display:flex!important;flex-direction:column!important;gap:5px!important;
+  margin-top:10px!important;color:#52665a!important;font-size:11px!important;
+}
+html body #featureWorkspace.withdraw-mode .feature-field input,
+html body #featureWorkspace.withdraw-mode .feature-field select{
+  min-height:42px!important;padding:10px 11px!important;border:1px solid #dfe9e0!important;
+  border-radius:10px!important;background:#fff!important;color:#173b2d!important;font-size:13px!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-quote{
+  margin-top:12px!important;padding:11px 13px!important;border:1px solid #e2ebe2!important;
+  border-radius:12px!important;background:#f7faf7!important;color:#52665a!important;
+  box-shadow:none!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-quote>div{padding:5px 0!important;color:#52665a!important;font-size:11px!important}
+html body #featureWorkspace.withdraw-mode .withdraw-quote strong{color:#173b2d!important;font-size:12px!important}
+html body #featureWorkspace.withdraw-mode .withdraw-status-line,
+html body #featureWorkspace.withdraw-mode .withdraw-small-note{color:#718078!important;font-size:11px!important;line-height:1.5!important}
+html body #featureWorkspace.withdraw-mode .withdraw-qualification{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 10px!important;
+  margin:11px 0!important;padding:10px 12px!important;border:1px solid #e2ebe2!important;
+  border-radius:11px!important;background:#f7faf7!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-qualification span,
+html body #featureWorkspace.withdraw-mode .withdraw-qualification small{color:#718078!important;font-size:10px!important}
+html body #featureWorkspace.withdraw-mode .withdraw-qualification strong{color:#174b39!important;font-size:13px!important}
+html body #featureWorkspace.withdraw-mode #withdrawRequestButton,
+html body #featureWorkspace.withdraw-mode .activity-btn{
+  min-height:44px!important;padding:11px 16px!important;border:1px solid #174b39!important;
+  border-radius:11px!important;background:#174b39!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;font-size:12px!important;font-weight:650!important;
+  box-shadow:none!important;
+}
+html body #featureWorkspace.withdraw-mode #taskWithdrawalPanel{
+  margin:12px 0!important;padding:16px!important;border:1px solid #e7eee8!important;
+  border-radius:16px!important;background:rgba(255,255,255,.94)!important;
+  box-shadow:0 5px 18px rgba(23,59,45,.045)!important;
+}
+html body #featureWorkspace.withdraw-mode #taskWithdrawalPanel .withdraw-section-title h3{color:#173b2d!important}
+html body #featureWorkspace.withdraw-mode .withdraw-info-card{
+  padding:12px 14px!important;border:1px solid #e2ebe2!important;border-radius:13px!important;
+  background:#f7faf7!important;color:#173b2d!important;box-shadow:none!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-info-card span{color:#718078!important;font-size:9px!important}
+html body #featureWorkspace.withdraw-mode .withdraw-info-card strong{color:#174b39!important;font-size:15px!important}
+html body #featureWorkspace.withdraw-mode .withdraw-info-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;margin:0 0 12px!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-safety-card{
+  display:flex!important;gap:10px!important;padding:12px 14px!important;
+  border:1px solid #e2ebe2!important;border-radius:13px!important;
+  background:#f7faf7!important;color:#52665a!important;box-shadow:none!important;
+}
+html body #featureWorkspace.withdraw-mode .withdraw-safety-card h3{margin:0 0 4px!important;color:#173b2d!important;font-size:12px!important}
+html body #featureWorkspace.withdraw-mode .withdraw-safety-card p{margin:0!important;color:#718078!important;font-size:11px!important;line-height:1.5!important}
+html body #featureWorkspace.withdraw-mode .withdraw-safety-card p strong{color:#174b39!important}
+html body #featureWorkspace.withdraw-mode .withdraw-success-card :is(h3,p,strong){color:#173b2d!important}
+html body #featureWorkspace.withdraw-mode .withdraw-history-item :is(span,strong,small){color:#173b2d!important}
+html body #featureWorkspace.withdraw-mode :is(h1,h2,h3,h4,p,span,strong,b,label,small,li){
+  text-shadow:none!important;opacity:1!important;
+}
+html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
+@media(max-width:560px){
+ html body #featureWorkspace.withdraw-mode{margin:8px 0!important;padding:10px!important;border-radius:16px!important}
+ html body #featureWorkspace.withdraw-mode .withdraw-page-heading{padding:16px!important}
+ html body #featureWorkspace.withdraw-mode .withdraw-form-card,
+ html body #featureWorkspace.withdraw-mode #taskWithdrawalPanel{padding:12px!important}
+ html body #featureWorkspace.withdraw-mode .withdraw-input-row{grid-template-columns:1fr!important}
+ html body #featureWorkspace.withdraw-mode .withdraw-info-grid{gap:7px!important}
+}
+</style>
+
 </head>
 
 <body>

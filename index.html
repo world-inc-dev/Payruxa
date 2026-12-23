@@ -13481,14 +13481,14 @@ document.querySelectorAll('[data-financial-period]').forEach(button=>button.addE
 }));
 function restoreCachedWalletSnapshot(memberId){
  if(!memberId)return false;
+ restoreCachedActivationExpense(memberId);
  try{
   const cached=localStorage.getItem('payruxa:wallet-dashboard:v2:'+memberId);if(!cached)return false;
   const snapshot=JSON.parse(cached),cards=document.querySelectorAll('.balance-grid .balance-value'),put=(el,value)=>{if(el&&value!==undefined&&value!==null)el.textContent=String(value).replace(/^UGX\s*/,'')};
   const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
   put(cards[0],zeroDashboard??snapshot.available);put(cards[1],zeroDashboard??snapshot.withdrawn);put(cards[2],zeroDashboard??snapshot.pending);put(cards[3],zeroDashboard??snapshot.team);put(cards[4],zeroDashboard??snapshot.welcome);
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??snapshot.profit);
-  // Expenses are never restored from a potentially stale local snapshot; Supabase is authoritative.
-  restoreCachedActivationExpense(memberId);
+  // The separately cached fee was confirmed from this member's Supabase activation record above.
   const taskEls=document.querySelectorAll('#tasks .task-row .task-amount');(snapshot.tasks||[]).forEach((value,index)=>put(taskEls[index],value));
   if(snapshot.availableRaw!==undefined){currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);}
   return true;
@@ -13677,16 +13677,16 @@ async function loadMemberWalletInternal(member=currentMember){
    offset+=1000;
   }
  };
- const [withdrawProfile,activationPayment,verifiedActivationPayment,initialLedgerRead,commissionSummaryResult,initialWithdrawalsRead]=await Promise.all([
+ const verifiedActivationRead=supabaseClient.from('activation_payment_submissions').select('amount,currency,accounting_amount_ugx,status').eq('user_id',member.id).eq('status','verified').order('created_at',{ascending:false}).limit(1).maybeSingle();
+ void verifiedActivationRead.then(({data,error})=>{if(currentMember?.id===member.id&&(!activeDashboardUserId||activeDashboardUserId===member.id))renderDashboardActivationExpense(data,error,member.id);}).catch(error=>{if(currentMember?.id===member.id)renderDashboardActivationExpense(null,error,member.id);});
+ const [withdrawProfile,activationPayment,initialLedgerRead,commissionSummaryResult,initialWithdrawalsRead]=await Promise.all([
   supabaseClient.from('profiles').select('phone,country').eq('id',member.id).maybeSingle(),
   supabaseClient.from('activation_payment_submissions').select('amount,currency,accounting_amount_ugx,package_code,status').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle(),
-  supabaseClient.from('activation_payment_submissions').select('amount,currency,accounting_amount_ugx,status').eq('user_id',member.id).eq('status','verified').order('created_at',{ascending:false}).limit(1).maybeSingle(),
   readMemberLedger(),
   supabaseClient.rpc('get_my_referral_commission_summary'),
   readMemberWithdrawals()
  ]);
  if(currentMember?.id!==member.id||(activeDashboardUserId&&activeDashboardUserId!==member.id))return;
- renderDashboardActivationExpense(verifiedActivationPayment.data,verifiedActivationPayment.error,member.id);
  let activationPricing=null;
  if(!activationPayment.error&&String(activationPayment.data?.status||'').toLowerCase()==='verified'){
   try{activationPricing=await loadMemberActivationPricing(member);}

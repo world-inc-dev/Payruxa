@@ -7376,7 +7376,7 @@ html body #withdrawSubmenu .nav-link{
 </style>
 
 <link rel="stylesheet" href="./professional-ui.css?v=20261222-3">
-<link rel="stylesheet" href="./payruxa-dashboard-redesign.css?v=20261223-4">
+<link rel="stylesheet" href="./payruxa-dashboard-redesign.css?v=20261223-5">
 
 
 
@@ -7958,7 +7958,7 @@ html body #withdrawSubmenu .nav-link{
         </select></div>
       </div>
       <div class="welcome-info">
-        <h2>Hi, <span id="dashboardWelcomeName">Bridan</span> <span class="welcome-wave-emoji" aria-hidden="true">👋</span></h2>
+        <h2>Hi, <span id="dashboardWelcomeName">Member</span> <span class="welcome-wave-emoji" aria-hidden="true">👋</span></h2>
         <p class="welcome-greeting-line">Here is what’s happening with your Payruxa account today.</p>
       </div>
       <span class="active-badge status-error" id="accountActivationBadge" hidden>Checking status</span>
@@ -9152,6 +9152,8 @@ async function showDashboard(){
    }
   }
   if(currentMember?.id!==member?.id&&member?.id)return false;
+  // Populate the authenticated member's greeting before the dashboard's first visible paint.
+  if(ready&&member?.id)setMemberName(member.user_metadata?.username || (member.email ? member.email.split('@')[0] : 'Member'));
   if(dashboard)dashboard.hidden=!ready;
   if(publicLanding)publicLanding.hidden=!!ready||!!member?.id;
   setPublicShellInert(!ready);
@@ -10952,7 +10954,7 @@ function renderAccountActivationStatus(record,error,country){
  if(note){note.classList.add('visible');title.textContent='Activation required';message.textContent='Your account is created, but the dashboard is locked until your activation payment is approved.';detail.textContent='Enter your MTN or Airtel Mobile Money number on the activation page and approve the payment prompt on your phone.';}
  setProfileState('inactive','Activation required','Your account is registered, but no verified activation is recorded yet.','○',submittedAt);
 }
-function setMemberName(name){const first=(name||'Member').split(/[._\s-]/)[0],initial=first.charAt(0).toUpperCase();const w=document.querySelector('.welcome-info h2'),p=document.querySelector('#profile .profile-header h2'),a=document.querySelector('.welcome-top .avatar'),b=document.querySelector('#profile .profile-header .avatar'),dn=document.getElementById('dashboardProfileName'),da=document.getElementById('dashboardProfileAvatar');if(w)w.textContent='Hi '+first;if(p)p.textContent=name||'Member';if(a)a.textContent=initial;if(b)b.textContent=initial;if(dn)dn.textContent=name||'Member';if(da)da.textContent=initial;}
+function setMemberName(name){const fullName=String(name||'Member').trim()||'Member',first=fullName.split(/[._\s-]/)[0]||'Member',initial=first.charAt(0).toUpperCase();const welcomeName=document.getElementById('dashboardWelcomeName'),p=document.querySelector('#profile .profile-header h2'),a=document.querySelector('.welcome-top .avatar'),b=document.querySelector('#profile .profile-header .avatar'),dn=document.getElementById('dashboardProfileName'),da=document.getElementById('dashboardProfileAvatar');if(welcomeName)welcomeName.textContent=first;if(p)p.textContent=fullName;if(a)a.textContent=initial;if(b)b.textContent=initial;if(dn)dn.textContent=fullName;if(da)da.textContent=initial;}
 
 function getWeeklyTournamentBounds(){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
@@ -11049,6 +11051,8 @@ async function loadMemberNetwork() {
 
  signInButton?.classList.remove('visible');
  currentMember = user;
+ // Set identity from this authenticated session immediately; never show another member's fallback name.
+ setMemberName(user.user_metadata?.username || (user.email ? user.email.split('@')[0] : 'Member'));
  restoreCachedWalletSnapshot(user.id);
 
  const [profileResult, totalResult, qualifiedResult, uplineResult, activationResult, dailyTargetResult] = await Promise.all([
@@ -11122,7 +11126,7 @@ async function loadMemberNetwork() {
  if (emailInput) emailInput.value = profile.contact_email || user.email || '';
 
  const dashboardProfileValues = [
-  ['dashboardProfileEmail', user.email || '—'],
+  ['dashboardProfileEmail', profile.contact_email || user.email || '—'],
   ['dashboardProfilePhone', profile.phone || '—'],
   ['dashboardProfileCountry', profile.country || 'Country not set'],
   ['dashboardProfileSince', joinedAt ? new Date(joinedAt).toLocaleDateString('en-GB', { timeZone: 'Africa/Kampala' }) : 'Joining date unavailable'],

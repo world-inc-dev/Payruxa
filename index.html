@@ -3396,8 +3396,7 @@ body{
   -webkit-backdrop-filter:blur(18px) saturate(135%);
 }
 .welcome-card{
-  background:
-    linear-gradient(120deg,rgba(233,244,237,.84),rgba(248,247,237,.84) 58%,rgba(241,245,232,.84))!important;
+  background:transparent!important;
   border:1px solid rgba(255,255,255,.90)!important;
   box-shadow:0 16px 38px rgba(24,55,43,.09),inset 0 1px 0 rgba(255,255,255,.82)!important;
 }
@@ -4028,7 +4027,7 @@ body{
 
 
 /* Polished live dashboard welcome panel */
-.welcome-card{position:relative;background:linear-gradient(125deg,#071b49 0%,#0b347d 48%,#075b78 100%);box-shadow:0 12px 30px #061b4933;isolation:isolate}
+.welcome-card{position:relative;background:transparent!important;box-shadow:0 12px 30px #061b4933;isolation:isolate}
 .welcome-card:before{content:"";position:absolute;inset:-45% -20%;z-index:-1;background:linear-gradient(110deg,transparent 35%,#ffffff0c 48%,#5eead422 53%,transparent 66%);transform:translateX(-65%);animation:welcomeSheen 8s ease-in-out infinite}
 .welcome-card:after{content:"";position:absolute;right:-45px;top:-75px;width:180px;height:180px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05;z-index:-1;animation:welcomeOrbit 18s linear infinite}
 @keyframes welcomeSheen{0%,20%{transform:translateX(-65%)}65%,100%{transform:translateX(65%)}}
@@ -18068,42 +18067,6 @@ html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balan
 
 
 
-/* PAYRUXA DASHBOARD — revert added colours and use transparent glass surfaces. */
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero{
-  background:rgba(255,255,255,.30)!important;
-  background-image:none!important;
-  color:#172033!important;
-  border:1px solid rgba(255,255,255,.78)!important;
-  -webkit-backdrop-filter:blur(22px) saturate(155%)!important;
-  backdrop-filter:blur(22px) saturate(155%)!important;
-  box-shadow:0 10px 30px rgba(31,48,76,.08),inset 0 1px 0 rgba(255,255,255,.72)!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-top,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info h2,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info p,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-greeting-line{color:#172033!important}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info p{color:#526079!important}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-rank-badge{
-  background:rgba(255,255,255,.58)!important;color:#263548!important;
-  border:1px solid rgba(255,255,255,.82)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8)!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker{
-  background:rgba(255,255,255,.58)!important;color:#263548!important;
-  border:1px solid rgba(255,255,255,.82)!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker span,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker select{color:#263548!important}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker select{background:transparent!important}
-
-/* Restore neutral financial tiles; remove the newly-added navy/white split. */
-
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box small,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box strong,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-title,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-value{color:#172033!important}
-
 /* Restore the original soft glass balance-card colours and simple icons. */
 html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1){
   background:linear-gradient(105deg,rgba(22,163,74,.28),rgba(255,255,255,.54))!important;
@@ -18401,57 +18364,6 @@ html body #overlay{z-index:1200!important}
 
 <style id="payruxa-true-colour-palette-v2">
 /* Clear, confident dashboard colours. Presentation only. */
-/* The complete welcome + Net Profit + Expenses panel is one deep-green card. */
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero{
-  background:#086B3A!important;
-  background-color:#086B3A!important;
-  background-image:none!important;
-  border:1px solid #075B32!important;
-  color:#FFFFFF!important;
-  box-shadow:0 12px 28px rgba(4,55,30,.22),inset 0 1px 0 rgba(255,255,255,.16)!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info h2,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info p,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-info .welcome-tagline,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-greeting-line,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-rank-badge,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-rank-badge *,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .exchange-rate{
-  color:#FFFFFF!important;
-  -webkit-text-fill-color:#FFFFFF!important;
-}
-/* Keep both financial figures inside the same green family, not pink or red. */
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .profit-box,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .expenses-card{
-  background:#075A32!important;
-  background-color:#075A32!important;
-  background-image:none!important;
-  border:1px solid rgba(255,255,255,.24)!important;
-  color:#FFFFFF!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .profit-box small,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .profit-box strong,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .expenses-title,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials .expenses-value{
-  color:#FFFFFF!important;
-  -webkit-text-fill-color:#FFFFFF!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .currency-picker,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker{
-  background:#FFFFFF!important;
-  border:1px solid rgba(255,255,255,.7)!important;
-  color:#075A32!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .currency-picker select,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker select{
-  color:#075A32!important;
-}
-
 /* Five balance cards: unmistakable, saturated colours with readable white content. */
 html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1){
   background:#087A3E!important;background-color:#087A3E!important;background-image:none!important;border:1px solid #056331!important;
@@ -18516,50 +18428,57 @@ html body #dashboardPage:not([hidden]) .dashboard-app-promo{
 </style>
 
 
-<style id="payruxa-welcome-card-contrast-v1">
-/* Keep the whole hero green and ensure its welcome details sit directly on that green surface. */
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero{
+
+
+
+<style id="payruxa-unified-green-welcome-card-v1">
+/* Single source of truth: the complete welcome panel is one continuous green surface. */
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero{
   background:#086B3A!important;background-color:#086B3A!important;background-image:none!important;
-  color:#fff!important;
+  color:#FFFFFF!important;border:1px solid #075B32!important;
+  box-shadow:0 12px 28px rgba(4,55,30,.22)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero>.welcome-top,
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero>.welcome-financials{
-  background:transparent!important;background-color:transparent!important;background-image:none!important;
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero::before,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero::after{
+  content:none!important;display:none!important;background:none!important;
 }
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-info,
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-info h2,
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-info p,
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-greeting-line{
-  color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;
-  visibility:visible!important;text-shadow:0 1px 2px rgba(0,0,0,.22)!important;
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero>.welcome-top,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero>.welcome-financials{
+  background:#086B3A!important;background-color:#086B3A!important;background-image:none!important;
+  border-color:transparent!important;box-shadow:none!important;
 }
-/* The rank pill is deliberately dark green, not white with white lettering. */
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-badge{
-  display:inline-flex!important;visibility:visible!important;opacity:1!important;
-  background:#06452A!important;background-color:#06452A!important;
-  border:1px solid rgba(255,255,255,.55)!important;color:#fff!important;
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-info,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-info h2,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-info p,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-greeting-line{
+  background:transparent!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;opacity:1!important;
 }
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-badge *,
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-badge strong{
-  color:#fff!important;-webkit-text-fill-color:#fff!important;visibility:visible!important;opacity:1!important;
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-badge{
+  background:#06452A!important;background-color:#06452A!important;color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;border:1px solid rgba(255,255,255,.35)!important;
 }
-/* Currency remains a white control with dark green lettering for clear contrast. */
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .dashboard-currency-picker{
-  display:flex!important;visibility:visible!important;opacity:1!important;
-  background:#fff!important;background-color:#fff!important;border:1px solid #d7eadf!important;
-  color:#075A32!important;
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-badge *{
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
 }
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .dashboard-currency-picker span,
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .dashboard-currency-picker select{
-  color:#075A32!important;-webkit-text-fill-color:#075A32!important;opacity:1!important;
+/* Net Profit and Expenses share the exact same green as the outer card. */
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .profit-box,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .expenses-card{
+  background:#086B3A!important;background-color:#086B3A!important;background-image:none!important;
+  color:#FFFFFF!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .profit-box,
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .expenses-card{
-  background:#075A32!important;background-color:#075A32!important;color:#fff!important;
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .profit-box *,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .expenses-card *{
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
 }
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .profit-box *,
-html body #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .expenses-card *{
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
+/* Keep only the currency selector white for legibility. */
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .dashboard-currency-picker{
+  background:#FFFFFF!important;background-color:#FFFFFF!important;color:#075A32!important;border:1px solid #D7EADF!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .dashboard-currency-picker span,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .dashboard-currency-picker select{
+  color:#075A32!important;-webkit-text-fill-color:#075A32!important;
 }
 </style>
 

@@ -14173,8 +14173,6 @@ if(supabaseClient){
     else if(hasRecentAuthGrace()){showDashboard();showSessionNotice('Reconnecting to your secure session. Your dashboard will remain open briefly.');beginAuthGrace();}
     else{showPublicLanding();}
   }).catch(error=>{
-    startupSessionResolved=true;
-    window.clearTimeout(startupFallbackTimer);
     console.warn('Supabase startup session recovery:',error);
     if(hasRecentAuthGrace()){showDashboard();beginAuthGrace();}
     else if(currentMember?.id&&!intentionalSignOut){beginAuthGrace();}

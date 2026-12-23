@@ -13637,7 +13637,7 @@ async function loadMemberWalletInternal(member=currentMember){
   put(cards[0],zeroDashboard??(snapshot.available||'UGX 0'));put(cards[1],zeroDashboard??(snapshot.withdrawn||'UGX 0'));put(cards[2],zeroDashboard??(snapshot.pending||'UGX 0'));put(cards[3],zeroDashboard??(snapshot.team||'UGX 0'));put(cards[4],zeroDashboard??(snapshot.welcome||'UGX 0'));
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??(snapshot.profit||'UGX 0'));
   // The activation fee is loaded fresh from the member's own Supabase record below.
-  restoreCachedActivationExpense(CURRENT_MEMBER_ID);
+  restoreCachedActivationExpense(member.id);
   const tasks=document.querySelectorAll('#tasks .task-row .task-amount');(snapshot.tasks||[]).forEach((value,index)=>put(tasks[index],value));
   currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);
  };

@@ -12099,7 +12099,7 @@ function renderTeamMembers(){
    const joined=member.joined_at||member.registered_at||member.created_at;
    const date=joined?new Date(joined).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
    const invited=member.invited_by_username||member.inviter_username||member.referrer_username||(level===1?'You':'—');
-   const follow=(!member.is_active&&member.phone)?'<button type="button" class="team-remind-button" data-team-remind="'+escapeText(member.id||'')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20l.9-4.8a8.4 8.4 0 1 1 16.6-3.5Z"/><path d="M8.2 8.2c.5 2.4 2.1 4 4.5 4.7"/></svg>Remind</button>':'—';
+   const follow=(!member.is_active&&member.phone)?'<button type="button" class="team-remind-button" data-team-remind="'+escapeText(teamMemberId(member))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20l.9-4.8a8.4 8.4 0 1 1 16.6-3.5Z"/><path d="M8.2 8.2c.5 2.4 2.1 4 4.5 4.7"/></svg>Remind</button>':'—';
    return '<tr><td>'+(start+index+1)+'</td><td><span class="team-table-member">'+escapeText(member.username||'Payruxa member')+'</span></td><td><span class="team-level-badge">Level '+level+'</span></td><td>'+escapeText(member.phone||'—')+'</td><td>'+escapeText(member.country||'—')+'</td><td>'+escapeText(invited)+'</td><td>'+escapeText(date)+'</td><td>'+follow+'</td></tr>';
   }).join('');
  }
@@ -12110,8 +12110,9 @@ function renderTeamMembers(){
  document.getElementById('teamPreviousPage').style.opacity=currentTeamPage<=1?'.5':'1';
  document.getElementById('teamNextPage').style.opacity=currentTeamPage>=pages?'.5':'1';
 }
+function teamMemberId(member){return String(member?.id||member?.user_id||member?.member_id||'');}
 function openTeamReminder(memberId){
- const member=teamRows.find(row=>String(row.id)===String(memberId));
+ const member=teamRows.find(row=>teamMemberId(row)===String(memberId));
  if(!member||member.is_active||!member.phone)return;
  const phone=String(member.phone).replace(/[^0-9]/g,'');
  if(!phone)return;

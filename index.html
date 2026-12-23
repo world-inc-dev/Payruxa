@@ -11186,8 +11186,8 @@ function updateDashboardMoneyNode(node){
  if(saved&&node.nodeValue!==saved.lastRendered){dashboardOriginalMoneyNodes.delete(node);saved=null;}
  if(!saved){
   const template=node.nodeValue,parent=node.parentElement;
-  const matches=[...template.matchAll(/UGX\\s*([\\d,]+(?:\\.\\d+)?)/g)];
-  const numericOnly=!matches.length&&parent?.dataset?.baseCurrency==='UGX'&&/^\\s*[\\d,]+(?:\\.\\d+)?\\s*$/.test(template);
+  const matches=[...template.matchAll(/UGX\s*([\d,]+(?:\.\d+)?)/g)];
+  const numericOnly=!matches.length&&parent?.dataset?.baseCurrency==='UGX'&&/^\s*[\d,]+(?:\.\d+)?\s*$/.test(template);
   if(!matches.length&&!numericOnly)return;
   saved={template,numericOnly,amount:numericOnly?Number(template.replace(/,/g,'')):null,matches:matches.map(m=>({token:m[0],amount:Number(m[1].replace(/,/g,''))})),lastRendered:template};
   dashboardOriginalMoneyNodes.set(node,saved);

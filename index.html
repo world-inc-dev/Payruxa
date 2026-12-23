@@ -12072,7 +12072,7 @@ function renderTeamSummary(){
   const rate=document.getElementById('teamLevel'+level+'Rate');
   const earned=document.getElementById('teamLevel'+level+'Earned');
   if(count)count.textContent=group.length.toLocaleString();
-  if(activated)activated.textContent=activeGroup.length.toLocaleString()+' activated';
+  if(activated)activated.textContent=credited.length.toLocaleString()+' credited';
   if(rate)rate.textContent=teamRateLabel(level);
   if(earned)earned.textContent=teamCommissionLedgerFailed?'Unavailable':teamMoney(total);
  });

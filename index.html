@@ -9623,7 +9623,7 @@ async function showDashboard(){
   // getSession() supplies the stored session; ensureMemberSession() verifies its user with Auth.
   const verifiedMember=await ensureMemberSession();
   const member=verifiedMember||(hasRecentAuthGrace()&&requestedUserId&&currentMember?.id===requestedUserId?currentMember:null);
-  if(!member?.id||entryVersion!==dashboardEntryVersion||(requestedUserId&&member.id!==requestedUserId)){hidePayruxaDashboardLoader();return false;}
+  if(!member?.id||entryVersion!==dashboardEntryVersion||(requestedUserId&&member.id!==requestedUserId)){if(entryVersion===dashboardEntryVersion)hidePayruxaDashboardLoader();return false;}
   currentMember=member;
   if(activeDashboardUserId&&activeDashboardUserId!==member.id)clearDashboardMemberPresentation();
   activeDashboardUserId=member.id;
@@ -9638,7 +9638,7 @@ async function showDashboard(){
   if(verifiedMember){
    const profileResult=await supabaseClient.from('profiles').select('username').eq('id',member.id).maybeSingle();
    profile=profileResult.data;profileError=profileResult.error;
-   if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id)return false;
+   if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id){if(entryVersion===dashboardEntryVersion)hidePayruxaDashboardLoader();return false;}
    if(profileError)console.warn('Dashboard identity profile could not be loaded:',profileError.message);
   }
   const displayName=String(profile?.username||member.user_metadata?.username||member.user_metadata?.user_name||member.email?.split('@')[0]||'Member').trim()||'Member';

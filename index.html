@@ -13661,7 +13661,7 @@ async function loadMemberWalletInternal(member=currentMember){
     :0;
    // This is the actual recorded activation fee, not the reward-ledger debit total
    // or a cached dashboard figure. Do not apply the prelaunch zero-display override.
-   expensesEl.textContent=activationExpense===null?'UGX —':money(activationExpense).replace(/^UGX\s*/,'');
+   expensesEl.textContent=activationExpense===null?'UGX —':Math.max(0,activationExpense).toLocaleString(undefined,{maximumFractionDigits:2});
   }
  }
  const savedPhone=withdrawProfile.data?.phone||member.user_metadata?.phone||member.phone||'';

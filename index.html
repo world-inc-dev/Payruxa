@@ -8331,7 +8331,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
         </select></div>
       </div>
       <div class="welcome-info">
-        <h2>Hi, <span id="dashboardWelcomeName">Member</span> <span class="welcome-wave-emoji" aria-hidden="true">👋</span></h2>
+        <h2 hidden>Hi, <span id="dashboardWelcomeName">Member</span> <span class="welcome-wave-emoji" aria-hidden="true">👋</span></h2>
         <p class="welcome-greeting-line">Here is what’s happening with your Payruxa account today.</p>
       </div>
       <span class="active-badge status-error" id="accountActivationBadge" hidden>Checking status</span>
@@ -11478,7 +11478,7 @@ function renderAccountActivationStatus(record,error,country){
  if(note){note.classList.add('visible');title.textContent='Activation required';message.textContent='Your account is created, but the dashboard is locked until your activation payment is approved.';detail.textContent='Enter your MTN or Airtel Mobile Money number on the activation page and approve the payment prompt on your phone.';}
  setProfileState('inactive','Activation required','Your account is registered, but no verified activation is recorded yet.','○',submittedAt);
 }
-function setMemberName(name){const fullName=String(name||'Member').trim()||'Member',first=fullName.split(/[._\s-]/)[0]||'Member',initial=first.charAt(0).toUpperCase();const welcomeName=document.getElementById('dashboardWelcomeName'),p=document.querySelector('#profile .profile-header h2'),a=document.querySelector('.welcome-top .avatar'),b=document.querySelector('#profile .profile-header .avatar'),dn=document.getElementById('dashboardProfileName'),da=document.getElementById('dashboardProfileAvatar');if(welcomeName)welcomeName.textContent=first;if(p)p.textContent=fullName;if(a)a.textContent=initial;if(b)b.textContent=initial;if(dn)dn.textContent=fullName;if(da)da.textContent=initial;}
+function setMemberName(name){const fullName=String(name||'').trim(),hasVerifiedName=!!fullName&&fullName.toLowerCase()!=='member',displayName=hasVerifiedName?fullName:'Member',first=displayName.split(/[._\s-]/)[0]||'Member',initial=first.charAt(0).toUpperCase();const welcomeName=document.getElementById('dashboardWelcomeName'),welcomeHeading=welcomeName?.closest('h2'),p=document.querySelector('#profile .profile-header h2'),a=document.querySelector('.welcome-top .avatar'),b=document.querySelector('#profile .profile-header .avatar'),dn=document.getElementById('dashboardProfileName'),da=document.getElementById('dashboardProfileAvatar');if(welcomeName)welcomeName.textContent=first;if(welcomeHeading)welcomeHeading.hidden=!hasVerifiedName;if(p)p.textContent=displayName;if(a)a.textContent=initial;if(b)b.textContent=initial;if(dn)dn.textContent=displayName;if(da)da.textContent=initial;}
 function clearDashboardMemberPresentation(){
  setMemberName('Member');
  document.querySelectorAll('.balance-grid .balance-value,#dashboardNetProfitsValue,#dashboardExpensesValue,#tasks .task-row .task-amount').forEach(el=>{el.textContent='—';});
@@ -13488,11 +13488,25 @@ function restoreCachedWalletSnapshot(memberId){
   put(cards[0],zeroDashboard??snapshot.available);put(cards[1],zeroDashboard??snapshot.withdrawn);put(cards[2],zeroDashboard??snapshot.pending);put(cards[3],zeroDashboard??snapshot.team);put(cards[4],zeroDashboard??snapshot.welcome);
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??snapshot.profit);
   // Expenses are never restored from a potentially stale local snapshot; Supabase is authoritative.
-  const expensesNode=document.getElementById('dashboardExpensesValue');if(expensesNode)expensesNode.textContent='Loading…';
+  restoreCachedActivationExpense(memberId);
   const taskEls=document.querySelectorAll('#tasks .task-row .task-amount');(snapshot.tasks||[]).forEach((value,index)=>put(taskEls[index],value));
   if(snapshot.availableRaw!==undefined){currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);}
   return true;
  }catch(cacheError){return false;}
+}
+function activationExpenseCacheKey(memberId){return 'payruxa:verified-activation-expense:v1:'+memberId;}
+function restoreCachedActivationExpense(memberId){
+ const node=document.getElementById('dashboardExpensesValue');if(!node||!memberId)return false;
+ try{const cached=JSON.parse(localStorage.getItem(activationExpenseCacheKey(memberId))||'null');const amount=Number(cached?.amount);if(!Number.isFinite(amount)||amount<=0)return false;node.textContent=Math.max(0,amount).toLocaleString(undefined,{maximumFractionDigits:2});return true;}catch(error){return false;}
+}
+function renderDashboardActivationExpense(record,error,memberId){
+ const node=document.getElementById('dashboardExpensesValue');if(!node)return;
+ if(error){if(!restoreCachedActivationExpense(memberId))node.textContent='UGX —';console.warn('Verified activation fee could not be loaded from Supabase:',error);return;}
+ const verified=String(record?.status||'').toLowerCase()==='verified',currency=String(record?.currency||'').toUpperCase(),accountingAmount=Number(record?.accounting_amount_ugx),recordedAmount=Number(record?.amount);
+ const amount=verified?(Number.isFinite(accountingAmount)&&accountingAmount>0?accountingAmount:(currency==='UGX'&&Number.isFinite(recordedAmount)&&recordedAmount>0?recordedAmount:null)):null;
+ if(amount===null){if(!restoreCachedActivationExpense(memberId))node.textContent='UGX —';return;}
+ node.textContent=Math.max(0,amount).toLocaleString(undefined,{maximumFractionDigits:2});
+ try{localStorage.setItem(activationExpenseCacheKey(memberId),JSON.stringify({amount,updatedAt:Date.now()}));}catch(cacheError){}
 }
 function getActivationPackageCode(record){
  const code=String(record?.package_code||'').trim().toLowerCase();
@@ -13623,7 +13637,7 @@ async function loadMemberWalletInternal(member=currentMember){
   put(cards[0],zeroDashboard??(snapshot.available||'UGX 0'));put(cards[1],zeroDashboard??(snapshot.withdrawn||'UGX 0'));put(cards[2],zeroDashboard??(snapshot.pending||'UGX 0'));put(cards[3],zeroDashboard??(snapshot.team||'UGX 0'));put(cards[4],zeroDashboard??(snapshot.welcome||'UGX 0'));
   put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??(snapshot.profit||'UGX 0'));
   // The activation fee is loaded fresh from the member's own Supabase record below.
-  const expensesNode=document.getElementById('dashboardExpensesValue');if(expensesNode)expensesNode.textContent='Loading…';
+  restoreCachedActivationExpense(CURRENT_MEMBER_ID);
   const tasks=document.querySelectorAll('#tasks .task-row .task-amount');(snapshot.tasks||[]).forEach((value,index)=>put(tasks[index],value));
   currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);
  };
@@ -13663,14 +13677,16 @@ async function loadMemberWalletInternal(member=currentMember){
    offset+=1000;
   }
  };
- const [withdrawProfile,activationPayment,initialLedgerRead,commissionSummaryResult,initialWithdrawalsRead]=await Promise.all([
+ const [withdrawProfile,activationPayment,verifiedActivationPayment,initialLedgerRead,commissionSummaryResult,initialWithdrawalsRead]=await Promise.all([
   supabaseClient.from('profiles').select('phone,country').eq('id',member.id).maybeSingle(),
   supabaseClient.from('activation_payment_submissions').select('amount,currency,accounting_amount_ugx,package_code,status').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle(),
+  supabaseClient.from('activation_payment_submissions').select('amount,currency,accounting_amount_ugx,status').eq('user_id',member.id).eq('status','verified').order('created_at',{ascending:false}).limit(1).maybeSingle(),
   readMemberLedger(),
   supabaseClient.rpc('get_my_referral_commission_summary'),
   readMemberWithdrawals()
  ]);
  if(currentMember?.id!==member.id||(activeDashboardUserId&&activeDashboardUserId!==member.id))return;
+ renderDashboardActivationExpense(verifiedActivationPayment.data,verifiedActivationPayment.error,member.id);
  let activationPricing=null;
  if(!activationPayment.error&&String(activationPayment.data?.status||'').toLowerCase()==='verified'){
   try{activationPricing=await loadMemberActivationPricing(member);}
@@ -13678,23 +13694,6 @@ async function loadMemberWalletInternal(member=currentMember){
  }
  renderDashboardActivationStatus(activationPayment.data,activationPayment.error,withdrawProfile.data?.country,activationPricing);
  renderMemberPlanDashboard(activationPayment.data);
- const expensesEl=document.getElementById('dashboardExpensesValue');
- if(expensesEl){
-  if(activationPayment.error){expensesEl.textContent='UGX —';console.warn('Activation fee could not be loaded for dashboard expenses:',activationPayment.error);}
-  else{
-   const activationRecord=activationPayment.data;
-   const verified=String(activationRecord?.status||'').toLowerCase()==='verified';
-   const currency=String(activationRecord?.currency||'').toUpperCase();
-   const accountingAmount=Number(activationRecord?.accounting_amount_ugx);
-   const recordedAmount=Number(activationRecord?.amount);
-   const activationExpense=verified
-    ?(Number.isFinite(accountingAmount)&&accountingAmount>0?accountingAmount:(currency==='UGX'&&Number.isFinite(recordedAmount)&&recordedAmount>0?recordedAmount:null))
-    :0;
-   // This is the actual recorded activation fee, not the reward-ledger debit total
-   // or a cached dashboard figure. Do not apply the prelaunch zero-display override.
-   expensesEl.textContent=activationExpense===null?'UGX —':Math.max(0,activationExpense).toLocaleString(undefined,{maximumFractionDigits:2});
-  }
- }
  const savedPhone=withdrawProfile.data?.phone||member.user_metadata?.phone||member.phone||'';
  if(payoutEl)payoutEl.textContent=savedPhone||'No phone number saved';
  const phoneInput=document.getElementById('withdrawMobileNumber');if(phoneInput&&!phoneInput.value&&savedPhone)phoneInput.value=savedPhone;

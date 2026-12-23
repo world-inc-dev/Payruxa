@@ -1,4 +1,4 @@
-const CACHE_NAME = 'payruxa-shell-v88';
+const CACHE_NAME = 'payruxa-shell-v89';
 const BASE_URL = new URL('./', self.location.href);
 const SHELL_URLS = [
   BASE_URL.href,
@@ -35,32 +35,29 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  // Serve the current shell/assets from cache immediately, then refresh the cache
-  // in the background. A fresh service-worker version precaches the new release.
-  const networkUpdate = fetch(request, { cache: 'no-cache' }).then(async response => {
-    if (response && response.ok) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, response.clone()).catch(error => {
-        console.warn('[Payruxa] Cache write failed.', error);
-      });
-    }
-    return response;
-  }).catch(error => {
-    console.warn('[Payruxa] Network refresh failed; using cached content when available.', error);
-    return null;
-  });
-  event.waitUntil(networkUpdate.then(() => undefined));
-
+  // Keep installed-app launches lightweight: serve cached shell assets immediately.
+  // The versioned precache is refreshed during service-worker installation, so the
+  // app receives each release without a network revalidation on every asset request.
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
 
-    const fresh = await networkUpdate;
-    if (fresh) return fresh;
-    if (request.mode === 'navigate') {
-      const shell = await caches.match(BASE_URL.href);
-      if (shell) return shell;
+    try {
+      const fresh = await fetch(request);
+      if (fresh && fresh.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, fresh.clone()).catch(error => {
+          console.warn('[Payruxa] Cache write failed.', error);
+        });
+      }
+      return fresh;
+    } catch (error) {
+      console.warn('[Payruxa] Network request failed; using cached shell when available.', error);
+      if (request.mode === 'navigate') {
+        const shell = await caches.match(BASE_URL.href);
+        if (shell) return shell;
+      }
+      return Response.error();
     }
-    return Response.error();
   })());
 });

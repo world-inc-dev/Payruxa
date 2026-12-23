@@ -9627,6 +9627,10 @@ async function showDashboard(){
   currentMember=member;
   if(activeDashboardUserId&&activeDashboardUserId!==member.id)clearDashboardMemberPresentation();
   activeDashboardUserId=member.id;
+  // Start member-scoped dashboard reads immediately after Auth verification.
+  // Profile identity and activation access checks continue in parallel, so wallet/network
+  // data can be ready by the time the dashboard is revealed.
+  void startDashboardDataLoads({user:member});
   // Reveal the authenticated dashboard shell as soon as the session is verified.
   // Member-specific values remain placeholders until this member's Supabase reads finish.
   if(dashboard)dashboard.hidden=false;

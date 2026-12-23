@@ -7376,7 +7376,7 @@ html body #withdrawSubmenu .nav-link{
 </style>
 
 <link rel="stylesheet" href="./professional-ui.css?v=20261222-3">
-<link rel="stylesheet" href="./payruxa-dashboard-redesign.css?v=20261223-8">
+<link rel="stylesheet" href="./payruxa-dashboard-redesign.css?v=20261223-9">
 
 
 
@@ -7959,7 +7959,7 @@ html body #withdrawSubmenu .nav-link{
   <section class="card welcome-card payruxa-lofthela-hero">
     <div class="welcome-top">
       <div class="welcome-rank-row">
-        <span class="rank-badge welcome-rank-badge" id="memberRankBadge" aria-label="Current member rank: Starter"><span class="rank-symbol" id="rankSymbol" aria-hidden="true">🌱</span><strong id="memberRank">STARTER</strong></span>
+        <span class="rank-badge welcome-rank-badge" id="memberRankBadge" aria-label="Current member rank is syncing" aria-live="polite"><span class="rank-symbol" id="rankSymbol" aria-hidden="true">↻</span><strong id="memberRank">SYNCING</strong></span>
         <div class="currency-picker dashboard-currency-picker" role="group" aria-label="Display dashboard amounts in"><span>Currency</span><select id="dashboardCurrency" aria-label="Dashboard display currency">
           <option value="UGX">🇺🇬 UGX</option><option value="USD">🇺🇸 USD</option><option value="KES">🇰🇪 KES</option><option value="TZS">🇹🇿 TZS</option><option value="RWF">🇷🇼 RWF</option><option value="BIF">🇧🇮 BIF</option><option value="CDF">🇨🇩 CDF</option><option value="SSP">🇸🇸 SSP</option><option value="ETB">🇪🇹 ETB</option><option value="NGN">🇳🇬 NGN</option><option value="ZAR">🇿🇦 ZAR</option><option value="GHS">🇬🇭 GHS</option><option value="EUR">🇪🇺 EUR</option><option value="GBP">🇬🇧 GBP</option><option value="AED">🇦🇪 AED</option><option value="SAR">🇸🇦 SAR</option><option value="INR">🇮🇳 INR</option><option value="CNY">🇨🇳 CNY</option><option value="JPY">🇯🇵 JPY</option><option value="CAD">🇨🇦 CAD</option><option value="AUD">🇦🇺 AUD</option>
         </select></div>
@@ -10869,6 +10869,19 @@ const RANKS=[{name:'STARTER',min:0,symbol:'🌱'},{name:'BRONZE',min:5,symbol:'�
 function rankFor(n){let i=0;RANKS.forEach((r,k)=>{if(n>=r.min)i=k;});return {...RANKS[i],index:i};}
 function renderDailyReferralTarget(count,error){const value=document.getElementById('rankProgressCount'),target=document.getElementById('rankProgressTarget'),note=document.getElementById('dailyReferralTargetNote');if(value)value.textContent=error?'—':String(Math.min(5,Math.max(0,Number(count)||0)));if(target)target.textContent='of 5';if(note)note.textContent=error?'Daily target could not sync. Reconnecting to Supabase…':''}
 async function refreshDailyReferralTarget(){const member=await ensureMemberSession();if(!supabaseClient||!member?.id)return;try{const {data,error}=await supabaseClient.rpc('get_daily_referral_target_progress');renderDailyReferralTarget(data?.count||0,error);}catch(error){renderDailyReferralTarget(0,error);}}
+function renderRankUnavailable(label='SYNCING',symbol='↻'){
+ const badge=document.getElementById('memberRankBadge');
+ const rankText=document.getElementById('memberRank');
+ const rankSymbol=document.getElementById('rankSymbol');
+ const nextLabel=document.getElementById('rankNextLabel');
+ if(rankText)rankText.textContent=label;
+ if(rankSymbol)rankSymbol.textContent=symbol;
+ if(badge){
+  badge.setAttribute('aria-label',label==='SIGN IN'?'Sign in to view your current member rank':'Your member rank is '+label.toLowerCase());
+  badge.dataset.rankState=label==='UNAVAILABLE'?'unavailable':'loading';
+ }
+ if(nextLabel)nextLabel.textContent=label==='SIGN IN'?'SIGN IN TO VIEW':'WAITING FOR SUPABASE';
+}
 function renderNetwork(total,qualified){const rank=rankFor(qualified),next=RANKS[rank.index+1];const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};setText('memberRank',rank.name);setText('rankSymbol',rank.symbol);const badge=document.getElementById('memberRankBadge');if(badge)badge.setAttribute('aria-label','Current member rank: '+rank.name.charAt(0)+rank.name.slice(1).toLowerCase());setText('rankNextLabel',next?'NEXT: '+next.name:'TOP RANK');setText('totalReferralCount',Number(total).toLocaleString());setText('qualifiedReferralCount',Number(qualified).toLocaleString());const left=next?Math.max(0,next.min-qualified):0;setText('networkMessage',next?(left?'You need '+left+' more qualified '+(left===1?'referral':'referrals')+' to reach '+next.name+'.':'You have reached '+rank.name+'. Keep growing your network!'):'Congratulations! You have reached the highest Payruxa member rank.');}
 async function loadMemberReferralCommissions(member=currentMember){
  const host=document.getElementById('referralCommissionHistory');
@@ -11061,7 +11074,7 @@ async function loadMemberNetwork() {
  try {
  const user = await ensureMemberSession();
  if (!user) {
-  renderNetwork(0, 0);
+  renderRankUnavailable('SIGN IN','🔒');
   const dashboardIsOpen = authGate?.classList.contains('hidden');
   if (currentMember?.id || dashboardIsOpen) {
    message.textContent = 'Your dashboard is open, but the secure Supabase session is reconnecting. Your network data will reload automatically.';
@@ -11081,6 +11094,7 @@ async function loadMemberNetwork() {
 
  signInButton?.classList.remove('visible');
  currentMember = user;
+ renderRankUnavailable('SYNCING','↻');
  // Set identity from this authenticated session immediately; never show another member's fallback name.
  setMemberName(user.user_metadata?.username || (user.email ? user.email.split('@')[0] : 'Member'));
  restoreCachedWalletSnapshot(user.id);
@@ -11099,10 +11113,16 @@ async function loadMemberNetwork() {
 
  const profile = profileResult.error ? {} : (profileResult.data || {});
  const total = totalResult.error ? 0 : (totalResult.count || 0);
- const qualified = qualifiedResult.error ? 0 : (qualifiedResult.count || 0);
+ const qualified = qualifiedResult.error ? 0 : Number(qualifiedResult.count || 0);
  const joinedAt = user.created_at || profile.created_at;
  currentDirectActiveReferrals = qualified;
- renderNetwork(total, qualified);
+ if(qualifiedResult.error){
+  renderRankUnavailable('UNAVAILABLE','↻');
+  if(message)message.textContent='Your current rank could not be verified from Supabase. Your rank will appear when referral data reconnects.';
+  console.warn('Member rank could not be verified from Supabase:',qualifiedResult.error);
+ }else{
+  renderNetwork(total, qualified);
+ }
  renderDailyReferralTarget(dailyTargetResult?.data?.count || 0, dailyTargetResult?.error);
  if (!window.dailyReferralTargetTimer) {
   window.dailyReferralTargetTimer = setInterval(refreshDailyReferralTarget, 60000);
@@ -11718,7 +11738,7 @@ document.getElementById('topbarProfileOpen')?.addEventListener('click',()=>{
 document.getElementById('topbarProfileLogout')?.addEventListener('click',()=>{closeTopbarProfileDropdown();document.getElementById('logoutButton')?.click();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeTopbarProfileDropdown();});
 document.getElementById('profileLogoutButton')?.addEventListener('click',()=>document.getElementById('logoutButton')?.click());
-document.getElementById('logoutButton').addEventListener('click',async e=>{e.preventDefault();closeMenu();const button=e.currentTarget;button.style.pointerEvents='none';try{if(!supabaseClient)throw new Error('Authentication service is unavailable. Please refresh and try again.');intentionalSignOut=true;lastAuthenticatedAt=0;try{sessionStorage.removeItem(LAST_AUTH_KEY);}catch(e){}const {error}=await supabaseClient.auth.signOut();if(error)throw error;currentMember=null;resetMemberWorkspaceToDashboard();currentAvailableBalance=0;currentDirectActiveReferrals=0;activityRows=[];activitySubmissionMap={};if(globalChatChannel){await supabaseClient.removeChannel(globalChatChannel);globalChatChannel=null;}if(globalChatPresence){await supabaseClient.removeChannel(globalChatPresence);globalChatPresence=null;}if(memberConversationChannel){await supabaseClient.removeChannel(memberConversationChannel);memberConversationChannel=null;}currentPrivateConversation=null;teamRows=[];document.getElementById('teamMembersList').innerHTML='<div class="activity-empty">Sign in to view your team.</div>';renderNetwork(0,0);document.getElementById('networkMessage').textContent='You are signed out. Sign in to view your account.';setAuthMode('login');requireAuth();showAuthMessage('You have been signed out successfully.','success');}catch(error){console.error('Logout failed:',error);showAuthMessage(error.message||'Could not sign out. Please try again.','error');}finally{button.style.pointerEvents='';}});
+document.getElementById('logoutButton').addEventListener('click',async e=>{e.preventDefault();closeMenu();const button=e.currentTarget;button.style.pointerEvents='none';try{if(!supabaseClient)throw new Error('Authentication service is unavailable. Please refresh and try again.');intentionalSignOut=true;lastAuthenticatedAt=0;try{sessionStorage.removeItem(LAST_AUTH_KEY);}catch(e){}const {error}=await supabaseClient.auth.signOut();if(error)throw error;currentMember=null;resetMemberWorkspaceToDashboard();currentAvailableBalance=0;currentDirectActiveReferrals=0;activityRows=[];activitySubmissionMap={};if(globalChatChannel){await supabaseClient.removeChannel(globalChatChannel);globalChatChannel=null;}if(globalChatPresence){await supabaseClient.removeChannel(globalChatPresence);globalChatPresence=null;}if(memberConversationChannel){await supabaseClient.removeChannel(memberConversationChannel);memberConversationChannel=null;}currentPrivateConversation=null;teamRows=[];document.getElementById('teamMembersList').innerHTML='<div class="activity-empty">Sign in to view your team.</div>';renderRankUnavailable('SIGN IN','🔒');document.getElementById('networkMessage').textContent='You are signed out. Sign in to view your account.';setAuthMode('login');requireAuth();showAuthMessage('You have been signed out successfully.','success');}catch(error){console.error('Logout failed:',error);showAuthMessage(error.message||'Could not sign out. Please try again.','error');}finally{button.style.pointerEvents='';}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 function updateWeeklyScheduleLive(){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Kampala',weekday:'short',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date()).map(p=>[p.type,p.value]));
@@ -13564,7 +13584,7 @@ async function initialiseMemberFeatures(session){
 /* AUTH-GATED ENTRY: restore a persisted session before exposing the sign-in screen. */
 authGate.style.visibility='hidden';
 setAuthMode('login');
-renderNetwork(0,0);
+renderRankUnavailable('SIGN IN','🔒');
 if(supabaseClient){
   /* Keep the branded boot screen visible until the saved session is resolved.
      This prevents the public landing page flashing before an authenticated member's
@@ -13597,7 +13617,7 @@ if(supabaseClient){
     if(event==='PASSWORD_RECOVERY'){requireAuth();document.getElementById('authForm').classList.add('auth-hidden-field');document.getElementById('authSwitchLine').classList.add('auth-hidden-field');document.getElementById('forgotPassword').classList.add('auth-hidden-field');document.getElementById('forgotPasswordPanel').classList.add('auth-hidden-field');document.getElementById('newPasswordPanel').classList.remove('auth-hidden-field');showAuthMessage('Secure link verified. Set your new password below.','success');}
     if(event==='SIGNED_OUT'){
       if(intentionalSignOut){
-        currentMember=null;window.__genzbagAuthenticatedUserId=null;renderNetwork(0,0);initialiseMemberFeatures(null);intentionalSignOut=false;lastAuthenticatedAt=0;
+        currentMember=null;window.__genzbagAuthenticatedUserId=null;renderRankUnavailable('SIGN IN','🔒');initialiseMemberFeatures(null);intentionalSignOut=false;lastAuthenticatedAt=0;
         try{sessionStorage.removeItem(LAST_AUTH_KEY);}catch(e){}
         removeSessionNotice();setAuthMode('login');requireAuth();
       }else if(!authRecoveryInProgress){
@@ -13607,7 +13627,7 @@ if(supabaseClient){
             const refreshed=await refreshSessionSafely();
             if(!refreshed.error&&refreshed.data?.session){currentMember=refreshed.data.session.user;markSessionAlive(refreshed.data.session);const dashboardReady=await showDashboard();if(dashboardReady)void startDashboardDataLoads(refreshed.data.session);}
             else if(isInvalidStoredSessionError(refreshed.error)){await clearInvalidLocalSession();}
-            else if(!beginAuthGrace()){currentMember=null;renderNetwork(0,0);initialiseMemberFeatures(null);setAuthMode('login');requireAuth();}
+            else if(!beginAuthGrace()){currentMember=null;renderRankUnavailable('SIGN IN','🔒');initialiseMemberFeatures(null);setAuthMode('login');requireAuth();}
           }catch(e){if(!beginAuthGrace()){currentMember=null;setAuthMode('login');requireAuth();}}
           finally{authRecoveryInProgress=false;}
         },0);
@@ -19986,6 +20006,42 @@ html body #dashboard .page-view:not(#dashboardPage) :is(.activity-card,.market-c
 @media(prefers-reduced-motion:reduce){
   html body #dashboard .page-view:not(#dashboardPage) *,
   html body #sidebar *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+
+/* payruxa-rank-solid-readable-v1: final rank badge authority */
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-row{
+  position:relative!important;z-index:4!important;isolation:isolate!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-row > .rank-badge.welcome-rank-badge{
+  display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;
+  min-height:32px!important;height:32px!important;box-sizing:border-box!important;padding:3px 12px!important;
+  position:relative!important;z-index:5!important;isolation:isolate!important;
+  background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+  color:#06452A!important;-webkit-text-fill-color:#06452A!important;
+  border:1px solid #FFFFFF!important;border-radius:999px!important;
+  opacity:1!important;filter:none!important;mix-blend-mode:normal!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-shadow:0 2px 0 rgba(4,47,36,.14),0 4px 10px rgba(4,47,36,.10)!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-row > .rank-badge.welcome-rank-badge::before,
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-row > .rank-badge.welcome-rank-badge::after{
+  content:none!important;display:none!important;background:none!important;filter:none!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-row > .rank-badge.welcome-rank-badge .rank-symbol{
+  display:grid!important;place-items:center!important;flex:0 0 22px!important;width:22px!important;height:22px!important;
+  border:1px solid #B8DCC4!important;border-radius:50%!important;
+  background:#E0F2E5!important;background-color:#E0F2E5!important;background-image:none!important;
+  color:#06452A!important;-webkit-text-fill-color:#06452A!important;
+  opacity:1!important;filter:none!important;box-shadow:none!important;text-shadow:none!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-row > .rank-badge.welcome-rank-badge strong{
+  display:inline-block!important;color:#06452A!important;-webkit-text-fill-color:#06452A!important;
+  font-size:11px!important;font-weight:950!important;line-height:1!important;letter-spacing:.55px!important;
+  opacity:1!important;filter:none!important;text-shadow:none!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-rank-row > .rank-badge.welcome-rank-badge[data-rank-state="unavailable"]{
+  background:#FFF4E5!important;border-color:#E8C98F!important;color:#704A12!important;
 }
 
 </style>

@@ -11527,7 +11527,6 @@ async function loadMemberNetwork() {
  const signInButton = document.getElementById('networkSignInButton');
  try {
  const user = await ensureMemberSession();
- if (!user || (requestedUserId&&user.id!==requestedUserId) || (activeDashboardUserId&&activeDashboardUserId!==user.id)) return;
  if (!user) {
   renderRankUnavailable('SIGN IN','🔒');
   const dashboardIsOpen = authGate?.classList.contains('hidden');
@@ -11546,6 +11545,7 @@ async function loadMemberNetwork() {
   }
   return;
  }
+ if ((requestedUserId&&user.id!==requestedUserId) || (activeDashboardUserId&&activeDashboardUserId!==user.id)) return;
 
  signInButton?.classList.remove('visible');
  currentMember = user;

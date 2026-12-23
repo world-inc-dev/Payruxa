@@ -8423,7 +8423,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
   <section class="card dashboard-referral-card">
     <div class="ref-header"><h2>Refer & Earn 💰</h2><p>Share your personal Payruxa invitation link with friends.</p></div>
     <div class="ref-body"><label for="dashboardRefLink">YOUR UNIQUE REFERRAL LINK</label>
-      <div class="ref-input-row"><input id="dashboardRefLink" type="text" readonly value="Sign in to load your referral link"><button class="copy-btn" id="dashboardCopyButton" type="button">Copy</button></div>
+      <div class="ref-input-row"><input id="dashboardRefLink" type="text" readonly value="Loading your personal referral link…"><button class="copy-btn" id="dashboardCopyButton" type="button">Copy</button></div>
       <div class="share-buttons"><button class="share-btn whatsapp" id="dashboardWhatsappButton" type="button">WhatsApp</button><button class="share-btn share-link" id="dashboardShareButton" type="button">Share Link</button></div>
       <p class="copy-feedback" id="dashboardCopyFeedback" aria-live="polite"></p>
     </div>
@@ -8722,7 +8722,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
         <input
           id="refLink"
           type="text"
-          value="https://genzbag.com/register?ref=YOURNAME"
+          value="Loading your personal referral link…"
           readonly
         >
         <button class="copy-btn" id="copyButton" type="button">Copy</button>
@@ -8742,7 +8742,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
     </div>
     <section class="card referral-commission-history">
       <div class="ref-header"><h3>Referral commission history</h3><p>Individual commission amounts appear here, not on your main dashboard.</p></div>
-      <div id="referralCommissionHistory" class="empty-state" aria-live="polite">Sign in to load your commission history.</div>
+      <div id="referralCommissionHistory" class="empty-state" aria-live="polite">Open Refer & Earn to load your commission history.</div>
     </section>
   </section>
 
@@ -8790,7 +8790,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
       </div>
       <div class="profile-referral-link-block">
         <label for="profileReferralLink">Your unique referral link</label>
-        <div class="profile-referral-link-row"><input id="profileReferralLink" type="text" readonly value="Sign in to load your referral link"><button type="button" id="profileCopyReferralButton">Copy link</button></div>
+        <div class="profile-referral-link-row"><input id="profileReferralLink" type="text" readonly value="Loading your personal referral link…"><button type="button" id="profileCopyReferralButton">Copy link</button></div>
         <p id="profileReferralFeedback" class="profile-form-message" aria-live="polite"></p>
       </div>
     </section>
@@ -11262,7 +11262,7 @@ document.getElementById('claimDirectReferralBonusButton')?.addEventListener('cli
 const referralInput=document.getElementById('refLink'),feedback=document.getElementById('copyFeedback');
 const dashboardReferralInput=document.getElementById('dashboardRefLink'),dashboardReferralFeedback=document.getElementById('dashboardCopyFeedback');
 function syncReferralLinks(value){[referralInput,dashboardReferralInput].forEach(el=>{if(el)el.value=value;});}
-async function copyReferralValue(input,feedbackEl){const v=input?.value||'';if(!v||v.startsWith('Sign in')){if(feedbackEl)feedbackEl.textContent='Sign in to load your personal referral link.';return;}try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(v);else{input.focus();input.select();input.setSelectionRange(0,v.length);if(!document.execCommand('copy'))throw Error('Copy failed');}if(feedbackEl)feedbackEl.textContent='Referral link copied successfully!';}catch(e){input.focus();input.select();if(feedbackEl)feedbackEl.textContent='Select and copy your referral link.';}}
+async function copyReferralValue(input,feedbackEl){const v=input?.value||'';if(!/^https?:\/\//i.test(v)){if(feedbackEl)feedbackEl.textContent='Your personal referral link is still loading. Please wait and try again.';return;}try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(v);else{input.focus();input.select();input.setSelectionRange(0,v.length);if(!document.execCommand('copy'))throw Error('Copy failed');}if(feedbackEl)feedbackEl.textContent='Referral link copied successfully!';}catch(e){input.focus();input.select();if(feedbackEl)feedbackEl.textContent='Select and copy your referral link.';}}
 async function copyReferralLink(){return copyReferralValue(referralInput,feedback);}
 document.getElementById('copyButton').addEventListener('click',copyReferralLink);
 document.getElementById('whatsappButton').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent('Join me on Payruxa! A home of Digital Income. '+referralInput.value),'_blank','noopener,noreferrer'));
@@ -11357,6 +11357,7 @@ async function loadReferralWorkspace(){
   if(!member?.id){if(host)host.textContent='Your secure sign-in session could not be restored. Please sign in again to load your referral information.';return;}
   currentMember=member;
   await Promise.all([loadMemberNetwork(),loadMemberReferralCommissions(member)]);
+  if(currentMember?.id!==member.id)return;
  }catch(error){
   if(host)host.textContent='Your referral information could not be refreshed. Please try again.';
   console.warn('Refer & Earn workspace load failed:',error);

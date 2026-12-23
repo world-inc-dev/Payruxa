@@ -18482,5 +18482,83 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.car
 }
 </style>
 
+
+<style id="payruxa-balance-fade-and-desktop-fit-v1">
+/* Lower balance cards: deep colour at the left, smoothly fading to the right. */
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1){
+ background:linear-gradient(105deg,#075E35 0%,#0B7544 48%,#168B53 100%)!important;
+ border-color:#075E35!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(2){
+ background:linear-gradient(105deg,#123C83 0%,#1C529B 48%,#2868BA 100%)!important;
+ border-color:#123C83!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(3){
+ background:linear-gradient(105deg,#861B2B 0%,#A72A3B 48%,#C13B4A 100%)!important;
+ border-color:#861B2B!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(4){
+ background:linear-gradient(105deg,#873B08 0%,#A95012 48%,#C56A1C 100%)!important;
+ border-color:#873B08!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(5){
+ background:linear-gradient(105deg,#4B2B91 0%,#6340AA 48%,#7953C6 100%)!important;
+ border-color:#4B2B91!important;
+}
+/* Keep every label, currency marker and amount legible on the darker gradient. */
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card,
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card .card-top,
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card .card-top span,
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card .balance-value{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card .pill{
+ background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.48)!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+/* Desktop: reserve the sidebar lane, use the remaining viewport, and give amounts room. */
+@media(min-width:900px){
+ html body #dashboard.main:not([hidden]){
+  box-sizing:border-box!important;margin-left:260px!important;margin-right:0!important;
+  width:calc(100% - 260px)!important;max-width:none!important;
+  padding:22px clamp(18px,2vw,30px) 42px!important;
+ }
+ html body #dashboardPage:not([hidden]){
+  width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;
+ }
+ html body #dashboardPage .balance-grid.payruxa-balance-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;width:100%!important;max-width:none!important;min-width:0!important;
+ }
+ html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:13px!important;min-width:0!important;width:100%!important;
+  min-height:116px!important;padding:17px 18px!important;overflow:hidden!important;
+ }
+ html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card .card-top{
+  width:100%!important;min-width:0!important;flex:0 0 auto!important;
+ }
+ html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card .card-amount{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex-wrap:nowrap!important;gap:8px!important;width:100%!important;min-width:0!important;
+  margin:0!important;overflow:visible!important;
+ }
+ html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card .pill{
+  flex:0 0 auto!important;
+ }
+ html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card .balance-value{
+  display:block!important;min-width:0!important;max-width:100%!important;
+  white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+  font-size:clamp(16px,1.55vw,21px)!important;line-height:1.25!important;
+  letter-spacing:-.45px!important;font-variant-numeric:tabular-nums!important;
+ }
+}
+/* At narrower desktop widths, two roomy columns prevent amount clipping. */
+@media(min-width:900px) and (max-width:1099px){
+ html body #dashboardPage .balance-grid.payruxa-balance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body #dashboardPage .balance-grid.payruxa-balance-grid>.balance-card .balance-value{font-size:clamp(16px,1.8vw,20px)!important}
+}
+</style>
+
 </body>
 </html>

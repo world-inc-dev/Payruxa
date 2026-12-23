@@ -7376,7 +7376,7 @@ html body #withdrawSubmenu .nav-link{
 </style>
 
 <link rel="stylesheet" href="./professional-ui.css?v=20261222-3">
-<link rel="stylesheet" href="./payruxa-dashboard-redesign.css?v=20261223-7">
+<link rel="stylesheet" href="./payruxa-dashboard-redesign.css?v=20261223-8">
 
 
 
@@ -7854,9 +7854,15 @@ html body #withdrawSubmenu .nav-link{
       <span class="brand-logo" aria-hidden="true"><img src="./app-icon.svg?v=12" alt="" width="100%" height="100%" decoding="async" /></span>
       <span class="brand-wordmark">Payruxa</span>
     </button>
-    <a class="topbar-profile" href="#profile" aria-label="Open my profile" title="My profile">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.8-3.2 3.3-5 7.2-5s6.4 1.8 7.2 5"></path></svg>
-    </a>
+    <div class="topbar-profile-wrap" id="topbarProfileWrap">
+      <button class="topbar-profile" id="topbarProfileButton" type="button" aria-label="Open account menu" title="Account menu" aria-haspopup="menu" aria-expanded="false" aria-controls="topbarProfileDropdown">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.8-3.2 3.3-5 7.2-5s6.4 1.8 7.2 5"></path></svg>
+      </button>
+      <div class="topbar-profile-dropdown" id="topbarProfileDropdown" role="menu" aria-labelledby="topbarProfileButton" hidden>
+        <button type="button" class="topbar-profile-menu-item" id="topbarProfileOpen" role="menuitem"><span aria-hidden="true">👤</span> Profile</button>
+        <button type="button" class="topbar-profile-menu-item is-logout" id="topbarProfileLogout" role="menuitem"><span aria-hidden="true">↪</span> Log out</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -11665,6 +11671,28 @@ function resetMemberWorkspaceToDashboard(){
  if(dashboardPage)dashboardPage.scrollTop=0;
  window.scrollTo({top:0,behavior:'auto'});
 }
+// Top-right account menu: keep the dropdown separate from the page router.
+const topbarProfileWrap=document.getElementById('topbarProfileWrap');
+const topbarProfileButton=document.getElementById('topbarProfileButton');
+const topbarProfileDropdown=document.getElementById('topbarProfileDropdown');
+function closeTopbarProfileDropdown(){if(!topbarProfileDropdown||!topbarProfileButton)return;topbarProfileDropdown.hidden=true;topbarProfileButton.setAttribute('aria-expanded','false');}
+function toggleTopbarProfileDropdown(){if(!topbarProfileDropdown||!topbarProfileButton)return;const opening=topbarProfileDropdown.hidden;topbarProfileDropdown.hidden=!opening;topbarProfileButton.setAttribute('aria-expanded',String(opening));}
+topbarProfileButton?.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();toggleTopbarProfileDropdown();});
+topbarProfileDropdown?.addEventListener('click',event=>event.stopPropagation());
+document.addEventListener('click',event=>{if(topbarProfileWrap&&!topbarProfileWrap.contains(event.target))closeTopbarProfileDropdown();});
+document.getElementById('topbarProfileOpen')?.addEventListener('click',()=>{
+ closeTopbarProfileDropdown();
+ const target=document.getElementById('profile');
+ if(!target)return;
+ document.querySelectorAll('.nav-link').forEach(link=>link.classList.toggle('active',(link.getAttribute('href')||'').replace(/^#/,'')==='profile'));
+ document.querySelectorAll('.page-view').forEach(page=>{page.hidden=page!==target;});
+ const workspace=document.getElementById('featureWorkspace');if(workspace)workspace.hidden=true;
+ if(typeof closeMenu==='function')closeMenu();
+ if(typeof loadMemberNetwork==='function')loadMemberNetwork();
+ target.scrollIntoView({behavior:'auto',block:'start'});
+});
+document.getElementById('topbarProfileLogout')?.addEventListener('click',()=>{closeTopbarProfileDropdown();document.getElementById('logoutButton')?.click();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeTopbarProfileDropdown();});
 document.getElementById('profileLogoutButton')?.addEventListener('click',()=>document.getElementById('logoutButton')?.click());
 document.getElementById('logoutButton').addEventListener('click',async e=>{e.preventDefault();closeMenu();const button=e.currentTarget;button.style.pointerEvents='none';try{if(!supabaseClient)throw new Error('Authentication service is unavailable. Please refresh and try again.');intentionalSignOut=true;lastAuthenticatedAt=0;try{sessionStorage.removeItem(LAST_AUTH_KEY);}catch(e){}const {error}=await supabaseClient.auth.signOut();if(error)throw error;currentMember=null;resetMemberWorkspaceToDashboard();currentAvailableBalance=0;currentDirectActiveReferrals=0;activityRows=[];activitySubmissionMap={};if(globalChatChannel){await supabaseClient.removeChannel(globalChatChannel);globalChatChannel=null;}if(globalChatPresence){await supabaseClient.removeChannel(globalChatPresence);globalChatPresence=null;}if(memberConversationChannel){await supabaseClient.removeChannel(memberConversationChannel);memberConversationChannel=null;}currentPrivateConversation=null;teamRows=[];document.getElementById('teamMembersList').innerHTML='<div class="activity-empty">Sign in to view your team.</div>';renderNetwork(0,0);document.getElementById('networkMessage').textContent='You are signed out. Sign in to view your account.';setAuthMode('login');requireAuth();showAuthMessage('You have been signed out successfully.','success');}catch(error){console.error('Logout failed:',error);showAuthMessage(error.message||'Could not sign out. Please try again.','error');}finally{button.style.pointerEvents='';}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});

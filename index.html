@@ -18856,5 +18856,126 @@ html body #dashboardPage:not([hidden]) .balance-grid>.balance-card{transition:bo
 }
 </style>
 
+
+<style id="payruxa-white-glass-correction-v1">
+/* Light, milky-white glass correction: remove the dark canvas and restore crisp contrast. */
+html,body{background:#F3F6F8!important}
+html body{
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.98),transparent 48%),
+  radial-gradient(ellipse at 96% 8%,rgba(225,237,243,.72),transparent 42%),
+  linear-gradient(145deg,#F8FAFC 0%,#EEF3F6 52%,#F5F7F9 100%)!important;
+ background-attachment:fixed!important;
+ color:#243443!important;
+}
+html body .topbar{
+ background:rgba(255,255,255,.70)!important;
+ border-bottom:1px solid rgba(255,255,255,.88)!important;
+ box-shadow:0 6px 24px rgba(31,54,72,.07),inset 0 1px 0 rgba(255,255,255,.95)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(145%)!important;backdrop-filter:blur(24px) saturate(145%)!important;
+}
+html body #dashboard.main:not([hidden]),html body #dashboardPage:not([hidden]){
+ background:transparent!important;background-color:transparent!important;color:#263746!important;
+}
+html body #dashboardPage:not([hidden])>.card,
+html body #dashboardPage:not([hidden]) .dashboard-insights-card,
+html body #dashboardPage:not([hidden]) .dashboard-referral-card,
+html body #dashboardPage:not([hidden]) .dashboard-schedule-card,
+html body #dashboardPage:not([hidden]) .dashboard-profile-card,
+html body #dashboardPage:not([hidden]) .dashboard-app-promo,
+html body #dashboardPage:not([hidden]) #tasks.card{
+ background:linear-gradient(135deg,rgba(255,255,255,.84),rgba(255,255,255,.56) 62%,rgba(247,250,252,.48))!important;
+ background-color:rgba(255,255,255,.68)!important;
+ color:#263746!important;
+ border:1px solid rgba(255,255,255,.94)!important;
+ border-radius:20px!important;
+ box-shadow:0 12px 30px rgba(35,57,74,.08),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(215,225,232,.28)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(140%)!important;backdrop-filter:blur(22px) saturate(140%)!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero{
+ background:linear-gradient(135deg,rgba(255,255,255,.90),rgba(255,255,255,.70) 65%,rgba(239,246,249,.64))!important;
+ background-color:rgba(255,255,255,.78)!important;
+ border:1px solid rgba(255,255,255,.98)!important;
+ box-shadow:0 14px 34px rgba(35,57,74,.09),inset 0 1px 0 #fff!important;
+ -webkit-backdrop-filter:blur(26px) saturate(145%)!important;backdrop-filter:blur(26px) saturate(145%)!important;
+ color:#263746!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-top,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials{
+ background:transparent!important;color:#263746!important;
+}
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-top *,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-top .welcome-name,
+html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-top .welcome-subtitle{
+ color:#263746!important;-webkit-text-fill-color:#263746!important;text-shadow:none!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .profit-box{
+ background:linear-gradient(112deg,rgba(5,90,53,.96),rgba(18,128,75,.88) 60%,rgba(76,155,112,.78))!important;
+ border:1px solid rgba(20,132,79,.42)!important;border-left:4px solid #16864F!important;
+ box-shadow:0 8px 20px rgba(0,70,39,.13),inset 0 1px 0 rgba(255,255,255,.26)!important;
+ color:#fff!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.card.welcome-card.payruxa-lofthela-hero .welcome-financials .expenses-card{
+ background:linear-gradient(112deg,rgba(119,30,50,.96),rgba(168,46,69,.88) 60%,rgba(198,106,117,.78))!important;
+ border:1px solid rgba(173,54,75,.42)!important;border-left:4px solid #C9475D!important;
+ box-shadow:0 8px 20px rgba(91,20,37,.13),inset 0 1px 0 rgba(255,255,255,.26)!important;
+ color:#fff!important;
+}
+html body #dashboardPage:not([hidden]) .profit-box *,
+html body #dashboardPage:not([hidden]) .expenses-card *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card{
+ border:1px solid rgba(255,255,255,.92)!important;
+ box-shadow:0 10px 24px rgba(35,57,74,.08),inset 0 1px 0 rgba(255,255,255,.88)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(145%)!important;backdrop-filter:blur(20px) saturate(145%)!important;
+}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(1){background:linear-gradient(110deg,rgba(202,239,222,.90),rgba(225,247,236,.68) 58%,rgba(255,255,255,.55))!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(2){background:linear-gradient(110deg,rgba(207,229,241,.92),rgba(229,242,248,.70) 58%,rgba(255,255,255,.56))!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(3){background:linear-gradient(110deg,rgba(244,218,229,.92),rgba(250,235,241,.70) 58%,rgba(255,255,255,.56))!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(4){background:linear-gradient(110deg,rgba(247,230,205,.94),rgba(251,242,225,.72) 58%,rgba(255,255,255,.56))!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card:nth-child(5){background:linear-gradient(110deg,rgba(225,221,244,.92),rgba(239,236,250,.70) 58%,rgba(255,255,255,.56))!important}
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card .card-top span,
+html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card .balance-value{
+ color:#263746!important;-webkit-text-fill-color:#263746!important;text-shadow:none!important
+}
+html body #dashboardPage:not([hidden]) #tasks.card{
+ background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(245,249,251,.66))!important;
+}
+html body #dashboardPage:not([hidden]) #tasks .section-heading,
+html body #dashboardPage:not([hidden]) .dashboard-referral-card .ref-header,
+html body #dashboardPage:not([hidden]) .dashboard-schedule-card .schedule-header,
+html body #dashboardPage:not([hidden]) .dashboard-profile-card .profile-header{
+ background:rgba(255,255,255,.48)!important;border-bottom:1px solid rgba(206,218,226,.48)!important;
+}
+html body #dashboardPage:not([hidden]) .dashboard-insights-head h2,
+html body #dashboardPage:not([hidden]) .dashboard-insights-head p,
+html body #dashboardPage:not([hidden]) .dashboard-recent-head,
+html body #dashboardPage:not([hidden]) .dashboard-recent-head span,
+html body #dashboardPage:not([hidden]) .dashboard-recent-info strong,
+html body #dashboardPage:not([hidden]) .dashboard-recent-info small,
+html body #dashboardPage:not([hidden]) .dashboard-week-day small{color:#34495A!important}
+html body #dashboardPage:not([hidden]) .dashboard-week-chart,
+html body #dashboardPage:not([hidden]) .dashboard-recent-row{border-color:rgba(105,128,145,.18)!important}
+html body #dashboardPage:not([hidden]) .dashboard-week-track{background:rgba(83,109,127,.12)!important}
+html body #dashboardPage:not([hidden]) .dashboard-recent-icon{background:rgba(224,233,239,.72)!important;color:#34495A!important}
+html body #dashboardPage:not([hidden]) .dashboard-recent-amount{color:#16804C!important}
+html body #dashboardPage:not([hidden]) .dashboard-recent-amount.debit{color:#B63D53!important}
+html body #dashboardPage:not([hidden]) .activation-access-note{
+ background:rgba(255,250,235,.88)!important;border:1px solid rgba(230,208,154,.60)!important;
+ -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+}
+@media(prefers-reduced-transparency:reduce){
+ html body #dashboardPage:not([hidden])>.card,
+ html body #dashboardPage:not([hidden]) .dashboard-insights-card,
+ html body #dashboardPage:not([hidden]) .dashboard-referral-card,
+ html body #dashboardPage:not([hidden]) .dashboard-schedule-card,
+ html body #dashboardPage:not([hidden]) .dashboard-profile-card,
+ html body #dashboardPage:not([hidden]) .dashboard-app-promo,
+ html body #dashboardPage:not([hidden]) #tasks.card,
+ html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+ }
+}
+</style>
+
 </body>
 </html>

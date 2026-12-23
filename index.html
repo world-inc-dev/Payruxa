@@ -19347,5 +19347,26 @@ html body #app.page-view #appInstallHelp{
 }
 </style>
 
+
+<!-- PAYRUXA DASHBOARD VISIBILITY FIX + GLOBAL BOLD TYPOGRAPHY -->
+<style id="payruxa-hidden-page-visibility-and-bold-text-fix">
+/* Dashboard page sections marked hidden must never leak into the visible dashboard after its footer. */
+html body #dashboard .page-view[hidden],
+html body #dashboard [hidden],
+html body #featureWorkspace [hidden]{
+  display:none!important;
+}
+/* Keep the dashboard footer as the final visible dashboard section; hidden routes stay hidden until navigation activates them. */
+/* Global typography request: bold all platform text consistently. */
+html body,
+html body *{
+  font-weight:700!important;
+}
+html body input::placeholder,
+html body textarea::placeholder{
+  font-weight:700!important;
+}
+</style>
+
 </body>
 </html>

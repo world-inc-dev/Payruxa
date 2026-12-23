@@ -19021,44 +19021,9 @@ html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currenc
 html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-currency-picker select{
   color:#173b2d!important;-webkit-text-fill-color:#173b2d!important;
 }
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials{
-  display:flex!important;gap:0!important;width:100%!important;padding:0!important;margin:16px 0 14px!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.profit-box,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.expenses-card{
-  box-sizing:border-box!important;display:flex!important;flex:1 1 50%!important;width:50%!important;
-  height:96px!important;min-height:96px!important;padding:16px!important;
-  justify-content:center!important;gap:7px!important;border:0!important;border-radius:0!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.profit-box{
-  background:#042F24!important;color:#fff!important;border-radius:14px 0 0 14px!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.expenses-card{
-  background:#fff!important;color:#172033!important;border-radius:0 14px 14px 0!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box small,
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .profit-box strong{color:#fff!important}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-title{color:#64748b!important}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .expenses-value{color:#172033!important;font-weight:900!important}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .lofthela-financial-icon{display:none!important}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-quick-actions{
-  display:flex!important;align-items:flex-start!important;justify-content:space-around!important;
-  width:100%!important;gap:0!important;margin:0!important;padding:2px 0 0!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-quick-actions .dashboard-action{
-  display:flex!important;flex:1 1 50%!important;width:50%!important;min-width:0!important;
-  flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
-  gap:6px!important;padding:0!important;margin:0!important;border:0!important;
-  background:transparent!important;box-shadow:none!important;text-align:center!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-action-icon{
-  display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
-  flex:0 0 44px!important;border-radius:50%!important;background:#fff!important;
-  color:#0B7A5C!important;font-size:20px!important;
-}
-html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-action strong{
-  color:#fff!important;font-size:12px!important;font-weight:800!important;text-align:center!important;
-}
+/* Removed the PR97 quick-action-in-hero and fixed financial-tile overrides.
+   The welcome financial cards now inherit the pre-existing grid, spacing,
+   responsive sizing and independent green/red glass treatments. */
 html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid{gap:14px!important}
 html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card{
   box-sizing:border-box!important;position:relative!important;overflow:hidden!important;
@@ -19105,12 +19070,7 @@ html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balan
 }
 html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card .card-top,
 html body #dashboardPage:not([hidden]) .balance-grid.payruxa-balance-grid>.balance-card .card-amount{position:relative!important;z-index:2!important}
-@media(max-width:600px){
- html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials{gap:0!important}
- html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.profit-box,
- html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .welcome-financials>.expenses-card{height:96px!important;min-height:96px!important;padding:16px!important}
- html body #dashboardPage:not([hidden]) .payruxa-lofthela-hero .dashboard-quick-actions{gap:0!important}
-}
+/* The original mobile financial-card spacing and sizing rules are restored. */
 </style>
 
 </body>

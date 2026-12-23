@@ -54,6 +54,9 @@ def main():
     checks = [
         check("member frontend", args.frontend + "index.html", marker="<html", retries=5),
         check("rank contrast override", args.frontend + "index.html", marker="payruxa-rank-solid-readable-v1", retries=5),
+        check("final readable text and referral layout overrides", args.frontend + "index.html", marker="payruxa-final-readable-text-and-referral-fit-v1", retries=5),
+        check("referral history has contained horizontal scrolling", args.frontend + "index.html", marker="#referralCommissionHistory", retries=5),
+        check("referral page does not clip its outer content", args.frontend + "index.html", marker="html body #dashboard #referrals {", absent_marker="html body #dashboard #referrals{overflow:hidden!important}", retries=5),
         check("marketplace visibility isolation", args.frontend + "index.html", marker="html body #dashboard .page-view[hidden]", absent_marker="html body #dashboard #marketplacePage{display:block!important}", retries=5),
         check("marketplace remains an initially hidden page", args.frontend + "index.html", marker='<section class="page-view" id="marketplacePage" hidden>', retries=5),
         check("rank ceiling remains Diamond at 100+", args.frontend + "index.html", marker="const RANKS=[{name:'STARTER',min:0,symbol:'🌱'},{name:'BRONZE',min:5,symbol:'🥉'},{name:'SILVER',min:15,symbol:'🥈'},{name:'GOLD',min:30,symbol:'🥇'},{name:'PLATINUM',min:50,symbol:'💠'},{name:'DIAMOND',min:100,symbol:'💎'}];", retries=5),

@@ -8390,7 +8390,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
         </select></div>
       </div>
       <div class="welcome-info">
-        
+        <h2 id="dashboardWelcomeGreeting" hidden>Hi, <span id="dashboardWelcomeName"></span> <span class="welcome-wave-emoji" aria-hidden="true">👋</span></h2>
         <p class="welcome-greeting-line">Here is what’s happening with your Payruxa account today.</p>
       </div>
       <span class="active-badge status-error" id="accountActivationBadge" hidden>Checking status</span>
@@ -9641,7 +9641,8 @@ async function showDashboard(){
    if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id){if(entryVersion===dashboardEntryVersion)hidePayruxaDashboardLoader();return false;}
    if(profileError)console.warn('Dashboard identity profile could not be loaded:',profileError.message);
   }
-  const displayName=String(profile?.username||member.user_metadata?.username||member.user_metadata?.user_name||member.email?.split('@')[0]||'Member').trim()||'Member';
+  // The dashboard greeting is populated only from this member's Supabase profile username.
+  const displayName=String(profile?.username||'').trim();
   setMemberName(displayName);
   // Cached figures are user-keyed and are restored only after the Auth identity is verified.
   restoreCachedWalletSnapshot(member.id);
@@ -11542,7 +11543,7 @@ function renderAccountActivationStatus(record,error,country){
  if(note){note.classList.add('visible');title.textContent='Activation required';message.textContent='Your account is created, but the dashboard is locked until your activation payment is approved.';detail.textContent='Enter your MTN or Airtel Mobile Money number on the activation page and approve the payment prompt on your phone.';}
  setProfileState('inactive','Activation required','Your account is registered, but no verified activation is recorded yet.','○',submittedAt);
 }
-function setMemberName(name){const fullName=String(name||'').trim(),hasVerifiedName=!!fullName&&fullName.toLowerCase()!=='member',displayName=hasVerifiedName?fullName:'Member',first=displayName.split(/[._\s-]/)[0]||'Member',initial=first.charAt(0).toUpperCase();const p=document.querySelector('#profile .profile-header h2'),a=document.querySelector('.welcome-top .avatar'),b=document.querySelector('#profile .profile-header .avatar'),dn=document.getElementById('dashboardProfileName'),da=document.getElementById('dashboardProfileAvatar');if(p)p.textContent=displayName;if(a)a.textContent=initial;if(b)b.textContent=initial;if(dn)dn.textContent=displayName;if(da)da.textContent=initial;}
+function setMemberName(name){const fullName=String(name||'').trim(),hasVerifiedName=!!fullName&&fullName.toLowerCase()!=='member',displayName=hasVerifiedName?fullName:'Member',first=displayName.split(/[._\s-]/)[0]||'Member',initial=first.charAt(0).toUpperCase();const greeting=document.getElementById('dashboardWelcomeGreeting'),welcomeName=document.getElementById('dashboardWelcomeName'),p=document.querySelector('#profile .profile-header h2'),a=document.querySelector('.welcome-top .avatar'),b=document.querySelector('#profile .profile-header .avatar'),dn=document.getElementById('dashboardProfileName'),da=document.getElementById('dashboardProfileAvatar');if(greeting)greeting.hidden=!hasVerifiedName;if(welcomeName)welcomeName.textContent=hasVerifiedName?first:'';if(p)p.textContent=displayName;if(a)a.textContent=initial;if(b)b.textContent=initial;if(dn)dn.textContent=displayName;if(da)da.textContent=initial;}
 function clearDashboardMemberPresentation(){
  setMemberName('Member');
  document.querySelectorAll('.balance-grid .balance-value,#dashboardNetProfitsValue,#dashboardExpensesValue,#tasks .task-row .task-amount').forEach(el=>{el.textContent='—';});

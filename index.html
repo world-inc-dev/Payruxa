@@ -9677,6 +9677,7 @@ async function showDashboard(){
   return ready;
  })();
  try{return await dashboardEntryPromise;}
+ catch(error){hidePayruxaDashboardLoader();throw error;}
  finally{if(entryVersion===dashboardEntryVersion){dashboardEntryPromise=null;dashboardEntryUserId='';}}
 }
 function requireAuth(){hidePayruxaDashboardLoader();document.documentElement.classList.remove('payruxa-returning-member');try{sessionStorage.removeItem(LAST_AUTH_USER_KEY);}catch(_){}const dashboard=document.getElementById('dashboard');if(dashboard)dashboard.hidden=true;if(publicLanding)publicLanding.hidden=true;setPublicShellInert(true);hideActivationGate();document.documentElement.classList.remove('genz-app-booting');authGate.style.visibility='';authGate.classList.remove('hidden');}

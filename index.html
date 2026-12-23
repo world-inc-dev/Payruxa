@@ -11177,6 +11177,7 @@ async function loadMemberNetwork() {
 }
 let dashboardFxRates={UGX:1},dashboardFxUpdated=null,dashboardFxLastLoadedAt=0,dashboardFxLastAttemptAt=0,dashboardFxLoadPromise=null,dashboardCurrencyRenderBusy=false;
 const dashboardCurrencySelect=document.getElementById('dashboardCurrency'),dashboardOriginalMoneyNodes=new WeakMap();
+document.querySelectorAll('.balance-value,.task-amount,#dashboardNetProfitsValue,#dashboardExpensesValue,#profileAccountBalance').forEach(el=>{el.dataset.baseCurrency='UGX';});
 function getDashboardCurrency(){return dashboardCurrencySelect?.value||'UGX';}
 function formatDashboardMoney(ugx,currency){const rate=Number(dashboardFxRates[currency]||0);if(!rate)return 'Rate unavailable';const amount=Number(ugx)*rate;try{return new Intl.NumberFormat(undefined,{style:'currency',currency,maximumFractionDigits:['UGX','TZS','KES','RWF','BIF','CDF','NGN','SSP','JPY'].includes(currency)?0:2}).format(amount);}catch(e){return currency+' '+amount.toFixed(2);}}
 function formatDashboardNumber(ugx,currency){const rate=Number(dashboardFxRates[currency]||0);if(!rate)return 'Rate unavailable';const amount=Number(ugx)*rate;return new Intl.NumberFormat(undefined,{maximumFractionDigits:['UGX','TZS','KES','RWF','BIF','CDF','NGN','SSP','JPY'].includes(currency)?0:2}).format(amount);}
@@ -11268,6 +11269,7 @@ function loadExchangeRate(){
    console.warn('Live exchange rate unavailable:',error);
    if(value&&(!value.textContent||value.textContent==='Loading rate…')) value.textContent='Rate temporarily unavailable';
    if(updated) updated.innerHTML='<span class="rate-dot"></span>Rate unavailable · select a currency to retry';
+   refreshDashboardCurrency();
   }
  })().finally(()=>{dashboardFxLoadPromise=null;});
  return dashboardFxLoadPromise;

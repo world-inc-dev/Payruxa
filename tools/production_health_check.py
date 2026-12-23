@@ -14,7 +14,7 @@ def fetch(url, headers=None, timeout=20):
         return response.status, dict(response.headers.items()), body
 
 
-def check(name, url, headers=None, marker=None, allowed_statuses=(200,), retries=3, delay=10):
+def check(name, url, headers=None, marker=None, absent_marker=None, allowed_statuses=(200,), retries=3, delay=10):
     last_error = None
     for attempt in range(1, retries + 1):
         try:
@@ -25,6 +25,10 @@ def check(name, url, headers=None, marker=None, allowed_statuses=(200,), retries
                 text = body.decode("utf-8", errors="replace")
                 if marker not in text:
                     raise RuntimeError(f"Expected marker not found: {marker}")
+            if absent_marker:
+                text = body.decode("utf-8", errors="replace")
+                if absent_marker in text:
+                    raise RuntimeError(f"Forbidden marker still present: {absent_marker}")
             return {"name": name, "url": url, "status": "ok", "http_status": status}
         except urllib.error.HTTPError as error:
             if error.code in allowed_statuses:
@@ -50,6 +54,10 @@ def main():
     checks = [
         check("member frontend", args.frontend + "index.html", marker="<html", retries=5),
         check("rank contrast override", args.frontend + "index.html", marker="payruxa-rank-solid-readable-v1", retries=5),
+        check("marketplace visibility isolation", args.frontend + "index.html", marker="html body #dashboard .page-view[hidden]", absent_marker="html body #dashboard #marketplacePage{display:block!important}", retries=5),
+        check("marketplace remains an initially hidden page", args.frontend + "index.html", marker='<section class="page-view" id="marketplacePage" hidden>', retries=5),
+        check("rank ceiling remains Diamond at 100+", args.frontend + "index.html", marker="const RANKS=[{name:'STARTER',min:0,symbol:'🌱'},{name:'BRONZE',min:5,symbol:'🥉'},{name:'SILVER',min:15,symbol:'🥈'},{name:'GOLD',min:30,symbol:'🥇'},{name:'PLATINUM',min:50,symbol:'💠'},{name:'DIAMOND',min:100,symbol:'💎'}];", retries=5),
+        check("rank selection remains capped at the final tier", args.frontend + "index.html", marker="function rankFor(n){let i=0;RANKS.forEach((r,k)=>{if(n>=r.min)i=k;});return {...RANKS[i],index:i};}", retries=5),
         check("dashboard stylesheet", args.frontend + "payruxa-dashboard-redesign.css?v=20261223-9", marker="background:#FFFFFF!important;background-color:#FFFFFF!important", retries=5),
         check("administrator frontend", args.frontend + "admin.html", marker="ADMINISTRATION CONSOLE", retries=5),
         check("web manifest", args.frontend + "manifest.webmanifest", marker='"start_url"', retries=5),

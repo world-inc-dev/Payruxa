@@ -11358,6 +11358,11 @@ async function loadReferralWorkspace(){
   currentMember=member;
   await Promise.all([loadMemberNetwork(),loadMemberReferralCommissions(member)]);
   if(currentMember?.id!==member.id)return;
+  const referralLink=document.getElementById('refLink');
+  const linkFeedback=document.getElementById('copyFeedback');
+  if(referralLink&&!/^https?:\/\//i.test(referralLink.value)){
+   if(linkFeedback)linkFeedback.textContent='Your personal referral link could not be loaded from your member profile. Please refresh and try again.';
+  }else if(linkFeedback){linkFeedback.textContent='';}
  }catch(error){
   if(host)host.textContent='Your referral information could not be refreshed. Please try again.';
   console.warn('Refer & Earn workspace load failed:',error);

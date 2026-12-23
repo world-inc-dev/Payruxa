@@ -11651,8 +11651,8 @@ async function loadMemberNetwork() {
  signInButton?.classList.remove('visible');
  currentMember = user;
  renderRankUnavailable('SYNCING','↻');
- // Set identity from this authenticated session immediately; never show another member's fallback name.
- setMemberName(user.user_metadata?.username || '');
+ // showDashboard() has already loaded this session's verified profiles.username.
+ // Keep that verified greeting visible while secondary member details refresh.
  restoreCachedWalletSnapshot(user.id);
 
  const [profileResult, totalResult, qualifiedResult, uplineResult, activationResult, dailyTargetResult] = await Promise.all([
@@ -11685,7 +11685,8 @@ async function loadMemberNetwork() {
   window.dailyReferralTargetTimer = setInterval(refreshDailyReferralTarget, 60000);
  }
  renderWithdrawalEligibility();
- setMemberName(profile.username || (user.email ? user.email.split('@')[0] : 'Member'));
+ // The dashboard greeting and member identity are sourced only from profiles.username.
+ setMemberName(String(profile.username || '').trim());
 
  const setText = (id, value) => {
   const element = document.getElementById(id);
@@ -11723,7 +11724,7 @@ async function loadMemberNetwork() {
    : 'You need ' + (3 - qualified) + ' more active direct referral' + (3 - qualified === 1 ? '' : 's') + ' to meet the existing referral-count requirement.';
  }
 
- const memberName = profile.username || (user.email ? user.email.split('@')[0] : 'Member');
+ const memberName = String(profile.username || '').trim() || 'Member';
  setText('profileMemberName', memberName);
  setText('profileMemberAvatar', memberName.charAt(0).toUpperCase());
  setText('profileMemberRole', 'Payruxa Member · ' + (profile.country || 'Country not set'));
@@ -13544,16 +13545,23 @@ document.querySelectorAll('[data-financial-period]').forEach(button=>button.addE
  window.genzbagFinancialPeriod=Number(button.dataset.financialPeriod)||7;
  if(Array.isArray(window.genzbagLatestLedgerRows))renderDashboardWalletInsights(window.genzbagLatestLedgerRows);
 }));
+function isFreshDashboardWalletSnapshot(snapshot){
+ const required=['available','withdrawn','pending','team','welcome','profit','updatedAt'];
+ if(!snapshot||typeof snapshot!=='object'||!required.every(key=>snapshot[key]!==undefined&&snapshot[key]!==null&&snapshot[key]!==''))return false;
+ const age=Date.now()-Number(snapshot.updatedAt);
+ return Number.isFinite(age)&&age>=0&&age<=15000;
+}
 function restoreCachedWalletSnapshot(memberId){
  if(!memberId)return false;
  restoreCachedActivationExpense(memberId);
  try{
-  const cached=localStorage.getItem('payruxa:wallet-dashboard:v2:'+memberId);if(!cached)return false;
-  const snapshot=JSON.parse(cached),cards=document.querySelectorAll('.balance-grid .balance-value'),put=(el,value)=>{if(el&&value!==undefined&&value!==null)el.textContent=String(value).replace(/^UGX\s*/,'')};
-  const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
-  put(cards[0],zeroDashboard??snapshot.available);put(cards[1],zeroDashboard??snapshot.withdrawn);put(cards[2],zeroDashboard??snapshot.pending);put(cards[3],zeroDashboard??snapshot.team);put(cards[4],zeroDashboard??snapshot.welcome);
-  put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??snapshot.profit);
-  // The separately cached fee was confirmed from this member's Supabase activation record above.
+  const cached=localStorage.getItem('payruxa:wallet-dashboard:v2:'+memberId);
+  if(!cached)return false;
+  const snapshot=JSON.parse(cached);
+  if(!isFreshDashboardWalletSnapshot(snapshot))return false;
+  const cards=document.querySelectorAll('.balance-grid .balance-value'),put=(el,value)=>{if(el&&value!==undefined&&value!==null&&value!=='')el.textContent=String(value).replace(/^UGX\s*/,'');};
+  put(cards[0],snapshot.available);put(cards[1],snapshot.withdrawn);put(cards[2],snapshot.pending);put(cards[3],snapshot.team);put(cards[4],snapshot.welcome);
+  put(document.getElementById('dashboardNetProfitsValue'),snapshot.profit);
   const taskEls=document.querySelectorAll('#tasks .task-row .task-amount');(snapshot.tasks||[]).forEach((value,index)=>put(taskEls[index],value));
   if(snapshot.availableRaw!==undefined){currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);}
   return true;
@@ -13696,11 +13704,10 @@ async function loadMemberWalletInternal(member=currentMember){
  // Restore the member's last confirmed figures immediately, then refresh from Supabase.
  const walletCacheKey='payruxa:wallet-dashboard:v2:'+member.id;
  const paintWalletSnapshot=snapshot=>{
-  if(!snapshot||typeof snapshot!=='object')return;
-  const cards=document.querySelectorAll('.balance-grid .balance-value'),put=(el,value)=>{if(el)el.textContent=String(value).replace(/^UGX\s*/,'');};
-  const zeroDashboard=GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':null;
-  put(cards[0],zeroDashboard??(snapshot.available||'UGX 0'));put(cards[1],zeroDashboard??(snapshot.withdrawn||'UGX 0'));put(cards[2],zeroDashboard??(snapshot.pending||'UGX 0'));put(cards[3],zeroDashboard??(snapshot.team||'UGX 0'));put(cards[4],zeroDashboard??(snapshot.welcome||'UGX 0'));
-  put(document.getElementById('dashboardNetProfitsValue'),zeroDashboard??(snapshot.profit||'UGX 0'));
+  if(!isFreshDashboardWalletSnapshot(snapshot))return;
+  const cards=document.querySelectorAll('.balance-grid .balance-value'),put=(el,value)=>{if(el&&value!==undefined&&value!==null&&value!=='')el.textContent=String(value).replace(/^UGX\s*/,'');};
+  put(cards[0],snapshot.available);put(cards[1],snapshot.withdrawn);put(cards[2],snapshot.pending);put(cards[3],snapshot.team);put(cards[4],snapshot.welcome);
+  put(document.getElementById('dashboardNetProfitsValue'),snapshot.profit);
   // The activation fee is loaded fresh from the member's own Supabase record below.
   restoreCachedActivationExpense(member.id);
   const tasks=document.querySelectorAll('#tasks .task-row .task-amount');(snapshot.tasks||[]).forEach((value,index)=>put(tasks[index],value));

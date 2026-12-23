@@ -19069,5 +19069,35 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-
 }
 </style>
 
+
+<!-- PAYRUXA ACCOUNT OVERVIEW INLINE ROWS ONLY -->
+<style id="payruxa-account-overview-inline-rows">
+/* Final layout override: labels left, values right; presentation only. */
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-profile-card{
+  box-sizing:border-box!important;height:auto!important;padding:18px!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-profile-card .profile-details{
+  display:block!important;height:auto!important;min-height:unset!important;padding:0!important;margin:0!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-profile-card .profile-details>.profile-row{
+  display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;
+  gap:16px!important;width:100%!important;height:auto!important;min-height:unset!important;max-height:none!important;
+  flex:initial!important;padding:16px 0!important;margin:0!important;
+  border:0!important;border-bottom:1px solid rgba(15,23,42,0.08)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-profile-card .profile-details>.profile-row>span:first-child{
+  display:block!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  margin:0!important;padding:0!important;color:#6B7280!important;-webkit-text-fill-color:#6B7280!important;
+  font-size:14px!important;font-weight:600!important;line-height:1.4!important;white-space:nowrap!important;
+}
+html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) .dashboard-profile-card .profile-details>.profile-row>strong{
+  display:block!important;flex:1 1 auto!important;width:auto!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;color:#111827!important;-webkit-text-fill-color:#111827!important;
+  font-size:14px!important;font-weight:700!important;line-height:1.4!important;text-align:right!important;
+  white-space:normal!important;word-break:break-all!important;overflow-wrap:anywhere!important;
+}
+</style>
+
 </body>
 </html>

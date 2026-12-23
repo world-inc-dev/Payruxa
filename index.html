@@ -10608,11 +10608,26 @@ async function retryMemberSession(event){
 
 document.getElementById('networkSignInButton')?.addEventListener('click',()=>{setAuthMode('login');requireAuth();document.getElementById('authEmail')?.focus();});
 const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('overlay'),menuButton=document.getElementById('menuButton');
-function closeMenu(){sidebar.classList.remove('open');document.body.classList.remove('px-sidebar-open');overlay.classList.remove('show');menuButton.setAttribute('aria-expanded','false');}
-function openMenu(){sidebar.classList.add('open');document.body.classList.add('px-sidebar-open');overlay.classList.toggle('show',window.matchMedia('(max-width:899px)').matches);menuButton.setAttribute('aria-expanded','true');}
-if(window.matchMedia('(min-width:900px)').matches){sidebar.classList.add('open');document.body.classList.add('px-sidebar-open');menuButton.setAttribute('aria-expanded','true');}
-menuButton.addEventListener('click',()=>window.matchMedia('(min-width:900px)').matches?openMenu():(sidebar.classList.contains('open')?closeMenu():openMenu()));overlay.addEventListener('click',closeMenu);
-window.addEventListener('resize',()=>{if(window.matchMedia('(min-width:900px)').matches){openMenu();}else{closeMenu();}},{passive:true});
+function syncMenuState(){
+ const isOpen=sidebar.classList.contains('open');
+ document.body.classList.toggle('px-sidebar-open',isOpen);
+ document.body.classList.toggle('px-sidebar-collapsed',!isOpen&&window.matchMedia('(min-width:900px)').matches);
+ overlay.classList.toggle('show',isOpen&&window.matchMedia('(max-width:899px)').matches);
+ menuButton.setAttribute('aria-expanded',String(isOpen));
+ menuButton.setAttribute('aria-label',isOpen?'Close menu':'Open menu');
+ menuButton.setAttribute('title',isOpen?'Close menu':'Open menu');
+}
+function closeMenu(){sidebar.classList.remove('open');syncMenuState();}
+function openMenu(){sidebar.classList.add('open');syncMenuState();}
+if(window.matchMedia('(min-width:900px)').matches){sidebar.classList.add('open');}
+syncMenuState();
+menuButton.addEventListener('click',()=>sidebar.classList.contains('open')?closeMenu():openMenu());
+overlay.addEventListener('click',closeMenu);
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&sidebar.classList.contains('open'))closeMenu();});
+window.addEventListener('resize',()=>{
+ if(window.matchMedia('(max-width:899px)').matches)closeMenu();
+ else syncMenuState();
+},{passive:true});
 function applyPayruxaTheme(theme){
  const selected=theme==='dark'?'dark':'light';
  document.documentElement.setAttribute('data-payruxa-theme',selected);
@@ -20348,6 +20363,28 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.car
   background:#FFF4E5!important;background-color:#FFF4E5!important;border-color:#E8C98F!important;color:#704A12!important;-webkit-text-fill-color:#704A12!important;
 }
 
+
+/* payruxa-desktop-sidebar-toggle-v1: allow desktop menu to collapse and restore full dashboard width */
+@media(min-width:900px){
+ html body.px-sidebar-collapsed #sidebar{
+  transform:translateX(-105%)!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+ }
+ html body.px-sidebar-collapsed #dashboard,
+ html body.px-sidebar-collapsed .main{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+ }
+ html body.px-sidebar-collapsed #overlay{display:none!important}
+ html body:not(.px-sidebar-collapsed) #sidebar{
+  transform:translateX(0)!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+ }
+}
 </style>
 
 </body>

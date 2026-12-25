@@ -32,7 +32,7 @@
 <link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=13">
 <link rel="apple-touch-icon" href="./app-icon.svg?v=13">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-10">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-11">
 
 
 
@@ -331,13 +331,11 @@
    </div>
    <nav class="landing-filter-row" aria-label="Jump to an activity">
     <a class="landing-filter active" href="#landingFeatures">All activities</a>
-    <a class="landing-filter" href="#landingActivityCampaigns">Social campaigns</a>
-    <a class="landing-filter" href="#landingActivityWatch">Watch &amp; listen</a>
-    <a class="landing-filter" href="#landingActivityChallenges">Challenges</a>
+    <a class="landing-filter" href="#landingActivityCommunity">Chat with members abroad</a>
     <a class="landing-filter" href="#landingActivityAI">AI training</a>
-    <a class="landing-filter" href="#landingActivityReviews">Reviews</a>
-    <a class="landing-filter" href="#landingActivityDaily">Daily activities</a>
-    <a class="landing-filter" href="#landingActivityCommunity">Community</a>
+    <a class="landing-filter" href="#landingActivityReviews">Rate hotels</a>
+    <a class="landing-filter" href="#landingActivityAppReviews">Rate apps</a>
+    <a class="landing-filter" href="#landingActivityWatch">Listen to music</a>
    </nav>
    <div class="landing-feature-image-grid" aria-label="Featured activities">
 <article id="landingActivityCommunity" class="landing-feature-card feature-mint" data-landing-category="community">
@@ -361,7 +359,7 @@
      <h3>Rate hotels</h3><p>Share structured feedback on eligible hotel stays, facilities or service experiences. Reviews must be honest and based on a genuine experience.</p>
      <button class="landing-feature-link" type="button" data-landing-auth="signup">View review opportunities <b>↗</b></button>
     </article>
-<article class="landing-feature-card feature-gold" data-landing-category="reviews">
+<article id="landingActivityAppReviews" class="landing-feature-card feature-gold" data-landing-category="reviews">
      <img class="landing-feature-image" src="https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Smartphone displaying a mobile application" loading="lazy" decoding="async">
      <span class="landing-feature-icon">▣</span><span class="landing-feature-kicker">APP &amp; PRODUCT FEEDBACK</span>
      <span class="landing-reward-pill">Availability and review rules vary</span>
@@ -376,57 +374,7 @@
      <button class="landing-feature-link" type="button" data-landing-auth="signup">Listen at your pace <b>↗</b></button>
     </article>
    </div>
-   <div class="landing-activity-list" aria-label="More activities">
-<article id="landingActivityCampaigns" class="landing-feature-card landing-activity-row feature-gold" data-landing-category="campaigns">
-     
-     <span class="landing-feature-icon">♡</span><span class="landing-feature-kicker">SPONSORED SOCIAL CAMPAIGNS</span>
-     <span class="landing-reward-pill">UGX 500 per approved like</span>
-     <h3>Like &amp; earn</h3><p>Like an eligible sponsor post on TikTok, YouTube, Instagram, Facebook or X. Submit proof for review; active campaign terms and limits apply.</p>
-     <button class="landing-feature-link" type="button" data-landing-auth="signup">View eligible campaigns <b>↗</b></button>
-    </article>
-<article class="landing-feature-card landing-activity-row feature-blue" data-landing-category="campaigns">
-     
-     <span class="landing-feature-icon">✎</span><span class="landing-feature-kicker">SPONSORED SOCIAL CAMPAIGNS</span>
-     <span class="landing-reward-pill">UGX 500 per approved comment</span>
-     <h3>Comment &amp; earn</h3><p>Write an original, relevant comment on an eligible sponsor post. Submit proof for review; campaign terms and limits apply.</p>
-     <button class="landing-feature-link" type="button" data-landing-auth="signup">View eligible campaigns <b>↗</b></button>
-    </article>
-<article class="landing-feature-card landing-activity-row feature-gold" data-landing-category="campaigns">
-     
-     <span class="landing-feature-icon">▶</span><span class="landing-feature-kicker">SPONSORED VIDEO CAMPAIGNS</span>
-     <span class="landing-reward-pill">Reward and availability shown per campaign</span>
-     <h3>Watch and answer</h3><p>Watch a sponsored TikTok, YouTube or other campaign video, then answer a question about its content to earn the campaign reward.</p>
-     <button class="landing-feature-link" type="button" data-landing-auth="signup">Campaign-specific tasks <b>↗</b></button>
-    </article>
-<article class="landing-feature-card landing-activity-row feature-blue" data-landing-category="campaigns">
-     
-     <span class="landing-feature-icon">✦</span><span class="landing-feature-kicker">DISCLOSED CREATOR CAMPAIGNS</span>
-     <span class="landing-reward-pill">Reward and availability shown per campaign</span>
-     <h3>Create an original sponsored post</h3><p>Follow a campaign brief to create original content, clearly disclose the sponsorship and submit it for review.</p>
-     <button class="landing-feature-link" type="button" data-landing-auth="signup">Review the campaign brief <b>↗</b></button>
-    </article>
-<article id="landingActivityDaily" class="landing-feature-card landing-activity-row feature-mint" data-landing-category="daily">
-     
-     <span class="landing-feature-icon">▤</span><span class="landing-feature-kicker">SPONSORED TASKS</span>
-     <span class="landing-reward-pill">UGX 150 per completed ad view</span>
-     <h3>Sponsored ads and tasks</h3><p>Complete eligible sponsored ads for UGX 150 per 60-second view. Other published task rewards are shown before you start.</p>
-     <button class="landing-feature-link" type="button" data-landing-auth="signup">Read task details <b>↗</b></button>
-    </article>
-<article class="landing-feature-card landing-activity-row feature-gold" data-landing-category="watch">
-     
-     <span class="landing-feature-icon">▶</span><span class="landing-feature-kicker">WATCH & LISTEN</span>
-     <span class="landing-reward-pill">UGX 150 per 60-second view</span>
-     <h3>TikTok and YouTube video tasks</h3><p>Watch assigned videos and follow their instructions. Up to five video rewards are available per Uganda day.</p>
-     <button class="landing-feature-link" type="button" data-landing-auth="signup">Video viewing <b>↗</b></button>
-    </article>
-<article id="landingActivityChallenges" class="landing-feature-card landing-activity-row feature-mint" data-landing-category="challenges">
-     
-     <span class="landing-feature-icon">∑</span><span class="landing-feature-kicker">MATH CHALLENGE</span>
-     <span class="landing-reward-pill">UGX 500 for a perfect 10/10</span>
-     <h3>Put your maths to the test</h3><p>Answer a server-issued set of questions and follow the challenge qualification rules.</p>
-     <button class="landing-feature-link" type="button" data-landing-auth="signup">Think it through <b>↗</b></button>
-    </article>
-   </div>
+   
 
   </section>
 
@@ -474,35 +422,35 @@
   </section>
 
   <section class="landing-testimonials" id="landingStories" aria-labelledby="landingStoriesTitle">
-   <div class="landing-section-heading"><span class="landing-eyebrow">COMMUNITY STORIES</span><h2 id="landingStoriesTitle">Different people. Different possibilities.</h2><p>Meet people and explore the different ways they engage with digital activities.</p></div>
+   <div class="landing-section-heading"><span class="landing-eyebrow">COMMUNITY STORIES</span><h2 id="landingStoriesTitle">Different people. Different possibilities.</h2><p>Illustrative examples, not customer testimonials. Portraits are stock images.</p></div>
    <div class="landing-testimonial-grid">
     <article class="landing-testimonial-card">
      <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Sarah</h3><span class="landing-story-role">Flexible-task participant</span></div></div>
-     <p>Explores flexible online activities and chooses tasks that fit around her day.</p><span class="landing-profile-caption">Community profile · illustrative portrait</span>
+     <p>Explores flexible online activities and chooses tasks that fit around her day.</p>
     </article>
     <article class="landing-testimonial-card">
      <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Joel</h3><span class="landing-story-role">University student · Kampala</span></div></div>
-     <p>A Makerere University student balancing studies with opportunities to explore digital tasks.</p><span class="landing-profile-caption">Community profile · illustrative portrait</span>
+     <p>A Makerere University student balancing studies with opportunities to explore digital tasks.</p>
     </article>
     <article class="landing-testimonial-card">
      <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Shiba</h3><span class="landing-story-role">Accountant · Parent</span></div></div>
-     <p>An accountant and parent exploring activities around work and family commitments.</p><span class="landing-profile-caption">Community profile · illustrative portrait</span>
+     <p>An accountant and parent exploring activities around work and family commitments.</p>
     </article>
     <article class="landing-testimonial-card">
      <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Francis</h3><span class="landing-story-role">Teacher</span></div></div>
-     <p>A teacher discovering digital activities that can fit around a busy school schedule.</p><span class="landing-profile-caption">Community profile · illustrative portrait</span>
+     <p>A teacher discovering digital activities that can fit around a busy school schedule.</p>
     </article>
     <article class="landing-testimonial-card">
      <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Albert</h3><span class="landing-story-role">Digital-work participant</span></div></div>
-     <p>A participant who describes Payruxa as an important part of his digital-work journey.</p><span class="landing-profile-caption">Community profile · illustrative portrait</span>
+     <p>A participant who describes Payruxa as an important part of his digital-work journey.</p>
     </article>
     <article class="landing-testimonial-card">
      <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Sharon</h3><span class="landing-story-role">Community member · Rwanda</span></div></div>
-     <p>A member in Rwanda exploring available activities and connecting with the wider Payruxa community.</p><span class="landing-profile-caption">Community profile · illustrative portrait</span>
+     <p>A member in Rwanda exploring available activities and connecting with the wider Payruxa community.</p>
     </article>
     <article class="landing-testimonial-card">
      <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Kyle</h3><span class="landing-story-role">Community member · United States</span></div></div>
-     <p>A member based in the United States exploring Payruxa's digital activities and community features.</p><span class="landing-profile-caption">Community profile · illustrative portrait</span>
+     <p>A member based in the United States exploring Payruxa's digital activities and community features.</p>
     </article>
    </div>
   </section>

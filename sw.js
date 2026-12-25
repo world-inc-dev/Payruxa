@@ -39,7 +39,7 @@ self.addEventListener('fetch', event => {
   // Keep installed-app launches lightweight: serve cached shell assets immediately.
   // The versioned precache is refreshed during service-worker installation, so the
   // app receives each release without a network revalidation on every asset request.
-  // Always revalidate document navigations first; stale cached HTML can flash old UI.
+  // Always revalidate document navigations first. Stale cached HTML can flash old UI.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {

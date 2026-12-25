@@ -55,6 +55,9 @@ class CustomDomainContractTests(unittest.TestCase):
         self.assertIn('default="https://payruxa.com/"', source)
         self.assertIn('marker="payruxa-shell-v98"', source)
         self.assertIn("payruxa-platform.css?v=20261225-4", source)
+        for marker in ("html.genz-app-shell-hidden #sidebar", "payruxa-rank-solid-readable-v1", "payruxa-final-readable-text-and-referral-fit-v1", "#referralCommissionHistory", "html body #dashboard #referrals {", "html body #dashboard .page-view[hidden]"):
+            self.assertIn(marker, source)
+            self.assertIn('args.frontend + "payruxa-platform.css?v=20261225-4"', source)
         self.assertNotIn("payruxa-dashboard-redesign.css", source)
         self.assertIn('absent_marker="payruxa-returning-session-hint"', source)
 

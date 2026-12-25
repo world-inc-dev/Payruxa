@@ -99,6 +99,7 @@ def main():
         lambda: check("public landing has no extra explore section", args.frontend + "index.html", marker="Discover the Payruxa Marketplace.", absent_marker="More ways to take part.", retries=5),
         lambda: check("community activity opens signup", args.frontend + "index.html", marker="Create an account to see live members", absent_marker="Sign in to see live members", retries=5),
         lambda: check("public landing isolates dashboard chrome", args.frontend + "payruxa-platform.css?v=20261226-13", marker="payruxa-public-shell-isolation-and-background-v1", retries=5),
+        lambda: check("public landing hides dashboard sidebar when visible", args.frontend + "payruxa-platform.css?v=20261226-13", marker="html:has(#publicLanding:not([hidden])) #sidebar", retries=5),
         lambda: check("service worker refreshes navigation from network", args.frontend + "sw.js", marker="Always revalidate document navigations first.", retries=5),
         lambda: check("marketplace uses admin-curated empty state", args.frontend + "index.html", marker="Products and services will appear here as they are added through the Payruxa admin dashboard.", absent_marker="FOR SHOPPERS", retries=5),
         lambda: check("landing page removes old how-it-works section and disclosure", args.frontend + "index.html", marker="Create your account, activate it, and get started.", absent_marker="Illustrative examples, not customer testimonials.", retries=5),

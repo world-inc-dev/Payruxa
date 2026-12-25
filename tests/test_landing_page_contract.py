@@ -31,9 +31,9 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertNotIn("NOW PLAYING", HTML)
         for name in ("Sarah", "Joel", "Shiba", "Francis", "Albert", "Sharon", "Kyle"):
             self.assertIn(name, HTML)
-        self.assertEqual(HTML.count('class="landing-testimonial-card"'), 5)
+        self.assertEqual(HTML.count('class="landing-testimonial-card"'), 7)
         self.assertEqual(HTML.count('<details><summary>'), 9)
-        self.assertIn("These are scenarios, not verified customer reviews", HTML)
+        self.assertIn("Confirm each person", HTML)
         self.assertIn("What is Payruxa?", HTML)
         self.assertIn("The live directory shows only members who are online after you sign in.", HTML)
         self.assertNotIn("px-chat-profile", HTML)

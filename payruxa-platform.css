@@ -13419,3 +13419,8 @@ html.genz-app-shell-hidden #overlay{
  background:linear-gradient(135deg,#07543f 0%,#087451 58%,#0b6349 100%)!important;
 }
 
+
+
+/* payruxa-auth-online-indicator-preserved-v1 */
+html body #authGate .auth-live-pill{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:7px 10px!important;border:1px solid #cdebd8!important;border-radius:999px!important;background:#effaf3!important;color:#167443!important;font-size:10px!important;font-weight:850!important;letter-spacing:.07em!important}
+html body #authGate .auth-live-pill i{display:inline-block!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#16a34a!important;box-shadow:0 0 0 0 rgba(22,163,74,.4)!important;animation:authPulse 1.5s infinite!important}

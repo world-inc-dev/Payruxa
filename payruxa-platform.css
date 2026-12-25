@@ -13573,3 +13573,18 @@ html body #dashboard #profile .profile-page-brand .profile-brand-mark{display:fl
 html body #dashboard #profile .profile-page-brand .profile-brand-mark img{display:block!important;width:42px!important;height:42px!important;object-fit:contain!important}
 html body #dashboard #profile .profile-page-brand strong{color:#173b2d!important;-webkit-text-fill-color:#173b2d!important;font-weight:850!important}
 html body #dashboard #profile .profile-page-brand small{color:#64786c!important;-webkit-text-fill-color:#64786c!important}
+
+
+/* Final landing hero online indicator placement and account branding. */
+#publicLanding .landing-brand>.landing-live-count{display:none!important}
+#publicLanding .landing-hero-live{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;margin:0 0 14px!important;padding:0!important;color:#13784f!important;font-size:11px!important;font-weight:850!important;letter-spacing:.06em!important;line-height:1.2!important}
+#publicLanding .landing-hero-live span{color:#13784f!important;font-size:10px!important;font-weight:900!important;letter-spacing:.12em!important}
+#publicLanding .landing-hero-live strong{color:#13784f!important;font-size:12px!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
+#publicLanding .landing-hero-live .landing-live-indicator{width:9px!important;height:9px!important;flex:0 0 9px!important;margin:0!important;background:#20c878!important;box-shadow:0 0 0 0 rgba(32,200,120,.55)!important;animation:payruxaStatusPulse 1.35s ease-out infinite!important}
+html body #authGate #signupProgress{display:none!important}
+html body #authGate .auth-form-live input:not([type="checkbox"]),html body #authGate .auth-form-live select{display:block!important;width:100%!important;min-height:48px!important;padding:12px 14px!important;border:1px solid #d8e2dc!important;border-radius:10px!important;background:#fff!important;color:#18382b!important;box-shadow:none!important}
+html body #authGate #confirmWrap,html body #authGate #termsWrap{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+html body #dashboard .sidebar .sidebar-wordmark strong,html body #dashboard .brand-button .dashboard-wordmark strong{color:#173b2d!important;-webkit-text-fill-color:#173b2d!important;text-shadow:none!important}
+html body #dashboard #profile .profile-page-brand .profile-brand-mark{background:transparent!important;border:0!important;box-shadow:none!important}
+html body #dashboard #profile .profile-page-brand .profile-brand-mark::before,html body #dashboard #profile .profile-page-brand .profile-brand-mark::after{content:none!important;display:none!important}
+html body #dashboard #profile .profile-page-brand .profile-brand-mark img{content:url("./app-icon.svg?v=22")!important;display:block!important;width:42px!important;height:42px!important;object-fit:contain!important}

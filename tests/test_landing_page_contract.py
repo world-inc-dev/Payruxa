@@ -111,8 +111,8 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("./app-icon.svg?v=22", HTML)
         self.assertIn("ONLINE", HTML)
         self.assertIn("OVER 82 MILLION+ PEOPLE ONLINE", HTML)
-        self.assertIn("./app-icon-512.png?v=1", HTML)
-        self.assertIn("./app-icon-512.png?v=1", (ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+        self.assertIn("./app-icon-180.png?v=1", HTML)
+        self.assertIn("./app-icon-180.png?v=1", (ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertIn("html.genz-app-booting #sidebar", CSS)
         self.assertIn("prefers-reduced-motion:reduce", CSS)
 
@@ -143,7 +143,7 @@ class PublicLandingContractTests(unittest.TestCase):
         service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
         self.assertIn("request.mode === 'navigate'", service_worker)
         self.assertIn("fetch(request, { cache: 'no-store' })", service_worker)
-        self.assertIn("payruxa-shell-v123", service_worker)
+        self.assertIn("payruxa-shell-v124", service_worker)
 
 if __name__ == "__main__":
     unittest.main()

@@ -56,11 +56,11 @@ class PublicLandingContractTests(unittest.TestCase):
         app_review = re.search(r"<article[^>]*>[\s\S]*?<h3>Rate apps</h3>[\s\S]*?</article>", HTML)
         self.assertIsNotNone(app_review)
         self.assertIn('data-landing-auth="signup"', app_review.group(0))
-        for name in ("Sarah", "Joel", "Shiba", "Francis", "Albert", "Sharon", "Kyle"):
-            self.assertIn(name, HTML)
-        self.assertEqual(HTML.count('class="landing-testimonial-card"'), 7)
+        self.assertNotIn('class="landing-testimonial-card"', HTML)
+        self.assertNotIn("Sarah", HTML[HTML.index('<section class="landing-testimonials"'):HTML.index('<section class="landing-faq"')])
+        self.assertNotIn("Joel", HTML[HTML.index('<section class="landing-testimonials"'):HTML.index('<section class="landing-faq"')])
         self.assertEqual(HTML.count('<details><summary>'), 9)
-        self.assertIn("landing-testimonial-avatar", HTML)
+        self.assertNotIn("landing-testimonial-avatar", HTML)
         self.assertIn("AI training", HTML)
         self.assertIn("Rate hotels", HTML)
         self.assertIn("Rate apps", HTML)
@@ -86,7 +86,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-11"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-12"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")

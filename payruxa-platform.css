@@ -13470,3 +13470,19 @@ html body #authGate .auth-live-pill i{display:inline-block!important;width:8px!i
 .gb-activate-brand img{display:block;width:30px;height:30px;object-fit:contain;border-radius:8px}
 .gb-activate-brand strong{font-weight:850}
 @media(max-width:600px){.landing-footer .landing-wordmark strong{font-size:19px}.landing-footer .landing-wordmark img{width:34px;height:34px}}
+
+/* Auth page final polish: icon-only identity, compact fields, no mini-card wrappers. */
+html body #authGate .auth-brand-icon-only{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;margin:0 0 18px!important;padding:0!important}
+html body #authGate .auth-pulse-logo{display:block!important;width:58px!important;height:58px!important;object-fit:contain!important;border-radius:14px!important;animation:payruxaPulse 1.9s ease-in-out infinite!important;filter:drop-shadow(0 7px 16px #8b5cf655)}
+@keyframes payruxaPulsingP{0%,100%{transform:scale(1);filter:drop-shadow(0 5px 12px #a855f733)}50%{transform:scale(1.09);filter:drop-shadow(0 9px 23px #d946ef77)}}
+@keyframes payruxaPulsingP{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@keyframes payruxaPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.09);opacity:.88}}
+html body #authGate .auth-panel-live{width:min(100%,430px)!important;max-width:430px!important;padding:clamp(22px,4vw,30px)!important;border-radius:24px!important}
+html body #authGate .auth-intro{margin:0 auto 18px!important}
+html body #authGate .auth-form-live{gap:11px!important}
+html body #authGate #confirmWrap,html body #authGate #termsWrap{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+html body #authGate #termsWrap{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:9px!important;font-size:12px!important;line-height:1.45!important;color:#65756c!important}
+html body #authGate #termsWrap input{width:16px!important;height:16px!important;min-height:16px!important;flex:0 0 16px!important;padding:0!important;margin:1px 0 0!important}
+html body #authGate #confirmWrap input{margin:0!important}
+html body #authGate .auth-form-live .auth-field,html body #authGate .auth-form-live .genz-signup-group{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+@media(max-width:520px){html body #authGate .auth-panel-live{padding:22px 18px!important}html body #authGate .auth-pulse-logo{width:54px!important;height:54px!important}}

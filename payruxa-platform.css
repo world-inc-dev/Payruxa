@@ -14593,3 +14593,8 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.car
 .public-landing .px-tagline-word {display:inline-block;opacity:0;transform:translateY(7px);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--word-index)*90ms)}
 .public-landing .px-tagline-word.is-visible {opacity:1;transform:translateY(0)}
 @media (prefers-reduced-motion:reduce){.public-landing .px-tagline-word{opacity:1;transform:none;transition:none}}
+
+.public-landing .landing-footer-links {display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap}
+.public-landing .landing-footer-links a {color:#d5e0d8;font-size:11px;font-weight:600;transition:color .2s ease}
+.public-landing .landing-footer-links a:hover {color:#fff}
+@media (max-width:680px){.public-landing .landing-footer-links{justify-content:flex-start;gap:14px}}

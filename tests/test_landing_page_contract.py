@@ -116,5 +116,11 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertNotIn("landing-benefits", HTML)
 
 
+    def test_service_worker_revalidates_document_navigation(self):
+        service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("request.mode === 'navigate'", service_worker)
+        self.assertIn("fetch(request, { cache: 'no-store' })", service_worker)
+        self.assertIn("payruxa-shell-v107", service_worker)
+
 if __name__ == "__main__":
     unittest.main()

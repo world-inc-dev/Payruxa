@@ -79,12 +79,8 @@ body {{
     box-shadow: 0 12px 40px #0005;
 }}
 
-.logo {{
-    text-align: center;
-    font-size: 29px;
-    font-weight: bold;
-    color: #087de0;
-}}
+.logo {{display:flex;justify-content:center;align-items:center}}
+.logo img{{width:190px;max-width:100%;height:auto;display:block}}
 
 .tagline {{
     text-align: center;
@@ -199,7 +195,7 @@ footer{background:var(--gb-exact-gradient)!important;color:var(--gb-exact-ink)!i
 <body>
 <div class="card">
 
-<div class="logo">PAYRUXA</div>
+<div class="logo"><img src="./payruxa-wordmark.svg?v=2" alt="Payruxa"></div>
 <div class="tagline">Earn Smart. Grow Together.</div>
 
 <h2>Create Your Account</h2>

@@ -13588,3 +13588,49 @@ html body #dashboard .sidebar .sidebar-wordmark strong,html body #dashboard .bra
 html body #dashboard #profile .profile-page-brand .profile-brand-mark{background:transparent!important;border:0!important;box-shadow:none!important}
 html body #dashboard #profile .profile-page-brand .profile-brand-mark::before,html body #dashboard #profile .profile-page-brand .profile-brand-mark::after{content:none!important;display:none!important}
 html body #dashboard #profile .profile-page-brand .profile-brand-mark img{content:url("./app-icon.svg?v=22")!important;display:block!important;width:42px!important;height:42px!important;object-fit:contain!important}
+
+
+/* Accessibility correction: high-contrast hero status and dashboard wordmarks. */
+html body #publicLanding .landing-hero-copy{
+  text-align:left!important;
+  margin-left:0!important;
+  margin-right:auto!important;
+}
+html body #publicLanding .landing-hero-live{
+  display:flex!important;
+  width:max-content!important;
+  max-width:100%!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  margin:0 0 14px 0!important;
+  padding:0!important;
+  color:#fff!important;
+  text-align:left!important;
+}
+html body #publicLanding .landing-hero-live span,
+html body #publicLanding .landing-hero-live strong{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  opacity:1!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.18)!important;
+}
+html body #publicLanding .landing-hero-live .landing-live-indicator{
+  display:inline-block!important;
+  background:#20c878!important;
+  border-radius:50%!important;
+  box-shadow:0 0 0 0 rgba(32,200,120,.65)!important;
+  animation:payruxaStatusPulse 1.35s ease-out infinite!important;
+}
+html body #dashboard .sidebar .sidebar-wordmark strong,
+html body #dashboard .brand-button .dashboard-wordmark strong,
+html body #dashboard .sidebar-brand .payruxa-brand-lockup strong{
+  color:#173b2d!important;
+  -webkit-text-fill-color:#173b2d!important;
+  opacity:1!important;
+  text-shadow:none!important;
+  visibility:visible!important;
+}
+html body #dashboard .sidebar .sidebar-wordmark,
+html body #dashboard .brand-button .dashboard-wordmark{
+  color:#173b2d!important;
+}

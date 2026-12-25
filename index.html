@@ -2423,9 +2423,9 @@ function renderActivationGate(record,error,country){
 
  const initialStatus=String(initialActivationResult.data?.status||'').toLowerCase();
  const providerCheckDue=Date.now()-activationLastProviderCheckAt>=45000;
- const shouldCheckProvider=initialStatus!=='verified'&&initialActivationResult.data?.payment_method!=='bank_transfer'&&(
-  activationAttemptCheckUserId!==member.id||
-  ((initialStatus==='pending'||activationPendingAttempt?.userId===member.id)&&providerCheckDue)
+ const hasPendingActivation=initialStatus==='pending'||activationPendingAttempt?.userId===member.id;
+ const shouldCheckProvider=hasPendingActivation&&initialActivationResult.data?.payment_method!=='bank_transfer'&&(
+  activationAttemptCheckUserId!==member.id||providerCheckDue
  );
  if(shouldCheckProvider){
   const previousPendingAttempt=activationPendingAttempt?.userId===member.id;

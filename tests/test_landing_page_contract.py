@@ -12,7 +12,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn('<div class="public-landing" id="publicLanding">', HTML)
         self.assertIn("A HOME OF DIGITAL INCOME", HTML)
         self.assertIn("Smaller steps.", HTML)
-        self.assertIn("landing-stat-row", HTML)
+        self.assertIn("Payruxa is a digital platform", HTML)
         self.assertIn("Everyday activities, explained simply.", HTML)
         self.assertNotIn("px-community-intro", HTML)
         self.assertNotIn('<section class="landing-final-cta"', HTML)

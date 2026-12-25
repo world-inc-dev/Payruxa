@@ -6878,13 +6878,6 @@ html body #genzActivationGate .genz-activation-status.pending{border-color:#eedb
 html body #genzActivationGate .genz-activation-status.rejected{border-color:#efc7c4!important;background:#fff1ef!important;color:#973e37!important}
 html body #genzActivationGate #genzActivationPaymentMethods,
 html body #genzActivationGate #genzActivationInstructions{display:block!important}
-html body #genzActivationGate .genz-fast-package-section,
-html body #genzActivationGate .genz-fast-method-section,
-html body #genzActivationGate .genz-fast-instructions{
- display:block!important;width:100%!important;min-width:0!important;margin:0 0 12px!important;padding:16px!important;
- border:1px solid #e5eae2!important;border-radius:15px!important;background:#fff!important;
- box-shadow:0 5px 16px rgba(24,42,28,.035)!important
-}
 html body #genzActivationGate .genz-activation-fee{
  display:grid!important;gap:6px!important;padding:14px!important;border-radius:11px!important;background:#f5f8f2!important
 }
@@ -13784,4 +13777,16 @@ html body #genzActivationGate #genzActivationPackages .genz-activation-loading{
   html body #genzActivationGate .gb-activate-fee{align-items:flex-start!important;flex-direction:column!important;gap:7px!important;margin:20px 0 15px!important;padding:17px!important}
   html body #genzActivationGate #genzActivationMethods{grid-template-columns:1fr!important}
   html body #genzActivationGate .genz-activation-method{min-height:76px!important}
+}
+
+
+/* Remove the legacy multi-package activation UI and honour hidden before JS starts. */
+html body #genzActivationGate [hidden],
+html body #genzActivationGate .genz-fast-package-section[hidden],
+html body #genzActivationGate #genzActivationPackages[hidden],
+html body #genzActivationGate #genzActivationPaymentMethods[hidden],
+html body #genzActivationGate #genzActivationInstructions[hidden],
+html body #genzActivationGate #genzActivationForm[hidden]{display:none!important}
+html body #genzActivationGate .genz-fast-package-section{
+ display:none!important;visibility:hidden!important;pointer-events:none!important
 }

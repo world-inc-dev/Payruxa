@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import sys
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
 
 
 def fetch(url, headers=None, timeout=20):
@@ -43,7 +45,7 @@ def check(name, url, headers=None, marker=None, absent_marker=None, allowed_stat
     return {"name": name, "url": url, "status": "failed", "error": last_error}
 
 
-def check_preflight(name, url, origin="https://payruxa.com", retries=3, delay=5):
+def check_preflight(name, url, origin, retries=3, delay=5):
     last_error = None
     for attempt in range(1, retries + 1):
         try:
@@ -74,22 +76,23 @@ def check_preflight(name, url, origin="https://payruxa.com", retries=3, delay=5)
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--frontend", default="https://payruxa.com/")
+    parser.add_argument("--frontend", default="https://world-inc-dev.github.io/Payruxa/")
     parser.add_argument("--supabase", default="https://pihesnxftmrzmsoikvfz.supabase.co")
     parser.add_argument("--publishable-key", default="sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S")
     args = parser.parse_args()
 
     headers = {"apikey": args.publishable_key, "Accept": "application/json"}
+    frontend_origin = f"{urlsplit(args.frontend).scheme}://{urlsplit(args.frontend).netloc}"
     checks = [
-        check("member frontend", args.frontend + "index.html", marker="<html", retries=5),
+        lambda: check("member frontend", args.frontend + "index.html", marker="<html", retries=5),
         check("canonical social metadata uses custom domain", args.frontend + "index.html", marker='<meta property="og:url" content="https://payruxa.com/">', absent_marker="https://world-inc-dev.github.io/Payruxa/", retries=5),
-        check_preflight("registration availability CORS", args.supabase + "/functions/v1/signup-availability"),
-        check_preflight("activation checkout CORS", args.supabase + "/functions/v1/activation-checkout"),
-        check_preflight("wallet top-up CORS", args.supabase + "/functions/v1/wallet-topup"),
-        check_preflight("withdrawal payout CORS", args.supabase + "/functions/v1/withdrawal-payout"),
-        check_preflight("Marketplace checkout CORS", args.supabase + "/functions/v1/marketplace-checkout"),
-        check_preflight("Marketplace fulfilment CORS", args.supabase + "/functions/v1/marketplace-fulfilment"),
-        check_preflight("launch notification signup CORS", args.supabase + "/functions/v1/launch-notify-signup"),
+        lambda: check_preflight("registration availability CORS", args.supabase + "/functions/v1/signup-availability", origin=frontend_origin),
+        check_preflight("activation checkout CORS", args.supabase + "/functions/v1/activation-checkout", origin=frontend_origin),
+        check_preflight("wallet top-up CORS", args.supabase + "/functions/v1/wallet-topup", origin=frontend_origin),
+        check_preflight("withdrawal payout CORS", args.supabase + "/functions/v1/withdrawal-payout", origin=frontend_origin),
+        check_preflight("Marketplace checkout CORS", args.supabase + "/functions/v1/marketplace-checkout", origin=frontend_origin),
+        check_preflight("Marketplace fulfilment CORS", args.supabase + "/functions/v1/marketplace-fulfilment", origin=frontend_origin),
+        check_preflight("launch notification signup CORS", args.supabase + "/functions/v1/launch-notify-signup", origin=frontend_origin),
         check("public landing uses verified-session visibility", args.frontend + "index.html", marker="function showPublicLanding(){", absent_marker="payruxa-returning-session-hint", retries=5),
         check("public landing keeps member shell hidden until authentication", args.frontend + "index.html", marker="html.genz-app-shell-hidden #sidebar", retries=5),
         check("public landing includes conversion tagline reveal", args.frontend + "index.html", marker="payruxa-tagline-reveal", retries=5),
@@ -109,6 +112,9 @@ def main():
         check("Supabase REST", args.supabase + "/rest/v1/", headers=headers, allowed_statuses=(200, 401), retries=5),
         check("Supabase Auth", args.supabase + "/auth/v1/health", headers=headers, retries=5),
     ]
+    with ThreadPoolExecutor(max_workers=12) as executor:
+        checks = list(executor.map(lambda task: task(), checks))
+
     report = {
         "status": "ok" if all(item["status"] == "ok" for item in checks) else "failed",
         "checked_at": int(time.time()),

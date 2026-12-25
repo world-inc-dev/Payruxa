@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#24134F">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://pihesnxftmrzmsoikvfz.supabase.co">
@@ -29,10 +29,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Payruxa">
-<link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=22">
-<link rel="apple-touch-icon" href="./app-icon.svg?v=22">
+<link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=23">
+<link rel="icon" type="image/png" sizes="512x512" href="./app-icon-512.png?v=1">
+<link rel="apple-touch-icon" sizes="512x512" href="./app-icon-512.png?v=1">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-27">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-28">
 
 
 
@@ -312,7 +313,7 @@
  <main class="landing-main" id="landingTop">
   <section class="landing-hero" aria-labelledby="landingHeroTitle">
    <div class="landing-hero-copy">
-    <div class="landing-live-count landing-hero-live" role="status" aria-label="Online, 82 million plus"><i class="landing-live-indicator" aria-hidden="true"></i><span>ONLINE</span><strong>82,000,000+</strong></div>
+    <div class="landing-live-count landing-hero-live" role="status" aria-label="Over 82 million plus people online"><i class="landing-live-indicator" aria-hidden="true"></i><span>OVER 82 MILLION+ PEOPLE ONLINE</span></div>
     <span class="landing-eyebrow"><i aria-hidden="true"></i> LEARN · PERFORM TASKS · EARN</span>
     <h1 id="landingHeroTitle">Smaller steps.<br><span>Bigger possibilities.</span></h1>
     <p class="landing-lead">Payruxa is a digital platform where you can learn, perform eligible tasks and earn platform rewards through activities such as AI training, hotel and app reviews, listening to short previews, and chatting with registered members abroad. Availability and reward terms are shown before you begin.</p>
@@ -1769,12 +1770,9 @@ async function showDashboard(){
  dashboardEntryUserId=requestedUserId;
  dashboardEntryPromise=(async()=>{
   const dashboard=document.getElementById('dashboard');
-  const fastRefreshShell=!!requestedUserId&&document.documentElement.classList.contains('payruxa-returning-member')&&(()=>{
-   try{return sessionStorage.getItem(LAST_AUTH_USER_KEY)===requestedUserId;}catch(_){return false;}
-  })();
-  if(dashboard&&!fastRefreshShell)dashboard.hidden=true;
+  if(dashboard)dashboard.hidden=true;
   if(publicLanding)publicLanding.hidden=true;
-  if(!fastRefreshShell)setPublicShellInert(true);
+  setPublicShellInert(true);
   removeSessionNotice();
   authGate.classList.add('hidden');
   // getSession() supplies the stored session; ensureMemberSession() verifies its user with Auth.
@@ -1789,18 +1787,17 @@ async function showDashboard(){
   // Profile identity and activation access checks continue in parallel, so wallet/network
   // data can be ready by the time the dashboard is revealed.
   void startDashboardDataLoads({user:member});
-  // Reveal the authenticated dashboard shell as soon as the session is verified.
-  // Member-specific values remain placeholders until this member's Supabase reads finish.
-  if(dashboard)dashboard.hidden=false;
-  if(publicLanding)publicLanding.hidden=true;
-  setPublicShellInert(false);
-  document.documentElement.classList.remove('genz-app-booting','payruxa-returning-member');
-  hidePayruxaDashboardLoader();
-  // Fetch this exact member's profile before painting their name.
-  let profile=null,profileError=null;
+  // Fetch identity and activation access in parallel. This avoids serial round-trips
+  // and prevents the dashboard's old cards from flashing before an unactivated member
+  // is routed to the activation screen.
+  let profile=null,profileError=null,prefetchedActivationResults=null;
   if(verifiedMember){
-   const profileResult=await supabaseClient.from('profiles').select('username').eq('id',member.id).maybeSingle();
+   const [profileResult,initialActivationResult]=await Promise.all([
+    supabaseClient.from('profiles').select('username,country,country_code').eq('id',member.id).maybeSingle(),
+    supabaseClient.from('activation_payment_submissions').select('status,admin_note,created_at,reviewed_at,activated_at,package_code,amount,currency,payment_method,payment_reference,payment_provider,provider_transaction_id').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle()
+   ]);
    profile=profileResult.data;profileError=profileResult.error;
+   prefetchedActivationResults={profileResult,initialActivationResult};
    if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id){if(entryVersion===dashboardEntryVersion)hidePayruxaDashboardLoader();return false;}
    if(profileError)console.warn('Dashboard identity profile could not be loaded:',profileError.message);
   }
@@ -1814,23 +1811,8 @@ async function showDashboard(){
    hideActivationGate();
    ready=true;
   }else{
-   ready=await refreshActivationGate();
-   if(!ready&&currentMember?.id===member.id&&entryVersion===dashboardEntryVersion){
-    await Promise.resolve();
-    ready=await refreshActivationGate();
-   }
-   if(!ready&&currentMember?.id===member.id&&entryVersion===dashboardEntryVersion){
-    try{
-     const {data,error}=await supabaseClient.from('activation_payment_submissions')
-      .select('status,admin_note,created_at,reviewed_at,activated_at,package_code,amount,currency,payment_method,payment_reference,payment_provider,provider_transaction_id')
-      .eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
-     if(!error&&String(data?.status||'').toLowerCase()==='verified'){
-      renderActivationGate(data,null,'');
-      renderAccountActivationStatus(data,null,'');
-      ready=true;
-     }else if(error)console.warn('Final activation access check:',error.message);
-    }catch(error){console.warn('Final activation access check:',error);}
-   }
+   ready=await refreshActivationGate(prefetchedActivationResults);
+
   }
   if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id){if(entryVersion===dashboardEntryVersion)hidePayruxaDashboardLoader();return false;}
   if(dashboard)dashboard.hidden=!ready;
@@ -2434,15 +2416,17 @@ function renderActivationGate(record,error,country){
  }
  /* Let the server resolve the authoritative country from the signed-in profile. A blank display-country field must not prevent package loading when country_code is present in the database. */
  void loadActivationOptions(status==='rejected'||status==='refunded');
-}async function refreshActivationGate(){
+}async function refreshActivationGate(prefetchedResults=null){
  const version=++activationCheckVersion,member=currentMember;
  if(!member)return false;
  if(member.app_metadata?.role==='admin'){hideActivationGate();return true;}
  if(activationPendingAttempt?.userId!==member.id)activationPendingAttempt=null;
- const [initialActivationResult,profileResult]=await Promise.all([
-  supabaseClient.from('activation_payment_submissions').select('status,admin_note,created_at,reviewed_at,activated_at,package_code,amount,currency,payment_method,payment_reference,payment_provider,provider_transaction_id').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle(),
-  supabaseClient.from('profiles').select('country,country_code').eq('id',member.id).maybeSingle()
- ]);
+ const [initialActivationResult,profileResult]=prefetchedResults
+  ?[prefetchedResults.initialActivationResult,prefetchedResults.profileResult]
+  :await Promise.all([
+   supabaseClient.from('activation_payment_submissions').select('status,admin_note,created_at,reviewed_at,activated_at,package_code,amount,currency,payment_method,payment_reference,payment_provider,provider_transaction_id').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle(),
+   supabaseClient.from('profiles').select('country,country_code').eq('id',member.id).maybeSingle()
+  ]);
  if(version!==activationCheckVersion||currentMember?.id!==member.id)return false;
  const country=String(profileResult.data?.country||profileResult.data?.country_code||member.user_metadata?.country||member.user_metadata?.country_code||'').trim();
  const activationError=initialActivationResult.error||profileResult.error||null;

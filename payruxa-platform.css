@@ -13539,3 +13539,37 @@ html body #authGate .auth-form-live input::placeholder{color:#9aa9a0!important;o
 @media(max-width:760px){
  #publicLanding .landing-live-indicator{margin:0 9px!important}
 }
+
+
+/* Correct auth form treatment: keep entry fields clearly boxed; remove only the
+   password-confirmation progress card that sits immediately beneath Confirm password. */
+html body #authGate #signupProgress{display:none!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
+html body #authGate .auth-form-live input:not([type="checkbox"]),
+html body #authGate .auth-form-live select{
+ display:block!important;width:100%!important;min-height:48px!important;box-sizing:border-box!important;
+ padding:12px 14px!important;border:1px solid #d8e2dc!important;border-radius:10px!important;
+ background:#fff!important;color:#18382b!important;box-shadow:none!important;
+}
+html body #authGate .auth-form-live input:not([type="checkbox"]):focus,
+html body #authGate .auth-form-live select:focus{
+ border:1px solid #16845b!important;outline:3px solid rgba(22,132,91,.10)!important;box-shadow:none!important;
+}
+html body #authGate .auth-form-live input::placeholder{color:#89988f!important;opacity:1!important}
+html body #authGate #confirmWrap{display:grid!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html body #authGate #confirmWrap input{margin-top:6px!important}
+html body #authGate #termsWrap{display:flex!important;padding:0!important;margin:2px 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+
+/* Place the pulsing platform signal and the supplied 82-million figure below
+   the landing brand tagline, rather than in the navigation row. */
+#publicLanding .landing-brand{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
+#publicLanding .landing-live-count{display:inline-flex!important;align-items:center!important;gap:7px!important;margin-top:2px!important;color:#147b51!important;font-size:11px!important;line-height:1.2!important;font-weight:800!important}
+#publicLanding .landing-live-count strong{font-variant-numeric:tabular-nums!important;color:#147b51!important}
+#publicLanding .landing-live-indicator{display:inline-block!important;width:8px!important;height:8px!important;flex:0 0 8px!important;border-radius:50%!important;background:#20c878!important;box-shadow:0 0 0 0 rgba(32,200,120,.5)!important;animation:payruxaStatusPulse 1.45s ease-out infinite!important}
+#publicLanding .landing-footer-brand .landing-live-count{display:none!important}
+
+/* Accounts header: use the approved P mark and make the Payruxa wordmark readable. */
+html body #dashboard #profile .profile-page-brand{display:flex!important;align-items:center!important;gap:10px!important}
+html body #dashboard #profile .profile-page-brand .profile-brand-mark{display:flex!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;flex:0 0 42px!important;background:transparent!important;border:0!important}
+html body #dashboard #profile .profile-page-brand .profile-brand-mark img{display:block!important;width:42px!important;height:42px!important;object-fit:contain!important}
+html body #dashboard #profile .profile-page-brand strong{color:#173b2d!important;-webkit-text-fill-color:#173b2d!important;font-weight:850!important}
+html body #dashboard #profile .profile-page-brand small{color:#64786c!important;-webkit-text-fill-color:#64786c!important}

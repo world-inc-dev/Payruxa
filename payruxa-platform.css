@@ -13212,3 +13212,58 @@ html body #publicLanding{background:linear-gradient(145deg,#edf2f5 0%,#e8eef3 48
  #publicLanding .landing-footer-links a{font-size:11px}
 }
 @media(max-width:380px){#publicLanding .landing-hero{padding-inline:15px}#publicLanding .landing-footer-links{gap:9px 12px}}
+
+
+/* 2026-12-26 landing composition: full-screen green introduction, clean activity field. */
+html body #publicLanding{background:#f7faf8!important;color:#18372b!important}
+#publicLanding .landing-header{position:relative!important;top:auto!important;min-height:82px!important;padding:14px max(22px,calc((100% - 1240px)/2))!important;background:#07543f!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+#publicLanding .landing-hero{min-height:calc(100vh - 82px)!important;min-height:calc(100svh - 82px)!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;margin:0!important;padding:clamp(38px,7vh,84px) max(24px,calc((100% - 1240px)/2))!important;background:linear-gradient(135deg,#07543f 0%,#087451 58%,#0b6349 100%)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#publicLanding .landing-hero:after{display:none!important}
+#publicLanding .landing-hero-copy{width:min(850px,100%)!important;max-width:850px!important}
+#publicLanding .landing-hero .landing-eyebrow{color:#c6ead8!important;font-size:clamp(12px,1.15vw,15px)!important;letter-spacing:.16em!important}
+#publicLanding .landing-hero h1{max-width:900px!important;margin:22px 0!important;color:#fff!important;font-size:clamp(62px,8vw,104px)!important;line-height:.99!important;letter-spacing:-.075em!important}
+#publicLanding .landing-hero h1 span{color:#b9e8ce!important}
+#publicLanding .landing-hero .landing-lead{max-width:720px!important;margin:0!important;color:#e0f1e8!important;font-size:clamp(18px,2vw,23px)!important;line-height:1.62!important}
+#publicLanding .landing-hero-actions{gap:14px!important;margin-top:32px!important}
+#publicLanding .landing-hero-actions .landing-cta{min-height:58px!important;padding:0 28px!important;border-radius:13px!important;background:#fff!important;color:#07543f!important;font-size:15px!important;box-shadow:0 12px 28px rgba(0,0,0,.12)!important}
+#publicLanding .landing-hero-actions .landing-secondary{min-height:58px!important;padding:0 25px!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:13px!important;background:rgba(255,255,255,.08)!important;color:#fff!important;font-size:15px!important}
+#publicLanding .landing-features{width:100%!important;margin:0!important;padding:76px max(22px,calc((100% - 1240px)/2)) 88px!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+#publicLanding .landing-feature-grid{gap:27px 24px!important}
+#publicLanding .landing-feature-card{border:0!important;border-radius:18px!important;background:#f7faf8!important;box-shadow:none!important;overflow:hidden!important;transition:background .2s ease,transform .2s ease!important}
+#publicLanding .landing-feature-card:nth-child(3n+1),#publicLanding .landing-feature-card:nth-child(3n+2),#publicLanding .landing-feature-card:nth-child(3n){background:#f7faf8!important}
+#publicLanding .landing-feature-card:hover{transform:translateY(-3px)!important;background:#f0f7f3!important;box-shadow:none!important}
+#publicLanding .landing-feature-image{height:190px!important;flex-basis:190px!important}
+#publicLanding .landing-image-overlay{display:none!important}
+#publicLanding .landing-feature-card h3{font-size:22px!important}
+#publicLanding .landing-feature-card p{font-size:14px!important;line-height:1.75!important}
+#publicLanding .landing-testimonials{background:#f4f7fb!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#publicLanding .landing-testimonial-card{border:0!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important}
+#publicLanding .landing-story-type{color:#087451!important}
+#publicLanding .landing-footer{background:linear-gradient(135deg,#123d78 0%,#174f91 100%)!important;color:#fff!important;border:0!important;border-radius:0!important}
+#publicLanding .landing-footer .landing-brand-tagline,#publicLanding .landing-footer .landing-footer-copy p,#publicLanding .landing-footer .landing-footer-links a{color:#e2edfb!important}
+#publicLanding .landing-footer .landing-footer-management strong{color:#fff!important}
+@media(max-width:680px){
+ #publicLanding .landing-header{min-height:68px!important;padding:10px 14px!important;gap:10px!important}
+ #publicLanding .landing-wordmark{width:116px!important}
+ #publicLanding .landing-nav{gap:10px!important}
+ #publicLanding .landing-nav a{font-size:10px!important}
+ #publicLanding .landing-hero{min-height:calc(100vh - 68px)!important;min-height:calc(100svh - 68px)!important;padding:38px 22px 44px!important;align-items:center!important}
+ #publicLanding .landing-hero h1{font-size:clamp(48px,12.4vw,66px)!important;margin:17px 0!important;line-height:1.01!important}
+ #publicLanding .landing-hero .landing-lead{font-size:17px!important;line-height:1.65!important}
+ #publicLanding .landing-hero-actions{margin-top:25px!important;flex-wrap:wrap!important}
+ #publicLanding .landing-hero-actions .landing-cta,#publicLanding .landing-hero-actions .landing-secondary{min-height:50px!important;padding:0 18px!important;font-size:13px!important}
+ #publicLanding .landing-features{padding:48px 16px 56px!important}
+ #publicLanding .landing-feature-grid{gap:16px!important}
+ #publicLanding .landing-feature-card{border-radius:16px!important}
+ #publicLanding .landing-feature-image{height:180px!important;flex-basis:180px!important}
+ #publicLanding .landing-feature-card h3{font-size:20px!important}
+ #publicLanding .landing-section-heading h2,#publicLanding .landing-testimonials h2{font-size:clamp(31px,8vw,40px)!important}
+}
+@media(max-width:390px){
+ #publicLanding .landing-header{padding-inline:10px!important}
+ #publicLanding .landing-wordmark{width:100px!important}
+ #publicLanding .landing-nav a{font-size:9px!important}
+ #publicLanding .landing-hero{padding-inline:17px!important}
+ #publicLanding .landing-hero h1{font-size:clamp(45px,11.8vw,55px)!important}
+ #publicLanding .landing-hero .landing-lead{font-size:15px!important}
+}

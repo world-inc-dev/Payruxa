@@ -33,7 +33,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./app-icon-512.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png?v=1">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-28">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-29">
 
 
 
@@ -1892,8 +1892,12 @@ async function callActivationCheckout(payload){
   const userId=session.user?.id||currentMember?.id;
   if(!userId)throw Error('Your signed-in account could not be identified.');
   const {data:profile,error:profileError}=await supabaseClient.from('profiles').select('country_code').eq('id',userId).maybeSingle();
-  if(profileError||!profile?.country_code)throw Error('Your registered country could not be verified. Please contact support.');
-  const countryCode=String(profile.country_code).trim().toUpperCase();
+  const authUser=session.user||currentMember;
+  const metadataCountryCode=authUser?.user_metadata?.country_code||authUser?.user_metadata?.countryCode||
+   (String(authUser?.user_metadata?.country||'').trim().toLowerCase()==='uganda'?'UG':'');
+  if(profileError)console.warn('Activation country profile lookup failed; checking signed-in metadata:',profileError.message);
+  const countryCode=String(profile?.country_code||metadataCountryCode||'').trim().toUpperCase();
+  if(!countryCode)throw Error('Your registered country could not be verified. Please refresh your account details or contact support.');
   if(!/^[A-Z]{2}$/.test(countryCode))throw Error('Your registered country code is invalid. Please contact support.');
   const functionName=countryCode==='UG'?'activation-checkout':'activation-international-checkout';
   return await supabaseClient.functions.invoke(functionName,{body:payload,headers:{Authorization:'Bearer '+session.access_token}});
@@ -2330,8 +2334,10 @@ function renderActivationGate(record,error,country){
   }).catch(priceError=>console.warn('Activation display price lookup:',priceError));
  }
  updateActivationCountry(country);
+ const retryButton=document.getElementById('genzActivationRefresh');
+ if(retryButton)retryButton.textContent=error?'Retry connection':'Check payment status';
  if(error){
-  lockActivationGate('We could not verify your activation status. Your dashboard remains locked for your security. Check again when your connection is stable.');
+  lockActivationGate('We could not verify your activation status. Your dashboard remains locked for your security. Use Retry connection to check again.');
   if(!restoreActivationPhoneEntry())activationForm.hidden=true;
   document.getElementById('genzActivationPaymentMethods').hidden=true;
   if(activationPendingAttempt?.userId===currentMember?.id&&activationPendingAttempt.status!=='disputed'&&!activationStatusTimer){
@@ -2429,7 +2435,8 @@ function renderActivationGate(record,error,country){
   ]);
  if(version!==activationCheckVersion||currentMember?.id!==member.id)return false;
  const country=String(profileResult.data?.country||profileResult.data?.country_code||member.user_metadata?.country||member.user_metadata?.country_code||'').trim();
- const activationError=initialActivationResult.error||profileResult.error||null;
+ const activationError=initialActivationResult.error||null;
+ if(profileResult?.error)console.warn('Activation country lookup unavailable; using the signed-in profile country fallback:',profileResult.error.message);
  renderActivationGate(initialActivationResult.data,activationError,country);
  renderAccountActivationStatus(initialActivationResult.data,activationError,profileResult.data?.country);
  void loadMemberReferralCommissions(member);
@@ -2818,7 +2825,23 @@ activationForm?.addEventListener('submit',async e=>{
   activationSubmit.textContent='Activate Account';
  }
 });
-document.getElementById('genzActivationRefresh')?.addEventListener('click',()=>{activationAttemptCheckUserId='';void refreshActivationGate();});
+document.getElementById('genzActivationRefresh')?.addEventListener('click',async()=>{
+ const button=document.getElementById('genzActivationRefresh');
+ if(!button||button.disabled)return;
+ button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Checking securely…';
+ activationAttemptCheckUserId='';
+ try{await refreshActivationGate();}
+ catch(error){
+  console.warn('Activation status retry failed:',error);
+  if(currentMember?.id){
+   lockActivationGate('We could not reach the activation service. Your dashboard remains locked for your security. Check your connection and retry.');
+   if(activationStatusEl)activationStatusEl.className='gb-activate-status rejected';
+   if(button)button.textContent='Retry connection';
+  }
+ }finally{
+  if(button){button.disabled=false;button.removeAttribute('aria-busy');}
+ }
+});
 document.getElementById('genzActivationInstall')?.addEventListener('click',()=>document.getElementById('installAppBtn')?.click());
 
 function removeSessionNotice(){document.getElementById('sessionNotice')?.remove();if(authGraceTimer)clearTimeout(authGraceTimer);if(authGraceInterval)clearInterval(authGraceInterval);authGraceTimer=null;authGraceInterval=null;}

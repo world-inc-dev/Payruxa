@@ -91,6 +91,9 @@ def main():
         check_preflight("Marketplace fulfilment CORS", args.supabase + "/functions/v1/marketplace-fulfilment"),
         check_preflight("launch notification signup CORS", args.supabase + "/functions/v1/launch-notify-signup"),
         check("public landing uses verified-session visibility", args.frontend + "index.html", marker="function showPublicLanding(){", absent_marker="payruxa-returning-session-hint", retries=5),
+        check("public landing keeps member shell hidden until authentication", args.frontend + "index.html", marker="html.genz-app-shell-hidden #sidebar", retries=5),
+        check("public landing includes conversion tagline reveal", args.frontend + "index.html", marker="payruxa-tagline-reveal", retries=5),
+        check("public landing footer has no duplicate member sign in", args.frontend + "index.html", marker="landing-footer-links", absent_marker="Member sign in", retries=5),
         check("rank contrast override", args.frontend + "index.html", marker="payruxa-rank-solid-readable-v1", retries=5),
         check("final readable text and referral layout overrides", args.frontend + "index.html", marker="payruxa-final-readable-text-and-referral-fit-v1", retries=5),
         check("referral history has contained horizontal scrolling", args.frontend + "index.html", marker="#referralCommissionHistory", retries=5),
@@ -102,7 +105,7 @@ def main():
         check("dashboard stylesheet", args.frontend + "payruxa-dashboard-redesign.css?v=20261223-9", marker="background:#FFFFFF!important;background-color:#FFFFFF!important", retries=5),
         check("administrator frontend", args.frontend + "admin.html", marker="ADMINISTRATION CONSOLE", retries=5),
         check("web manifest", args.frontend + "manifest.webmanifest", marker='"start_url"', retries=5),
-        check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v89", retries=5),
+        check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v90", retries=5),
         check("Supabase REST", args.supabase + "/rest/v1/", headers=headers, allowed_statuses=(200, 401), retries=5),
         check("Supabase Auth", args.supabase + "/auth/v1/health", headers=headers, retries=5),
     ]

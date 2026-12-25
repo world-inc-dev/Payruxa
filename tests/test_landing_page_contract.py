@@ -17,7 +17,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertNotIn("px-community-intro", HTML)
         self.assertNotIn('<section class="landing-final-cta"', HTML)
         self.assertIn("Bigger possibilities.", HTML)
-        for section in ("#landingFeatures", "#landingMarketplace", "#landingHowItWorks", "#landingFaq"):
+        for section in ("#landingFeatures", "#landingMarketplace", "#landingHowItWorks", "#landingStories", "#landingFaq"):
             self.assertIn(section, HTML)
         self.assertIn('data-landing-auth="login"', HTML)
         self.assertIn('data-landing-auth="signup"', HTML)
@@ -26,6 +26,10 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("Chat with members abroad", HTML)
         self.assertIn("Sign in to see live members", HTML)
         self.assertEqual(HTML.count('class="landing-feature-image"'), 12)
+        self.assertEqual(HTML.count('class="landing-testimonial-card"'), 5)
+        self.assertEqual(HTML.count('<details><summary>'), 9)
+        self.assertIn("These are scenarios, not verified customer reviews", HTML)
+        self.assertIn("What is Payruxa?", HTML)
         self.assertIn("The live directory shows only members who are online after you sign in.", HTML)
         self.assertNotIn("px-chat-profile", HTML)
         self.assertNotIn("payruxa-public-chat-demo-script", HTML)
@@ -43,7 +47,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261225-6"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261225-7"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")

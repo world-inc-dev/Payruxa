@@ -33,7 +33,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./app-icon-512.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png?v=1">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-29">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-30">
 
 
 
@@ -2188,57 +2188,6 @@ function startActivationRealtime(member){
 function setActivationStep(step){
  if(step==='overview'||step==='packages')step='methods';
  if(!['methods','instructions'].includes(step))step='methods';
- const packageSection=document.querySelector('.genz-fast-package-section');
- const methodsSection=document.getElementById('genzActivationPaymentMethods');
- const instructions=document.getElementById('genzActivationInstructions');
- const home=document.getElementById('genzActivationHome');
- const card=activationGate?.querySelector('.gb-activate');
- const progress=home?.querySelector('.genz-activation-checklist');
- if(activationGate){
-  activationGate.dataset.activationStep=step;
-  activationGate.classList.add('visible');
-  activationGate.style.setProperty('width','100%','important');
-  activationGate.style.setProperty('max-width','100vw','important');
-  activationGate.style.setProperty('min-width','0','important');
-  activationGate.style.setProperty('overflow-x','hidden','important');
-  activationGate.style.setProperty('overflow-y','auto','important');
-  activationGate.style.setProperty('align-items',window.matchMedia('(max-width: 600px)').matches?'flex-start':'center','important');
-  activationGate.style.setProperty('justify-content','center','important');
-  activationGate.style.setProperty('padding','max(8px,env(safe-area-inset-top)) 10px max(14px,env(safe-area-inset-bottom))','important');
- }
- if(card){
-  /* Let the responsive stylesheet own the card width and padding.
-     An old inline max-width:500px!important was overriding every desktop
-     layout rule and forcing the entire activation screen into a narrow column. */
-  card.style.removeProperty('width');
-  card.style.removeProperty('max-width');
-  card.style.removeProperty('padding');
-  card.style.setProperty('min-width','0','important');
-  card.style.setProperty('min-height','0','important');
-  card.style.setProperty('height','auto','important');
-  card.style.setProperty('margin','0 auto','important');
-  card.style.setProperty('box-sizing','border-box','important');
- }
- if(home){
-  home.style.setProperty('width','100%','important');
-  home.style.setProperty('max-width','100%','important');
-  home.style.setProperty('min-width','0','important');
-  home.style.setProperty('margin','0 auto','important');
-  home.style.setProperty('padding','0','important');
-  home.style.setProperty('box-sizing','border-box','important');
- }
- if(progress){
-  progress.style.setProperty('display','block','important');
-  updateActivationProgress(2);
- }
- if(packageSection){
-  packageSection.hidden=false;
-  packageSection.style.setProperty('width','100%','important');
-  packageSection.style.setProperty('max-width','100%','important');
-  packageSection.style.setProperty('min-width','0','important');
-  packageSection.style.setProperty('margin','0 auto 10px','important');
-  packageSection.style.setProperty('box-sizing','border-box','important');
- }
  if(methodsSection){
   methodsSection.hidden=step!=='methods';
   methodsSection.style.setProperty('width','100%','important');

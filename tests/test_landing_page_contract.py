@@ -29,6 +29,8 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("The live directory shows only members who are online after you sign in.", HTML)
         self.assertNotIn("px-chat-profile", HTML)
         self.assertNotIn("payruxa-public-chat-demo-script", HTML)
+        for fake in ("data-demo-person", "Maya N.", "Ethan R.", "Zuri K.", "Leo M.", "Nadia S.", "landing-demo-chat-panel"):
+            self.assertNotIn(fake, HTML)
         self.assertIn("globalChatPresence.presenceState()", HTML)
         self.assertIn("globalChatPresence.track(presencePayload)", HTML)
         self.assertIn("Showing real registered members who are online.", HTML)

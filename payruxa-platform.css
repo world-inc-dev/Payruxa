@@ -13486,3 +13486,56 @@ html body #authGate #termsWrap input{width:16px!important;height:16px!important;
 html body #authGate #confirmWrap input{margin:0!important}
 html body #authGate .auth-form-live .auth-field,html body #authGate .auth-form-live .genz-signup-group{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 @media(max-width:520px){html body #authGate .auth-panel-live{padding:22px 18px!important}html body #authGate .auth-pulse-logo{width:54px!important;height:54px!important}}
+
+
+/* Auth form: plain, clean input lines; no boxed fields or confirmation/terms cards. */
+html body #authGate .auth-form-live input:not([type="checkbox"]),
+html body #authGate .auth-form-live select{
+ border:0!important;
+ border-bottom:1px solid #dce6df!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ padding:12px 2px!important;
+ outline-offset:3px!important;
+}
+html body #authGate .auth-form-live input:not([type="checkbox"]):focus,
+html body #authGate .auth-form-live select:focus{
+ border-bottom-color:#087451!important;
+ outline:0!important;
+ box-shadow:0 1px 0 #087451!important;
+}
+html body #authGate #confirmWrap,
+html body #authGate #signupExtra,
+html body #authGate #usernameWrap,
+html body #authGate #termsWrap,
+html body #authGate .genz-signup-group{
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;padding:0!important;
+}
+html body #authGate #confirmWrap{margin:0!important}
+html body #authGate #termsWrap{padding:2px 0!important}
+html body #authGate .auth-form-live .auth-field,
+html body #authGate .auth-form-live .genz-signup-group{gap:5px!important}
+html body #authGate .auth-form-live .auth-field>small,
+html body #authGate .auth-form-live .genz-signup-group>small{background:transparent!important;border:0!important;padding:0!important}
+html body #authGate .auth-form-live input::placeholder{color:#9aa9a0!important;opacity:1!important}
+
+/* Header-only activity signal: animated dot, intentionally no "Online" label or invented count. */
+#publicLanding .landing-live-indicator{
+ display:inline-block!important;width:9px!important;height:9px!important;flex:0 0 9px!important;
+ margin:0 15px!important;border-radius:50%!important;background:#20c878!important;
+ box-shadow:0 0 0 0 rgba(32,200,120,.48)!important;
+ animation:payruxaStatusPulse 1.8s ease-out infinite!important;
+}
+@keyframes payruxaStatusPulse{
+ 0%{box-shadow:0 0 0 0 rgba(32,200,120,.48);opacity:1}
+ 70%{box-shadow:0 0 0 8px rgba(32,200,120,0);opacity:.9}
+ 100%{box-shadow:0 0 0 0 rgba(32,200,120,0);opacity:1}
+}
+#publicLanding .landing-footer-brand{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important}
+#publicLanding .landing-footer-brand .landing-wordmark{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:9px!important}
+#publicLanding .landing-footer-brand .landing-brand-tagline{display:block!important;margin:0!important}
+@media(max-width:760px){
+ #publicLanding .landing-live-indicator{margin:0 9px!important}
+}

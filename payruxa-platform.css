@@ -13383,3 +13383,24 @@ html body #authGate .auth-hidden-field,html body #authGate .auth-form-live .auth
 #publicLanding .landing-explore-card p{margin:0!important;color:#64776e!important;font-size:12px!important;line-height:1.65!important}
 @media(max-width:760px){#publicLanding .landing-marketplace-section{width:calc(100% - 24px)!important;margin:14px auto!important;padding:42px 16px!important;border-radius:20px!important}#publicLanding .landing-market-empty{min-height:190px!important;padding:26px 16px!important}#publicLanding .landing-explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#publicLanding .landing-explore-card{padding:16px!important}}
 @media(max-width:420px){#publicLanding .landing-explore-grid{grid-template-columns:1fr!important}}
+
+
+/* payruxa-public-shell-isolation-and-background-v1 */
+html:has(#publicLanding:not([hidden])) .topbar,
+html:has(#publicLanding:not([hidden])) #sidebar,
+html:has(#publicLanding:not([hidden])) #overlay,
+body:has(#publicLanding:not([hidden])) .topbar,
+body:has(#publicLanding:not([hidden])) #sidebar,
+body:has(#publicLanding:not([hidden])) #overlay{
+ display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+body:has(#publicLanding:not([hidden])){
+ min-height:100vh!important;background:#eef3f8!important;background-image:none!important;
+}
+#publicLanding:not([hidden]){
+ position:relative!important;z-index:2!important;isolation:isolate!important;display:block!important;
+ width:100%!important;min-height:100vh!important;margin:0!important;
+ background:linear-gradient(135deg,#eef3f8 0%,#e9f0f6 42%,#f3edf5 100%)!important;
+}
+#publicLanding:not([hidden]) .landing-main{position:relative!important;z-index:1!important;background:transparent!important}
+#publicLanding:not([hidden]) .landing-hero{background:rgba(255,255,255,.82)!important}

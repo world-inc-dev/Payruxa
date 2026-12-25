@@ -13402,5 +13402,20 @@ body:has(#publicLanding:not([hidden])){
  width:100%!important;min-height:100vh!important;margin:0!important;
  background:linear-gradient(135deg,#eef3f8 0%,#e9f0f6 42%,#f3edf5 100%)!important;
 }
+/* payruxa-public-shell-boot-guard-v1 */
+html.genz-app-booting .topbar,
+html.genz-app-booting #sidebar,
+html.genz-app-booting #overlay,
+html.genz-app-shell-hidden .topbar,
+html.genz-app-shell-hidden #sidebar,
+html.genz-app-shell-hidden #overlay{
+ display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+#publicLanding[hidden]{display:none!important}
+
+/* payruxa-public-landing-green-hero-v1 */
 #publicLanding:not([hidden]) .landing-main{position:relative!important;z-index:1!important;background:transparent!important}
-#publicLanding:not([hidden]) .landing-hero{background:rgba(255,255,255,.82)!important}
+#publicLanding:not([hidden]) .landing-hero{
+ background:linear-gradient(135deg,#07543f 0%,#087451 58%,#0b6349 100%)!important;
+}
+

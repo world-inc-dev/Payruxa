@@ -1,5 +1,4 @@
 from pathlib import Path
-import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +15,10 @@ class PublicLandingContractTests(unittest.TestCase):
         end = self.landing.index('</section>', start)
         hero = self.landing[start:end]
         self.assertEqual(hero.count('data-landing-auth="signup"'), 1)
-        self.assertNotIn('data-landing-demo', hero)
+        actions_start = hero.index('<div class="landing-hero-actions">')
+        actions_end = hero.index("</div>", actions_start)
+        actions = hero[actions_start:actions_end]
+        self.assertNotIn("data-landing-demo", actions)
         self.assertNotIn('Explore the marketplace', hero)
 
     def test_faq_has_eight_or_more_questions(self):

@@ -515,17 +515,9 @@
     </div>
     <p class="demo-reward-disclaimer">Displayed rewards are platform credits, not guaranteed cash payments. Availability, eligibility, limits, review and campaign terms apply.</p>
    </section>
-   <section class="demo-community">
+   <section class="demo-community-info">
     <small class="demo-section-kicker">02 · COMMUNITY</small>
-    <div class="demo-section-title"><h3>Community chat</h3><small>UGX 10,000 <b>after 5 qualifying chats in a day</b></small></div>
-    <p class="demo-people-note">Demo profiles · names and online indicators are sample content, not live member data</p>
-    <div class="demo-persons">
-     <article data-demo-person="Maya N." data-demo-avatar="MN"><i class="demo-face face-one">MN</i><b>Maya N.</b><small><span>🇺🇬 Uganda</span> · <em></em> Online</small><button type="button" data-open-chat="Maya N.">◉ Start chatting</button></article>
-     <article data-demo-person="Ethan R." data-demo-avatar="ER"><i class="demo-face face-two">ER</i><b>Ethan R.</b><small><span>🇬🇧 United Kingdom</span> · <em></em> Online</small><button type="button" data-open-chat="Ethan R.">◉ Start chatting</button></article>
-     <article data-demo-person="Zuri K." data-demo-avatar="ZK"><i class="demo-face face-three">ZK</i><b>Zuri K.</b><small><span>🇹🇿 Tanzania</span> · <em></em> Online</small><button type="button" data-open-chat="Zuri K.">◉ Start chatting</button></article>
-     <article data-demo-person="Leo M." data-demo-avatar="LM"><i class="demo-face face-four">LM</i><b>Leo M.</b><small><span>🇰🇪 Kenya</span> · <em></em> Online</small><button type="button" data-open-chat="Leo M.">◉ Start chatting</button></article>
-     <article data-demo-person="Nadia S." data-demo-avatar="NS"><i class="demo-face face-five">NS</i><b>Nadia S.</b><small><span>🇷🇼 Rwanda</span> · <em></em> Online</small><button type="button" data-open-chat="Nadia S.">◉ Start chatting</button></article>
-    </div>
+    <div><h3>Chat with members abroad</h3><p>The live directory connects you with real registered Payruxa members who are currently online in other countries. Sign in to view the live member list. This demo does not display sample people or fake online statuses.</p><button type="button" data-landing-auth="login">Sign in to view live members ↗</button></div>
    </section>
    <section class="demo-bottom-grid">
     <article class="demo-music"><small class="demo-section-kicker">03 · MUSIC</small><div class="demo-section-title"><h3>Music listening</h3><small>Reward <b>shown per task</b></small></div><div class="demo-song"><i>♫</i><b>Listen to a short preview</b><small>Check the task instructions first</small></div><div class="demo-track"><i>♪</i><b>Preview track 01</b><span>▶</span><i>♪</i><b>Preview track 02</b><span>▶</span></div><div class="demo-track"><i>♪</i><b>Preview track 03</b><span>▶</span><i>♪</i><b>Preview track 04</b><span>▶</span></div></article>
@@ -534,14 +526,7 @@
    <section class="demo-more"><small>05 · GENZBAG FEATURES</small><h3>More to explore in Payruxa</h3><div><span>▤ <b>Sponsored tasks</b></span><span>▶ <b>Video activities</b></span><span>♫ <b>Music previews</b></span><span>◈ <b>Challenges</b></span><span>☏ <b>Community chat</b></span><span>♡ <b>Social campaigns</b></span><span>↗ <b>Daily Tap</b></span><span>▣ <b>Marketplace</b></span><span>◉ <b>Wallet &amp; activity history</b></span><span>✓ <b>Task submissions</b></span><span>◎ <b>Member profile</b></span><span>⌂ <b>Help &amp; account support</b></span></div></section>
    <section class="demo-final"><small>DEMO WALLET · UGX 540,000 · SIMULATED, NOT CASH</small><h3>Explore Payruxa.</h3><p>Rewards depend on available activities, eligibility, limits and review.</p><button type="button" data-landing-auth="signup">Create my account →</button></section>
   </main>
-  <aside class="landing-demo-chat-panel" id="landingDemoChatPanel" aria-label="Demo chat">
-   <header><button type="button" id="demoChatBack">←</button><i id="demoChatAvatar">AJ</i><div><b id="demoChatName">Asha J.</b><small>● Online</small></div><button type="button" data-close-chat>×</button></header>
-   <div class="landing-demo-chat-body" id="landingDemoChatBody"><span>Today · DEMO CHAT</span><div class="demo-message incoming"><p>Hi! Welcome to the Payruxa community demo.</p><small>10:24</small></div><div class="demo-message outgoing"><p>Hello! How do I get started?</p><small>10:25</small></div><div class="demo-message incoming"><p>Create your account, review activation details, then choose an activity available to you.</p><small>10:25</small></div></div>
-   <form id="landingDemoChatForm"><input id="landingDemoChatInput" maxlength="180" placeholder="Write a message..." autocomplete="off"><button type="submit">➤</button></form>
-   <div class="landing-demo-limit-popup" id="landingDemoLimitPopup" role="dialog" aria-modal="true" aria-labelledby="landingDemoLimitTitle">
-    <div class="landing-demo-limit-card"><span>G</span><h3 id="landingDemoLimitTitle">Enjoying Payruxa?</h3><p>You've reached the end of the 3-message demo. Create and activate your account to access the full Payruxa experience, including member activities and community features.</p><button type="button" data-landing-auth="signup">Create Account &amp; Activate →</button><small>Activation details are shown securely during sign-up.</small></div>
-   </div>
-  </aside>
+
  </div>
 </div>
 <div class="auth-gate hidden" id="authGate" data-auth-mode="login" role="dialog" aria-modal="true" aria-labelledby="authTitle">
@@ -4263,12 +4248,6 @@ landingNavLinks?.querySelectorAll('a').forEach(link=>link.addEventListener('clic
  if(landingMenuToggle){landingMenuToggle.setAttribute('aria-label','Open navigation');landingMenuToggle.textContent='☰';}
 }));
 const landingDemoModal=document.getElementById('landingDemoModal');
-const landingDemoChatBody=document.getElementById('landingDemoChatBody');
-const landingDemoChatName=document.getElementById('landingDemoChatName');
-const landingDemoChatStatus=document.getElementById('landingDemoChatStatus');
-const landingDemoChatAvatar=document.getElementById('landingDemoChatAvatar');
-let demoReplyTimer=null;
-let demoVisitorMessageCount=0;
 
 function openLandingDemo(){
  if(!landingDemoModal)return;
@@ -4287,63 +4266,8 @@ function closeLandingDemo(){
  document.body.style.overflow='';
  window.setTimeout(()=>{landingDemoModal.hidden=true;},220);
 }
-function demoTime(){
- return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-}
-function scrollDemoChat(){
- if(landingDemoChatBody)landingDemoChatBody.scrollTop=landingDemoChatBody.scrollHeight;
-}
-function addDemoMessage(text,direction){
- if(!landingDemoChatBody)return;
- const row=document.createElement('div');
- row.className='demo-message '+direction;
- const bubble=document.createElement('p');
- bubble.textContent=text;
- const time=document.createElement('small');
- time.textContent=demoTime();
- row.append(bubble,time);
- landingDemoChatBody.append(row);
- scrollDemoChat();
-}
-function getAutomaticReply(text){
- const value=text.toLowerCase();
- if(value.includes('chat')&&(value.includes('reward')||value.includes('earn')||value.includes('money')||value.includes('pay')))return 'Payruxa community chat shows UGX 10,000 after five qualifying chats in a day, subject to eligibility and a secure claim check. This demo does not credit rewards.';
- if(value.includes('trivia'))return 'Trivia Challenge rewards UGX 500 for a perfect 10/10. Check the in-app rules before you play; this demo does not credit rewards.';
- if(value.includes('math'))return 'Math Challenge rewards UGX 500 for a perfect 10/10. Check the in-app rules before you play; this demo does not credit rewards.';
- if(value.includes('colour')||value.includes('color'))return 'Colour Challenge rewards UGX 500 for a perfect 10/10. Check the in-app rules before you play; this demo does not credit rewards.';
- if(value.includes('tap'))return 'Daily Tap shows UGX 500 per tap, up to two successful taps each Uganda day. This demo does not credit rewards.';
- if(value.includes('video')||value.includes('youtube')||value.includes('tiktok'))return 'Eligible TikTok and YouTube video activities show UGX 150 per completed 60-second view, up to five per Uganda day. Campaign rewards can differ.';
- if(value.includes('like'))return 'Eligible sponsored like tasks show UGX 500 per approved like. Follow the campaign instructions and submit proof for review.';
- if(value.includes('comment'))return 'Eligible sponsored comment tasks show UGX 500 per approved comment. Follow the campaign instructions and submit proof for review.';
- if(value.includes('reward')||value.includes('earn')||value.includes('money')||value.includes('pay'))return 'Rewards vary by activity and are added after the published requirement and review process are complete.';
- if(value.includes('start')||value.includes('begin')||value.includes('account')||value.includes('register'))return 'Start by creating your account, reviewing the activation details, and choosing an available activity.';
- if(value.includes('chat')||value.includes('hello')||value.includes('hi'))return 'Hi! This chat is interactive. You can ask me about tasks, community chats or getting started.';
- if(value.includes('activity')||value.includes('task')||value.includes('challenge'))return 'You can explore sponsored tasks, watch and listen activities, quizzes and colour challenges. Each activity shows its own requirements.';
- if(value.includes('market')||value.includes('buy')||value.includes('sell'))return 'The marketplace lets members explore products and services. Select a listing to view its details.';
- return 'Thanks for your message. In the full account experience, a member would receive a real response from the team or community.';
-}
 document.querySelectorAll('[data-landing-demo]').forEach(button=>button.addEventListener('click',openLandingDemo));
 document.querySelectorAll('[data-close-demo]').forEach(button=>button.addEventListener('click',closeLandingDemo));
-const demoChatPanel=document.getElementById('landingDemoChatPanel');
-const demoChatName=document.getElementById('demoChatName');
-const demoChatAvatar=document.getElementById('demoChatAvatar');
-document.querySelectorAll('[data-open-chat]').forEach(button=>button.addEventListener('click',()=>{
- const name=button.dataset.openChat||'Member';
- const person=button.closest('[data-demo-person]');
- if(demoChatName)demoChatName.textContent=name;
- if(demoChatAvatar)demoChatAvatar.textContent=person?.dataset.demoAvatar||name.slice(0,2).toUpperCase();
- demoVisitorMessageCount=0;
- document.getElementById('landingDemoLimitPopup')?.classList.remove('open');
- const chatInput=document.getElementById('landingDemoChatInput');
- const chatSend=document.querySelector('#landingDemoChatForm button[type="submit"]');
- if(chatInput)chatInput.disabled=false;
- if(chatSend)chatSend.disabled=false;
- demoChatPanel?.classList.add('open');
- landingDemoModal?.classList.add('chat-open');
- if(landingDemoChatBody)landingDemoChatBody.scrollTop=landingDemoChatBody.scrollHeight;
-}));
-document.getElementById('demoChatBack')?.addEventListener('click',()=>{demoChatPanel?.classList.remove('open');landingDemoModal?.classList.remove('chat-open');});
-document.querySelector('[data-close-chat]')?.addEventListener('click',()=>{demoChatPanel?.classList.remove('open');landingDemoModal?.classList.remove('chat-open');});
 const demoColourPlay=document.getElementById('demoColourPlay');
 const demoColourRounds=[
  {word:'BLUE',ink:'#ef4444',answer:'#ef4444'},
@@ -4369,31 +4293,6 @@ document.querySelectorAll('.demo-colours [data-colour]').forEach(button=>button.
  if(feedback)feedback.textContent=demoColourIndex>=demoColourRounds.length?'Sample complete. No reward is added in the demo.':'Correct! Press Next round to continue.';
  if(demoColourPlay)demoColourPlay.textContent=demoColourIndex>=demoColourRounds.length?'↻ Play again':'Next round →';
 }));
-document.getElementById('landingDemoChatForm')?.addEventListener('submit',event=>{
- event.preventDefault();
- const input=document.getElementById('landingDemoChatInput');
- const text=input?.value.trim();
- if(!text||demoVisitorMessageCount>=3)return;
- demoVisitorMessageCount++;
- addDemoMessage(text,'outgoing');
- input.value='';
- if(demoReplyTimer)window.clearTimeout(demoReplyTimer);
- const typing=document.createElement('div');
- typing.className='demo-typing';
- typing.innerHTML='<i></i><i></i><i></i><small>typing...</small>';
- landingDemoChatBody?.append(typing);
- scrollDemoChat();
- demoReplyTimer=window.setTimeout(()=>{
- typing.remove();
- addDemoMessage(getAutomaticReply(text),'incoming');
- if(demoVisitorMessageCount>=3){
-  document.getElementById('landingDemoLimitPopup')?.classList.add('open');
-  if(input)input.disabled=true;
-  const sendButton=document.querySelector('#landingDemoChatForm button[type="submit"]');
-  if(sendButton)sendButton.disabled=true;
- }
- },350);
-});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!landingDemoModal?.hidden)closeLandingDemo();});
 
 function updateSignupProgress(){

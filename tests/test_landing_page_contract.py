@@ -103,6 +103,10 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("html:has(#publicLanding:not([hidden])) #sidebar", CSS)
         self.assertIn("payruxa-public-landing-green-hero-v1", CSS)
         self.assertIn("payruxa-public-shell-boot-guard-v1", CSS)
+        self.assertIn("payruxa-signup-reference-layout-v1", CSS)
+        self.assertIn("PLATFORM ONLINE", HTML)
+        self.assertIn("Mobile number", HTML)
+        self.assertLess(HTML.index('id="authSubmit"'), HTML.index('id="termsWrap"'))
         self.assertIn("html.genz-app-booting #sidebar", CSS)
         self.assertIn("prefers-reduced-motion:reduce", CSS)
 

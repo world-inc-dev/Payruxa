@@ -53,8 +53,8 @@ class CustomDomainContractTests(unittest.TestCase):
     def test_production_health_checks_track_current_domain_and_service_worker(self):
         source = (ROOT / "tools/production_health_check.py").read_text(encoding="utf-8")
         self.assertIn('default="https://payruxa.com/"', source)
-        self.assertIn('marker="payruxa-shell-v97"', source)
-        self.assertIn("payruxa-platform.css?v=20261225-3", source)
+        self.assertIn('marker="payruxa-shell-v98"', source)
+        self.assertIn("payruxa-platform.css?v=20261225-4", source)
         self.assertNotIn("payruxa-dashboard-redesign.css", source)
         self.assertIn('absent_marker="payruxa-returning-session-hint"', source)
 

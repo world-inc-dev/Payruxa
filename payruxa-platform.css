@@ -5355,14 +5355,6 @@ html body #activityPage #activityList .activity-card[style] .activity-tag{
   color:#24583d!important;
   -webkit-text-fill-color:#24583d!important;
 }
-.public-landing{
- position:fixed;inset:0;z-index:400;overflow:auto;overscroll-behavior:contain;
- background:
-  radial-gradient(ellipse at 10% 12%,rgba(190,224,201,.46),transparent 34%),
-  radial-gradient(ellipse at 90% 15%,rgba(234,216,169,.25),transparent 32%),
-  linear-gradient(180deg,#f8fbf8 0%,#f0f5f1 100%);
- color:#172923;font-family:var(--genz-system-font,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
-}
 @media(max-width:900px){
 }
 @media(max-width:620px){
@@ -7198,7 +7190,7 @@ tr:hover td{background:#fbfdfb}
 }
 
 /* Public landing experience */
-.public-landing{background:#f6f9f7!important;color:var(--gz-ink)!important}.activity-filter{border:1px solid #dce6df!important;background:#fff!important;color:#52645a!important;border-radius:30px!important;padding:9px 13px!important}.activity-filter.active{background:#eaf3ed!important;color:var(--gz-brand)!important;border-color:#cfe2d5!important}
+.activity-filter{border:1px solid #dce6df!important;background:#fff!important;color:#52645a!important;border-radius:30px!important;padding:9px 13px!important}.activity-filter.active{background:#eaf3ed!important;color:var(--gz-brand)!important;border-color:#cfe2d5!important}
 #genzbagVideoIntro{background:linear-gradient(145deg,#f7faf8,#eaf3ed)!important;color:var(--gz-ink)!important}
 #genzbagVideoIntro .gb-intro-content{background:rgba(255,255,255,.88)!important;border:1px solid #fff!important;border-radius:24px!important;box-shadow:0 24px 65px rgba(22,53,39,.12)!important}
 #genzbagVideoIntro h1{color:var(--gz-ink)!important}
@@ -7225,7 +7217,7 @@ tr:hover td{background:#fbfdfb}
 }
 
 /* Final live-layout overrides: target the actual current GenZBag DOM classes. */
-body.public-landing{background:var(--gz-canvas)!important;color:var(--gz-ink)!important}
+
 .admin-login-mode .login-wrap{background:#f5f8f6!important}
 .admin-login-mode .login-terminal{border-color:#dce6df!important;background:#fff!important;box-shadow:0 18px 60px rgba(22,53,39,.1)!important;color:var(--gz-ink)!important}
 .admin-login-mode .boot-brand-stage{background:radial-gradient(ellipse at 50% 42%,rgba(205,226,211,.6),transparent 42%),#f5f8f6!important}
@@ -9378,7 +9370,7 @@ tr:hover td{background:#fbfdfb}
 }
 
 /* Public landing experience */
-.public-landing{background:#f6f9f7!important;color:var(--gz-ink)!important}.activity-filter{border:1px solid #dce6df!important;background:#fff!important;color:#52645a!important;border-radius:30px!important;padding:9px 13px!important}.activity-filter.active{background:#eaf3ed!important;color:var(--gz-brand)!important;border-color:#cfe2d5!important}
+.activity-filter{border:1px solid #dce6df!important;background:#fff!important;color:#52645a!important;border-radius:30px!important;padding:9px 13px!important}.activity-filter.active{background:#eaf3ed!important;color:var(--gz-brand)!important;border-color:#cfe2d5!important}
 #genzbagVideoIntro{background:linear-gradient(145deg,#f7faf8,#eaf3ed)!important;color:var(--gz-ink)!important}
 #genzbagVideoIntro .gb-intro-content{background:rgba(255,255,255,.88)!important;border:1px solid #fff!important;border-radius:24px!important;box-shadow:0 24px 65px rgba(22,53,39,.12)!important}
 #genzbagVideoIntro h1{color:var(--gz-ink)!important}
@@ -9404,7 +9396,7 @@ tr:hover td{background:#fbfdfb}
 }
 
 /* Final live-layout overrides: target the actual current Payruxa DOM classes. */
-body.public-landing{background:var(--gz-canvas)!important;color:var(--gz-ink)!important}
+
 .admin-login-mode .login-wrap{background:#f5f8f6!important}
 .admin-login-mode .login-terminal{border-color:#dce6df!important;background:#fff!important;box-shadow:0 18px 60px rgba(22,53,39,.1)!important;color:var(--gz-ink)!important}
 .admin-login-mode .boot-brand-stage{background:radial-gradient(ellipse at 50% 42%,rgba(205,226,211,.6),transparent 42%),#f5f8f6!important}
@@ -12211,16 +12203,12 @@ html:not([data-payruxa-theme="dark"]) body #dashboard .page-view:not(#dashboardP
 html:not([data-payruxa-theme="dark"]) body #dashboard .page-view:not(#dashboardPage):not([hidden]){
   background:transparent!important;background-color:transparent!important;
 }
-html:not([data-payruxa-theme="dark"]) body .public-landing,
 html:not([data-payruxa-theme="dark"]) body #authGate.auth-gate,
 html:not([data-payruxa-theme="dark"]) body #genzActivationGate.genz-activation-gate{
   background:var(--payruxa-canvas)!important;background-color:#D3DCFF!important;
   color:var(--payruxa-ink)!important;
 }
-html:not([data-payruxa-theme="dark"]) body .public-landing{
-  background-image:var(--payruxa-canvas)!important;
-  background-attachment:fixed!important;
-}
+
 html:not([data-payruxa-theme="dark"]) body #authGate.auth-gate{
   -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
 }
@@ -12916,7 +12904,7 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.car
 .public-landing .landing-footer-copy p {margin:0;color:#c1d0c6;font-size:10px;line-height:1.7}
 .public-landing .landing-footer-management strong {color:#a9d3b6;font-size:10px;letter-spacing:.14em}
 .public-landing .landing-footer>button {padding:10px 0;border:0;background:transparent;color:#fff;font-size:12px;font-weight:700}
-.public-landing [data-reveal] {opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.public-landing [data-reveal] {opacity:1;transform:none;transition:opacity .35s ease}
 .public-landing [data-reveal].is-visible {opacity:1;transform:translateY(0)}
 .public-landing :focus-visible {outline:3px solid #d5a44d;outline-offset:3px}
 @media (max-width:900px) {
@@ -12976,7 +12964,7 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.car
  .public-landing [data-reveal] {opacity:1;transform:none}
 }
 
-.public-landing .px-tagline-word {display:inline-block;opacity:0;transform:translateY(7px);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--word-index)*90ms)}
+.public-landing .px-tagline-word {display:inline-block;opacity:1;transform:none;transition:opacity .2s ease}
 .public-landing .px-tagline-word.is-visible {opacity:1;transform:translateY(0)}
 @media (prefers-reduced-motion:reduce){.public-landing .px-tagline-word{opacity:1;transform:none;transition:none}}
 

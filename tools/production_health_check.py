@@ -105,10 +105,10 @@ def main():
         lambda: check("marketplace remains an initially hidden page", args.frontend + "index.html", marker='<section class="page-view" id="marketplacePage" hidden>', retries=5),
         lambda: check("rank ceiling remains Diamond at 100+", args.frontend + "index.html", marker="const RANKS=[{name:'STARTER',min:0,symbol:'🌱'},{name:'BRONZE',min:5,symbol:'🥉'},{name:'SILVER',min:15,symbol:'🥈'},{name:'GOLD',min:30,symbol:'🥇'},{name:'PLATINUM',min:50,symbol:'💠'},{name:'DIAMOND',min:100,symbol:'💎'}];", retries=5),
         lambda: check("rank selection remains capped at the final tier", args.frontend + "index.html", marker="function rankFor(n){let i=0;RANKS.forEach((r,k)=>{if(n>=r.min)i=k;});return {...RANKS[i],index:i};}", retries=5),
-        lambda: check("unified platform stylesheet", args.frontend + "payruxa-platform.css?v=20261225-3", marker="PAYRUXA PLATFORM CSS — consolidated in original cascade order", retries=5),
+        lambda: check("unified platform stylesheet", args.frontend + "payruxa-platform.css?v=20261225-4", marker="PAYRUXA PLATFORM CSS — consolidated in original cascade order", retries=5),
         lambda: check("administrator frontend", args.frontend + "admin.html", marker="ADMINISTRATION CONSOLE", retries=5),
         lambda: check("web manifest", args.frontend + "manifest.webmanifest", marker='"start_url"', retries=5),
-        lambda: check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v97", retries=5),
+        lambda: check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v98", retries=5),
         lambda: check("Supabase REST", args.supabase + "/rest/v1/", headers=headers, allowed_statuses=(200, 401), retries=5),
         lambda: check("Supabase Auth", args.supabase + "/auth/v1/health", headers=headers, retries=5),
     ]

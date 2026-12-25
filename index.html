@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-title" content="Payruxa">
 <link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=13">
 <link rel="apple-touch-icon" href="./app-icon.svg?v=13">
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261225-2">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261225-3">
 
 
 
@@ -8097,7 +8097,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   const label=el.textContent.trim();
   if(!label||el.dataset.revealed==='1')return;
   el.dataset.revealed='1';el.setAttribute('aria-label',label);
-  el.innerHTML=label.split(/\\s+/).map((word,i)=>'<span class="px-tagline-word" aria-hidden="true" style="--word-index:'+i+'">'+word+'</span>').join(' ');
+  el.innerHTML=label.split(/\s+/).map((word,i)=>'<span class="px-tagline-word" aria-hidden="true" style="--word-index:'+i+'">'+word+'</span>').join(' ');
  });
  if(reduced||!('IntersectionObserver' in window)){root.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('is-visible'));root.querySelectorAll('.px-tagline-word').forEach(el=>el.classList.add('is-visible'));return;}
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{

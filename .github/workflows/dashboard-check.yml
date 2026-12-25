@@ -51,13 +51,10 @@ jobs:
           markup = re.sub(r"<script\b[^>]*>.*?</script\s*>", "", markup, flags=re.I | re.S)
           markup = re.sub(r"<style\b[^>]*>.*?</style\s*>", "", markup, flags=re.I | re.S)
           parser.feed(markup)
-          # Focus uniqueness checks on the static auth/profile controls that this workflow protects.
-          # The legacy page embeds generated activity-card markup in JavaScript strings; those IDs are
-          # templates, not simultaneously mounted HTML nodes.
-          critical_ids = [name for name in parser.ids if name.startswith(("auth", "profile"))]
-          duplicates = [name for name, count in Counter(critical_ids).items() if count > 1]
+          # Check every static HTML ID. Script-generated templates are excluded above.
+          duplicates = [name for name, count in Counter(parser.ids).items() if count > 1]
           if duplicates:
-              raise SystemExit("Duplicate auth/profile HTML IDs: " + ", ".join(duplicates))
+              raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
           required = {
               "profileRefreshButton", "profileActivationCard", "profileReferralLink",
               "profileTotalReferrals", "profileActiveReferrals", "profileInactiveReferrals",
@@ -100,3 +97,7 @@ jobs:
           print(f"Extracted {len(scripts)} inline application scripts.")
           PY
           for script in /tmp/genzbag-app-*.js; do node --check "$script"; done
+      - name: Check restored Payruxa landing and domain contracts
+        run: |
+          python -m unittest discover -s tests -p "test_landing_page_contract.py"
+          python -m unittest discover -s tests -p "test_custom_domain_contract.py"

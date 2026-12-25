@@ -7,7 +7,7 @@ on:
       - "index.html"
       - "admin.html"
       - "marketplace.js"
-      - "professional-ui.css"
+      - "payruxa-platform.css"
       - "sw.js"
       - "manifest.webmanifest"
       - "supabase/functions/**"

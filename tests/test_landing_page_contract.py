@@ -91,7 +91,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-27"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-28"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")
@@ -110,7 +110,9 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertNotIn("markGreen", icon)
         self.assertIn("./app-icon.svg?v=22", HTML)
         self.assertIn("ONLINE", HTML)
-        self.assertIn("82,000,000+", HTML)
+        self.assertIn("OVER 82 MILLION+ PEOPLE ONLINE", HTML)
+        self.assertIn("./app-icon-512.png?v=1", HTML)
+        self.assertIn("./app-icon-512.png?v=1", (ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertIn("html.genz-app-booting #sidebar", CSS)
         self.assertIn("prefers-reduced-motion:reduce", CSS)
 
@@ -141,7 +143,7 @@ class PublicLandingContractTests(unittest.TestCase):
         service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
         self.assertIn("request.mode === 'navigate'", service_worker)
         self.assertIn("fetch(request, { cache: 'no-store' })", service_worker)
-        self.assertIn("payruxa-shell-v122", service_worker)
+        self.assertIn("payruxa-shell-v123", service_worker)
 
 if __name__ == "__main__":
     unittest.main()

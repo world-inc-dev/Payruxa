@@ -64,7 +64,7 @@ class PublicLandingContractTests(unittest.TestCase):
             "Put your maths to the test",
             "Play the colour challenge",
             "See what you know",
-            "Chat with members abroad",
+            "Chat with Foreign Members",
             "Tap Earnings",
         ]
         for activity in expected:
@@ -77,9 +77,21 @@ class PublicLandingContractTests(unittest.TestCase):
     def test_activity_filters_and_light_contrast_are_present(self):
         self.assertIn('id="pxActivities"', self.landing)
         self.assertIn('payruxa-restored-activity-filters', HTML)
-        self.assertIn('--px-bg:#F4F7FB', HTML)
-        self.assertIn('#publicLanding #pxActivities .landing-feature-card', HTML)
-        self.assertIn('background:#fff!important;color:#172B45!important', HTML)
+        self.assertIn('--px-bg:#F3F5F3', HTML)
+        self.assertIn('Activities are editorial rows, not individual cards.', HTML)
+        self.assertIn('grid-template-columns:76px minmax(0,1fr)', HTML)
+        self.assertIn('background:#E9EFEB!important', HTML)
+        self.assertIn('background:transparent!important;color:#172C38!important', HTML)
+
+    def test_foreign_chat_uses_only_real_live_registered_members(self):
+        self.assertIn('Chat with Foreign Members', self.landing)
+        self.assertIn('Sign in to view live members', self.landing)
+        self.assertIn('function renderForeignDirectory()', HTML)
+        self.assertIn('globalChatPresence.presenceState()', HTML)
+        self.assertIn("from('member_public_profiles')", HTML)
+        self.assertIn('ownCountry', HTML)
+        self.assertIn('html body #dashboard #globalChat', HTML)
+        self.assertIn('#publicLanding .demo-community,#publicLanding .landing-demo-chat-panel{display:none!important}', HTML)
 
     def test_member_shell_remains_authentication_scoped(self):
         self.assertIn('function showPublicLanding()', HTML)

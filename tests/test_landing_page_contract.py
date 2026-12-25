@@ -19,6 +19,9 @@ class PublicLandingContractTests(unittest.TestCase):
 
     def test_foreign_chat_activity_uses_live_registered_member_presence(self):
         self.assertIn("Chat with members abroad", HTML)
+        self.assertIn("Real registered members. Live availability shown inside your account.", HTML)
+        self.assertNotIn("px-chat-profile", HTML)
+        self.assertNotIn("payruxa-public-chat-demo-script", HTML)
         self.assertIn("globalChatPresence.presenceState()", HTML)
         self.assertIn("globalChatPresence.track(presencePayload)", HTML)
         self.assertIn("Showing real registered members who are online.", HTML)
@@ -31,12 +34,14 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261225-1"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261225-2"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")
         self.assertIn("PAYRUXA PLATFORM CSS — consolidated in original cascade order", CSS)
         self.assertIn("PAYRUXA DASHBOARD — single clean source of truth.", CSS)
+        self.assertIn("PAYRUXA PUBLIC LANDING — single maintained design system.", CSS)
+        self.assertIn("prefers-reduced-motion:reduce", CSS)
 
     def test_rejected_redesign_benefit_cards_are_not_in_the_restored_page(self):
         self.assertNotIn("landing-benefit-card", HTML)

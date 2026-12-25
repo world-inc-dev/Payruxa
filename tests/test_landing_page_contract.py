@@ -35,7 +35,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261225-3"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261225-4"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")
@@ -48,6 +48,13 @@ class PublicLandingContractTests(unittest.TestCase):
         legacy_css = CSS.split("PAYRUXA PUBLIC LANDING — single maintained design system.", 1)[0]
         legacy_css = re.sub(r"/\*.*?\*/", "", legacy_css, flags=re.S)
         self.assertNotRegex(legacy_css, r"#publicLanding|\.landing-[\w-]*|\.px-public-chat|\.px-chat-")
+
+    def test_landing_background_and_visibility_are_not_overridden_by_legacy_rules(self):
+        self.assertNotIn('html:not([data-payruxa-theme="dark"]) body .public-landing', CSS)
+        self.assertNotIn('.public-landing{background:#f6f9f7!important', CSS)
+        self.assertNotIn('body.public-landing{background:var(--gz-canvas)!important', CSS)
+        self.assertNotRegex(CSS, r'\.public-landing\s*\[data-reveal\]\s*\{[^}]*opacity\s*:\s*0')
+        self.assertNotRegex(CSS, r'\.public-landing\s+\.px-tagline-word\s*\{[^}]*opacity\s*:\s*0')
 
     def test_rejected_redesign_benefit_cards_are_not_in_the_restored_page(self):
         self.assertNotIn("landing-benefit-card", HTML)

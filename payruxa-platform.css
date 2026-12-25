@@ -6993,7 +6993,6 @@ html body #genzActivationGate #genzActivationFxNote[hidden]{display:none!importa
 @media(max-width:480px){
  html body #genzActivationGate .genz-activation-card{border-radius:16px!important}
  html body #genzActivationGate .genz-fast-methods{grid-template-columns:1fr!important}
- html body #genzActivationGate .genz-fast-package-section,
  html body #genzActivationGate .genz-fast-method-section,
  html body #genzActivationGate .genz-fast-instructions{padding:13px!important}
 }

@@ -13340,3 +13340,52 @@ html body #authGate .auth-hidden-field,html body #authGate .auth-form-live .auth
  html body #authGate .auth-panel-live{padding:22px 16px!important}
  html body #authGate .auth-welcome-art{display:none!important}
 }
+
+
+/* payruxa-landing-activity-order-v1: featured image activities first, compact activity directory second. */
+#publicLanding .landing-filter-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:24px 0 22px!important}
+#publicLanding .landing-filter-row .landing-filter{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:36px!important;padding:8px 13px!important;border:1px solid #dfe9e3!important;border-radius:999px!important;background:#fff!important;color:#315342!important;font-size:12px!important;font-weight:700!important;text-decoration:none!important;cursor:pointer!important;transition:background .18s ease,border-color .18s ease!important}
+#publicLanding .landing-filter-row .landing-filter:hover,#publicLanding .landing-filter-row .landing-filter:focus-visible{background:#eaf4ee!important;border-color:#9fc8ae!important;outline:none!important}
+#publicLanding .landing-feature-image-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;align-items:stretch!important}
+#publicLanding .landing-feature-image-grid .landing-feature-card{min-width:0!important}
+#publicLanding .landing-activity-list{display:flex!important;flex-direction:column!important;gap:0!important;margin-top:26px!important;border-top:1px solid #e7eee9!important}
+#publicLanding .landing-activity-list .landing-activity-row{display:grid!important;grid-template-columns:46px minmax(170px,.82fr) minmax(0,1.8fr) minmax(130px,.62fr)!important;grid-template-rows:auto auto!important;align-items:center!important;column-gap:15px!important;row-gap:4px!important;padding:15px 10px!important;border:0!important;border-bottom:1px solid #e7eee9!important;border-radius:0!important;background:transparent!important}
+#publicLanding .landing-activity-list .landing-activity-row .landing-feature-icon{grid-column:1!important;grid-row:1 / span 2!important;width:42px!important;height:42px!important;border-radius:12px!important;font-size:21px!important}
+#publicLanding .landing-activity-list .landing-activity-row .landing-feature-kicker{grid-column:2!important;grid-row:1!important;font-size:9px!important;letter-spacing:.08em!important}
+#publicLanding .landing-activity-list .landing-activity-row h3{grid-column:2!important;grid-row:2!important;font-size:15px!important;line-height:1.25!important}
+#publicLanding .landing-activity-list .landing-activity-row p{grid-column:3!important;grid-row:1 / span 2!important;margin:0!important;font-size:12px!important;line-height:1.55!important;color:#64766d!important}
+#publicLanding .landing-activity-list .landing-activity-row .landing-reward-pill{grid-column:4!important;grid-row:1!important;justify-self:start!important;margin:0!important;font-size:9px!important;white-space:normal!important}
+#publicLanding .landing-activity-list .landing-activity-row .landing-feature-link{grid-column:4!important;grid-row:2!important;justify-self:start!important;margin:4px 0 0!important;padding:0!important;border:0!important;background:transparent!important;color:#087451!important;font-size:11px!important;font-weight:800!important;text-align:left!important;cursor:pointer!important}
+#publicLanding .landing-activity-list .landing-activity-row .landing-feature-link:hover{text-decoration:underline!important}
+#publicLanding .landing-activity-list [id^="landingActivity"]{scroll-margin-top:22px}
+#publicLanding .landing-faq{width:min(100% - 40px,1080px)!important;margin:28px auto 38px!important;padding:28px 0!important}
+#publicLanding .landing-faq .landing-section-heading{margin-bottom:14px!important}
+#publicLanding .landing-faq .landing-section-heading h2{margin:8px 0!important}
+#publicLanding .landing-faq .landing-section-heading p{margin:0!important;line-height:1.5!important}
+#publicLanding .landing-faq-list{padding:0 20px!important;border-radius:16px!important}
+#publicLanding .landing-faq-list details{padding:0!important}
+#publicLanding .landing-faq-list summary{padding:14px 0!important;font-size:14px!important;line-height:1.4!important}
+#publicLanding .landing-faq-list details p{padding:0 0 13px!important;font-size:13px!important;line-height:1.6!important}
+#publicLanding .landing-faq-list details+details{border-top:1px solid #e9efeb!important}
+#publicLanding .landing-faq-list summary span{margin-left:12px!important}
+html body #authGate .auth-panel-live{max-height:calc(100svh - 28px)!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+html body #authGate .auth-brand{margin-bottom:4px!important}
+html body #authGate .auth-form-live{gap:11px!important}
+html body #authGate .auth-form-live input:focus,html body #authGate .auth-form-live select:focus{outline:3px solid rgba(8,116,81,.13)!important;border-color:#087451!important}
+html body #authGate .auth-switchline{margin-top:15px!important;font-size:13px!important}
+html body #authGate .auth-forgot{margin-top:8px!important}
+@media(max-width:760px){
+ #publicLanding .landing-feature-image-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ #publicLanding .landing-activity-list .landing-activity-row{grid-template-columns:42px minmax(0,1fr)!important;grid-template-rows:auto auto auto auto auto!important;gap:4px 12px!important;padding:14px 4px!important}
+ #publicLanding .landing-activity-list .landing-activity-row .landing-feature-icon{grid-column:1!important;grid-row:1 / span 5!important;width:38px!important;height:38px!important}
+ #publicLanding .landing-activity-list .landing-activity-row .landing-feature-kicker{grid-column:2!important;grid-row:1!important}
+ #publicLanding .landing-activity-list .landing-activity-row h3{grid-column:2!important;grid-row:2!important}
+ #publicLanding .landing-activity-list .landing-activity-row p{grid-column:2!important;grid-row:3!important;font-size:12px!important}
+ #publicLanding .landing-activity-list .landing-activity-row .landing-reward-pill{grid-column:2!important;grid-row:4!important}
+ #publicLanding .landing-activity-list .landing-activity-row .landing-feature-link{grid-column:2!important;grid-row:5!important}
+ #publicLanding .landing-faq{width:calc(100% - 28px)!important;margin:18px auto 28px!important;padding:18px 0!important}
+ #publicLanding .landing-faq-list{padding:0 14px!important}
+ #publicLanding .landing-faq-list summary{padding:12px 0!important}
+ #publicLanding .landing-faq-list details p{padding-bottom:11px!important}
+ html body #authGate .auth-panel-live{max-height:calc(100svh - 20px)!important;padding:20px 16px!important}
+}

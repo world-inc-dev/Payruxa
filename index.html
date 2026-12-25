@@ -32,7 +32,7 @@
 <link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=13">
 <link rel="apple-touch-icon" href="./app-icon.svg?v=13">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-9">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-10">
 
 
 
@@ -329,100 +329,102 @@
     <h2 id="landingFeaturesTitle">Everyday activities, explained simply.</h2>
     <p>Choose an activity, read its instructions and see what is available before you begin.</p>
    </div>
-   <div class="landing-filter-row" role="group" aria-label="Filter activities">
-    <button class="landing-filter active" type="button" data-landing-filter="all" aria-pressed="true">All activities</button>
-    <button class="landing-filter" type="button" data-landing-filter="campaigns" aria-pressed="false">Social campaigns</button>
-    <button class="landing-filter" type="button" data-landing-filter="watch" aria-pressed="false">Watch &amp; listen</button>
-    <button class="landing-filter" type="button" data-landing-filter="challenges" aria-pressed="false">Challenges</button>
-    <button class="landing-filter" type="button" data-landing-filter="ai" aria-pressed="false">AI training</button>
-    <button class="landing-filter" type="button" data-landing-filter="reviews" aria-pressed="false">Reviews</button>
-    <button class="landing-filter" type="button" data-landing-filter="daily" aria-pressed="false">Daily activities</button>
-    <button class="landing-filter" type="button" data-landing-filter="community" aria-pressed="false">Community</button>
-   </div>
-   <div class="landing-feature-grid">
-    <article class="landing-feature-card landing-activity-row feature-gold" data-landing-category="campaigns">
-     
-     <span class="landing-feature-icon">♡</span><span class="landing-feature-kicker">SPONSORED SOCIAL CAMPAIGNS</span>
-     <span class="landing-reward-pill">UGX 500 per approved like</span>
-     <h3>Like &amp; earn</h3><p>Like an eligible sponsor post on TikTok, YouTube, Instagram, Facebook or X. Submit proof for review; active campaign terms and limits apply.</p>
-     <span class="landing-feature-link">View eligible campaigns <b>↗</b></span>
-    </article>
-<article class="landing-feature-card landing-activity-row feature-blue" data-landing-category="campaigns">
-     
-     <span class="landing-feature-icon">✎</span><span class="landing-feature-kicker">SPONSORED SOCIAL CAMPAIGNS</span>
-     <span class="landing-reward-pill">UGX 500 per approved comment</span>
-     <h3>Comment &amp; earn</h3><p>Write an original, relevant comment on an eligible sponsor post. Submit proof for review; campaign terms and limits apply.</p>
-     <span class="landing-feature-link">View eligible campaigns <b>↗</b></span>
-    </article>
-<article class="landing-feature-card landing-activity-row feature-gold" data-landing-category="campaigns">
-     
-     <span class="landing-feature-icon">▶</span><span class="landing-feature-kicker">SPONSORED VIDEO CAMPAIGNS</span>
-     <span class="landing-reward-pill">Reward and availability shown per campaign</span>
-     <h3>Watch and answer</h3><p>Watch a sponsored TikTok, YouTube or other campaign video, then answer a question about its content to earn the campaign reward.</p>
-     <span class="landing-feature-link">Campaign-specific tasks <b>↗</b></span>
-    </article>
-<article class="landing-feature-card landing-activity-row feature-blue" data-landing-category="campaigns">
-     
-     <span class="landing-feature-icon">✦</span><span class="landing-feature-kicker">DISCLOSED CREATOR CAMPAIGNS</span>
-     <span class="landing-reward-pill">Reward and availability shown per campaign</span>
-     <h3>Create an original sponsored post</h3><p>Follow a campaign brief to create original content, clearly disclose the sponsorship and submit it for review.</p>
-     <span class="landing-feature-link">Review the campaign brief <b>↗</b></span>
-    </article>
-<article class="landing-feature-card landing-activity-row feature-mint" data-landing-category="daily">
-     
-     <span class="landing-feature-icon">▤</span><span class="landing-feature-kicker">SPONSORED TASKS</span>
-     <span class="landing-reward-pill">UGX 150 per completed ad view</span>
-     <h3>Sponsored ads and tasks</h3><p>Complete eligible sponsored ads for UGX 150 per 60-second view. Other published task rewards are shown before you start.</p>
-     <span class="landing-feature-link">Read task details <b>↗</b></span>
-    </article>
-<article class="landing-feature-card landing-activity-row feature-gold" data-landing-category="watch">
-     
-     <span class="landing-feature-icon">▶</span><span class="landing-feature-kicker">WATCH & LISTEN</span>
-     <span class="landing-reward-pill">UGX 150 per 60-second view</span>
-     <h3>TikTok and YouTube video tasks</h3><p>Watch assigned videos and follow their instructions. Up to five video rewards are available per Uganda day.</p>
-     <span class="landing-feature-link">Video viewing <b>↗</b></span>
-    </article>
-<article class="landing-feature-card feature-blue" data-landing-category="watch">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="headphones and music listening" loading="lazy" decoding="async">
-     <span class="landing-feature-icon">♫</span><span class="landing-feature-kicker">MUSIC LISTENING</span>
-     <span class="landing-reward-pill">Reward shown per task</span>
-     <h3>Listen to short previews</h3><p>Start a timed music session and follow the listening activity instructions.</p>
-     <span class="landing-feature-link">Listen at your pace <b>↗</b></span>
-    </article>
-<article class="landing-feature-card landing-activity-row feature-mint" data-landing-category="challenges">
-     
-     <span class="landing-feature-icon">∑</span><span class="landing-feature-kicker">MATH CHALLENGE</span>
-     <span class="landing-reward-pill">UGX 500 for a perfect 10/10</span>
-     <h3>Put your maths to the test</h3><p>Answer a server-issued set of questions and follow the challenge qualification rules.</p>
-     <span class="landing-feature-link">Think it through <b>↗</b></span>
-    </article>
-<article class="landing-feature-card feature-mint" data-landing-category="community">
+   <nav class="landing-filter-row" aria-label="Jump to an activity">
+    <a class="landing-filter active" href="#landingFeatures">All activities</a>
+    <a class="landing-filter" href="#landingActivityCampaigns">Social campaigns</a>
+    <a class="landing-filter" href="#landingActivityWatch">Watch &amp; listen</a>
+    <a class="landing-filter" href="#landingActivityChallenges">Challenges</a>
+    <a class="landing-filter" href="#landingActivityAI">AI training</a>
+    <a class="landing-filter" href="#landingActivityReviews">Reviews</a>
+    <a class="landing-filter" href="#landingActivityDaily">Daily activities</a>
+    <a class="landing-filter" href="#landingActivityCommunity">Community</a>
+   </nav>
+   <div class="landing-feature-image-grid" aria-label="Featured activities">
+<article id="landingActivityCommunity" class="landing-feature-card feature-mint" data-landing-category="community">
      <img class="landing-feature-image" src="https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="international video call on a laptop" loading="lazy" decoding="async">
      <span class="landing-feature-icon">☏</span><span class="landing-feature-kicker">LIVE FOREIGN MEMBER CHAT</span>
      <span class="landing-reward-pill">UGX 10,000 after 5 qualifying two-way chats per day</span>
      <h3>Chat with members abroad</h3><p>Connect with real registered Payruxa members from other countries. The live directory shows only members who are online after you sign in.</p>
      <button class="landing-feature-link" type="button" data-landing-auth="login">Sign in to see live members <b>↗</b></button>
     </article>
-<article class="landing-feature-card feature-blue" data-landing-category="ai">
+<article id="landingActivityAI" class="landing-feature-card feature-blue" data-landing-category="ai">
      <img class="landing-feature-image" src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Person working with data on a laptop" loading="lazy" decoding="async">
      <span class="landing-feature-icon">✧</span><span class="landing-feature-kicker">AI TRAINING &amp; DATA TASKS</span>
      <span class="landing-reward-pill">Task terms and reward shown before you begin</span>
      <h3>AI training</h3><p>Help improve digital tools through eligible data-labeling, content review and AI-response evaluation tasks. Each task explains its requirements before you start.</p>
-     <span class="landing-feature-link">Explore AI tasks <b>↗</b></span>
+     <button class="landing-feature-link" type="button" data-landing-auth="signup">Explore AI tasks <b>↗</b></button>
     </article>
-<article class="landing-feature-card feature-mint" data-landing-category="reviews">
+<article id="landingActivityReviews" class="landing-feature-card feature-mint" data-landing-category="reviews">
      <img class="landing-feature-image" src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Modern hotel room prepared for guests" loading="lazy" decoding="async">
      <span class="landing-feature-icon">⌂</span><span class="landing-feature-kicker">TRAVEL &amp; HOSPITALITY REVIEWS</span>
      <span class="landing-reward-pill">Availability and review rules vary</span>
      <h3>Rate hotels</h3><p>Share structured feedback on eligible hotel stays, facilities or service experiences. Reviews must be honest and based on a genuine experience.</p>
-     <span class="landing-feature-link">View review opportunities <b>↗</b></span>
+     <button class="landing-feature-link" type="button" data-landing-auth="signup">View review opportunities <b>↗</b></button>
     </article>
 <article class="landing-feature-card feature-gold" data-landing-category="reviews">
      <img class="landing-feature-image" src="https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Smartphone displaying a mobile application" loading="lazy" decoding="async">
      <span class="landing-feature-icon">▣</span><span class="landing-feature-kicker">APP &amp; PRODUCT FEEDBACK</span>
      <span class="landing-reward-pill">Availability and review rules vary</span>
      <h3>Rate apps</h3><p>Test eligible apps and share clear, honest feedback about usability, features and your experience. Never post a review for an app you have not tried.</p>
-     <span class="landing-feature-link">Explore app reviews <b>↗</b></span>
+     <button class="landing-feature-link" type="button" data-landing-auth="signup">Explore app reviews <b>↗</b></button>
+    </article>
+<article id="landingActivityWatch" class="landing-feature-card feature-blue" data-landing-category="watch">
+     <img class="landing-feature-image" src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="headphones and music listening" loading="lazy" decoding="async">
+     <span class="landing-feature-icon">♫</span><span class="landing-feature-kicker">MUSIC LISTENING</span>
+     <span class="landing-reward-pill">Reward shown per task</span>
+     <h3>Listen to short previews</h3><p>Start a timed music session and follow the listening activity instructions.</p>
+     <button class="landing-feature-link" type="button" data-landing-auth="signup">Listen at your pace <b>↗</b></button>
+    </article>
+   </div>
+   <div class="landing-activity-list" aria-label="More activities">
+<article id="landingActivityCampaigns" class="landing-feature-card landing-activity-row feature-gold" data-landing-category="campaigns">
+     
+     <span class="landing-feature-icon">♡</span><span class="landing-feature-kicker">SPONSORED SOCIAL CAMPAIGNS</span>
+     <span class="landing-reward-pill">UGX 500 per approved like</span>
+     <h3>Like &amp; earn</h3><p>Like an eligible sponsor post on TikTok, YouTube, Instagram, Facebook or X. Submit proof for review; active campaign terms and limits apply.</p>
+     <button class="landing-feature-link" type="button" data-landing-auth="signup">View eligible campaigns <b>↗</b></button>
+    </article>
+<article class="landing-feature-card landing-activity-row feature-blue" data-landing-category="campaigns">
+     
+     <span class="landing-feature-icon">✎</span><span class="landing-feature-kicker">SPONSORED SOCIAL CAMPAIGNS</span>
+     <span class="landing-reward-pill">UGX 500 per approved comment</span>
+     <h3>Comment &amp; earn</h3><p>Write an original, relevant comment on an eligible sponsor post. Submit proof for review; campaign terms and limits apply.</p>
+     <button class="landing-feature-link" type="button" data-landing-auth="signup">View eligible campaigns <b>↗</b></button>
+    </article>
+<article class="landing-feature-card landing-activity-row feature-gold" data-landing-category="campaigns">
+     
+     <span class="landing-feature-icon">▶</span><span class="landing-feature-kicker">SPONSORED VIDEO CAMPAIGNS</span>
+     <span class="landing-reward-pill">Reward and availability shown per campaign</span>
+     <h3>Watch and answer</h3><p>Watch a sponsored TikTok, YouTube or other campaign video, then answer a question about its content to earn the campaign reward.</p>
+     <button class="landing-feature-link" type="button" data-landing-auth="signup">Campaign-specific tasks <b>↗</b></button>
+    </article>
+<article class="landing-feature-card landing-activity-row feature-blue" data-landing-category="campaigns">
+     
+     <span class="landing-feature-icon">✦</span><span class="landing-feature-kicker">DISCLOSED CREATOR CAMPAIGNS</span>
+     <span class="landing-reward-pill">Reward and availability shown per campaign</span>
+     <h3>Create an original sponsored post</h3><p>Follow a campaign brief to create original content, clearly disclose the sponsorship and submit it for review.</p>
+     <button class="landing-feature-link" type="button" data-landing-auth="signup">Review the campaign brief <b>↗</b></button>
+    </article>
+<article id="landingActivityDaily" class="landing-feature-card landing-activity-row feature-mint" data-landing-category="daily">
+     
+     <span class="landing-feature-icon">▤</span><span class="landing-feature-kicker">SPONSORED TASKS</span>
+     <span class="landing-reward-pill">UGX 150 per completed ad view</span>
+     <h3>Sponsored ads and tasks</h3><p>Complete eligible sponsored ads for UGX 150 per 60-second view. Other published task rewards are shown before you start.</p>
+     <button class="landing-feature-link" type="button" data-landing-auth="signup">Read task details <b>↗</b></button>
+    </article>
+<article class="landing-feature-card landing-activity-row feature-gold" data-landing-category="watch">
+     
+     <span class="landing-feature-icon">▶</span><span class="landing-feature-kicker">WATCH & LISTEN</span>
+     <span class="landing-reward-pill">UGX 150 per 60-second view</span>
+     <h3>TikTok and YouTube video tasks</h3><p>Watch assigned videos and follow their instructions. Up to five video rewards are available per Uganda day.</p>
+     <button class="landing-feature-link" type="button" data-landing-auth="signup">Video viewing <b>↗</b></button>
+    </article>
+<article id="landingActivityChallenges" class="landing-feature-card landing-activity-row feature-mint" data-landing-category="challenges">
+     
+     <span class="landing-feature-icon">∑</span><span class="landing-feature-kicker">MATH CHALLENGE</span>
+     <span class="landing-reward-pill">UGX 500 for a perfect 10/10</span>
+     <h3>Put your maths to the test</h3><p>Answer a server-issued set of questions and follow the challenge qualification rules.</p>
+     <button class="landing-feature-link" type="button" data-landing-auth="signup">Think it through <b>↗</b></button>
     </article>
    </div>
 

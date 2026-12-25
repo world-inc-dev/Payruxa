@@ -1,6 +1,8 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const SITE_ORIGINS = new Set([
+  "https://payruxa.com",
+  "https://www.payruxa.com",
   "https://world-inc-dev.github.io",
   "http://localhost:8000",
   "http://127.0.0.1:8000",

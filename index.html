@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#D3DCFF">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://pihesnxftmrzmsoikvfz.supabase.co">
-<meta name="description" content="Payruxa — Your digital activities and marketplace, together in one place.">
+<meta name="description" content="Explore digital activities, tasks and marketplace listings with Payruxa. Review participation details and manage your activity in one place.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Payruxa">
-<meta property="og:title" content="Payruxa | Digital Activities & Marketplace">
-<meta property="og:description" content="Explore digital activities, community opportunities and the Payruxa marketplace.">
+<meta property="og:title" content="Payruxa | Discover Digital Activities and Tasks">
+<meta property="og:description" content="Explore digital activities, tasks and marketplace listings with Payruxa. Review participation details and manage your activity in one place.">
 <meta property="og:url" content="https://payruxa.com/">
 <meta property="og:image" content="https://payruxa.com/payruxa-social-preview.svg">
 <meta property="og:image:secure_url" content="https://payruxa.com/payruxa-social-preview.svg">
@@ -18,11 +19,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Payruxa | Digital Activities & Marketplace">
-<meta name="twitter:description" content="Explore digital activities, community opportunities and the Payruxa marketplace.">
+<meta name="twitter:title" content="Payruxa | Discover Digital Activities and Tasks">
+<meta name="twitter:description" content="Explore digital activities, tasks and marketplace listings with Payruxa.">
 <meta name="twitter:image" content="https://payruxa.com/payruxa-social-preview.svg">
 <link rel="canonical" href="https://payruxa.com/">
-<title>Payruxa | Digital Activities &amp; Marketplace</title>
+<title>Payruxa | Discover Digital Activities and Tasks</title>
 
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7998,268 +7999,95 @@ html.genz-app-shell-hidden #overlay{
   <p class="genz-offline-hint">Your account information will appear once your connection is restored.</p>
  </div>
 </div>
-<div class="public-landing" id="publicLanding">
- <header class="landing-header">
-  <a class="landing-brand" href="#landingTop" aria-label="Payruxa home">
-   <img class="payruxa-signature landing-wordmark" src="./payruxa-wordmark.svg" alt="Payruxa" decoding="async"><span class="landing-brand-tagline">A HOME OF DIGITAL INCOME</span>
-  </a>
-  <nav class="landing-nav" aria-label="Main navigation">
-   <a href="#landingFeatures">Activities</a>
-    <a href="#landingBenefits">Why Payruxa</a>
-   <a href="#landingMarketplace">Marketplace</a>
-   <a href="#landingHowItWorks">How it works</a>
-   <a href="#landingFaq">FAQ</a>
+<div class="public-landing px-fresh-landing" id="publicLanding">
+ <a class="px-skip-link" href="#pxMain">Skip to content</a>
+ <header class="px-nav-wrap">
+  <a class="px-brand" href="#pxTop" aria-label="Payruxa home"><img src="./payruxa-wordmark.svg" alt="Payruxa" width="142" height="38"><span>A HOME OF DIGITAL INCOME</span></a>
+  <button class="px-menu-toggle" id="pxFreshMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  <nav class="px-nav" id="pxFreshNav" aria-label="Main navigation">
+   <a href="#pxActivities">Activities</a><a href="#pxBenefits">Why Payruxa</a><a href="#pxMarketplace">Marketplace</a><a href="#pxHow">How it works</a><a href="#pxFaq">FAQ</a>
+   <div class="px-nav-actions"><button type="button" class="px-signin" data-landing-auth="login">Sign in</button><button type="button" class="px-button px-button-light" data-landing-auth="signup">Create account <span aria-hidden="true">↗</span></button></div>
   </nav>
-  <button class="landing-menu-toggle" id="landingMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-  <div class="landing-header-actions">
-   <button class="landing-signin" type="button" data-landing-auth="login">Sign in</button>
-   <button class="landing-cta landing-cta-small" type="button" data-landing-auth="signup">Create account</button>
-  </div>
  </header>
- <main class="landing-main" id="landingTop">
-  <section class="landing-hero" aria-labelledby="landingHeroTitle">
-   <div class="landing-hero-copy">
-     <span class="landing-eyebrow"><i aria-hidden="true"></i> LEARN · PARTICIPATE · COMPLETE TASKS · GROW</span>
-     <h1 id="landingHeroTitle">Make room for <span>new possibilities.</span></h1>
-     <p class="landing-lead">Explore digital activities, learning challenges, sponsored tasks and community features in one place. Discover the Payruxa Marketplace alongside the member experience.</p>
-     <div class="landing-hero-actions">
-      <button class="landing-cta" type="button" data-landing-auth="signup">Create your account <span aria-hidden="true">↗</span></button>
-     </div>
-     <p class="landing-disclaimer">Activities vary by availability and eligibility. Review each task's instructions, requirements and approval criteria before participating.</p>
-    <div class="landing-proof-points" aria-label="Platform highlights">
-     <span><b aria-hidden="true">✓</b> Digital activities &amp; tasks</span>
-     <span><b aria-hidden="true">✓</b> Clear task requirements</span>
-     <span><b aria-hidden="true">✓</b> Marketplace also available</span>
+ <main id="pxMain" class="px-main">
+  <section class="px-hero" id="pxTop" aria-labelledby="pxHeroTitle">
+   <div class="px-hero-copy px-reveal">
+    <span class="px-kicker"><i></i> YOUR SPACE TO DISCOVER AND PARTICIPATE</span>
+    <h1 id="pxHeroTitle">Find your next step in the <span>digital world.</span></h1>
+    <p class="px-hero-lead">Explore activities, complete available tasks and discover products and services through the Payruxa Marketplace. Everything starts with knowing what is available and how it works.</p>
+    <div class="px-hero-actions"><button type="button" class="px-button px-button-primary" data-landing-auth="signup">Create your account <span aria-hidden="true">↗</span></button></div>
+    <p class="px-proof-line"><span aria-hidden="true">●</span> Activities, tasks and marketplace discovery in one place.</p>
+    <p class="px-hero-note">Availability, eligibility and any rewards depend on the rules shown for each activity. Participation does not guarantee income.</p>
+   </div>
+   <div class="px-hero-art px-reveal" aria-label="Illustration of the Payruxa digital platform">
+    <div class="px-art-top"><span>PAYRUXA / MEMBER SPACE</span><span class="px-art-live"><i></i> PLATFORM OVERVIEW</span></div>
+    <div class="px-art-title"><small>YOUR DIGITAL SPACE</small><strong>Discover.<br>Participate.<br>Progress.</strong></div>
+    <div class="px-art-panels">
+     <div class="px-art-panel px-art-panel-main"><span class="px-art-icon">✳</span><small>ACTIVITIES</small><strong>Explore what is available</strong><div class="px-art-lines"><i></i><i></i><i></i></div></div>
+     <div class="px-art-panel px-art-panel-side"><span class="px-art-icon">↗</span><small>MARKETPLACE</small><strong>Browse listings</strong><div class="px-art-mini-grid"><i></i><i></i><i></i></div></div>
     </div>
+    <div class="px-art-bottom"><span>ONE ACCOUNT</span><b>ONE CONNECTED EXPERIENCE</b><span>PX / 01</span></div>
    </div>
-   <div class="landing-visual landing-demo-visual" aria-label="Payruxa platform demo">
-    <button class="landing-demo-frame" type="button" data-landing-demo aria-label="Open the interactive Payruxa dashboard demo">
-      <span class="landing-demo-label">INTERACTIVE PREVIEW</span>
-     <span class="demo-preview-screen">
-       <span class="demo-preview-head"><span><i>G</i><b>Payruxa</b></span><small>SAMPLE VIEW</small></span>
-       <span class="demo-preview-week"><b>Demo wallet balance</b><strong>Sample account</strong><i><em></em><em></em><em></em><em></em><em></em></i></span>
-       <span class="demo-preview-tiles"><i>Chat</i><i>Social</i><i>Video</i><i>Trivia</i></span>
-       <span class="demo-preview-chat"><b>Open the full Payruxa demo</b><small><i></i> Tap to explore</small></span>
-     </span>
-     <span class="landing-demo-caption">Explore the sample dashboard <b>Open preview ↗</b></span>
-    </button>
+  </section>
+  <section class="px-trust-strip" aria-label="Platform areas"><span>ACTIVITIES</span><i></i><span>TASKS</span><i></i><span>COMMUNITY</span><i></i><span>MARKETPLACE</span></section>
+
+  <section class="px-section px-benefits" id="pxBenefits" aria-labelledby="pxBenefitsTitle">
+   <div class="px-section-head px-reveal"><span class="px-kicker">A BETTER PLACE TO BEGIN</span><h2 id="pxBenefitsTitle">The pieces you need,<br>in one clear space.</h2><p>Spend less time figuring out where to start. Payruxa brings different ways to participate together with the information you need to make a decision.</p></div>
+   <div class="px-benefit-grid">
+    <article class="px-benefit px-reveal"><span class="px-benefit-index">01 / DISCOVER</span><div class="px-benefit-symbol">⌕</div><h3>See what is available</h3><p>Browse digital activities and current opportunities from one organised place.</p></article>
+    <article class="px-benefit px-reveal"><span class="px-benefit-index">02 / UNDERSTAND</span><div class="px-benefit-symbol">≡</div><h3>Know the requirements</h3><p>Read task instructions, eligibility details and any stated reward conditions before taking part.</p></article>
+    <article class="px-benefit px-reveal"><span class="px-benefit-index">03 / ORGANISE</span><div class="px-benefit-symbol">▦</div><h3>Keep your activity together</h3><p>Use your member space to review account information and activity recorded on the platform.</p></article>
+    <article class="px-benefit px-reveal"><span class="px-benefit-index">04 / EXPLORE</span><div class="px-benefit-symbol">↗</div><h3>Go beyond activities</h3><p>Discover products, services and seller listings through the Payruxa Marketplace.</p></article>
    </div>
   </section>
 
-  <section class="landing-benefits" id="landingBenefits" aria-labelledby="landingBenefitsTitle">
-   <div class="landing-section-heading">
-    <span class="landing-eyebrow">A CLEAR PLACE TO START</span>
-    <h2 id="landingBenefitsTitle">More ways to take part. One place to explore.</h2>
-    <p>Payruxa brings practical digital activities and marketplace discovery into one member experience.</p>
-   </div>
-   <div class="landing-benefit-grid">
-    <article class="landing-benefit-card"><span class="landing-benefit-number">01</span><h3>Know what to expect</h3><p>Review the instructions, eligibility and available reward details shown with each activity before you begin.</p></article>
-    <article class="landing-benefit-card"><span class="landing-benefit-number">02</span><h3>Choose how to participate</h3><p>Explore sponsored tasks, learning challenges, video activities and community features as they become available.</p></article>
-    <article class="landing-benefit-card"><span class="landing-benefit-number">03</span><h3>Explore beyond activities</h3><p>Discover products, pre owned finds and services through the Payruxa Marketplace.</p></article>
+  <section class="px-tagline-section" aria-label="Payruxa tagline">
+   <div class="px-tagline-inner"><span class="px-kicker">A HOME OF DIGITAL INCOME</span><p class="px-word-reveal" id="pxWordReveal">Explore new possibilities.<br>Make every next step count.</p><span class="px-tagline-foot">A platform for discovery, participation and progress.</span></div>
+  </section>
+
+  <section class="px-section px-how" id="pxHow" aria-labelledby="pxHowTitle">
+   <div class="px-section-head px-reveal"><span class="px-kicker">GETTING STARTED</span><h2 id="pxHowTitle">A simple way to get moving.</h2><p>Start with your account, take time to understand the platform, then choose how you want to participate.</p></div>
+   <div class="px-steps">
+    <article class="px-step px-reveal"><span>01</span><div><h3>Create your account</h3><p>Register and review the account requirements and any activation details shown during the process.</p></div></article>
+    <article class="px-step px-reveal"><span>02</span><div><h3>Explore Payruxa</h3><p>Look through available activities, task instructions, community features and marketplace listings.</p></div></article>
+    <article class="px-step px-reveal"><span>03</span><div><h3>Choose how to participate</h3><p>Follow the published instructions and check your account for activity updates and records.</p></div></article>
    </div>
   </section>
 
-  <section class="px-public-chat" id="payruxaPublicChat" aria-labelledby="pxPublicChatTitle">
-   <div class="px-public-chat-head">
-    <span class="landing-eyebrow">MEET THE COMMUNITY</span>
-    <h2 id="pxPublicChatTitle">Chat, connect and practise languages.</h2>
-    <p>Choose a profile to try the interactive chat experience.</p>
+  <section class="px-section px-activities" id="pxActivities" aria-labelledby="pxActivitiesTitle">
+   <div class="px-section-head px-reveal"><span class="px-kicker">EXPLORE THE PLATFORM</span><h2 id="pxActivitiesTitle">Different ways to take part.</h2><p>What you see can change as activities become available. Each activity has its own instructions and requirements.</p></div>
+   <div class="px-activity-grid">
+    <article class="px-activity-card px-reveal"><div class="px-activity-art px-activity-study"><span>01</span><b>LEARN</b><i>▤</i></div><div class="px-activity-copy"><small>LEARNING</small><h3>Learning challenges</h3><p>Explore learning tasks and assignments with instructions provided on the activity page.</p></div></article>
+    <article class="px-activity-card px-reveal"><div class="px-activity-art px-activity-watch"><span>02</span><b>WATCH</b><i>▷</i></div><div class="px-activity-copy"><small>MEDIA</small><h3>Watch and listen</h3><p>Find available media activities and review the participation steps before starting.</p></div></article>
+    <article class="px-activity-card px-reveal"><div class="px-activity-art px-activity-task"><span>03</span><b>COMPLETE</b><i>✓</i></div><div class="px-activity-copy"><small>TASKS</small><h3>Digital tasks</h3><p>Follow task requirements and check any approval or completion conditions that apply.</p></div></article>
    </div>
-   <div class="px-chat-demo-notice"><strong>Community chat</strong></div>
-   <div class="px-public-chat-grid">
-    <article class="px-chat-profile"><img src="https://i.pravatar.cc/120?img=47" alt="Demo profile portrait of Mia" loading="lazy"><div class="px-chat-profile-copy"><strong>Mia Carter</strong><small>🇨🇦 Canada · English</small><em class="px-online-status"><i aria-hidden="true"></i>Online</em></div><div class="px-chat-profile-reward"><b>UGX 10,000</b><small>You can earn UGX 10,000 after an eligible chat</small></div><button type="button" class="px-chat-start" data-px-chat="Mia Carter">Start chat</button></article>
-    <article class="px-chat-profile"><img src="https://i.pravatar.cc/120?img=12" alt="Demo profile portrait of Lucas" loading="lazy"><div class="px-chat-profile-copy"><strong>Lucas Meyer</strong><small>🇩🇪 Germany · German / English</small><em class="px-online-status"><i aria-hidden="true"></i>Online</em></div><div class="px-chat-profile-reward"><b>UGX 10,000</b><small>You can earn UGX 10,000 after an eligible chat</small></div><button type="button" class="px-chat-start" data-px-chat="Lucas Meyer">Start chat</button></article>
-    <article class="px-chat-profile"><img src="https://i.pravatar.cc/120?img=44" alt="Demo profile portrait of Amara" loading="lazy"><div class="px-chat-profile-copy"><strong>Amara Okafor</strong><small>🇳🇬 Nigeria · English</small><em class="px-online-status"><i aria-hidden="true"></i>Online</em></div><div class="px-chat-profile-reward"><b>UGX 10,000</b><small>You can earn UGX 10,000 after an eligible chat</small></div><button type="button" class="px-chat-start" data-px-chat="Amara Okafor">Start chat</button></article>
-    <article class="px-chat-profile"><img src="https://i.pravatar.cc/120?img=32" alt="Demo profile portrait of Sofia" loading="lazy"><div class="px-chat-profile-copy"><strong>Sofia Rossi</strong><small>🇮🇹 Italy · Italian / English</small><em class="px-online-status"><i aria-hidden="true"></i>Online</em></div><div class="px-chat-profile-reward"><b>UGX 10,000</b><small>You can earn UGX 10,000 after an eligible chat</small></div><button type="button" class="px-chat-start" data-px-chat="Sofia Rossi">Start chat</button></article>
-    <article class="px-chat-profile"><img src="https://i.pravatar.cc/120?img=13" alt="Demo profile portrait of Daniel" loading="lazy"><div class="px-chat-profile-copy"><strong>Daniel Kim</strong><small>🇰🇷 South Korea · Korean / English</small><em class="px-online-status"><i aria-hidden="true"></i>Online</em></div><div class="px-chat-profile-reward"><b>UGX 10,000</b><small>You can earn UGX 10,000 after an eligible chat</small></div><button type="button" class="px-chat-start" data-px-chat="Daniel Kim">Start chat</button></article>
-    <article class="px-chat-profile"><img src="https://i.pravatar.cc/120?img=49" alt="Demo profile portrait of Aisha" loading="lazy"><div class="px-chat-profile-copy"><strong>Aisha Hassan</strong><small>🇰🇪 Kenya · Swahili / English</small><em class="px-online-status"><i aria-hidden="true"></i>Online</em></div><div class="px-chat-profile-reward"><b>UGX 10,000</b><small>You can earn UGX 10,000 after an eligible chat</small></div><button type="button" class="px-chat-start" data-px-chat="Aisha Hassan">Start chat</button></article>
-   </div>
-   <p class="px-chat-demo-disclaimer">Profiles and messages shown here are illustrative. Any rewards depend on the platform’s published activity rules and eligibility.</p>
-  </section>
-  <div class="px-chat-modal" id="pxChatModal" hidden role="dialog" aria-modal="true" aria-labelledby="pxChatTitle">
-   <div class="px-chat-modal-backdrop" data-px-close></div>
-   <div class="px-chat-modal-panel">
-    <header class="px-chat-modal-head"><div class="px-chat-modal-avatar" id="pxChatAvatar">M</div><div><strong id="pxChatTitle">Mia Carter</strong><small>Chat experience</small></div><button type="button" class="px-chat-modal-close" data-px-close aria-label="Close chat">×</button></header>
-    <div class="px-chat-modal-notice">Try up to 3 messages in this sample conversation.</div>
-    <div class="px-chat-messages" id="pxChatMessages" aria-live="polite"><div class="px-chat-bubble"><p>Hi! Welcome. What language are you practising today?</p><small>Demo reply</small></div></div>
-    <div class="px-chat-counter" id="pxChatCounter">0 of 3 messages sent</div>
-    <form class="px-chat-compose" id="pxChatCompose"><label class="px-sr-only" for="pxChatInput">Your message</label><input id="pxChatInput" maxlength="240" autocomplete="off" placeholder="Write a friendly message…" required><button type="submit">Send</button></form>
-    <div class="px-chat-finished" id="pxChatFinished" hidden><strong>That’s the end of this demo chat.</strong><p>Create an account to explore the member features and current activity rules. The example reward is not guaranteed.</p><button type="button" class="landing-cta" data-landing-auth="signup">Create account</button></div>
-   </div>
-  </div>
-
-
-
-  <section class="landing-features" id="landingFeatures" aria-labelledby="landingFeaturesTitle">
-   <div class="landing-section-heading">
-    <span class="landing-eyebrow">EXPLORE GENZBAG</span>
-    <h2 id="landingFeaturesTitle">Activities for the time you have.</h2>
-    <p>Browse what’s available, check the requirements and choose what suits you.</p>
-   </div>
-   <div class="landing-filter-row" role="group" aria-label="Filter activities">
-    <button class="landing-filter active" type="button" data-landing-filter="all" aria-pressed="true">All activities</button>
-    <button class="landing-filter" type="button" data-landing-filter="campaigns" aria-pressed="false">Social campaigns</button>
-    <button class="landing-filter" type="button" data-landing-filter="watch" aria-pressed="false">Watch &amp; listen</button>
-    <button class="landing-filter" type="button" data-landing-filter="challenges" aria-pressed="false">Challenges</button>
-    <button class="landing-filter" type="button" data-landing-filter="daily" aria-pressed="false">Daily activities</button>
-    <button class="landing-filter" type="button" data-landing-filter="community" aria-pressed="false">Community</button>
-   </div>
-   <div class="landing-feature-grid">
-    <article class="landing-feature-card feature-gold" data-landing-category="campaigns">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/5076516/pexels-photo-5076516.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Person using a phone for a sponsored social campaign" loading="lazy">
-     <span class="landing-feature-icon">♡</span><span class="landing-feature-kicker">SPONSORED SOCIAL CAMPAIGNS</span>
-     <span class="landing-reward-pill">UGX 500 per approved like</span>
-     <h3>Like &amp; earn</h3><p>Like an eligible sponsor post on TikTok, YouTube, Instagram, Facebook or X. Submit proof for review; active campaign terms and limits apply.</p>
-     <span class="landing-feature-link">View eligible campaigns <b>↗</b></span>
-    </article>
-    <article class="landing-feature-card feature-blue" data-landing-category="campaigns">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/5081919/pexels-photo-5081919.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Person writing a comment on a phone" loading="lazy">
-     <span class="landing-feature-icon">✎</span><span class="landing-feature-kicker">SPONSORED SOCIAL CAMPAIGNS</span>
-     <span class="landing-reward-pill">UGX 500 per approved comment</span>
-     <h3>Comment &amp; earn</h3><p>Write an original, relevant comment on an eligible sponsor post. Submit proof for review; campaign terms and limits apply.</p>
-     <span class="landing-feature-link">View eligible campaigns <b>↗</b></span>
-    </article>
-    <article class="landing-feature-card feature-gold" data-landing-category="campaigns">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/5081928/pexels-photo-5081928.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Person watching content on a phone" loading="lazy">
-     <span class="landing-feature-icon">▶</span><span class="landing-feature-kicker">SPONSORED VIDEO CAMPAIGNS</span>
-     <span class="landing-reward-pill">Reward and availability shown per campaign</span>
-     <h3>Watch and answer</h3><p>Watch a sponsored TikTok, YouTube or other campaign video, then answer a question about its content to earn the campaign reward.</p>
-     <span class="landing-feature-link">Campaign-specific tasks <b>↗</b></span>
-    </article>
-    <article class="landing-feature-card feature-blue" data-landing-category="campaigns">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/5053732/pexels-photo-5053732.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Creator recording original content on a phone" loading="lazy">
-     <span class="landing-feature-icon">✦</span><span class="landing-feature-kicker">DISCLOSED CREATOR CAMPAIGNS</span>
-     <span class="landing-reward-pill">Reward and availability shown per campaign</span>
-     <h3>Create an original sponsored post</h3><p>Follow a campaign brief to create original content, clearly disclose the sponsorship and submit it for review.</p>
-     <span class="landing-feature-link">Review the campaign brief <b>↗</b></span>
-    </article>
-    <article class="landing-feature-card feature-mint" data-landing-category="daily">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Person working on a laptop" loading="lazy">
-     <span class="landing-feature-icon">▤</span><span class="landing-feature-kicker">SPONSORED TASKS</span>
-     <span class="landing-reward-pill">UGX 150 per completed ad view</span>
-     <h3>Sponsored ads and tasks</h3><p>Complete eligible sponsored ads for UGX 150 per 60-second view. Other published task rewards are shown before you start.</p>
-     <span class="landing-feature-link">Read task details <b>↗</b></span>
-    </article>
-    <article class="landing-feature-card feature-gold" data-landing-category="watch">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/5077064/pexels-photo-5077064.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Person viewing video content" loading="lazy">
-     <span class="landing-feature-icon">▶</span><span class="landing-feature-kicker">WATCH & LISTEN</span>
-     <span class="landing-reward-pill">UGX 150 per 60-second view</span>
-     <h3>TikTok and YouTube video tasks</h3><p>Watch assigned videos and follow their instructions. Up to five video rewards are available per Uganda day.</p>
-     <span class="landing-feature-link">Video viewing <b>↗</b></span>
-    </article>
-    <article class="landing-feature-card feature-blue" data-landing-category="watch">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/3771823/pexels-photo-3771823.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Person listening to music" loading="lazy">
-     <span class="landing-feature-icon">♫</span><span class="landing-feature-kicker">MUSIC LISTENING</span>
-     <span class="landing-reward-pill">Reward shown per task</span>
-     <h3>Listen to short previews</h3><p>Start a timed music session and follow the listening activity instructions.</p>
-     <span class="landing-feature-link">Listen at your pace <b>↗</b></span>
-    </article>
-    <article class="landing-feature-card feature-mint" data-landing-category="challenges">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/5428836/pexels-photo-5428836.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Person working through a maths exercise" loading="lazy">
-     <span class="landing-feature-icon">∑</span><span class="landing-feature-kicker">MATH CHALLENGE</span>
-     <span class="landing-reward-pill">UGX 500 for a perfect 10/10</span>
-     <h3>Put your maths to the test</h3><p>Answer a server-issued set of questions and follow the challenge qualification rules.</p>
-     <span class="landing-feature-link">Think it through <b>↗</b></span>
-    </article>
-    <article class="landing-feature-card feature-gold" data-landing-category="challenges">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/6985001/pexels-photo-6985001.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Colourful art materials" loading="lazy">
-     <span class="landing-feature-icon">◈</span><span class="landing-feature-kicker">COLOUR CHALLENGE</span>
-     <span class="landing-reward-pill">UGX 500 for a perfect 10/10</span>
-     <h3>Play the colour challenge</h3><p>Take on a short colour quiz with questions issued by the platform.</p>
-     <span class="landing-feature-link">Take a challenge <b>↗</b></span>
-    </article>
-    <article class="landing-feature-card feature-blue" data-landing-category="challenges">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Notebook and learning materials" loading="lazy">
-     <span class="landing-feature-icon">?</span><span class="landing-feature-kicker">TRIVIA CHALLENGE</span>
-     <span class="landing-reward-pill">UGX 500 for a perfect 10/10</span>
-     <h3>See what you know</h3><p>Answer trivia questions and check the requirements before submitting your challenge.</p>
-     <span class="landing-feature-link">Test your knowledge <b>↗</b></span>
-    </article>
-    <article class="landing-feature-card feature-mint" data-landing-category="community">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="People having a conversation" loading="lazy">
-     <span class="landing-feature-icon">☏</span><span class="landing-feature-kicker">COMMUNITY CHAT</span>
-     <span class="landing-reward-pill">UGX 10,000 after 5 qualifying chats per day</span>
-     <h3>Chat with members abroad</h3><p>Complete five genuine two-way chats with different members in a day. Eligibility and a secure claim check apply.</p>
-     <span class="landing-feature-link">Connect respectfully <b>↗</b></span>
-    </article>
-    <article class="landing-feature-card feature-gold" data-landing-category="daily">
-     <img class="landing-feature-image" src="https://images.pexels.com/photos/6476589/pexels-photo-6476589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Hands using a smartphone" loading="lazy">
-     <span class="landing-feature-icon">↗</span><span class="landing-feature-kicker">DAILY TAP</span>
-     <span class="landing-reward-pill">UGX 500 per tap · up to 2 daily</span>
-     <h3>Tap Earnings</h3><p>Take part in the daily tap activity within its published limit.</p>
-     <span class="landing-feature-link">A quick daily activity <b>↗</b></span>
-    </article>
-   </div>
-   <p class="landing-reward-note" id="landingRewardOverview">Displayed amounts are platform reward credits, not guaranteed cash payments. Rewards depend on availability, eligibility, activity limits and completion; some tasks require review or are credited later. Read the current in-app instructions before participating.</p>
   </section>
 
-  <section class="payruxa-tagline-reveal" aria-label="What Payruxa makes possible">
-   <p><span>Small</span> <span>actions</span> <span>can</span> <span>build</span> <span>skills,</span> <span>connections</span> <span>and</span> <span>new</span> <span>opportunities.</span></p>
+  <section class="px-marketplace-band" id="pxMarketplace" aria-labelledby="pxMarketplaceTitle">
+   <div class="px-marketplace-copy px-reveal"><span class="px-kicker">MORE TO EXPLORE</span><h2 id="pxMarketplaceTitle">A marketplace with room for discovery.</h2><p>Browse products and services, explore seller listings and see what is available through the Payruxa Marketplace.</p><button type="button" class="px-button px-button-outline" data-landing-auth="signup">Explore Payruxa <span aria-hidden="true">↗</span></button></div>
+   <div class="px-marketplace-visual px-reveal" aria-hidden="true"><div class="px-market-tile px-market-tile-a"><span>01</span><b>PRODUCTS</b><i>◫</i></div><div class="px-market-tile px-market-tile-b"><span>02</span><b>SERVICES</b><i>⌘</i></div><div class="px-market-tile px-market-tile-c"><span>03</span><b>DISCOVERY</b><i>↗</i></div></div>
   </section>
 
-  <section class="landing-marketplace-section" id="landingMarketplace" aria-labelledby="landingMarketplaceTitle">
-   <div class="landing-section-heading">
-    <span class="landing-eyebrow">THE PAYRUXA MARKETPLACE</span>
-    <h2 id="landingMarketplaceTitle">Discover the Payruxa Marketplace.</h2>
-    <p>Browse a growing mix of products, pre-owned finds, digital items and services. Whether you are looking for something or have something to offer, there is a place to start.</p>
+  <section class="px-section px-clarity" aria-labelledby="pxClarityTitle"><div class="px-clarity-card px-reveal"><span class="px-kicker">CLEAR EXPECTATIONS MATTER</span><h2 id="pxClarityTitle">Understand the activity before you begin.</h2><p>Payruxa may display activities with different requirements, availability and reward conditions. Review the details on each activity. Rewards are not guaranteed, and completing a task does not automatically mean it has been approved.</p><p>Account activation, payment methods, withdrawal processing and marketplace access are governed by the current platform rules shown in your account.</p></div></section>
+
+  <section class="px-section px-faq" id="pxFaq" aria-labelledby="pxFaqTitle">
+   <div class="px-section-head px-reveal"><span class="px-kicker">GOOD TO KNOW</span><h2 id="pxFaqTitle">Questions, answered.</h2><p>Useful details before you create an account.</p></div>
+   <div class="px-faq-list">
+    <details class="px-faq-item"><summary>What is Payruxa?<span>+</span></summary><p>Payruxa is a digital platform where members can explore available activities and tasks, use community features and browse the marketplace.</p></details>
+    <details class="px-faq-item"><summary>How do I get started?<span>+</span></summary><p>Create an account and follow the registration steps. Review any activation requirements and payment details displayed before proceeding.</p></details>
+    <details class="px-faq-item"><summary>What activities can I find?<span>+</span></summary><p>Depending on availability, activities may include learning challenges, watching or listening tasks, sponsored activities, community features and other digital tasks.</p></details>
+    <details class="px-faq-item"><summary>Does every activity provide a reward?<span>+</span></summary><p>No. Availability and reward conditions vary. Read the activity description and eligibility rules. Payruxa does not promise a fixed income or guaranteed reward.</p></details>
+    <details class="px-faq-item"><summary>When is a task considered complete?<span>+</span></summary><p>Each task can have its own completion and approval requirements. Follow the instructions and check the task status in your account.</p></details>
+    <details class="px-faq-item"><summary>How do withdrawals work?<span>+</span></summary><p>Withdrawal availability, eligibility, fees and processing steps are governed by the current withdrawal rules displayed in your account. Check those details before submitting a request.</p></details>
+    <details class="px-faq-item"><summary>What is the Payruxa Marketplace?<span>+</span></summary><p>The marketplace is a place to discover products, services and seller listings. Listings and seller features may vary in availability.</p></details>
+    <details class="px-faq-item"><summary>Can I use Payruxa on a phone?</summary><p>Yes. The public site and member experience are designed to work across phones, tablets and desktop screens.</p></details>
+    <details class="px-faq-item"><summary>Where can I read the platform rules?</summary><p>Review the Terms link in the footer and the current account, activity and payment information presented within Payruxa.</p></details>
    </div>
-   <div class="landing-market-benefits">
-    <article class="landing-market-benefit"><span class="landing-market-benefit-icon">🛒</span><div><small>FOR SHOPPERS</small><h3>Discover products</h3><p>Explore approved product listings across phones, electronics, fashion, home essentials and more.</p></div></article>
-    <article class="landing-market-benefit"><span class="landing-market-benefit-icon">♻️</span><div><small>FOR EVERYDAY FINDS</small><h3>Find pre-owned items</h3><p>Browse second-hand listings and connect with people offering items they no longer need.</p></div></article>
-    <article class="landing-market-benefit"><span class="landing-market-benefit-icon">🧰</span><div><small>FOR SERVICE SEEKERS</small><h3>Explore local services</h3><p>Discover service listings and offers from individuals and businesses on the platform.</p></div></article>
-    <article class="landing-market-benefit"><span class="landing-market-benefit-icon">🏪</span><div><small>FOR SELLERS</small><h3>Put your offer in view</h3><p>Apply for a seller profile, submit products or services, and follow the listing review process.</p></div></article>
-   </div>
-   <div class="landing-market-categories-row" aria-label="Marketplace categories"><span>Explore categories</span><b>Electronics</b><b>Phones</b><b>Fashion</b><b>Home &amp; living</b><b>Vehicles</b><b>Property</b><b>Digital &amp; learning</b><b>Services</b></div>
-   <div class="landing-market-showcase" aria-label="Marketplace listing preview">
-    <div class="landing-market-section-label"><b>Take a look around</b><small>Marketplace preview · Sample categories</small></div>
-    <div class="landing-market-product-grid">
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Smartphone and technology products" loading="lazy" decoding="async" fetchpriority="low"><b>Phones &amp; electronics</b><small>Explore tech and gadgets</small></article>
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/994523/pexels-photo-994523.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Fashion clothing display" loading="lazy" decoding="async" fetchpriority="low"><b>Fashion &amp; style</b><small>Discover clothing and accessories</small></article>
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/1642125/pexels-photo-1642125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Home furniture and living space" loading="lazy" decoding="async" fetchpriority="low"><b>Home &amp; living</b><small>Find items for your space</small></article>
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/4246120/pexels-photo-4246120.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Pre-owned goods and personal items" loading="lazy" decoding="async" fetchpriority="low"><b>Pre-owned finds</b><small>Browse second-hand listings</small></article>
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Professional service consultation" loading="lazy" decoding="async" fetchpriority="low"><b>Services</b><small>Discover local service providers</small></article>
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Small business team working" loading="lazy" decoding="async" fetchpriority="low"><b>Local businesses</b><small>Explore offers from sellers</small></article>
-    </div>
-    <p class="landing-market-preview-note">A preview of the kinds of listings you can discover on Payruxa.</p>
-   </div>
-   <div class="landing-market-bottom-cta"><div><strong>Have something to sell?</strong><span>Individuals and businesses can apply to become Payruxa sellers.</span></div><button class="landing-cta" type="button" data-landing-auth="signup">Join Payruxa <span aria-hidden="true">↗</span></button></div>
-   <p class="landing-market-status">Marketplace browsing and listing features are being introduced in stages. Seller applications and listings are subject to review. Online checkout is available for approved Uganda mobile-money orders in UGX; payment must be verified before fulfilment.</p>
   </section>
 
-  <section class="landing-how" id="landingHowItWorks" aria-labelledby="landingHowTitle">
-   <div class="landing-how-copy">
-    <span class="landing-eyebrow">YOUR PAYRUXA JOURNEY</span>
-    <h2 id="landingHowTitle">Get started with clarity.</h2>
-    <p>Create your account, review the activation details and explore the activities and marketplace features available to your account.</p>
-    <button class="landing-cta" type="button" data-landing-auth="signup">Create your account <span aria-hidden="true">→</span></button>
-   </div>
-   <ol class="landing-steps">
-    <li><span>01</span><div><h3>Create your account</h3><p>Register with your username, email address and phone number. Keep your details accurate and secure.</p></div></li>
-    <li><span>02</span><div><h3>Review and complete activation</h3><p>Your country’s current activation fee is loaded from Payruxa’s database and shown before you choose a payment method.</p></div></li>
-    <li><span>03</span><div><h3>Explore Payruxa</h3><p>Browse marketplace listings, check seller opportunities and explore the digital activities available to your account.</p></div></li>
-   </ol>
-  </section>
-
-  <section class="landing-faq" id="landingFaq" aria-labelledby="landingFaqTitle">
-    <div class="landing-section-heading"><span class="landing-eyebrow">GOOD TO KNOW</span><h2 id="landingFaqTitle">Questions, answered.</h2><p>Clear information before you join and take part.</p></div>
-    <div class="landing-faq-list">
-     <details><summary>What is Payruxa?<span aria-hidden="true">+</span></summary><p>Payruxa brings digital activities, member tools and a marketplace together in one platform. Available features are shown inside your account.</p></details>
-     <details><summary>Who can join Payruxa?<span aria-hidden="true">+</span></summary><p>People who meet the current registration requirements in a supported country can create an account. Check registration for the latest availability.</p></details>
-     <details><summary>What kinds of activities can I find?<span aria-hidden="true">+</span></summary><p>Depending on availability, activities may include sponsored content, short tasks, quizzes, learning activities and community participation.</p></details>
-     <details><summary>Are rewards guaranteed?<span aria-hidden="true">+</span></summary><p>No. Rewards depend on activity availability, eligibility, completion and any required review. Read the conditions shown for each activity before you begin.</p></details>
-     <details><summary>Are displayed rewards cash payments?<span aria-hidden="true">+</span></summary><p>Displayed amounts are platform reward credits. A wallet balance is not a guarantee of cash reserves or a completed payout. Withdrawal requests are subject to current rules and review.</p></details>
-     <details><summary>Is there an account activation step?<span aria-hidden="true">+</span></summary><p>Yes. The current activation amount for your country is shown during registration or activation before you choose a payment method. Review the details before proceeding.</p></details>
-     <details><summary>Can I use Payruxa on my phone?<span aria-hidden="true">+</span></summary><p>Yes. The public site and member experience are designed for phones, tablets and computers.</p></details>
-     <details><summary>How does the marketplace work?<span aria-hidden="true">+</span></summary><p>You can browse available listings and explore seller opportunities. Listings and seller applications may be reviewed, and availability can vary.</p></details>
-    </div>
-   </section>
-  <section class="landing-final-cta"><div><span class="landing-eyebrow">YOUR NEXT STEP</span><h2>Ready to explore more with Payruxa?</h2><p>Create your account, review the activation details and discover the marketplace and member features available to you.</p></div><button class="landing-cta" type="button" data-landing-auth="signup">Create your account <span aria-hidden="true">↗</span></button></section>
-  <footer class="landing-footer">
-   <a class="landing-brand" href="#landingTop"><img class="payruxa-signature landing-wordmark" src="./payruxa-wordmark.svg" alt="Payruxa" decoding="async"><span class="landing-brand-tagline">A HOME OF DIGITAL INCOME</span></a>
-   <div class="landing-footer-copy"><p>© 2026 Payruxa. Marketplace listings, activation and member activities are subject to platform rules and availability.</p><small class="landing-footer-management"><strong>LIFETECH MANAGEMENT</strong></small></div>
-   <nav class="landing-footer-links" aria-label="Footer navigation"><a href="#landingHowItWorks">How it works</a><a href="#landingFaq">FAQs</a><a href="#landingFeatures">Activities</a><button type="button" data-open-terms>Terms</button></nav>
-  </footer>
+  <section class="px-final-cta px-reveal"><div><span class="px-kicker">YOUR NEXT STEP STARTS HERE</span><h2>Ready to explore Payruxa?</h2><p>Create your account and take a closer look at the activities and features currently available.</p></div><button type="button" class="px-button px-button-primary" data-landing-auth="signup">Create your account <span aria-hidden="true">↗</span></button></section>
  </main>
+ <footer class="px-footer"><a class="px-brand" href="#pxTop"><img src="./payruxa-wordmark.svg" alt="Payruxa" width="142" height="38"><span>A HOME OF DIGITAL INCOME</span></a><p>© 2026 Payruxa. Participation and platform features are subject to current rules and availability.</p><nav aria-label="Legal and page links"><a href="#pxHow">How it works</a><a href="#pxFaq">FAQs</a><a href="./privacy.html">Privacy</a><button type="button" data-open-terms>Terms</button></nav><small>LIFETECH MANAGEMENT</small></footer>
 </div>
 <div class="landing-demo-modal" id="landingDemoModal" hidden role="dialog" aria-modal="true" aria-labelledby="landingDemoTitle">
  <div class="landing-demo-modal-backdrop" data-close-demo></div>
@@ -20901,7 +20729,194 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.car
 @keyframes payruxaDotPulse{0%,65%,100%{transform:translateY(0) scale(.72);opacity:.48}32%{transform:translateY(-5px) scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){#payruxaDashboardLoader .payruxa-loader-dot{animation:none;transform:none;opacity:1}}
 
+
+/* Fresh Payruxa public landing page. Scoped so member screens remain untouched. */
+
+#publicLanding.px-fresh-landing{--px-bg:#000;--px-surface:#181818;--px-raised:#1F1F1F;--px-text:#fff;--px-muted:#A5A5A5;--px-line:#313131;--px-accent:#D7F36B;position:relative;isolation:isolate;min-height:100vh;background:#000;color:#fff;font-family:Manrope,sans-serif;font-size:16px;line-height:1.5;overflow:clip}
+#publicLanding.px-fresh-landing *{box-sizing:border-box}
+#publicLanding.px-fresh-landing :is(h1,h2,h3,p){margin-top:0}
+#publicLanding.px-fresh-landing a{color:inherit;text-decoration:none}
+#publicLanding.px-fresh-landing button{font-family:inherit;cursor:pointer}
+#publicLanding.px-fresh-landing :is(a,button,summary):focus-visible{outline:2px solid var(--px-accent);outline-offset:4px}
+#publicLanding .px-skip-link{position:absolute;z-index:1000;top:8px;left:8px;padding:8px 12px;border-radius:8px;background:#fff;color:#000;transform:translateY(-150%)}
+#publicLanding .px-skip-link:focus{transform:translateY(0)}
+#publicLanding .px-nav-wrap{position:sticky;top:16px;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(calc(100% - 48px),1240px);min-height:68px;margin:16px auto 0;padding:8px 12px 8px 16px;border:1px solid #313131;border-radius:999px;background:rgba(24,24,24,.88);backdrop-filter:blur(24px)}
+#publicLanding .px-brand{position:relative;z-index:2;display:flex;align-items:center;gap:12px;min-width:180px}
+#publicLanding .px-brand img{display:block;width:126px;height:auto;max-height:34px;object-fit:contain}
+#publicLanding .px-brand span{display:block;padding-left:12px;border-left:1px solid #444;color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1px;white-space:nowrap}
+#publicLanding .px-nav{display:flex;align-items:center;gap:24px}
+#publicLanding .px-nav>a{color:#C6C6C6;font-size:12px;font-weight:700;transition:color 700ms cubic-bezier(.32,.72,0,1)}
+#publicLanding .px-nav>a:hover{color:#fff}
+#publicLanding .px-nav-actions{display:flex;align-items:center;gap:16px;margin-left:8px}
+#publicLanding .px-signin{padding:8px 0;border:0;background:transparent;color:#fff;font-size:12px;font-weight:700}
+#publicLanding .px-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:8px 16px;border:1px solid transparent;border-radius:12px;font-size:16px;font-weight:700;transition:transform 700ms cubic-bezier(.32,.72,0,1),background 700ms cubic-bezier(.32,.72,0,1),color 700ms cubic-bezier(.32,.72,0,1)}
+#publicLanding .px-button:hover{transform:translateY(-2px)}
+#publicLanding .px-button:active{transform:translateY(1px) scale(.98)}
+#publicLanding .px-button-primary{background:var(--px-accent);color:#000}
+#publicLanding .px-button-primary:hover{background:#E5FF8A}
+#publicLanding .px-button-light{min-height:40px;padding:8px 12px;background:#fff;color:#000;font-size:14px}
+#publicLanding .px-button-outline{border-color:#666;background:transparent;color:#fff}
+#publicLanding .px-button-outline:hover{background:#fff;color:#000}
+#publicLanding .px-menu-toggle{position:relative;z-index:2;display:none;width:42px;height:42px;position:relative;border:1px solid #444;border-radius:50%;background:#1F1F1F}
+#publicLanding .px-menu-toggle span{position:absolute;left:12px;width:16px;height:2px;border-radius:4px;background:#fff;transition:transform 700ms cubic-bezier(.32,.72,0,1)}
+#publicLanding .px-menu-toggle span:first-child{transform:translateY(-4px)}
+#publicLanding .px-menu-toggle span:last-child{transform:translateY(4px)}
+#publicLanding .px-menu-toggle[aria-expanded=true] span:first-child{transform:rotate(45deg)}
+#publicLanding .px-menu-toggle[aria-expanded=true] span:last-child{transform:rotate(-45deg)}
+#publicLanding .px-main{width:min(calc(100% - 48px),1240px);margin:0 auto}
+#publicLanding .px-hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(380px,.98fr);align-items:center;gap:64px;min-height:680px;padding:96px 0 80px}
+#publicLanding .px-hero-copy{max-width:680px}
+#publicLanding .px-kicker{display:inline-flex;align-items:center;gap:8px;color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1.4px}
+#publicLanding .px-kicker i{width:7px;height:7px;border-radius:50%;background:var(--px-accent)}
+#publicLanding .px-hero h1{max-width:680px;margin:24px 0;font-size:48px;line-height:1;letter-spacing:-3px;font-weight:700;text-wrap:balance;color:#fff;background:linear-gradient(100deg,#fff 0%,#9B9B9B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#publicLanding .px-hero h1 span{white-space:nowrap}
+#publicLanding .px-hero-lead{max-width:600px;margin-bottom:32px;color:#B7B7B7;font-size:18px;line-height:28px;text-wrap:pretty}
+#publicLanding .px-hero-actions{display:flex;align-items:center;gap:16px}
+#publicLanding .px-proof-line{display:flex;align-items:center;gap:8px;margin:24px 0 8px;color:#E5E5E5;font-size:14px;font-weight:700}
+#publicLanding .px-proof-line span{color:var(--px-accent);font-size:12px}
+#publicLanding .px-hero-note{max-width:580px;margin:0;color:#858585;font-size:12px;line-height:20px;text-wrap:pretty}
+#publicLanding .px-hero-art{position:relative;min-height:480px;padding:24px;border:1px solid #353535;border-radius:24px;background:#181818;overflow:hidden}
+#publicLanding .px-hero-art:before{content:"";position:absolute;right:-90px;top:80px;width:300px;height:300px;border:1px solid #383838;border-radius:50%;box-shadow:0 0 0 35px #1f1f1f,0 0 0 70px #181818;pointer-events:none}
+#publicLanding .px-art-top,.px-art-bottom{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#858585;font-size:12px;font-weight:700;letter-spacing:1px}
+#publicLanding .px-art-live{display:flex;align-items:center;gap:8px;color:#B8C99A}
+#publicLanding .px-art-live i{width:6px;height:6px;border-radius:50%;background:var(--px-accent)}
+#publicLanding .px-art-title{position:relative;display:grid;gap:8px;margin:48px 0 32px}
+#publicLanding .px-art-title small{color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1.4px}
+#publicLanding .px-art-title strong{font-size:48px;line-height:1;letter-spacing:-2px;font-weight:700}
+#publicLanding .px-art-panels{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+#publicLanding .px-art-panel{min-height:150px;padding:16px;border:1px solid #3B3B3B;border-radius:16px;background:#202020}
+#publicLanding .px-art-panel-side{margin-top:28px;background:#242424}
+#publicLanding .px-art-icon{display:grid;place-items:center;width:34px;height:34px;margin-bottom:20px;border-radius:8px;background:var(--px-accent);color:#000;font-size:20px}
+#publicLanding .px-art-panel small{display:block;margin-bottom:7px;color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1px}
+#publicLanding .px-art-panel strong{display:block;color:#fff;font-size:14px;line-height:20px}
+#publicLanding .px-art-lines{display:grid;gap:4px;margin-top:16px}
+#publicLanding .px-art-lines i{height:4px;border-radius:4px;background:#444}
+#publicLanding .px-art-lines i:nth-child(1){width:90%}
+#publicLanding .px-art-lines i:nth-child(2){width:68%}
+#publicLanding .px-art-lines i:nth-child(3){width:78%}
+#publicLanding .px-art-mini-grid{display:flex;gap:4px;margin-top:16px}
+#publicLanding .px-art-mini-grid i{width:24px;height:24px;border-radius:6px;background:#414141}
+#publicLanding .px-art-mini-grid i:first-child{background:#D7F36B}
+#publicLanding .px-art-bottom{margin-top:28px;padding-top:16px;border-top:1px solid #383838;font-size:12px}
+#publicLanding .px-art-bottom b{color:#D7F36B}
+#publicLanding .px-trust-strip{display:flex;align-items:center;justify-content:center;gap:24px;padding:16px 0;border-top:1px solid #292929;border-bottom:1px solid #292929;color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1.3px}
+#publicLanding .px-trust-strip i{width:4px;height:4px;border-radius:50%;background:#D7F36B}
+#publicLanding .px-section{padding:96px 0}
+#publicLanding .px-section-head{max-width:680px;margin-bottom:40px}
+#publicLanding .px-section-head h2{margin:16px 0;font-size:48px;line-height:1;letter-spacing:-1.8px;font-weight:700;text-wrap:balance}
+#publicLanding .px-section-head p{max-width:620px;margin:0;color:#A5A5A5;font-size:16px;line-height:24px;text-wrap:pretty}
+#publicLanding .px-benefit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#publicLanding .px-benefit{min-height:260px;padding:24px;border:1px solid #313131;border-radius:16px;background:#181818}
+#publicLanding .px-benefit-index{color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1px}
+#publicLanding .px-benefit-symbol{display:grid;place-items:center;width:44px;height:44px;margin:32px 0 16px;border-radius:12px;background:#D7F36B;color:#000;font-size:24px}
+#publicLanding .px-benefit h3{margin-bottom:8px;font-size:20px;line-height:28px;font-weight:700}
+#publicLanding .px-benefit p{margin:0;color:#A5A5A5;font-size:14px;line-height:20px;text-wrap:pretty}
+#publicLanding .px-tagline-section{padding:96px 0;background:#181818}
+#publicLanding .px-tagline-inner{width:min(calc(100% - 48px),980px);margin:0 auto}
+#publicLanding .px-word-reveal{max-width:900px;margin:24px 0;font-size:60px;line-height:1;font-weight:700;letter-spacing:-2px;text-wrap:balance}
+#publicLanding .px-word-reveal span{color:#fff;opacity:.3;transition:color 800ms cubic-bezier(.32,.72,0,1),opacity 800ms cubic-bezier(.32,.72,0,1)}
+#publicLanding .px-word-reveal span.is-active{opacity:1}
+#publicLanding .px-tagline-foot{color:#A5A5A5;font-size:14px}
+#publicLanding .px-how{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
+#publicLanding .px-how .px-section-head{margin:0}
+#publicLanding .px-steps{display:grid;gap:0}
+#publicLanding .px-step{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid #313131}
+#publicLanding .px-step:first-child{padding-top:0}
+#publicLanding .px-step>span{display:grid;place-items:center;width:48px;height:48px;border:1px solid #555;border-radius:50%;color:#D7F36B;font-size:12px;font-weight:700}
+#publicLanding .px-step h3{margin:0 0 8px;font-size:20px;font-weight:700}
+#publicLanding .px-step p{margin:0;color:#A5A5A5;font-size:14px;line-height:20px;text-wrap:pretty}
+#publicLanding .px-activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#publicLanding .px-activity-card{overflow:hidden;border:1px solid #313131;border-radius:16px;background:#181818}
+#publicLanding .px-activity-art{position:relative;display:flex;align-items:flex-end;justify-content:space-between;min-height:190px;padding:16px;overflow:hidden}
+#publicLanding .px-activity-art span{position:absolute;top:16px;left:20px;color:#fff9;font-size:12px;font-weight:700}
+#publicLanding .px-activity-art b{color:#fff;font-size:12px;letter-spacing:1.5px}
+#publicLanding .px-activity-art i{display:grid;place-items:center;width:68px;height:68px;border:1px solid #ffffff66;border-radius:16px;color:#fff;font-size:30px;font-style:normal}
+#publicLanding .px-activity-study{background:#313A31}
+#publicLanding .px-activity-watch{background:#3B3430}
+#publicLanding .px-activity-task{background:#34343D}
+#publicLanding .px-activity-copy{padding:16px}
+#publicLanding .px-activity-copy small{color:#D7F36B;font-size:12px;font-weight:700;letter-spacing:1px}
+#publicLanding .px-activity-copy h3{margin:8px 0;font-size:20px;font-weight:700}
+#publicLanding .px-activity-copy p{margin:0;color:#A5A5A5;font-size:14px;line-height:20px;text-wrap:pretty}
+#publicLanding .px-marketplace-band{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px;padding:64px;border-radius:24px;background:#1F1F1F}
+#publicLanding .px-marketplace-copy h2{max-width:540px;margin:16px 0;font-size:48px;line-height:1;letter-spacing:-1.8px;font-weight:700;text-wrap:balance}
+#publicLanding .px-marketplace-copy p{max-width:520px;margin-bottom:24px;color:#A5A5A5;font-size:16px;line-height:24px;text-wrap:pretty}
+#publicLanding .px-marketplace-visual{position:relative;min-height:300px}
+#publicLanding .px-market-tile{position:absolute;display:grid;align-content:space-between;width:190px;height:190px;padding:16px;border:1px solid #555;border-radius:16px;background:#272727}
+#publicLanding .px-market-tile span{color:#A5A5A5;font-size:12px}
+#publicLanding .px-market-tile b{font-size:12px;letter-spacing:1px}
+#publicLanding .px-market-tile i{position:absolute;right:16px;top:48px;color:#D7F36B;font-size:36px;font-style:normal}
+#publicLanding .px-market-tile-a{top:0;left:12%}
+#publicLanding .px-market-tile-b{top:88px;left:42%;background:#313131}
+#publicLanding .px-market-tile-c{top:168px;left:5%;background:#242424}
+#publicLanding .px-clarity{padding-top:64px;padding-bottom:64px}
+#publicLanding .px-clarity-card{padding:40px;border:1px solid #313131;border-radius:16px;background:#181818}
+#publicLanding .px-clarity-card h2{max-width:680px;margin:16px 0;font-size:36px;line-height:40px;font-weight:700;text-wrap:balance}
+#publicLanding .px-clarity-card p{max-width:900px;margin:0 0 12px;color:#A5A5A5;font-size:14px;line-height:20px;text-wrap:pretty}
+#publicLanding .px-faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+#publicLanding .px-faq .px-section-head{margin:0}
+#publicLanding .px-faq-list{border-top:1px solid #313131}
+#publicLanding .px-faq-item{padding:16px 0;border-bottom:1px solid #313131}
+#publicLanding .px-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;color:#fff;font-size:16px;font-weight:700}
+#publicLanding .px-faq-item summary::-webkit-details-marker{display:none}
+#publicLanding .px-faq-item summary span{color:#D7F36B;font-size:24px;font-weight:400;transition:transform 700ms cubic-bezier(.32,.72,0,1)}
+#publicLanding .px-faq-item[open] summary span{transform:rotate(45deg)}
+#publicLanding .px-faq-item p{max-width:650px;margin:12px 32px 0 0;color:#A5A5A5;font-size:14px;line-height:20px;text-wrap:pretty}
+#publicLanding .px-final-cta{display:flex;align-items:center;justify-content:space-between;gap:32px;margin:16px 0 96px;padding:48px;border-radius:16px;background:#D7F36B;color:#000}
+#publicLanding .px-final-cta .px-kicker{color:#303A14}
+#publicLanding .px-final-cta h2{max-width:600px;margin:12px 0;font-size:36px;line-height:40px;font-weight:700;text-wrap:balance}
+#publicLanding .px-final-cta p{max-width:600px;margin:0;color:#303A14;font-size:14px;line-height:20px}
+#publicLanding .px-final-cta .px-button{flex-shrink:0;background:#000;color:#fff}
+#publicLanding .px-footer{display:grid;grid-template-columns:1fr 1.3fr auto;align-items:center;gap:32px;width:min(calc(100% - 48px),1240px);margin:0 auto;padding:32px 0 40px;border-top:1px solid #313131}
+#publicLanding .px-footer>p{max-width:500px;margin:0;color:#858585;font-size:12px;line-height:20px}
+#publicLanding .px-footer nav{display:flex;align-items:center;gap:16px}
+#publicLanding .px-footer nav a,#publicLanding .px-footer nav button{padding:0;border:0;background:transparent;color:#B7B7B7;font-size:12px;font-weight:700}
+#publicLanding .px-footer nav a:hover,#publicLanding .px-footer nav button:hover{color:#fff}
+#publicLanding .px-footer>small{grid-column:1/-1;color:#858585;font-size:12px;font-weight:700;letter-spacing:1.5px}
+#publicLanding .px-reveal{opacity:0;transform:translateY(64px);filter:blur(8px);transition:opacity 900ms cubic-bezier(.32,.72,0,1),transform 900ms cubic-bezier(.32,.72,0,1),filter 900ms cubic-bezier(.32,.72,0,1)}
+#publicLanding .px-reveal.is-visible{opacity:1;transform:translateY(0);filter:blur(0)}
+@media(max-width:980px){#publicLanding .px-nav-wrap{width:calc(100% - 32px)}#publicLanding .px-nav{gap:12px}#publicLanding .px-nav>a{font-size:12px}#publicLanding .px-hero{gap:32px;grid-template-columns:1fr 1fr}#publicLanding .px-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#publicLanding .px-how,#publicLanding .px-faq{gap:40px}#publicLanding .px-marketplace-band{padding:40px}}
+@media(max-width:760px){#publicLanding .px-nav-wrap{top:8px;margin-top:8px;min-height:60px;padding:8px 8px 8px 16px}#publicLanding .px-brand{min-width:0}#publicLanding .px-brand img{width:112px}#publicLanding .px-brand span{display:none}#publicLanding .px-menu-toggle{display:block;margin-left:auto}#publicLanding .px-nav{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:24px;padding:96px 32px 48px;background:rgba(0,0,0,.88);backdrop-filter:blur(48px);opacity:0;visibility:hidden;transform:translateY(-24px);transition:opacity 700ms cubic-bezier(.32,.72,0,1),transform 700ms cubic-bezier(.32,.72,0,1),visibility 700ms cubic-bezier(.32,.72,0,1)}#publicLanding .px-nav.is-open{opacity:1;visibility:visible;transform:translateY(0)}#publicLanding .px-nav>a{font-size:24px;line-height:32px;opacity:0;transform:translateY(48px);transition:opacity 700ms cubic-bezier(.32,.72,0,1),transform 700ms cubic-bezier(.32,.72,0,1)}#publicLanding .px-nav.is-open>a{opacity:1;transform:translateY(0)}#publicLanding .px-nav.is-open>a:nth-child(1){transition-delay:100ms}#publicLanding .px-nav.is-open>a:nth-child(2){transition-delay:150ms}#publicLanding .px-nav.is-open>a:nth-child(3){transition-delay:200ms}#publicLanding .px-nav.is-open>a:nth-child(4){transition-delay:250ms}#publicLanding .px-nav.is-open>a:nth-child(5){transition-delay:300ms}#publicLanding .px-nav-actions{display:flex;flex-direction:column;align-items:stretch;margin:24px 0 0}#publicLanding .px-signin{min-height:48px;text-align:left;font-size:16px}#publicLanding .px-nav-actions .px-button{width:100%}#publicLanding .px-main{width:calc(100% - 32px)}#publicLanding .px-hero{grid-template-columns:1fr;gap:40px;min-height:0;padding:64px 0 48px}#publicLanding .px-hero h1{font-size:48px;letter-spacing:-2px}#publicLanding .px-hero h1 span{white-space:normal}#publicLanding .px-hero-lead{font-size:16px;line-height:24px}#publicLanding .px-hero-art{min-height:420px}#publicLanding .px-trust-strip{flex-wrap:wrap;gap:12px;font-size:12px}#publicLanding .px-section{padding:64px 0}#publicLanding .px-section-head h2,#publicLanding .px-marketplace-copy h2{font-size:36px;line-height:40px;letter-spacing:-1px}#publicLanding .px-benefit-grid{grid-template-columns:1fr 1fr}#publicLanding .px-benefit{padding:16px;min-height:245px}#publicLanding .px-word-reveal{font-size:36px;letter-spacing:-1px;line-height:1}#publicLanding .px-how,#publicLanding .px-faq{grid-template-columns:1fr;gap:32px}#publicLanding .px-activity-grid{grid-template-columns:1fr}#publicLanding .px-activity-art{min-height:150px}#publicLanding .px-marketplace-band{grid-template-columns:1fr;gap:24px;padding:24px}#publicLanding .px-marketplace-visual{min-height:280px}#publicLanding .px-clarity-card{padding:24px}#publicLanding .px-clarity-card h2{font-size:30px;line-height:36px}#publicLanding .px-final-cta{align-items:flex-start;flex-direction:column;margin-bottom:64px;padding:24px}#publicLanding .px-final-cta h2{font-size:30px;line-height:36px}#publicLanding .px-footer{grid-template-columns:1fr;gap:16px;width:calc(100% - 32px)}#publicLanding .px-footer nav{flex-wrap:wrap}#publicLanding .px-footer>small{grid-column:auto}}
+@media(max-width:420px){#publicLanding .px-benefit-grid{grid-template-columns:1fr}#publicLanding .px-benefit{min-height:0}#publicLanding .px-hero-art{padding:16px;min-height:390px}#publicLanding .px-art-title strong{font-size:36px}#publicLanding .px-art-panel{padding:12px}#publicLanding .px-art-panel strong{font-size:12px}#publicLanding .px-market-tile{width:160px;height:160px}#publicLanding .px-market-tile-b{left:38%}#publicLanding .px-trust-strip{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#publicLanding .px-reveal{opacity:1;transform:none;filter:none;transition:none}#publicLanding .px-word-reveal span{opacity:1!important;transition:none}#publicLanding .px-nav,#publicLanding .px-nav>a,#publicLanding .px-menu-toggle span,#publicLanding .px-button{transition:none!important}}
+
 </style>
+
+
+<script id="payruxa-fresh-landing-behaviour">
+(()=> {
+ const root=document.getElementById("publicLanding");
+ if(!root||root.dataset.freshReady==="1")return;
+ root.dataset.freshReady="1";
+ const menu=document.getElementById("pxFreshMenuToggle");
+ const nav=document.getElementById("pxFreshNav");
+ const closeMenu=()=>{if(!menu||!nav)return;menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Open navigation");nav.classList.remove("is-open");document.body.style.overflow="";};
+ if(menu&&nav){
+  menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");nav.classList.toggle("is-open",open);document.body.style.overflow=open?"hidden":"";});
+  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+  window.addEventListener("resize",()=>{if(window.innerWidth>760)closeMenu();});
+ }
+ const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!reduce&&"IntersectionObserver" in window){
+  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}}),{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+  root.querySelectorAll(".px-reveal").forEach(el=>revealObserver.observe(el));
+  const tagline=document.getElementById("pxWordReveal");
+  if(tagline){
+   const raw=tagline.innerHTML.split(/(<br\s*\/?>)/i);
+   let wordIndex=0;
+   tagline.innerHTML=raw.map(part=>{if(/^<br/i.test(part))return "<br>";return part.split(/\s+/).filter(Boolean).map(word=>{const span=document.createElement("span");span.textContent=word+" ";span.dataset.word=String(wordIndex++);return span.outerHTML;}).join("");}).join("");
+   const wordObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-active");wordObserver.unobserve(entry.target);}}),{threshold:0,rootMargin:"-42% 0px -48% 0px"});
+   tagline.querySelectorAll("span[data-word]").forEach(span=>wordObserver.observe(span));
+  }
+ }else{
+  root.querySelectorAll(".px-reveal").forEach(el=>el.classList.add("is-visible"));
+  const tagline=document.getElementById("pxWordReveal");
+  if(tagline){const raw=tagline.innerHTML.split(/(<br\s*\/?>)/i);tagline.innerHTML=raw.map(part=>/^<br/i.test(part)?"<br>":part.split(/\s+/).filter(Boolean).map(word=>"<span class='is-active'>"+word+" </span>").join("")).join("");}
+ }
+ root.querySelectorAll(".px-faq-item summary").forEach(summary=>summary.addEventListener("click",()=>{const details=summary.parentElement;root.querySelectorAll(".px-faq-item").forEach(item=>{if(item!==details)item.open=false;});}));
+})();
+</script>
 
 </body>
 </html>

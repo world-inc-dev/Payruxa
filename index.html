@@ -7808,162 +7808,11 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
 </style>
 
 
-<style id="payruxa-public-landing-redesign-v1">
-/* Public landing page isolation and layout system. */
-html.genz-app-shell-hidden .topbar,
-html.genz-app-shell-hidden #sidebar,
-html.genz-app-shell-hidden #overlay{
- display:none!important;visibility:hidden!important;pointer-events:none!important;
-}
-#publicLanding.public-landing{
- position:fixed;inset:0;z-index:400;overflow-x:hidden;overflow-y:auto;
- background:#f7faf8!important;color:#172b22!important;
- font-family:Manrope,system-ui,-apple-system,sans-serif!important;
-}
-#publicLanding .landing-header{
- position:sticky;top:0;z-index:30;display:grid;
- grid-template-columns:minmax(180px,1fr) auto minmax(220px,1fr);
- align-items:center;gap:24px;min-height:76px;padding:12px clamp(20px,5vw,72px);
- background:#174b39!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important;
- box-shadow:0 5px 20px rgba(13,42,29,.08)!important;backdrop-filter:blur(18px);
-}
-#publicLanding .landing-brand{display:grid;justify-items:start;gap:3px;min-width:0;color:#fff!important;text-decoration:none}
-#publicLanding .landing-wordmark{display:block;width:138px;max-width:100%;height:auto;max-height:34px;object-fit:contain;object-position:left center}
-#publicLanding .landing-brand-tagline{color:#e5c96f!important;font-size:9px!important;font-weight:750!important;letter-spacing:1.25px!important;line-height:1.3}
-#publicLanding .landing-nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,30px)}
-#publicLanding .landing-nav a{color:#eaf2ed!important;font-size:13px!important;font-weight:650!important;text-decoration:none}
-#publicLanding .landing-nav a:hover{color:#f0d77f!important}
-#publicLanding .landing-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px}
-#publicLanding .landing-signin,#publicLanding .landing-cta-small{min-height:40px;padding:8px 14px!important;border-radius:9px!important;font-size:13px!important;font-weight:700!important}
-#publicLanding .landing-signin{background:transparent!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important}
-#publicLanding .landing-cta-small{background:#f0d77f!important;border:1px solid #f0d77f!important;color:#173b2d!important;box-shadow:none!important}
-#publicLanding .landing-menu-toggle{display:none}
-#publicLanding .landing-main{width:min(100%,1240px);padding:0 clamp(20px,5vw,64px)}
-#publicLanding .landing-hero{min-height:0;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:clamp(28px,5vw,64px);padding:76px 0 84px}
-#publicLanding .landing-hero-copy{max-width:680px}
-#publicLanding .landing-hero h1{max-width:680px;font-size:clamp(42px,5.2vw,68px);line-height:1.05;letter-spacing:-2.8px;font-weight:750;color:#152f23}
-#publicLanding .landing-hero h1 span{color:#287052}
-#publicLanding .landing-lead{max-width:620px;color:#53665a;font-size:16px;line-height:1.7}
-#publicLanding .landing-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-#publicLanding .landing-hero-actions .landing-cta{min-height:48px;padding:8px 18px!important;background:#176342!important;border-color:#176342!important;font-size:14px!important}
-#publicLanding .landing-hero-actions .landing-secondary{min-height:46px;padding:8px 15px!important;background:#fff!important;border:1px solid #dce7df!important;color:#294d39!important;font-size:13px!important}
-#publicLanding .landing-disclaimer{font-size:12px;line-height:1.6}
-#publicLanding .landing-proof-points{gap:10px 16px}
-#publicLanding .landing-proof-points span{font-size:12px}
-#publicLanding .landing-visual{min-height:390px}
-#publicLanding .landing-section-heading{max-width:680px}
-#publicLanding .landing-section-heading h2,#publicLanding .landing-how h2{font-size:clamp(30px,3.5vw,42px);line-height:1.15;letter-spacing:-1.1px;color:#183a2a}
-#publicLanding .landing-footer{display:grid;grid-template-columns:1fr minmax(220px,1.5fr) auto;align-items:center;gap:24px;padding:28px 0 34px}
-#publicLanding .landing-footer-copy p{font-size:11px;line-height:1.6}
-#publicLanding .landing-footer-links{display:flex;justify-content:flex-end;gap:16px;flex-wrap:wrap}
-#publicLanding .landing-footer-links a{color:#53685a;font-size:12px;font-weight:650;text-decoration:none}
-#publicLanding .landing-footer-links a:hover{color:#176342;text-decoration:underline}
-#publicLanding .payruxa-tagline-reveal{padding:88px 0 96px;margin:10px 0 28px;border-top:1px solid #e3ece5;border-bottom:1px solid #e3ece5}
-#publicLanding .payruxa-tagline-reveal p{max-width:800px;margin:0 auto;text-align:center;font-size:clamp(32px,4.5vw,56px);font-weight:750;line-height:1.18;letter-spacing:-1.8px;text-wrap:balance;color:#183a2a}
-#publicLanding .payruxa-tagline-reveal span{display:inline-block;color:rgba(24,58,42,.3);transition:color .7s cubic-bezier(.32,.72,0,1),transform .7s cubic-bezier(.32,.72,0,1);transform:translateY(8px)}
-#publicLanding .payruxa-tagline-reveal span.is-visible{color:#183a2a;transform:translateY(0)}
-#publicLanding a:focus-visible,#publicLanding button:focus-visible{outline:3px solid #d4b95e!important;outline-offset:3px!important}
-@media(max-width:900px){
- #publicLanding .landing-header{grid-template-columns:minmax(130px,1fr) auto auto;gap:12px;padding-inline:20px}
- #publicLanding .landing-nav{grid-column:1/-1;grid-row:2;justify-content:center;flex-wrap:wrap;padding:4px 0 8px}
- #publicLanding .landing-hero{grid-template-columns:1fr;padding:54px 0 64px}
- #publicLanding .landing-visual{min-height:360px}
-}
-@media(max-width:620px){
- #publicLanding .landing-header{grid-template-columns:minmax(0,1fr) auto auto;min-height:68px;padding:9px 14px;gap:8px}
- #publicLanding .landing-brand-tagline{font-size:7px!important;letter-spacing:.7px!important}
- #publicLanding .landing-wordmark{width:112px;max-height:28px}
- #publicLanding .landing-menu-toggle{display:grid!important;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.3)!important;border-radius:9px;background:transparent!important;color:#fff!important;font-size:18px}
- #publicLanding .landing-header-actions{gap:6px}
- #publicLanding .landing-signin,#publicLanding .landing-cta-small{min-height:36px;padding:7px 9px!important;font-size:11px!important;white-space:nowrap}
- #publicLanding .landing-nav{display:none;grid-column:1/-1;grid-row:2;align-items:stretch;gap:0;padding:8px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#123b2d}
- #publicLanding .landing-nav.is-open{display:grid}
- #publicLanding .landing-nav a{padding:12px 10px;border-radius:7px}
- #publicLanding .landing-main{padding-inline:18px}
- #publicLanding .landing-hero{padding:42px 0 48px;gap:12px}
- #publicLanding .landing-hero h1{font-size:clamp(38px,10vw,52px);letter-spacing:-1.8px}
- #publicLanding .landing-lead{font-size:14px}
- #publicLanding .landing-hero-actions{display:grid;grid-template-columns:1fr}
- #publicLanding .landing-hero-actions>*{width:100%;justify-content:center}
- #publicLanding .landing-footer{grid-template-columns:1fr;gap:14px}
- #publicLanding .landing-footer-links{justify-content:flex-start}
- #publicLanding .payruxa-tagline-reveal{padding:58px 0 64px}
- #publicLanding .payruxa-tagline-reveal p{font-size:34px;letter-spacing:-1px}
-}
-@media(prefers-reduced-motion:reduce){
- #publicLanding .payruxa-tagline-reveal span{transition:none!important;transform:none!important}
-}
-</style>
-<style id="payruxa-landing-design-system-v2">
-#publicLanding.public-landing{position:relative!important;inset:auto!important;min-height:100vh!important;height:auto!important;overflow:visible!important;background:#F5F8F5!important;color:#183528!important;font-family:Manrope,system-ui,sans-serif!important}
-#publicLanding,#publicLanding *{font-family:Manrope,system-ui,sans-serif}
-#publicLanding .landing-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:28px!important;min-height:78px!important;padding:14px clamp(20px,5vw,72px)!important;background:#123F2E!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important;box-shadow:0 4px 18px rgba(18,63,46,.08)!important}
-#publicLanding .landing-brand{flex:0 0 auto!important}
-#publicLanding .landing-nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(14px,2vw,28px)!important;flex:1 1 auto!important}
-#publicLanding .landing-nav a{color:#EAF2ED!important;font-size:13px!important;font-weight:600!important}
-#publicLanding .landing-header-actions{flex:0 0 auto!important;gap:10px!important}
-#publicLanding .landing-signin{min-height:42px!important;padding:9px 16px!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:10px!important;background:transparent!important;color:#fff!important;font-size:13px!important;font-weight:650!important}
-#publicLanding .landing-cta,#publicLanding .landing-cta-small{min-height:46px!important;padding:11px 19px!important;border:1px solid #176342!important;border-radius:10px!important;background:#176342!important;color:#fff!important;font-size:14px!important;font-weight:700!important;box-shadow:none!important}
-#publicLanding .landing-cta:hover{background:#0E5034!important;transform:translateY(-2px);box-shadow:0 8px 18px rgba(23,99,66,.16)!important}
-#publicLanding .landing-signin:hover{background:rgba(255,255,255,.1)!important}
-#publicLanding .landing-main{width:min(100%,1240px)!important;padding:0 clamp(20px,5vw,64px)!important}
-#publicLanding .landing-hero{grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr)!important;min-height:560px!important;padding:70px 0 76px!important;gap:clamp(32px,5vw,70px)!important}
-#publicLanding .landing-hero-copy{max-width:680px!important}
-#publicLanding .landing-hero h1{max-width:680px!important;margin:18px 0!important;font-size:clamp(42px,5.2vw,68px)!important;line-height:1.06!important;letter-spacing:-2.5px!important;font-weight:750!important;color:#183528!important}
-#publicLanding .landing-hero h1 span{color:#176342!important}
-#publicLanding .landing-lead{max-width:620px!important;font-size:17px!important;line-height:1.7!important;color:#53695C!important}
-#publicLanding .landing-hero-actions{margin-top:26px!important;display:flex!important;gap:12px!important}
-#publicLanding .landing-hero-actions .landing-cta{min-width:190px!important;min-height:52px!important}
-#publicLanding .landing-disclaimer{max-width:560px!important;margin-top:15px!important;color:#65766A!important;font-size:12px!important;line-height:1.65!important}
-#publicLanding .landing-proof-points{gap:12px 18px!important;margin-top:24px!important}
-#publicLanding .landing-proof-points span{font-size:12px!important;font-weight:600!important;color:#4E6758!important}
-#publicLanding .landing-visual{min-height:390px!important}
-#publicLanding .landing-demo-frame{border-radius:22px!important;box-shadow:0 18px 44px rgba(20,55,38,.10)!important}
-#publicLanding .landing-section-heading h2,#publicLanding .landing-how h2{font-size:clamp(30px,3.6vw,44px)!important;line-height:1.15!important;letter-spacing:-1.2px!important;font-weight:750!important}
-#publicLanding .landing-section-heading p,#publicLanding .landing-how-copy>p{max-width:680px!important;color:#5D7164!important;font-size:15px!important;line-height:1.7!important}
-#publicLanding .landing-feature-card,#publicLanding .landing-market-benefit,#publicLanding .landing-market-product{border:1px solid #E1EAE3!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(24,53,40,.045)!important}
-#publicLanding .landing-feature-card{background:#fff!important}
-#publicLanding .landing-how{gap:48px!important}
-#publicLanding .landing-steps li{border:1px solid #E1EAE3!important;border-radius:14px!important;background:#fff!important}
-#publicLanding .payruxa-tagline-reveal{margin:24px 0 38px!important;padding:86px 0 92px!important;border-top:1px solid #DFE9E1!important;border-bottom:1px solid #DFE9E1!important;background:#EDF3EE!important}
-#publicLanding .payruxa-tagline-reveal p{max-width:820px!important;font-size:clamp(36px,4.5vw,58px)!important;line-height:1.2!important;letter-spacing:-1.5px!important;font-weight:750!important}
-#publicLanding .payruxa-tagline-reveal span{color:#AAB9AE!important;transform:translateY(9px)!important;transition:color .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)!important}
-#publicLanding .payruxa-tagline-reveal span.is-visible{color:#183528!important;transform:translateY(0)!important}
-#publicLanding .landing-faq{max-width:820px!important;padding:72px 0!important}
-#publicLanding .landing-faq-list{gap:10px!important}
-#publicLanding .landing-faq-list details{border:1px solid #E0E9E2!important;border-radius:13px!important;background:#fff!important;box-shadow:none!important}
-#publicLanding .landing-faq-list summary{font-size:14px!important;font-weight:700!important}
-#publicLanding .landing-faq-list details p{font-size:13px!important;line-height:1.7!important}
-#publicLanding .landing-final-cta{background:#E9F1EB!important;border:1px solid #DDE8DF!important;border-radius:18px!important;box-shadow:none!important}
-#publicLanding .landing-final-cta h2{font-size:clamp(27px,3.3vw,38px)!important;font-weight:750!important}
-#publicLanding .landing-footer{display:grid!important;grid-template-columns:minmax(150px,1fr) minmax(240px,1.5fr) auto!important;gap:24px!important;align-items:center!important;padding:28px 0 34px!important;border-top:1px solid #E0E9E2!important}
-#publicLanding .landing-footer-links{display:flex!important;gap:14px!important;justify-content:flex-end!important;flex-wrap:wrap!important}
-#publicLanding .landing-footer-links a{color:#4D6657!important;font-size:12px!important;font-weight:600!important}
-#publicLanding a:focus-visible,#publicLanding button:focus-visible,#publicLanding summary:focus-visible{outline:3px solid #C5A84D!important;outline-offset:3px!important}
-#publicLanding button,#publicLanding a{transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .28s cubic-bezier(.22,1,.36,1),color .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1)}
-@media(max-width:900px){#publicLanding .landing-header{gap:14px!important;flex-wrap:wrap!important}#publicLanding .landing-nav{order:3;flex-basis:100%;justify-content:center!important}#publicLanding .landing-hero{grid-template-columns:1fr!important;padding:52px 0 60px!important}#publicLanding .landing-visual{max-width:660px;width:100%;margin:0 auto}}
-@media(max-width:620px){#publicLanding .landing-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:8px!important;padding:10px 14px!important}#publicLanding .landing-nav{display:none!important;grid-column:1/-1!important;order:initial!important;flex-basis:auto!important;justify-content:stretch!important;gap:0!important;padding:8px!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important;background:#123F2E!important}#publicLanding .landing-nav.is-open{display:grid!important}#publicLanding .landing-nav a{padding:11px 9px!important}#publicLanding .landing-menu-toggle{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:9px!important;background:transparent!important;color:#fff!important}#publicLanding .landing-header-actions{gap:5px!important}#publicLanding .landing-signin,#publicLanding .landing-cta-small{min-height:37px!important;padding:7px 9px!important;font-size:11px!important}#publicLanding .landing-wordmark{width:108px!important}#publicLanding .landing-brand-tagline{font-size:7px!important}#publicLanding .landing-main{padding:0 18px!important}#publicLanding .landing-hero{padding:42px 0 48px!important;gap:28px!important}#publicLanding .landing-hero h1{font-size:clamp(38px,10vw,52px)!important;letter-spacing:-1.7px!important}#publicLanding .landing-lead{font-size:14px!important}#publicLanding .landing-hero-actions .landing-cta{width:100%!important}#publicLanding .landing-footer{grid-template-columns:1fr!important;gap:14px!important}#publicLanding .landing-footer-links{justify-content:flex-start!important}#publicLanding .payruxa-tagline-reveal{padding:58px 0 64px!important}#publicLanding .payruxa-tagline-reveal p{font-size:35px!important;letter-spacing:-.8px!important}#publicLanding .landing-final-cta{align-items:flex-start!important;flex-direction:column!important;padding:22px!important}#publicLanding .landing-final-cta .landing-cta{width:100%!important}}
-@media(prefers-reduced-motion:reduce){#publicLanding *,#publicLanding *::before,#publicLanding *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>
-<style id="payruxa-footer-terms-action-v1">
-#publicLanding .landing-footer-links [data-open-terms]{padding:0;border:0;background:none;color:#4D6657;font:600 12px Manrope,system-ui,sans-serif;cursor:pointer}
-#publicLanding .landing-footer-links [data-open-terms]:hover{color:#176342;text-decoration:underline}
-</style>
-<style id="payruxa-landing-flat-surfaces-v1">
-#publicLanding .landing-header,#publicLanding .landing-main,#publicLanding .landing-hero,#publicLanding .landing-feature-card,#publicLanding .landing-market-benefit,#publicLanding .landing-market-product,#publicLanding .landing-how,#publicLanding .landing-steps li,#publicLanding .landing-faq-list details,#publicLanding .landing-final-cta{background-image:none!important}
-#publicLanding .landing-feature-card,#publicLanding .landing-market-benefit,#publicLanding .landing-market-product,#publicLanding .landing-steps li,#publicLanding .landing-faq-list details{background-color:#fff!important}
-#publicLanding .landing-final-cta{background-color:#E9F1EB!important}
-#publicLanding .landing-demo-head-actions>span{font-size:10px!important;font-weight:700!important;letter-spacing:.08em!important}
-</style>
-<style id="payruxa-landing-benefits-v1">
-#publicLanding .landing-benefits{padding:28px 0 72px}
-#publicLanding .landing-benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
-#publicLanding .landing-benefit-card{min-width:0;padding:24px;border:1px solid #E1EAE3;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(24,53,40,.045)}
-#publicLanding .landing-benefit-number{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#EAF2EC;color:#176342;font-size:11px;font-weight:750}
-#publicLanding .landing-benefit-card h3{margin:18px 0 8px;color:#183528;font-size:18px;font-weight:750;line-height:1.25}
-#publicLanding .landing-benefit-card p{color:#5D7164;font-size:13px;line-height:1.7}
-@media(max-width:760px){#publicLanding .landing-benefit-grid{grid-template-columns:1fr}#publicLanding .landing-benefit-card{padding:20px}#publicLanding .landing-benefits{padding:16px 0 48px}}
-</style>
+
+
+
+
+
 
 
 
@@ -8010,7 +7859,6 @@ html.genz-app-shell-hidden #overlay{
   </a>
   <nav class="landing-nav" aria-label="Main navigation">
    <a href="#landingFeatures">Activities</a>
-    <a href="#landingBenefits">Why Payruxa</a>
    <a href="#landingMarketplace">Marketplace</a>
    <a href="#landingHowItWorks">How it works</a>
    <a href="#landingFaq">FAQ</a>
@@ -8025,12 +7873,14 @@ html.genz-app-shell-hidden #overlay{
   <section class="landing-hero" aria-labelledby="landingHeroTitle">
    <div class="landing-hero-copy">
      <span class="landing-eyebrow"><i aria-hidden="true"></i> LEARN · PARTICIPATE · COMPLETE TASKS · GROW</span>
-     <h1 id="landingHeroTitle">Make room for <span>new possibilities.</span></h1>
-     <p class="landing-lead">Explore digital activities, learning challenges, sponsored tasks and community features in one place. Discover the Payruxa Marketplace alongside the member experience.</p>
-     <div class="landing-hero-actions">
-      <button class="landing-cta" type="button" data-landing-auth="signup">Create your account <span aria-hidden="true">↗</span></button>
-     </div>
-     <p class="landing-disclaimer">Activities vary by availability and eligibility. Review each task's instructions, requirements and approval criteria before participating.</p>
+     <h1 id="landingHeroTitle">Smaller steps.<br><span>Bigger possibilities.</span></h1>
+     <p class="landing-lead">Explore social media liking and commenting campaigns, sponsored videos, music activities, quick challenges and a connected community. You can also discover products and services in the Payruxa Marketplace.</p>
+    <div class="landing-hero-actions">
+     <button class="landing-cta" type="button" data-landing-auth="signup">Create your account <span aria-hidden="true">↗</span></button>
+     <button class="landing-secondary" type="button" data-landing-demo>Try demo <span aria-hidden="true">▶</span></button>
+     <a class="landing-secondary" href="#landingMarketplace">Explore the marketplace <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="landing-disclaimer">Activities vary by availability and eligibility. Review each task's instructions, requirements and approval criteria before participating.</p>
     <div class="landing-proof-points" aria-label="Platform highlights">
      <span><b aria-hidden="true">✓</b> Digital activities &amp; tasks</span>
      <span><b aria-hidden="true">✓</b> Clear task requirements</span>
@@ -8039,28 +7889,15 @@ html.genz-app-shell-hidden #overlay{
    </div>
    <div class="landing-visual landing-demo-visual" aria-label="Payruxa platform demo">
     <button class="landing-demo-frame" type="button" data-landing-demo aria-label="Open the interactive Payruxa dashboard demo">
-      <span class="landing-demo-label">INTERACTIVE PREVIEW</span>
+      <span class="landing-demo-label">TRY DEMO</span>
      <span class="demo-preview-screen">
-       <span class="demo-preview-head"><span><i>G</i><b>Payruxa</b></span><small>SAMPLE VIEW</small></span>
-       <span class="demo-preview-week"><b>Demo wallet balance</b><strong>Sample account</strong><i><em></em><em></em><em></em><em></em><em></em></i></span>
+       <span class="demo-preview-head"><span><i>G</i><b>Payruxa</b></span><small>DEMO WALLET</small></span>
+       <span class="demo-preview-week"><b>Demo wallet balance</b><strong>UGX 540,000</strong><i><em></em><em></em><em></em><em></em><em></em></i></span>
        <span class="demo-preview-tiles"><i>Chat</i><i>Social</i><i>Video</i><i>Trivia</i></span>
        <span class="demo-preview-chat"><b>Open the full Payruxa demo</b><small><i></i> Tap to explore</small></span>
      </span>
-     <span class="landing-demo-caption">Explore the sample dashboard <b>Open preview ↗</b></span>
+     <span class="landing-demo-caption">Explore the interactive dashboard <b>Try demo ↗</b></span>
     </button>
-   </div>
-  </section>
-
-  <section class="landing-benefits" id="landingBenefits" aria-labelledby="landingBenefitsTitle">
-   <div class="landing-section-heading">
-    <span class="landing-eyebrow">A CLEAR PLACE TO START</span>
-    <h2 id="landingBenefitsTitle">More ways to take part. One place to explore.</h2>
-    <p>Payruxa brings practical digital activities and marketplace discovery into one member experience.</p>
-   </div>
-   <div class="landing-benefit-grid">
-    <article class="landing-benefit-card"><span class="landing-benefit-number">01</span><h3>Know what to expect</h3><p>Review the instructions, eligibility and available reward details shown with each activity before you begin.</p></article>
-    <article class="landing-benefit-card"><span class="landing-benefit-number">02</span><h3>Choose how to participate</h3><p>Explore sponsored tasks, learning challenges, video activities and community features as they become available.</p></article>
-    <article class="landing-benefit-card"><span class="landing-benefit-number">03</span><h3>Explore beyond activities</h3><p>Discover products, pre owned finds and services through the Payruxa Marketplace.</p></article>
    </div>
   </section>
 
@@ -8198,13 +8035,9 @@ html.genz-app-shell-hidden #overlay{
    <p class="landing-reward-note" id="landingRewardOverview">Displayed amounts are platform reward credits, not guaranteed cash payments. Rewards depend on availability, eligibility, activity limits and completion; some tasks require review or are credited later. Read the current in-app instructions before participating.</p>
   </section>
 
-  <section class="payruxa-tagline-reveal" aria-label="What Payruxa makes possible">
-   <p><span>Small</span> <span>actions</span> <span>can</span> <span>build</span> <span>skills,</span> <span>connections</span> <span>and</span> <span>new</span> <span>opportunities.</span></p>
-  </section>
-
   <section class="landing-marketplace-section" id="landingMarketplace" aria-labelledby="landingMarketplaceTitle">
    <div class="landing-section-heading">
-    <span class="landing-eyebrow">THE PAYRUXA MARKETPLACE</span>
+    <span class="landing-eyebrow">ALSO FEATURED ON GENZBAG</span>
     <h2 id="landingMarketplaceTitle">Discover the Payruxa Marketplace.</h2>
     <p>Browse a growing mix of products, pre-owned finds, digital items and services. Whether you are looking for something or have something to offer, there is a place to start.</p>
    </div>
@@ -8233,9 +8066,9 @@ html.genz-app-shell-hidden #overlay{
 
   <section class="landing-how" id="landingHowItWorks" aria-labelledby="landingHowTitle">
    <div class="landing-how-copy">
-    <span class="landing-eyebrow">YOUR PAYRUXA JOURNEY</span>
+    <span class="landing-eyebrow">YOUR GENZBAG JOURNEY</span>
     <h2 id="landingHowTitle">Get started with clarity.</h2>
-    <p>Create your account, review the activation details and explore the activities and marketplace features available to your account.</p>
+    <p>Set up your account, review the activation details and then explore the marketplace and member features available to you.</p>
     <button class="landing-cta" type="button" data-landing-auth="signup">Create your account <span aria-hidden="true">→</span></button>
    </div>
    <ol class="landing-steps">
@@ -8246,23 +8079,19 @@ html.genz-app-shell-hidden #overlay{
   </section>
 
   <section class="landing-faq" id="landingFaq" aria-labelledby="landingFaqTitle">
-    <div class="landing-section-heading"><span class="landing-eyebrow">GOOD TO KNOW</span><h2 id="landingFaqTitle">Questions, answered.</h2><p>Clear information before you join and take part.</p></div>
-    <div class="landing-faq-list">
-     <details><summary>What is Payruxa?<span aria-hidden="true">+</span></summary><p>Payruxa brings digital activities, member tools and a marketplace together in one platform. Available features are shown inside your account.</p></details>
-     <details><summary>Who can join Payruxa?<span aria-hidden="true">+</span></summary><p>People who meet the current registration requirements in a supported country can create an account. Check registration for the latest availability.</p></details>
-     <details><summary>What kinds of activities can I find?<span aria-hidden="true">+</span></summary><p>Depending on availability, activities may include sponsored content, short tasks, quizzes, learning activities and community participation.</p></details>
-     <details><summary>Are rewards guaranteed?<span aria-hidden="true">+</span></summary><p>No. Rewards depend on activity availability, eligibility, completion and any required review. Read the conditions shown for each activity before you begin.</p></details>
-     <details><summary>Are displayed rewards cash payments?<span aria-hidden="true">+</span></summary><p>Displayed amounts are platform reward credits. A wallet balance is not a guarantee of cash reserves or a completed payout. Withdrawal requests are subject to current rules and review.</p></details>
-     <details><summary>Is there an account activation step?<span aria-hidden="true">+</span></summary><p>Yes. The current activation amount for your country is shown during registration or activation before you choose a payment method. Review the details before proceeding.</p></details>
-     <details><summary>Can I use Payruxa on my phone?<span aria-hidden="true">+</span></summary><p>Yes. The public site and member experience are designed for phones, tablets and computers.</p></details>
-     <details><summary>How does the marketplace work?<span aria-hidden="true">+</span></summary><p>You can browse available listings and explore seller opportunities. Listings and seller applications may be reviewed, and availability can vary.</p></details>
-    </div>
-   </section>
+   <div class="landing-section-heading"><span class="landing-eyebrow">GOOD TO KNOW</span><h2 id="landingFaqTitle">Questions, answered.</h2></div>
+   <div class="landing-faq-list">
+    <details><summary>What is Payruxa?<span aria-hidden="true">+</span></summary><p>Payruxa brings shopping, classifieds, seller opportunities, digital activities and member features together in one platform.</p></details>
+    <details><summary>Are rewards guaranteed?<span aria-hidden="true">+</span></summary><p>No. Rewards depend on activity availability, eligibility, completion and any required review. Read the conditions shown for each activity.</p></details>
+    <details><summary>Are displayed rewards cash payments?<span aria-hidden="true">+</span></summary><p>Displayed amounts are platform reward credits. A wallet balance is not a guarantee of cash reserves or a completed payout.</p></details>
+    <details><summary>Can I use Payruxa on my phone?<span aria-hidden="true">+</span></summary><p>Yes. The landing page and member experience are designed to work on phones, tablets and computers.</p></details>
+   </div>
+  </section>
   <section class="landing-final-cta"><div><span class="landing-eyebrow">YOUR NEXT STEP</span><h2>Ready to explore more with Payruxa?</h2><p>Create your account, review the activation details and discover the marketplace and member features available to you.</p></div><button class="landing-cta" type="button" data-landing-auth="signup">Create your account <span aria-hidden="true">↗</span></button></section>
   <footer class="landing-footer">
    <a class="landing-brand" href="#landingTop"><img class="payruxa-signature landing-wordmark" src="./payruxa-wordmark.svg" alt="Payruxa" decoding="async"><span class="landing-brand-tagline">A HOME OF DIGITAL INCOME</span></a>
    <div class="landing-footer-copy"><p>© 2026 Payruxa. Marketplace listings, activation and member activities are subject to platform rules and availability.</p><small class="landing-footer-management"><strong>LIFETECH MANAGEMENT</strong></small></div>
-   <nav class="landing-footer-links" aria-label="Footer navigation"><a href="#landingHowItWorks">How it works</a><a href="#landingFaq">FAQs</a><a href="#landingFeatures">Activities</a><button type="button" data-open-terms>Terms</button></nav>
+   <button type="button" data-landing-auth="login">Member sign in</button>
   </footer>
  </main>
 </div>
@@ -17451,7 +17280,7 @@ body.public-landing{background:var(--gz-canvas)!important;color:var(--gz-ink)!im
 </style>
 
 <style id="genzbag-footer-signin-palette-v1">
-/* Match the footer login action to Payruxa's green primary-action palette. */
+/* Match the footer Member sign in action to Payruxa's green primary-action palette. */
 #publicLanding .landing-footer button[data-landing-auth="login"]{
   display:inline-flex!important;
   align-items:center!important;
@@ -20905,157 +20734,6 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.car
 #payruxaDashboardLoader .payruxa-loader-caption{font-size:12px;font-weight:650;letter-spacing:.1px;color:#687087}
 @keyframes payruxaDotPulse{0%,65%,100%{transform:translateY(0) scale(.72);opacity:.48}32%{transform:translateY(-5px) scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){#payruxaDashboardLoader .payruxa-loader-dot{animation:none;transform:none;opacity:1}}
-
-
-/* Fresh Payruxa public landing page. Scoped so member screens remain untouched. */
-
-#publicLanding.px-fresh-landing{--px-bg:#000;--px-surface:#181818;--px-raised:#1F1F1F;--px-text:#fff;--px-muted:#A5A5A5;--px-line:#313131;--px-accent:#D7F36B;position:relative;isolation:isolate;min-height:100vh;background:#000;color:#fff;font-family:Manrope,sans-serif;font-size:16px;line-height:1.5;overflow:clip}
-#publicLanding.px-fresh-landing *{box-sizing:border-box}
-#publicLanding.px-fresh-landing :is(h1,h2,h3,p){margin-top:0}
-#publicLanding.px-fresh-landing a{color:inherit;text-decoration:none}
-#publicLanding.px-fresh-landing button{font-family:inherit;cursor:pointer}
-#publicLanding.px-fresh-landing :is(a,button,summary):focus-visible{outline:2px solid var(--px-accent);outline-offset:4px}
-#publicLanding .px-skip-link{position:absolute;z-index:1000;top:8px;left:8px;padding:8px 12px;border-radius:8px;background:#fff;color:#000;transform:translateY(-150%)}
-#publicLanding .px-skip-link:focus{transform:translateY(0)}
-#publicLanding .px-nav-wrap{position:sticky;top:16px;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(calc(100% - 48px),1240px);min-height:68px;margin:16px auto 0;padding:8px 12px 8px 16px;border:1px solid #313131;border-radius:999px;background:rgba(24,24,24,.88);backdrop-filter:blur(24px)}
-#publicLanding .px-brand{position:relative;z-index:2;display:flex;align-items:center;gap:12px;min-width:180px}
-#publicLanding .px-brand img{display:block;width:126px;height:auto;max-height:34px;object-fit:contain}
-#publicLanding .px-brand span{display:block;padding-left:12px;border-left:1px solid #444;color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1px;white-space:nowrap}
-#publicLanding .px-nav{display:flex;align-items:center;gap:24px}
-#publicLanding .px-nav>a{color:#C6C6C6;font-size:12px;font-weight:700;transition:color 700ms cubic-bezier(.32,.72,0,1)}
-#publicLanding .px-nav>a:hover{color:#fff}
-#publicLanding .px-nav-actions{display:flex;align-items:center;gap:16px;margin-left:8px}
-#publicLanding .px-signin{padding:8px 0;border:0;background:transparent;color:#fff;font-size:12px;font-weight:700}
-#publicLanding .px-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:8px 16px;border:1px solid transparent;border-radius:12px;font-size:16px;font-weight:700;transition:transform 700ms cubic-bezier(.32,.72,0,1),background 700ms cubic-bezier(.32,.72,0,1),color 700ms cubic-bezier(.32,.72,0,1)}
-#publicLanding .px-button:hover{transform:translateY(-2px)}
-#publicLanding .px-button:active{transform:translateY(1px) scale(.98)}
-#publicLanding .px-button-primary{background:var(--px-accent);color:#000}
-#publicLanding .px-button-primary:hover{background:#E5FF8A}
-#publicLanding .px-button-light{min-height:40px;padding:8px 12px;background:#fff;color:#000;font-size:14px}
-#publicLanding .px-button-outline{border-color:#666;background:transparent;color:#fff}
-#publicLanding .px-button-outline:hover{background:#fff;color:#000}
-#publicLanding .px-menu-toggle{position:relative;z-index:2;display:none;width:42px;height:42px;position:relative;border:1px solid #444;border-radius:50%;background:#1F1F1F}
-#publicLanding .px-menu-toggle span{position:absolute;left:12px;width:16px;height:2px;border-radius:4px;background:#fff;transition:transform 700ms cubic-bezier(.32,.72,0,1)}
-#publicLanding .px-menu-toggle span:first-child{transform:translateY(-4px)}
-#publicLanding .px-menu-toggle span:last-child{transform:translateY(4px)}
-#publicLanding .px-menu-toggle[aria-expanded=true] span:first-child{transform:rotate(45deg)}
-#publicLanding .px-menu-toggle[aria-expanded=true] span:last-child{transform:rotate(-45deg)}
-#publicLanding .px-main{width:min(calc(100% - 48px),1240px);margin:0 auto}
-#publicLanding .px-hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(380px,.98fr);align-items:center;gap:64px;min-height:680px;padding:96px 0 80px}
-#publicLanding .px-hero-copy{max-width:680px}
-#publicLanding .px-kicker{display:inline-flex;align-items:center;gap:8px;color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1.4px}
-#publicLanding .px-kicker i{width:7px;height:7px;border-radius:50%;background:var(--px-accent)}
-#publicLanding .px-hero h1{max-width:680px;margin:24px 0;font-size:48px;line-height:1;letter-spacing:-3px;font-weight:700;text-wrap:balance;color:#fff;background:linear-gradient(100deg,#fff 0%,#9B9B9B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#publicLanding .px-hero h1 span{white-space:nowrap}
-#publicLanding .px-hero-lead{max-width:600px;margin-bottom:32px;color:#B7B7B7;font-size:18px;line-height:28px;text-wrap:pretty}
-#publicLanding .px-hero-actions{display:flex;align-items:center;gap:16px}
-#publicLanding .px-proof-line{display:flex;align-items:center;gap:8px;margin:24px 0 8px;color:#E5E5E5;font-size:14px;font-weight:700}
-#publicLanding .px-proof-line span{color:var(--px-accent);font-size:12px}
-#publicLanding .px-hero-note{max-width:580px;margin:0;color:#858585;font-size:12px;line-height:20px;text-wrap:pretty}
-#publicLanding .px-hero-art{position:relative;min-height:480px;padding:24px;border:1px solid #353535;border-radius:24px;background:#181818;overflow:hidden}
-#publicLanding .px-hero-art:before{content:"";position:absolute;right:-90px;top:80px;width:300px;height:300px;border:1px solid #383838;border-radius:50%;box-shadow:0 0 0 35px #1f1f1f,0 0 0 70px #181818;pointer-events:none}
-#publicLanding .px-art-top,.px-art-bottom{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#858585;font-size:12px;font-weight:700;letter-spacing:1px}
-#publicLanding .px-art-live{display:flex;align-items:center;gap:8px;color:#B8C99A}
-#publicLanding .px-art-live i{width:6px;height:6px;border-radius:50%;background:var(--px-accent)}
-#publicLanding .px-art-title{position:relative;display:grid;gap:8px;margin:48px 0 32px}
-#publicLanding .px-art-title small{color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1.4px}
-#publicLanding .px-art-title strong{font-size:48px;line-height:1;letter-spacing:-2px;font-weight:700}
-#publicLanding .px-art-panels{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
-#publicLanding .px-art-panel{min-height:150px;padding:16px;border:1px solid #3B3B3B;border-radius:16px;background:#202020}
-#publicLanding .px-art-panel-side{margin-top:28px;background:#242424}
-#publicLanding .px-art-icon{display:grid;place-items:center;width:34px;height:34px;margin-bottom:20px;border-radius:8px;background:var(--px-accent);color:#000;font-size:20px}
-#publicLanding .px-art-panel small{display:block;margin-bottom:7px;color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1px}
-#publicLanding .px-art-panel strong{display:block;color:#fff;font-size:14px;line-height:20px}
-#publicLanding .px-art-lines{display:grid;gap:4px;margin-top:16px}
-#publicLanding .px-art-lines i{height:4px;border-radius:4px;background:#444}
-#publicLanding .px-art-lines i:nth-child(1){width:90%}
-#publicLanding .px-art-lines i:nth-child(2){width:68%}
-#publicLanding .px-art-lines i:nth-child(3){width:78%}
-#publicLanding .px-art-mini-grid{display:flex;gap:4px;margin-top:16px}
-#publicLanding .px-art-mini-grid i{width:24px;height:24px;border-radius:6px;background:#414141}
-#publicLanding .px-art-mini-grid i:first-child{background:#D7F36B}
-#publicLanding .px-art-bottom{margin-top:28px;padding-top:16px;border-top:1px solid #383838;font-size:12px}
-#publicLanding .px-art-bottom b{color:#D7F36B}
-#publicLanding .px-trust-strip{display:flex;align-items:center;justify-content:center;gap:24px;padding:16px 0;border-top:1px solid #292929;border-bottom:1px solid #292929;color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1.3px}
-#publicLanding .px-trust-strip i{width:4px;height:4px;border-radius:50%;background:#D7F36B}
-#publicLanding .px-section{padding:96px 0}
-#publicLanding .px-section-head{max-width:680px;margin-bottom:40px}
-#publicLanding .px-section-head h2{margin:16px 0;font-size:48px;line-height:1;letter-spacing:-1.8px;font-weight:700;text-wrap:balance}
-#publicLanding .px-section-head p{max-width:620px;margin:0;color:#A5A5A5;font-size:16px;line-height:24px;text-wrap:pretty}
-#publicLanding .px-benefit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-#publicLanding .px-benefit{min-height:260px;padding:24px;border:1px solid #313131;border-radius:16px;background:#181818}
-#publicLanding .px-benefit-index{color:#A5A5A5;font-size:12px;font-weight:700;letter-spacing:1px}
-#publicLanding .px-benefit-symbol{display:grid;place-items:center;width:44px;height:44px;margin:32px 0 16px;border-radius:12px;background:#D7F36B;color:#000;font-size:24px}
-#publicLanding .px-benefit h3{margin-bottom:8px;font-size:20px;line-height:28px;font-weight:700}
-#publicLanding .px-benefit p{margin:0;color:#A5A5A5;font-size:14px;line-height:20px;text-wrap:pretty}
-#publicLanding .px-tagline-section{padding:96px 0;background:#181818}
-#publicLanding .px-tagline-inner{width:min(calc(100% - 48px),980px);margin:0 auto}
-#publicLanding .px-word-reveal{max-width:900px;margin:24px 0;font-size:60px;line-height:1;font-weight:700;letter-spacing:-2px;text-wrap:balance}
-#publicLanding .px-word-reveal span{color:#fff;opacity:.3;transition:color 800ms cubic-bezier(.32,.72,0,1),opacity 800ms cubic-bezier(.32,.72,0,1)}
-#publicLanding .px-word-reveal span.is-active{opacity:1}
-#publicLanding .px-tagline-foot{color:#A5A5A5;font-size:14px}
-#publicLanding .px-how{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
-#publicLanding .px-how .px-section-head{margin:0}
-#publicLanding .px-steps{display:grid;gap:0}
-#publicLanding .px-step{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid #313131}
-#publicLanding .px-step:first-child{padding-top:0}
-#publicLanding .px-step>span{display:grid;place-items:center;width:48px;height:48px;border:1px solid #555;border-radius:50%;color:#D7F36B;font-size:12px;font-weight:700}
-#publicLanding .px-step h3{margin:0 0 8px;font-size:20px;font-weight:700}
-#publicLanding .px-step p{margin:0;color:#A5A5A5;font-size:14px;line-height:20px;text-wrap:pretty}
-#publicLanding .px-activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#publicLanding .px-activity-card{overflow:hidden;border:1px solid #313131;border-radius:16px;background:#181818}
-#publicLanding .px-activity-art{position:relative;display:flex;align-items:flex-end;justify-content:space-between;min-height:190px;padding:16px;overflow:hidden}
-#publicLanding .px-activity-art span{position:absolute;top:16px;left:20px;color:#fff9;font-size:12px;font-weight:700}
-#publicLanding .px-activity-art b{color:#fff;font-size:12px;letter-spacing:1.5px}
-#publicLanding .px-activity-art i{display:grid;place-items:center;width:68px;height:68px;border:1px solid #ffffff66;border-radius:16px;color:#fff;font-size:30px;font-style:normal}
-#publicLanding .px-activity-study{background:#313A31}
-#publicLanding .px-activity-watch{background:#3B3430}
-#publicLanding .px-activity-task{background:#34343D}
-#publicLanding .px-activity-copy{padding:16px}
-#publicLanding .px-activity-copy small{color:#D7F36B;font-size:12px;font-weight:700;letter-spacing:1px}
-#publicLanding .px-activity-copy h3{margin:8px 0;font-size:20px;font-weight:700}
-#publicLanding .px-activity-copy p{margin:0;color:#A5A5A5;font-size:14px;line-height:20px;text-wrap:pretty}
-#publicLanding .px-marketplace-band{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px;padding:64px;border-radius:24px;background:#1F1F1F}
-#publicLanding .px-marketplace-copy h2{max-width:540px;margin:16px 0;font-size:48px;line-height:1;letter-spacing:-1.8px;font-weight:700;text-wrap:balance}
-#publicLanding .px-marketplace-copy p{max-width:520px;margin-bottom:24px;color:#A5A5A5;font-size:16px;line-height:24px;text-wrap:pretty}
-#publicLanding .px-marketplace-visual{position:relative;min-height:300px}
-#publicLanding .px-market-tile{position:absolute;display:grid;align-content:space-between;width:190px;height:190px;padding:16px;border:1px solid #555;border-radius:16px;background:#272727}
-#publicLanding .px-market-tile span{color:#A5A5A5;font-size:12px}
-#publicLanding .px-market-tile b{font-size:12px;letter-spacing:1px}
-#publicLanding .px-market-tile i{position:absolute;right:16px;top:48px;color:#D7F36B;font-size:36px;font-style:normal}
-#publicLanding .px-market-tile-a{top:0;left:12%}
-#publicLanding .px-market-tile-b{top:88px;left:42%;background:#313131}
-#publicLanding .px-market-tile-c{top:168px;left:5%;background:#242424}
-#publicLanding .px-clarity{padding-top:64px;padding-bottom:64px}
-#publicLanding .px-clarity-card{padding:40px;border:1px solid #313131;border-radius:16px;background:#181818}
-#publicLanding .px-clarity-card h2{max-width:680px;margin:16px 0;font-size:36px;line-height:40px;font-weight:700;text-wrap:balance}
-#publicLanding .px-clarity-card p{max-width:900px;margin:0 0 12px;color:#A5A5A5;font-size:14px;line-height:20px;text-wrap:pretty}
-#publicLanding .px-faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
-#publicLanding .px-faq .px-section-head{margin:0}
-#publicLanding .px-faq-list{border-top:1px solid #313131}
-#publicLanding .px-faq-item{padding:16px 0;border-bottom:1px solid #313131}
-#publicLanding .px-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;color:#fff;font-size:16px;font-weight:700}
-#publicLanding .px-faq-item summary::-webkit-details-marker{display:none}
-#publicLanding .px-faq-item summary span{color:#D7F36B;font-size:24px;font-weight:400;transition:transform 700ms cubic-bezier(.32,.72,0,1)}
-#publicLanding .px-faq-item[open] summary span{transform:rotate(45deg)}
-#publicLanding .px-faq-item p{max-width:650px;margin:12px 32px 0 0;color:#A5A5A5;font-size:14px;line-height:20px;text-wrap:pretty}
-#publicLanding .px-final-cta{display:flex;align-items:center;justify-content:space-between;gap:32px;margin:16px 0 96px;padding:48px;border-radius:16px;background:#D7F36B;color:#000}
-#publicLanding .px-final-cta .px-kicker{color:#303A14}
-#publicLanding .px-final-cta h2{max-width:600px;margin:12px 0;font-size:36px;line-height:40px;font-weight:700;text-wrap:balance}
-#publicLanding .px-final-cta p{max-width:600px;margin:0;color:#303A14;font-size:14px;line-height:20px}
-#publicLanding .px-final-cta .px-button{flex-shrink:0;background:#000;color:#fff}
-#publicLanding .px-footer{display:grid;grid-template-columns:1fr 1.3fr auto;align-items:center;gap:32px;width:min(calc(100% - 48px),1240px);margin:0 auto;padding:32px 0 40px;border-top:1px solid #313131}
-#publicLanding .px-footer>p{max-width:500px;margin:0;color:#858585;font-size:12px;line-height:20px}
-#publicLanding .px-footer nav{display:flex;align-items:center;gap:16px}
-#publicLanding .px-footer nav a,#publicLanding .px-footer nav button{padding:0;border:0;background:transparent;color:#B7B7B7;font-size:12px;font-weight:700}
-#publicLanding .px-footer nav a:hover,#publicLanding .px-footer nav button:hover{color:#fff}
-#publicLanding .px-footer>small{grid-column:1/-1;color:#858585;font-size:12px;font-weight:700;letter-spacing:1.5px}
-#publicLanding .px-reveal{opacity:0;transform:translateY(64px);filter:blur(8px);transition:opacity 900ms cubic-bezier(.32,.72,0,1),transform 900ms cubic-bezier(.32,.72,0,1),filter 900ms cubic-bezier(.32,.72,0,1)}
-#publicLanding .px-reveal.is-visible{opacity:1;transform:translateY(0);filter:blur(0)}
-@media(max-width:980px){#publicLanding .px-nav-wrap{width:calc(100% - 32px)}#publicLanding .px-nav{gap:12px}#publicLanding .px-nav>a{font-size:12px}#publicLanding .px-hero{gap:32px;grid-template-columns:1fr 1fr}#publicLanding .px-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#publicLanding .px-how,#publicLanding .px-faq{gap:40px}#publicLanding .px-marketplace-band{padding:40px}}
-@media(max-width:760px){#publicLanding .px-nav-wrap{top:8px;margin-top:8px;min-height:60px;padding:8px 8px 8px 16px}#publicLanding .px-brand{min-width:0}#publicLanding .px-brand img{width:112px}#publicLanding .px-brand span{display:none}#publicLanding .px-menu-toggle{display:block;margin-left:auto}#publicLanding .px-nav{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:24px;padding:96px 32px 48px;background:rgba(0,0,0,.88);backdrop-filter:blur(48px);opacity:0;visibility:hidden;transform:translateY(-24px);transition:opacity 700ms cubic-bezier(.32,.72,0,1),transform 700ms cubic-bezier(.32,.72,0,1),visibility 700ms cubic-bezier(.32,.72,0,1)}#publicLanding .px-nav.is-open{opacity:1;visibility:visible;transform:translateY(0)}#publicLanding .px-nav>a{font-size:24px;line-height:32px;opacity:0;transform:translateY(48px);transition:opacity 700ms cubic-bezier(.32,.72,0,1),transform 700ms cubic-bezier(.32,.72,0,1)}#publicLanding .px-nav.is-open>a{opacity:1;transform:translateY(0)}#publicLanding .px-nav.is-open>a:nth-child(1){transition-delay:100ms}#publicLanding .px-nav.is-open>a:nth-child(2){transition-delay:150ms}#publicLanding .px-nav.is-open>a:nth-child(3){transition-delay:200ms}#publicLanding .px-nav.is-open>a:nth-child(4){transition-delay:250ms}#publicLanding .px-nav.is-open>a:nth-child(5){transition-delay:300ms}#publicLanding .px-nav-actions{display:flex;flex-direction:column;align-items:stretch;margin:24px 0 0}#publicLanding .px-signin{min-height:48px;text-align:left;font-size:16px}#publicLanding .px-nav-actions .px-button{width:100%}#publicLanding .px-main{width:calc(100% - 32px)}#publicLanding .px-hero{grid-template-columns:1fr;gap:40px;min-height:0;padding:64px 0 48px}#publicLanding .px-hero h1{font-size:48px;letter-spacing:-2px}#publicLanding .px-hero h1 span{white-space:normal}#publicLanding .px-hero-lead{font-size:16px;line-height:24px}#publicLanding .px-hero-art{min-height:420px}#publicLanding .px-trust-strip{flex-wrap:wrap;gap:12px;font-size:12px}#publicLanding .px-section{padding:64px 0}#publicLanding .px-section-head h2,#publicLanding .px-marketplace-copy h2{font-size:36px;line-height:40px;letter-spacing:-1px}#publicLanding .px-benefit-grid{grid-template-columns:1fr 1fr}#publicLanding .px-benefit{padding:16px;min-height:245px}#publicLanding .px-word-reveal{font-size:36px;letter-spacing:-1px;line-height:1}#publicLanding .px-how,#publicLanding .px-faq{grid-template-columns:1fr;gap:32px}#publicLanding .px-activity-grid{grid-template-columns:1fr}#publicLanding .px-activity-art{min-height:150px}#publicLanding .px-marketplace-band{grid-template-columns:1fr;gap:24px;padding:24px}#publicLanding .px-marketplace-visual{min-height:280px}#publicLanding .px-clarity-card{padding:24px}#publicLanding .px-clarity-card h2{font-size:30px;line-height:36px}#publicLanding .px-final-cta{align-items:flex-start;flex-direction:column;margin-bottom:64px;padding:24px}#publicLanding .px-final-cta h2{font-size:30px;line-height:36px}#publicLanding .px-footer{grid-template-columns:1fr;gap:16px;width:calc(100% - 32px)}#publicLanding .px-footer nav{flex-wrap:wrap}#publicLanding .px-footer>small{grid-column:auto}}
-@media(max-width:420px){#publicLanding .px-benefit-grid{grid-template-columns:1fr}#publicLanding .px-benefit{min-height:0}#publicLanding .px-hero-art{padding:16px;min-height:390px}#publicLanding .px-art-title strong{font-size:36px}#publicLanding .px-art-panel{padding:12px}#publicLanding .px-art-panel strong{font-size:12px}#publicLanding .px-market-tile{width:160px;height:160px}#publicLanding .px-market-tile-b{left:38%}#publicLanding .px-trust-strip{font-size:12px}}
-@media(prefers-reduced-motion:reduce){#publicLanding .px-reveal{opacity:1;transform:none;filter:none;transition:none}#publicLanding .px-word-reveal span{opacity:1!important;transition:none}#publicLanding .px-nav,#publicLanding .px-nav>a,#publicLanding .px-menu-toggle span,#publicLanding .px-button{transition:none!important}}
 
 </style>
 

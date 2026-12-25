@@ -29,10 +29,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Payruxa">
-<link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=15">
-<link rel="apple-touch-icon" href="./app-icon.svg?v=13">
+<link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=16">
+<link rel="apple-touch-icon" href="./app-icon.svg?v=16">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-17">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-18">
 
 
 
@@ -264,7 +264,7 @@
 <div id="genzbagVideoIntro" hidden role="dialog" aria-modal="true" aria-labelledby="gbIntroTitle">
  <div class="gb-welcome-orbit" aria-hidden="true"></div>
  <div class="gb-intro-content">
-  <span class="gb-intro-mark"><img src="./app-icon.svg?v=13" alt="Payruxa glass shopping bag logo" width="100%" height="100%" decoding="async"></span>
+  <span class="gb-intro-mark"><img src="./app-icon.svg?v=16" alt="Payruxa glass shopping bag logo" width="100%" height="100%" decoding="async"></span>
   <h1 id="gbIntroTitle">Welcome to Payruxa</h1>
   <p>Your Journey to Financial Freedom.</p>
   <button class="gb-intro-enter" id="gbIntroEnter" type="button">EXPLORE PAYRUXA&nbsp; →</button>
@@ -467,7 +467,7 @@
 </div>
 <div class="auth-gate hidden" id="authGate" data-auth-mode="login" role="dialog" aria-modal="true" aria-labelledby="authTitle">
  <div class="auth-panel auth-panel-live">
-  <div class="auth-brand"><img class="payruxa-signature auth-wordmark" src="./payruxa-wordmark.svg" alt="Payruxa" decoding="async"><span class="auth-live-pill"><i></i> PLATFORM ONLINE</span></div>
+  <div class="auth-brand"><img class="payruxa-signature auth-wordmark" src="./payruxa-wordmark.svg" alt="Payruxa" decoding="async"><span class="auth-live-pill"><i></i> LIVE</span></div>
   <div class="auth-welcome-art" aria-hidden="true"><span class="auth-orbit orbit-one"></span><span class="auth-orbit orbit-two"></span><span class="auth-art-g">G</span><span class="auth-art-spark spark-one">✦</span><span class="auth-art-spark spark-two">✧</span></div>
   <h1 id="authTitle">Welcome to Payruxa</h1>
   <p class="auth-intro" id="authIntro">Sign in to continue your digital income journey.</p>
@@ -477,15 +477,15 @@
 <small>Use 4–20 letters or numbers.</small><span class="field-availability" id="usernameAvailability" aria-live="polite"></span></label>
 <div class="auth-field auth-hidden-field" id="signupExtra">
 <div class="genz-signup-group"><label for="authEmail" class="auth-field-label">Email address</label><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"><span class="field-availability" id="emailAvailability" aria-live="polite"></span></div>
-
-<div class="genz-signup-group"><label for="authPhone" class="auth-field-label">Mobile number</label><div class="auth-phone-row"><select id="authPhoneCode" aria-label="Country calling code"><option value="+256" selected>🇺🇬 +256</option><option value="+254">🇰🇪 +254</option><option value="+255">🇹🇿 +255</option><option value="+250">🇷🇼 +250</option><option value="+257">🇧🇮 +257</option><option value="+243">🇨🇩 +243</option><option value="+211">🇸🇸 +211</option><option value="+252">🇸🇴 +252</option><option value="+251">🇪🇹 +251</option><option value="+253">🇩🇯 +253</option><option value="+291">🇪🇷 +291</option><option value="+249">🇸🇩 +249</option><option value="+234">🇳🇬 +234</option><option value="+27">🇿🇦 +27</option><option value="+233">🇬🇭 +233</option></select><input id="authPhone" type="tel" autocomplete="tel-national" placeholder="712 345 678" inputmode="tel"></div><span class="field-availability" id="phoneAvailability" aria-live="polite"></span></div><div class="genz-signup-group"><label for="authCountry" class="auth-field-label">Country</label><select id="authCountry" aria-label="Country" required><option value="Uganda" selected>Uganda</option></select><small id="signupActivationFee">Your activation fee will be confirmed before payment.</small></div>
+<div class="genz-signup-group"><label for="authCountry" class="auth-field-label">Country</label><select id="authCountry" aria-label="Country" required><option value="Uganda" selected>Uganda</option></select><small id="signupActivationFee">Your activation fee will be confirmed before payment.</small></div>
+<div class="genz-signup-group"><label for="authPhone" class="auth-field-label">Phone number</label><div class="auth-phone-row"><select id="authPhoneCode" aria-label="Country calling code"><option value="+256" selected>🇺🇬 +256</option><option value="+254">🇰🇪 +254</option><option value="+255">🇹🇿 +255</option><option value="+250">🇷🇼 +250</option><option value="+257">🇧🇮 +257</option><option value="+243">🇨🇩 +243</option><option value="+211">🇸🇸 +211</option><option value="+252">🇸🇴 +252</option><option value="+251">🇪🇹 +251</option><option value="+253">🇩🇯 +253</option><option value="+291">🇪🇷 +291</option><option value="+249">🇸🇩 +249</option><option value="+234">🇳🇬 +234</option><option value="+27">🇿🇦 +27</option><option value="+233">🇬🇭 +233</option></select><input id="authPhone" type="tel" autocomplete="tel-national" placeholder="712 345 678" inputmode="tel"></div><span class="field-availability" id="phoneAvailability" aria-live="polite"></span></div>
 </div>
 <label class="auth-field auth-hidden-field" id="loginIdentifierWrap" for="authLoginEmail">Email address or username<input id="authLoginEmail" type="text" autocomplete="username" placeholder="Email address or username"></label>
 <label class="auth-field genz-password-field" for="authPassword">Password<input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="Create a password"><button class="auth-password-toggle" id="togglePassword" type="button" aria-label="Show password">Show</button></label>
 <label id="confirmWrap" class="auth-field auth-hidden-field" for="authConfirm">Confirm password<input id="authConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Enter your password again"></label>
 <div id="signupProgress" class="signup-progress auth-hidden-field" aria-hidden="true"></div>
+<label id="termsWrap" class="auth-terms auth-hidden-field" for="authTerms"><input id="authTerms" type="checkbox" required><span>I agree to the <button type="button" id="termsLink" class="auth-inline-link">Terms &amp; Conditions</button>.</span></label>
 <button class="auth-submit auth-submit-live" id="authSubmit" type="submit">Sign In <span>→</span></button>
-<label id="termsWrap" class="auth-terms auth-hidden-field" for="authTerms"><input id="authTerms" type="checkbox" required><span>By creating an account you agree to our <button type="button" id="termsLink" class="auth-inline-link">Terms &amp; Conditions</button>.</span></label>
 <div id="signupReferralInvite" class="signup-referral-invite" hidden aria-live="polite"></div>
 
 </form>

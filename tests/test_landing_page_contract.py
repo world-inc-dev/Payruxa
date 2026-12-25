@@ -17,7 +17,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertNotIn("px-community-intro", HTML)
         self.assertNotIn('<section class="landing-final-cta"', HTML)
         self.assertIn("Bigger possibilities.", HTML)
-        for section in ("#landingFeatures", "#landingMarketplace", "#landingHowItWorks", "#landingStories", "#landingFaq"):
+        for section in ("#landingFeatures", "#landingMarketplace", "#landingStories", "#landingFaq"):
             self.assertIn(section, HTML)
         self.assertIn('data-landing-auth="login"', HTML)
         self.assertIn('data-landing-auth="signup"', HTML)
@@ -35,7 +35,18 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertNotIn('class="landing-activity-row"', HTML)
         self.assertIn('href="#landingActivityAppReviews"', HTML)
         self.assertNotIn("Community profile · illustrative portrait", HTML)
-        self.assertIn("Illustrative examples, not customer testimonials.", HTML)
+        self.assertNotIn("Illustrative examples, not customer testimonials.", HTML)
+        self.assertNotIn("Portraits are stock images.", HTML)
+        self.assertNotIn("landing-testimonial-avatar", HTML)
+        self.assertNotIn("landingHowItWorks", HTML)
+        self.assertNotIn("landing-market-real-image", HTML)
+        self.assertNotIn("FOR SHOPPERS", HTML)
+        self.assertNotIn("FOR SERVICE SEEKERS", HTML)
+        self.assertIn("Products and services will appear here as they are added through the Payruxa admin dashboard.", HTML)
+        self.assertIn("More ways to take part.", HTML)
+        self.assertEqual(HTML.count('class="landing-explore-card"'), 4)
+        self.assertNotIn("Marketplace listings, activation and member activities are subject to platform rules and availability.", HTML)
+        self.assertIn("Create your account, activate it, and get started.", HTML)
         self.assertNotIn("data-landing-filter=", HTML)
         image_grid = re.search(r'<div class="landing-feature-image-grid"[\s\S]*?</div>', HTML)
         self.assertIsNotNone(image_grid)
@@ -82,6 +93,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("PAYRUXA PLATFORM CSS — consolidated in original cascade order", CSS)
         self.assertIn("PAYRUXA DASHBOARD — single clean source of truth.", CSS)
         self.assertIn("PAYRUXA PUBLIC LANDING — single maintained design system.", CSS)
+        self.assertIn("payruxa-marketplace-admin-curated-empty-state-v1", CSS)
         self.assertIn("prefers-reduced-motion:reduce", CSS)
 
     def test_legacy_landing_selectors_do_not_compete_with_the_new_design(self):

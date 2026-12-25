@@ -32,6 +32,16 @@ class ActivationStatusRecoveryTests(unittest.TestCase):
         self.assertIn(".genz-fast-package-section{", CSS)
         self.assertNotIn("html body #genzActivationGate .genz-fast-package-section,", CSS)
 
+    def test_activation_status_and_pricing_requests_have_timeouts(self):
+        self.assertIn("function withPayruxaRequestTimeout(", HTML)
+        self.assertIn("Activation pricing is taking too long to load.", HTML)
+        self.assertIn("We could not verify your activation status.", HTML)
+        self.assertIn("Payruxa could not finish loading your account status.", HTML)
+
+    def test_provider_status_check_only_runs_for_pending_payments(self):
+        self.assertIn("const hasPendingActivation=initialStatus==='pending'||activationPendingAttempt?.userId===member.id;", HTML)
+        self.assertIn("const shouldCheckProvider=hasPendingActivation", HTML)
+
     def test_no_separate_activation_frontend_file_is_referenced(self):
         self.assertNotIn("activation.html", HTML)
         self.assertNotIn("activation.js", HTML)

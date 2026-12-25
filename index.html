@@ -32,7 +32,7 @@
 <link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=13">
 <link rel="apple-touch-icon" href="./app-icon.svg?v=13">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-11">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-12">
 
 
 
@@ -301,7 +301,6 @@
   <nav class="landing-nav" aria-label="Main navigation">
    <a href="#landingFeatures">Activities</a>
    <a href="#landingMarketplace">Marketplace</a>
-   <a href="#landingHowItWorks">How it works</a>
    <a href="#landingFaq">FAQ</a>
   </nav>
   <button class="landing-menu-toggle" id="landingMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
@@ -382,76 +381,28 @@
    <div class="landing-section-heading">
     <span class="landing-eyebrow">PAYRUXA MARKETPLACE</span>
     <h2 id="landingMarketplaceTitle">Discover the Payruxa Marketplace.</h2>
-    <p>Browse a growing mix of products, pre-owned finds, digital items and services. Whether you are looking for something or have something to offer, there is a place to start.</p>
+    <p>Explore products, services and useful finds in one place.</p>
    </div>
-   <div class="landing-market-benefits">
-    <article class="landing-market-benefit"><span class="landing-market-benefit-icon">🛒</span><div><small>FOR SHOPPERS</small><h3>Discover products</h3><p>Explore approved product listings across phones, electronics, fashion, home essentials and more.</p></div></article>
-    <article class="landing-market-benefit"><span class="landing-market-benefit-icon">♻️</span><div><small>FOR EVERYDAY FINDS</small><h3>Find pre-owned items</h3><p>Browse second-hand listings and connect with people offering items they no longer need.</p></div></article>
-    <article class="landing-market-benefit"><span class="landing-market-benefit-icon">🧰</span><div><small>FOR SERVICE SEEKERS</small><h3>Explore local services</h3><p>Discover service listings and offers from individuals and businesses on the platform.</p></div></article>
-    <article class="landing-market-benefit"><span class="landing-market-benefit-icon">🏪</span><div><small>FOR SELLERS</small><h3>Put your offer in view</h3><p>Apply for a seller profile, submit products or services, and follow the listing review process.</p></div></article>
+   <div class="landing-market-empty" role="status" aria-live="polite">
+    <span class="landing-market-empty-mark" aria-hidden="true">▦</span>
+    <h3>New listings are on the way</h3>
+    <p>Products and services will appear here as they are added through the Payruxa admin dashboard.</p>
    </div>
-   <div class="landing-market-categories-row" aria-label="Marketplace categories"><span>Explore categories</span><b>Electronics</b><b>Phones</b><b>Fashion</b><b>Home &amp; living</b><b>Vehicles</b><b>Property</b><b>Digital &amp; learning</b><b>Services</b></div>
-   <div class="landing-market-showcase" aria-label="Marketplace listing preview">
-    <div class="landing-market-section-label"><b>Take a look around</b><small>Marketplace preview · Sample categories</small></div>
-    <div class="landing-market-product-grid">
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Smartphone and technology products" loading="lazy" decoding="async" fetchpriority="low"><b>Phones &amp; electronics</b><small>Explore tech and gadgets</small></article>
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/994523/pexels-photo-994523.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Fashion clothing display" loading="lazy" decoding="async" fetchpriority="low"><b>Fashion &amp; style</b><small>Discover clothing and accessories</small></article>
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/1642125/pexels-photo-1642125.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Home furniture and living space" loading="lazy" decoding="async" fetchpriority="low"><b>Home &amp; living</b><small>Find items for your space</small></article>
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/4246120/pexels-photo-4246120.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Pre-owned goods and personal items" loading="lazy" decoding="async" fetchpriority="low"><b>Pre-owned finds</b><small>Browse second-hand listings</small></article>
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Professional service consultation" loading="lazy" decoding="async" fetchpriority="low"><b>Services</b><small>Discover local service providers</small></article>
-     <article class="landing-market-product"><img class="landing-market-real-image" data-src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Small business team working" loading="lazy" decoding="async" fetchpriority="low"><b>Local businesses</b><small>Explore offers from sellers</small></article>
-    </div>
-    <p class="landing-market-preview-note">A preview of the kinds of listings you can discover on Payruxa.</p>
-   </div>
-   <div class="landing-market-bottom-cta"><div><strong>Have something to sell?</strong><span>Individuals and businesses can apply to become Payruxa sellers.</span></div><button class="landing-cta" type="button" data-landing-auth="signup">Join Payruxa <span aria-hidden="true">↗</span></button></div>
-   <p class="landing-market-status">Marketplace browsing and listing features are being introduced in stages. Seller applications and listings are subject to review. Online checkout is available for approved Uganda mobile-money orders in UGX; payment must be verified before fulfilment.</p>
   </section>
 
-  <section class="landing-how" id="landingHowItWorks" aria-labelledby="landingHowTitle">
-   <div class="landing-how-copy">
-    <span class="landing-eyebrow">HOW PAYRUXA WORKS</span>
-    <h2 id="landingHowTitle">Get started with clarity.</h2>
-    <p>Set up your account, review the activation details and then explore the marketplace and member features available to you.</p>
-    <button class="landing-cta" type="button" data-landing-auth="signup">Create your account <span aria-hidden="true">→</span></button>
-   </div>
-   <ol class="landing-steps">
-    <li><span>01</span><div><h3>Create your account</h3><p>Register with your username, email address and phone number. Keep your details accurate and secure.</p></div></li>
-    <li><span>02</span><div><h3>Review and complete activation</h3><p>Your country’s current activation fee is loaded from Payruxa’s database and shown before you choose a payment method.</p></div></li>
-    <li><span>03</span><div><h3>Explore Payruxa</h3><p>Browse marketplace listings, check seller opportunities and explore the digital activities available to your account.</p></div></li>
-   </ol>
-  </section>
+  
 
   <section class="landing-testimonials" id="landingStories" aria-labelledby="landingStoriesTitle">
-   <div class="landing-section-heading"><span class="landing-eyebrow">COMMUNITY STORIES</span><h2 id="landingStoriesTitle">Different people. Different possibilities.</h2><p>Illustrative examples, not customer testimonials. Portraits are stock images.</p></div>
-   <div class="landing-testimonial-grid">
-    <article class="landing-testimonial-card">
-     <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Sarah</h3><span class="landing-story-role">Flexible-task participant</span></div></div>
-     <p>Explores flexible online activities and chooses tasks that fit around her day.</p>
-    </article>
-    <article class="landing-testimonial-card">
-     <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Joel</h3><span class="landing-story-role">University student · Kampala</span></div></div>
-     <p>A Makerere University student balancing studies with opportunities to explore digital tasks.</p>
-    </article>
-    <article class="landing-testimonial-card">
-     <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Shiba</h3><span class="landing-story-role">Accountant · Parent</span></div></div>
-     <p>An accountant and parent exploring activities around work and family commitments.</p>
-    </article>
-    <article class="landing-testimonial-card">
-     <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Francis</h3><span class="landing-story-role">Teacher</span></div></div>
-     <p>A teacher discovering digital activities that can fit around a busy school schedule.</p>
-    </article>
-    <article class="landing-testimonial-card">
-     <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Albert</h3><span class="landing-story-role">Digital-work participant</span></div></div>
-     <p>A participant who describes Payruxa as an important part of his digital-work journey.</p>
-    </article>
-    <article class="landing-testimonial-card">
-     <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Sharon</h3><span class="landing-story-role">Community member · Rwanda</span></div></div>
-     <p>A member in Rwanda exploring available activities and connecting with the wider Payruxa community.</p>
-    </article>
-    <article class="landing-testimonial-card">
-     <div class="landing-profile-head"><img class="landing-testimonial-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&h=240&fit=crop&crop=faces" alt="" loading="lazy" decoding="async"><div><h3>Kyle</h3><span class="landing-story-role">Community member · United States</span></div></div>
-     <p>A member based in the United States exploring Payruxa's digital activities and community features.</p>
-    </article>
+   <div class="landing-section-heading">
+    <span class="landing-eyebrow">EXPLORE PAYRUXA</span>
+    <h2 id="landingStoriesTitle">More ways to take part.</h2>
+    <p>Discover the different areas of the platform and choose what interests you.</p>
+   </div>
+   <div class="landing-explore-grid">
+    <article class="landing-explore-card"><span aria-hidden="true">✦</span><h3>Digital activities</h3><p>Explore available tasks, read the instructions and check the requirements before you begin.</p></article>
+    <article class="landing-explore-card"><span aria-hidden="true">◎</span><h3>Member connections</h3><p>Connect with registered Payruxa members through the live community features.</p></article>
+    <article class="landing-explore-card"><span aria-hidden="true">⌘</span><h3>Skill-building tasks</h3><p>Discover eligible learning, AI training and digital feedback activities.</p></article>
+    <article class="landing-explore-card"><span aria-hidden="true">▦</span><h3>Marketplace</h3><p>Explore products and services as new listings are added to the marketplace.</p></article>
    </div>
   </section>
 
@@ -471,8 +422,8 @@
   </section>
   <footer class="landing-footer">
    <a class="landing-brand" href="#landingTop"><img class="payruxa-signature landing-wordmark" src="./payruxa-wordmark.svg" alt="Payruxa" decoding="async"><span class="landing-brand-tagline">A HOME OF DIGITAL INCOME</span></a>
-   <nav class="landing-footer-links" aria-label="Footer navigation"><a href="#landingFeatures">Activities</a><a href="#landingMarketplace">Marketplace</a><a href="#landingHowItWorks">How it works</a><a href="#landingStories">Member experiences</a><a href="#landingFaq">FAQ</a></nav>
-   <div class="landing-footer-copy"><p>© 2026 Payruxa. Marketplace listings, activation and member activities are subject to platform rules and availability.</p><small class="landing-footer-management"><strong>LIFETECH MANAGEMENT</strong></small></div>
+   <nav class="landing-footer-links" aria-label="Footer navigation"><a href="#landingFeatures">Activities</a><a href="#landingMarketplace">Marketplace</a><a href="#landingStories">Explore Payruxa</a><a href="#landingFaq">FAQ</a></nav>
+   <div class="landing-footer-copy"><p>© 2026 Payruxa. Create your account, activate it, and get started.</p><small class="landing-footer-management"><strong>LIFETECH MANAGEMENT</strong></small></div>
   </footer>
  </main>
 </div>

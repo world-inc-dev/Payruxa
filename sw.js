@@ -1,4 +1,4 @@
-const CACHE_NAME = 'payruxa-shell-v120';
+const CACHE_NAME = 'payruxa-shell-v121';
 const BASE_URL = new URL('./', self.location.href);
 const SHELL_URLS = [
   BASE_URL.href,
@@ -7,7 +7,7 @@ const SHELL_URLS = [
   new URL('404.html', BASE_URL).href,
   new URL('manifest.webmanifest', BASE_URL).href,
   new URL('app-icon.svg?v=22', BASE_URL).href,
-  new URL('payruxa-platform.css?v=20261226-25', BASE_URL).href,
+  new URL('payruxa-platform.css?v=20261226-26', BASE_URL).href,
   new URL('marketplace.js?v=10', BASE_URL).href
 ];
 

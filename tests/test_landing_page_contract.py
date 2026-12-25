@@ -48,6 +48,39 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn('class="px-skip-link"', self.landing)
         self.assertIn('prefers-reduced-motion:reduce', HTML)
 
+
+    def test_original_activity_catalogue_is_preserved(self):
+        start = self.landing.index('<section class="px-section landing-features"')
+        end = self.landing.index('</section>', start)
+        activities = self.landing[start:end]
+        expected = [
+            "Like &amp; earn",
+            "Comment &amp; earn",
+            "Watch and answer",
+            "Create an original sponsored post",
+            "Sponsored ads and tasks",
+            "TikTok and YouTube video tasks",
+            "Listen to short previews",
+            "Put your maths to the test",
+            "Play the colour challenge",
+            "See what you know",
+            "Chat with members abroad",
+            "Tap Earnings",
+        ]
+        for activity in expected:
+            self.assertIn(activity, activities)
+        self.assertEqual(activities.count('class="landing-feature-card'), 12)
+        self.assertNotIn("Training AI", activities)
+        self.assertNotIn("Rate hotels", activities)
+        self.assertNotIn("Rate places", activities)
+
+    def test_activity_filters_and_light_contrast_are_present(self):
+        self.assertIn('id="pxActivities"', self.landing)
+        self.assertIn('payruxa-restored-activity-filters', HTML)
+        self.assertIn('--px-bg:#F4F7FB', HTML)
+        self.assertIn('#publicLanding #pxActivities .landing-feature-card', HTML)
+        self.assertIn('background:#fff!important;color:#172B45!important', HTML)
+
     def test_member_shell_remains_authentication_scoped(self):
         self.assertIn('function showPublicLanding()', HTML)
         self.assertIn('function showDashboard()', HTML)

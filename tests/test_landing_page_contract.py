@@ -21,6 +21,11 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertNotIn("data-landing-demo", actions)
         self.assertNotIn('Explore the marketplace', hero)
 
+    def test_benefits_section_has_three_cards(self):
+        start = self.landing.index('<section class="landing-benefits"')
+        end = self.landing.index("</section>", start)
+        self.assertEqual(self.landing[start:end].count('class="landing-benefit-card"'), 3)
+
     def test_faq_has_eight_or_more_questions(self):
         start = self.landing.index('<section class="landing-faq"')
         end = self.landing.index('</section>', start)

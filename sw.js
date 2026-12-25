@@ -7,7 +7,7 @@ const SHELL_URLS = [
   new URL('404.html', BASE_URL).href,
   new URL('manifest.webmanifest', BASE_URL).href,
   new URL('app-icon.svg?v=19', BASE_URL).href,
-  new URL('payruxa-wordmark.svg?v=3', BASE_URL).href,
+  new URL('app-icon.svg?v=19', BASE_URL).href,
   new URL('payruxa-platform.css?v=20261226-21', BASE_URL).href,
   new URL('marketplace.js?v=10', BASE_URL).href
 ];

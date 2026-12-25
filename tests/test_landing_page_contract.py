@@ -112,7 +112,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("ONLINE", HTML)
         self.assertIn("OVER 82 MILLION+ PEOPLE ONLINE", HTML)
         self.assertIn("./app-icon-180.png?v=1", HTML)
-        self.assertIn("./app-icon-180.png?v=1", (ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+        self.assertIn("./app-icon-512.png?v=1", (ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertIn("html.genz-app-booting #sidebar", CSS)
         self.assertIn("prefers-reduced-motion:reduce", CSS)
 
@@ -122,7 +122,7 @@ class PublicLandingContractTests(unittest.TestCase):
         final_css = CSS.rsplit(marker, 1)[1]
         self.assertIn("#publicLanding .landing-hero-live .landing-live-indicator", final_css)
         self.assertIn("width:15px!important", final_css)
-        self.assertIn("font-size:17px!important", final_css)
+        self.assertIn("font-size:18px!important", final_css)
         self.assertIn("font-size:21px!important", final_css)
         self.assertIn("#sidebar .sidebar-wordmark strong", final_css)
         self.assertIn("color:#173b2d!important", final_css)

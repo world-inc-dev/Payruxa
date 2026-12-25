@@ -5668,7 +5668,7 @@ html body #authGate .auth-phone-row{grid-template-columns:122px minmax(0,1fr)!im
 html body #authGate .genz-password-field .auth-password-toggle{
  right:9px!important;bottom:7px!important;background:#edf4ee!important;color:var(--gb-ui-green)!important;
 }
-html body #authGate #termsWrap{gap:9px!important;color:#34483b!important;font-size:12px!important;font-weight:600!important}
+html body #authGate[data-auth-mode="signup"] #termsWrap{gap:9px!important;color:#34483b!important;font-size:12px!important;font-weight:600!important}
 html body #authGate #authTerms{width:18px!important;height:18px!important;flex-basis:18px!important;accent-color:var(--gb-ui-green)!important}
 html body #authGate .auth-inline-link,
 html body #authGate .auth-link,
@@ -13419,3 +13419,33 @@ html.genz-app-shell-hidden #overlay{
  background:linear-gradient(135deg,#07543f 0%,#087451 58%,#0b6349 100%)!important;
 }
 
+
+
+/* payruxa-signup-reference-layout-v1 — clean single form surface */
+html body #authGate.auth-gate{background:linear-gradient(135deg,#eaf2ff 0%,#f7fbfc 48%,#eee9ff 100%)!important;padding:0!important;align-items:stretch!important;justify-content:center!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #authGate .auth-panel-live{width:100%!important;max-width:760px!important;min-height:100%!important;margin:0 auto!important;padding:34px clamp(22px,5vw,42px) 28px!important;background:rgba(255,255,255,.96)!important;background-image:none!important;border:0!important;border-radius:0 0 36px 36px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important}
+html body #authGate .auth-brand{margin:0 0 22px!important;align-items:center!important}
+html body #authGate .auth-live-pill{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:8px 12px!important;border:1px solid #cdebd8!important;border-radius:999px!important;background:#effaf3!important;color:#167443!important;font-size:11px!important;font-weight:850!important;letter-spacing:.08em!important}
+html body #authGate .auth-live-pill i{display:inline-block!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#16a34a!important;box-shadow:0 0 0 0 rgba(22,163,74,.42)!important;animation:payruxaLivePulse 1.8s ease-out infinite!important}
+@keyframes payruxaLivePulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.42)}70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+html body #authGate .auth-welcome-art{display:none!important}
+html body #authGate #authTitle{margin:0 0 6px!important;text-align:left!important;color:#172b45!important}
+html body #authGate .auth-intro{max-width:none!important;margin:0 0 22px!important;text-align:left!important;color:#6b7280!important}
+html body #authGate .auth-form-live{gap:18px!important}
+html body #authGate .auth-field,html body #authGate .genz-signup-group{gap:8px!important}
+html body #authGate .auth-form-live label,html body #authGate .auth-form-live .auth-field-label{color:#4b5870!important;font-size:14px!important;font-weight:750!important}
+html body #authGate .auth-form-live input:not([type=checkbox]),html body #authGate .auth-form-live select{min-height:58px!important;padding:14px 16px!important;border:1.5px solid #d8e0e8!important;border-radius:18px!important;background:#fff!important;color:#15233e!important;font-size:16px!important}
+html body #authGate .auth-phone-row{grid-template-columns:minmax(112px,30%) minmax(0,1fr)!important;gap:0!important}
+html body #authGate .auth-phone-row select{border-radius:18px 0 0 18px!important;background:#f1f5fb!important}
+html body #authGate .auth-phone-row input{border-radius:0 18px 18px 0!important}
+html body #authGate #signupActivationFee{font-size:11px!important;color:#727b88!important}
+html body #authGate[data-auth-mode="signup"] #signupProgress{display:block!important;padding:0!important;border:0!important;background:transparent!important}
+html body #authGate #signupProgress .signup-progress-head{font-size:13px!important;color:#123d36!important}
+html body #authGate #signupProgress .signup-progress-track{height:9px!important;background:#e7e9ed!important}
+html body #authGate #authSubmit{min-height:66px!important;margin:8px 0 0!important;border:0!important;border-radius:28px!important;background:linear-gradient(105deg,#2675e8,#5942dc)!important;color:#fff!important;box-shadow:0 16px 28px rgba(48,100,220,.22)!important;font-size:17px!important;font-weight:850!important}
+html body #authGate[data-auth-mode="signup"] #termsWrap{display:flex!important;align-items:flex-start!important;justify-content:center!important;gap:8px!important;margin:0!important;padding:0 8px!important;text-align:center!important;color:#707782!important;font-size:12px!important;line-height:1.55!important;font-weight:550!important}
+html body #authGate[data-auth-mode="signup"] #termsWrap #authTerms{width:16px!important;height:16px!important;flex:0 0 16px!important;margin-top:2px!important}
+html body #authGate .auth-switchline{margin:18px 0 0!important;padding:0!important;border:0!important;text-align:center!important;font-size:14px!important;color:#707782!important}
+html body #authGate .auth-message{margin:4px 0!important}
+@media(max-width:520px){html body #authGate{min-height:100dvh!important;overflow-y:auto!important}html body #authGate .auth-panel-live{width:100%!important;max-width:none!important;min-height:calc(100dvh - 64px)!important;padding:36px 18px 26px!important;border-radius:0 0 34px 34px!important}html body #authGate .auth-brand{margin-bottom:24px!important}html body #authGate .auth-wordmark{width:132px!important;max-height:38px!important}html body #authGate .auth-form-live{gap:18px!important}html body #authGate .auth-form-live input:not([type=checkbox]),html body #authGate .auth-form-live select{min-height:58px!important;font-size:16px!important}html body #authGate #authSubmit{min-height:64px!important}}
+@media(prefers-reduced-motion:reduce){html body #authGate .auth-live-pill i{animation:none!important}}

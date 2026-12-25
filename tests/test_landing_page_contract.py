@@ -81,7 +81,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn('Activities are editorial rows, not individual cards.', HTML)
         self.assertIn('grid-template-columns:76px minmax(0,1fr)', HTML)
         self.assertIn('background:#E9EFEB!important', HTML)
-        self.assertIn('background:transparent!important;color:#172C38!important', HTML)
+        self.assertIn('background:transparent!important;box-shadow:none!important;transform:none!important', HTML)
 
     def test_foreign_chat_uses_only_real_live_registered_members(self):
         self.assertIn('Chat with Foreign Members', self.landing)
@@ -91,7 +91,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("from('member_public_profiles')", HTML)
         self.assertIn('ownCountry', HTML)
         self.assertIn('html body #dashboard #globalChat', HTML)
-        self.assertIn('#publicLanding .demo-community,#publicLanding .landing-demo-chat-panel{display:none!important}', HTML)
+        self.assertIn('#landingDemoModal .demo-community,#landingDemoModal .landing-demo-chat-panel{display:none!important}', HTML)
 
     def test_member_shell_remains_authentication_scoped(self):
         self.assertIn('function showPublicLanding()', HTML)

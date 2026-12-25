@@ -1,4 +1,4 @@
-const CACHE_NAME = 'payruxa-shell-v106';
+const CACHE_NAME = 'payruxa-shell-v107';
 const BASE_URL = new URL('./', self.location.href);
 const SHELL_URLS = [
   BASE_URL.href,
@@ -8,7 +8,7 @@ const SHELL_URLS = [
   new URL('manifest.webmanifest', BASE_URL).href,
   new URL('app-icon.svg?v=13', BASE_URL).href,
   new URL('payruxa-wordmark.svg', BASE_URL).href,
-  new URL('payruxa-platform.css?v=20261226-12', BASE_URL).href,
+  new URL('payruxa-platform.css?v=20261226-13', BASE_URL).href,
   new URL('marketplace.js?v=10', BASE_URL).href
 ];
 
@@ -39,10 +39,30 @@ self.addEventListener('fetch', event => {
   // Keep installed-app launches lightweight: serve cached shell assets immediately.
   // The versioned precache is refreshed during service-worker installation, so the
   // app receives each release without a network revalidation on every asset request.
+  // Always revalidate document navigations first; stale cached HTML can flash old UI.
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(request, { cache: 'no-store' });
+        if (fresh && fresh.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, fresh.clone()).catch(() => {});
+          await cache.put(BASE_URL.href, fresh.clone()).catch(() => {});
+        }
+        return fresh;
+      } catch (error) {
+        console.warn('[Payruxa] Navigation refresh failed; using cached shell.', error);
+        const cached = await caches.match(request) || await caches.match(BASE_URL.href);
+        return cached || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Versioned assets remain cache-first for fast installed-app launches.
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
-
     try {
       const fresh = await fetch(request);
       if (fresh && fresh.ok) {
@@ -54,10 +74,6 @@ self.addEventListener('fetch', event => {
       return fresh;
     } catch (error) {
       console.warn('[Payruxa] Network request failed; using cached shell when available.', error);
-      if (request.mode === 'navigate') {
-        const shell = await caches.match(BASE_URL.href);
-        if (shell) return shell;
-      }
       return Response.error();
     }
   })());

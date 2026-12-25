@@ -13328,7 +13328,7 @@ html body #authGate .auth-form-live input,html body #authGate .auth-form-live se
 html body #authGate .auth-form-live label,html body #authGate .auth-form-live .auth-field-label{font-size:13px!important;font-weight:700!important;color:#294b3b!important}
 html body #authGate .auth-phone-row{display:grid!important;grid-template-columns:minmax(105px,34%) minmax(0,1fr)!important;gap:8px!important;width:100%!important}
 html body #authGate .auth-form-live .auth-submit{width:100%!important;min-height:50px!important;margin-top:5px!important;border-radius:13px!important;font-size:15px!important;font-weight:800!important}
-html body #authGate .auth-form-live .auth-hidden-field[hidden],html body #authGate .auth-field[hidden]{display:none!important}
+html body #authGate .auth-hidden-field,html body #authGate .auth-form-live .auth-hidden-field[hidden],html body #authGate .auth-field[hidden]{display:none!important}
 @media(max-width:760px){
  #publicLanding .landing-feature-grid{grid-template-columns:1fr!important}
  #publicLanding .landing-testimonial-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}

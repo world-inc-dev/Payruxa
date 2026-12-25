@@ -31,7 +31,11 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertNotIn("NOW PLAYING", HTML)
         self.assertIn("payruxa-landing-activity-order-v1", CSS)
         self.assertIn('class="landing-feature-image-grid"', HTML)
-        self.assertIn('class="landing-activity-list"', HTML)
+        self.assertNotIn('class="landing-activity-list"', HTML)
+        self.assertNotIn('class="landing-activity-row"', HTML)
+        self.assertIn('href="#landingActivityAppReviews"', HTML)
+        self.assertNotIn("Community profile · illustrative portrait", HTML)
+        self.assertIn("Illustrative examples, not customer testimonials.", HTML)
         self.assertNotIn("data-landing-filter=", HTML)
         image_grid = re.search(r'<div class="landing-feature-image-grid"[\s\S]*?</div>', HTML)
         self.assertIsNotNone(image_grid)
@@ -71,7 +75,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-10"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-11"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")

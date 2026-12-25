@@ -12,6 +12,10 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn('<div class="public-landing" id="publicLanding">', HTML)
         self.assertIn("A HOME OF DIGITAL INCOME", HTML)
         self.assertIn("Smaller steps.", HTML)
+        self.assertIn("landing-stat-row", HTML)
+        self.assertIn("Everyday activities, explained simply.", HTML)
+        self.assertNotIn("px-community-intro", HTML)
+        self.assertNotIn('<section class="landing-final-cta"', HTML)
         self.assertIn("Bigger possibilities.", HTML)
         for section in ("#landingFeatures", "#landingMarketplace", "#landingHowItWorks", "#landingFaq"):
             self.assertIn(section, HTML)
@@ -20,9 +24,13 @@ class PublicLandingContractTests(unittest.TestCase):
 
     def test_foreign_chat_activity_uses_live_registered_member_presence(self):
         self.assertIn("Chat with members abroad", HTML)
-        self.assertIn("Real registered members. Live availability shown inside your account.", HTML)
+        self.assertIn("Sign in to see live members", HTML)
+        self.assertNotIn("landing-feature-image", HTML)
+        self.assertIn("The live directory shows only members who are online after you sign in.", HTML)
         self.assertNotIn("px-chat-profile", HTML)
         self.assertNotIn("payruxa-public-chat-demo-script", HTML)
+        for fake in ("data-demo-person", "Maya N.", "Ethan R.", "Zuri K.", "Leo M.", "Nadia S.", "landing-demo-chat-panel"):
+            self.assertNotIn(fake, HTML)
         self.assertIn("globalChatPresence.presenceState()", HTML)
         self.assertIn("globalChatPresence.track(presencePayload)", HTML)
         self.assertIn("Showing real registered members who are online.", HTML)
@@ -35,7 +43,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261225-4"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261225-5"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")

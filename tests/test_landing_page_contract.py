@@ -17,14 +17,16 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertNotIn("px-community-intro", HTML)
         self.assertNotIn('<section class="landing-final-cta"', HTML)
         self.assertIn("Bigger possibilities.", HTML)
-        for section in ("#landingFeatures", "#landingMarketplace", "#landingStories", "#landingFaq"):
+        for section in ("#landingFeatures", "#landingMarketplace", "#landingFaq"):
             self.assertIn(section, HTML)
         self.assertIn('data-landing-auth="login"', HTML)
         self.assertIn('data-landing-auth="signup"', HTML)
 
     def test_foreign_chat_activity_uses_live_registered_member_presence(self):
         self.assertIn("Chat with members abroad", HTML)
-        self.assertIn("Sign in to see live members", HTML)
+        self.assertIn("Create an account to see live members", HTML)
+        self.assertIn('<article id="landingActivityCommunity"', HTML)
+        self.assertIn('data-landing-auth="signup">Create an account to see live members', HTML)
         self.assertEqual(HTML.count('class="landing-feature-image"'), 5)
         for activity in ("AI training", "Rate hotels", "Rate apps"):
             self.assertIn(activity, HTML)
@@ -43,10 +45,11 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertNotIn("FOR SHOPPERS", HTML)
         self.assertNotIn("FOR SERVICE SEEKERS", HTML)
         self.assertIn("Products and services will appear here as they are added through the Payruxa admin dashboard.", HTML)
-        self.assertIn("More ways to take part.", HTML)
-        self.assertEqual(HTML.count('class="landing-explore-card"'), 4)
         self.assertNotIn("Marketplace listings, activation and member activities are subject to platform rules and availability.", HTML)
         self.assertIn("Create your account, activate it, and get started.", HTML)
+        self.assertNotIn("More ways to take part.", HTML)
+        self.assertNotIn("landingStories", HTML)
+        self.assertNotIn("landing-explore-card", HTML)
         self.assertNotIn("data-landing-filter=", HTML)
         image_grid = re.search(r'<div class="landing-feature-image-grid"[\s\S]*?</div>', HTML)
         self.assertIsNotNone(image_grid)
@@ -57,8 +60,6 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIsNotNone(app_review)
         self.assertIn('data-landing-auth="signup"', app_review.group(0))
         self.assertNotIn('class="landing-testimonial-card"', HTML)
-        self.assertNotIn("Sarah", HTML[HTML.index('<section class="landing-testimonials"'):HTML.index('<section class="landing-faq"')])
-        self.assertNotIn("Joel", HTML[HTML.index('<section class="landing-testimonials"'):HTML.index('<section class="landing-faq"')])
         self.assertEqual(HTML.count('<details><summary>'), 9)
         self.assertNotIn("landing-testimonial-avatar", HTML)
         self.assertIn("AI training", HTML)
@@ -86,7 +87,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-12"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-13"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")
@@ -94,6 +95,8 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("PAYRUXA DASHBOARD — single clean source of truth.", CSS)
         self.assertIn("PAYRUXA PUBLIC LANDING — single maintained design system.", CSS)
         self.assertIn("payruxa-marketplace-admin-curated-empty-state-v1", CSS)
+        self.assertIn("payruxa-public-shell-isolation-and-background-v1", CSS)
+        self.assertIn("html:has(#publicLanding:not([hidden])) #sidebar", CSS)
         self.assertIn("prefers-reduced-motion:reduce", CSS)
 
     def test_legacy_landing_selectors_do_not_compete_with_the_new_design(self):
@@ -112,6 +115,12 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertNotIn("landing-benefit-card", HTML)
         self.assertNotIn("landing-benefits", HTML)
 
+
+    def test_service_worker_revalidates_document_navigation(self):
+        service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("request.mode === 'navigate'", service_worker)
+        self.assertIn("fetch(request, { cache: 'no-store' })", service_worker)
+        self.assertIn("payruxa-shell-v107", service_worker)
 
 if __name__ == "__main__":
     unittest.main()

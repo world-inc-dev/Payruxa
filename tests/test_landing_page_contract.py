@@ -47,6 +47,9 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("Products and services will appear here as they are added through the Payruxa admin dashboard.", HTML)
         self.assertNotIn("Marketplace listings, activation and member activities are subject to platform rules and availability.", HTML)
         self.assertIn("Create your account, activate it, and get started.", HTML)
+        self.assertNotIn("More ways to take part.", HTML)
+        self.assertNotIn("landingStories", HTML)
+        self.assertNotIn("landing-explore-card", HTML)
         self.assertNotIn("data-landing-filter=", HTML)
         image_grid = re.search(r'<div class="landing-feature-image-grid"[\s\S]*?</div>', HTML)
         self.assertIsNotNone(image_grid)
@@ -115,7 +118,3 @@ class PublicLandingContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-        self.assertNotIn("More ways to take part.", HTML)
-        self.assertNotIn("landingStories", HTML)
-        self.assertNotIn("landing-explore-card", HTML)

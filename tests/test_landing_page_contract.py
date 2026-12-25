@@ -25,7 +25,7 @@ class PublicLandingContractTests(unittest.TestCase):
     def test_foreign_chat_activity_uses_live_registered_member_presence(self):
         self.assertIn("Chat with members abroad", HTML)
         self.assertIn("Sign in to see live members", HTML)
-        self.assertNotIn("landing-feature-image", HTML)
+        self.assertEqual(HTML.count('class="landing-feature-image"'), 12)
         self.assertIn("The live directory shows only members who are online after you sign in.", HTML)
         self.assertNotIn("px-chat-profile", HTML)
         self.assertNotIn("payruxa-public-chat-demo-script", HTML)
@@ -43,7 +43,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261225-5"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261225-6"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")

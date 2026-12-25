@@ -1659,6 +1659,13 @@ window.addEventListener('online',()=>{
  updateOfflineScreen();
  if(navigator.onLine)window.setTimeout(()=>{if(navigator.onLine)window.location.reload();},350);
 });
+function withPayruxaRequestTimeout(request,label,timeoutMs=12000){
+ let timer;
+ return Promise.race([
+  Promise.resolve(request),
+  new Promise((_,reject)=>{timer=window.setTimeout(()=>reject(new Error(label)),timeoutMs);})
+ ]).finally(()=>window.clearTimeout(timer));
+}
 const supabaseClient=window.__genzbagClient||(window.__genzbagClient=window.supabase?.createClient('https://pihesnxftmrzmsoikvfz.supabase.co','sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'payruxa-member-auth-v1'}})||null);
 // Coalesce simultaneous manual refreshes. Multiple dashboard recovery paths must
 // never rotate the same refresh token concurrently and invalidate one another.
@@ -1811,10 +1818,10 @@ async function showDashboard(){
   // is routed to the activation screen.
   let profile=null,profileError=null,prefetchedActivationResults=null;
   if(verifiedMember){
-   const [profileResult,initialActivationResult]=await Promise.all([
+   const [profileResult,initialActivationResult]=await withPayruxaRequestTimeout(Promise.all([
     supabaseClient.from('profiles').select('username,country,country_code').eq('id',member.id).maybeSingle(),
     supabaseClient.from('activation_payment_submissions').select('status,admin_note,created_at,reviewed_at,activated_at,package_code,amount,currency,payment_method,payment_reference,payment_provider,provider_transaction_id').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle()
-   ]);
+   ]),'Payruxa could not finish loading your account status. Check your connection and retry.',12000).catch(error=>[{data:null,error},{data:null,error}]);
    profile=profileResult.data;profileError=profileResult.error;
    prefetchedActivationResults={profileResult,initialActivationResult};
    if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id){if(entryVersion===dashboardEntryVersion)hidePayruxaDashboardLoader();return false;}
@@ -2132,7 +2139,11 @@ function renderActivationInstructions(quote){
  }
  if(unavailable)unavailable.hidden=true;
  try{
-  const result=await callActivationCheckout({action:'get_options'});
+  const result=await withPayruxaRequestTimeout(
+   callActivationCheckout({action:'get_options'}),
+   'Activation pricing is taking too long to load. Check your connection and tap Try again.',
+   12000
+  );
   if(currentMember?.id!==member.id)return;
   if(!Array.isArray(result.packages)||
      (result.checkout_mode!=='global'&&!result.packages.some(item=>item.package_code==='activation')))throw Error('Activation is temporarily unavailable for your country. Please try again shortly.');
@@ -2397,10 +2408,10 @@ function renderActivationGate(record,error,country){
  if(activationPendingAttempt?.userId!==member.id)activationPendingAttempt=null;
  const [initialActivationResult,profileResult]=prefetchedResults
   ?[prefetchedResults.initialActivationResult,prefetchedResults.profileResult]
-  :await Promise.all([
+  :await withPayruxaRequestTimeout(Promise.all([
    supabaseClient.from('activation_payment_submissions').select('status,admin_note,created_at,reviewed_at,activated_at,package_code,amount,currency,payment_method,payment_reference,payment_provider,provider_transaction_id').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle(),
    supabaseClient.from('profiles').select('country,country_code').eq('id',member.id).maybeSingle()
-  ]);
+  ]),'We could not verify your activation status. Check your connection and tap Retry connection.',12000).catch(error=>[{data:null,error},{data:null,error}]);
  if(version!==activationCheckVersion||currentMember?.id!==member.id)return false;
  const country=String(profileResult.data?.country||profileResult.data?.country_code||member.user_metadata?.country||member.user_metadata?.country_code||'').trim();
  const activationError=initialActivationResult.error||null;

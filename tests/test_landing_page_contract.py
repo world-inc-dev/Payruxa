@@ -29,7 +29,7 @@ class PublicLandingContractTests(unittest.TestCase):
         for activity in ("AI training", "Rate hotels", "Rate apps"):
             self.assertIn(activity, HTML)
         self.assertNotIn("NOW PLAYING", HTML)
-        self.assertIn("payruxa-landing-activity-order-v1", CSS)
+        self.assertIn("payruxa-landing-featured-only-v1", CSS)
         self.assertIn('class="landing-feature-image-grid"', HTML)
         self.assertNotIn('class="landing-activity-list"', HTML)
         self.assertNotIn('class="landing-activity-row"', HTML)

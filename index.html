@@ -22,21 +22,7 @@
 <meta name="twitter:description" content="Explore digital activities, community opportunities and the Payruxa marketplace.">
 <meta name="twitter:image" content="https://world-inc-dev.github.io/Payruxa/payruxa-social-preview.svg">
 <title>Payruxa | Digital Activities &amp; Marketplace</title>
-<script id="payruxa-returning-session-hint">
-/* A same-tab refresh may reveal the dashboard shell immediately, but never trusts this hint for data access. */
-try{
- const storedAuth=JSON.parse(localStorage.getItem('payruxa-member-auth-v1')||'null');
- const storedSession=storedAuth?.currentSession||storedAuth?.session||storedAuth;
- const storedUser=storedSession?.user?.id||'';
- const storedToken=storedSession?.access_token||'';
- if(storedUser&&storedToken){
-  /* This token snapshot is only a visual hint; the app still verifies it with Supabase before any member data is read. */
-  sessionStorage.setItem('payruxa:last-auth-user-id',storedUser);
-  document.documentElement.classList.add('payruxa-returning-member');
-  document.documentElement.classList.remove('genz-app-booting','genz-app-shell-hidden');
- }
-}catch(_){}
-</script>
+
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -90,8 +76,6 @@ html.genz-app-booting:before {
 html.genz-app-shell-hidden .topbar,
 html.genz-app-shell-hidden #sidebar,
 html.genz-app-shell-hidden #overlay { display:none!important; }
-html.payruxa-returning-member #publicLanding{display:none!important;}
-html.payruxa-returning-member #dashboard[hidden]{display:block!important;}
 
 button,input {font:inherit}
 button {cursor:pointer}

@@ -13424,3 +13424,34 @@ html.genz-app-shell-hidden #overlay{
 /* payruxa-auth-online-indicator-preserved-v1 */
 html body #authGate .auth-live-pill{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:7px 10px!important;border:1px solid #cdebd8!important;border-radius:999px!important;background:#effaf3!important;color:#167443!important;font-size:10px!important;font-weight:850!important;letter-spacing:.07em!important}
 html body #authGate .auth-live-pill i{display:inline-block!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#16a34a!important;box-shadow:0 0 0 0 rgba(22,163,74,.4)!important;animation:authPulse 1.5s infinite!important}
+
+
+/* Real repository app icon + wordmark lockup across landing, auth and member shell. */
+.payruxa-brand-lockup{display:inline-flex;align-items:center;gap:9px;min-width:0;text-decoration:none;line-height:1}
+.payruxa-brand-lockup img{display:block;flex:0 0 auto;width:38px;height:38px;object-fit:contain;border-radius:9px}
+.payruxa-brand-lockup strong{font-family:Manrope,Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(18px,2vw,23px);font-weight:850;letter-spacing:-.045em;line-height:1;color:inherit}
+.public-landing .payruxa-brand-lockup{color:#fff}
+.public-landing .payruxa-brand-lockup img{width:34px;height:34px}
+.public-landing .payruxa-brand-lockup strong{font-size:22px;color:#fff}
+.public-landing .landing-wordmark{width:auto;height:auto;max-height:none;filter:none}
+.sidebar .payruxa-brand-lockup{color:#fff}
+.sidebar .sidebar-wordmark{width:auto;height:auto;max-width:100%}
+.sidebar .sidebar-wordmark img{width:42px;height:42px}
+.sidebar .sidebar-wordmark strong{font-size:23px}
+.brand-button .payruxa-brand-lockup{color:#fff}
+.brand-button .dashboard-wordmark{width:auto;height:auto}
+.brand-button .dashboard-wordmark img{width:29px;height:29px}
+.brand-button .dashboard-wordmark strong{font-size:17px;color:#fff}
+.auth-brand .payruxa-brand-lockup{color:#30205F}
+.auth-brand .auth-wordmark{width:auto;height:auto}
+.auth-brand .auth-wordmark img{width:46px;height:46px}
+.auth-brand .auth-wordmark strong{font-size:26px;color:#30205F}
+@media(max-width:520px){
+ .public-landing .payruxa-brand-lockup img{width:30px;height:30px}
+ .public-landing .payruxa-brand-lockup strong{font-size:20px}
+ .sidebar .sidebar-wordmark img{width:38px;height:38px}
+ .sidebar .sidebar-wordmark strong{font-size:21px}
+ .brand-button .dashboard-wordmark strong{font-size:15px}
+ .auth-brand .auth-wordmark img{width:42px;height:42px}
+ .auth-brand .auth-wordmark strong{font-size:24px}
+}

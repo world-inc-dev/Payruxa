@@ -13455,3 +13455,18 @@ html body #authGate .auth-live-pill i{display:inline-block!important;width:8px!i
  .auth-brand .auth-wordmark img{width:42px;height:42px}
  .auth-brand .auth-wordmark strong{font-size:24px}
 }
+
+
+/* Payruxa identity consolidation: use the approved app icon, never legacy G marks or wordmark artwork. */
+.payruxa-brand-lockup{display:inline-flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none}
+.payruxa-brand-lockup img{display:block;flex:0 0 auto;width:38px;height:38px;object-fit:contain;border-radius:10px}
+.payruxa-brand-lockup strong{display:block;font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.045em;line-height:1;color:inherit}
+.landing-footer .landing-wordmark{display:inline-flex;align-items:center;gap:10px}
+.landing-footer .landing-wordmark img{width:38px;height:38px;object-fit:contain}
+.landing-footer .landing-wordmark strong{font-size:22px;color:#fff}
+.landing-demo-brand{display:flex;align-items:center;gap:11px}
+.landing-demo-brand>img{width:38px;height:38px;object-fit:contain;border-radius:10px;flex:0 0 auto}
+.gb-activate-brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;text-decoration:none}
+.gb-activate-brand img{display:block;width:30px;height:30px;object-fit:contain;border-radius:8px}
+.gb-activate-brand strong{font-weight:850}
+@media(max-width:600px){.landing-footer .landing-wordmark strong{font-size:19px}.landing-footer .landing-wordmark img{width:34px;height:34px}}

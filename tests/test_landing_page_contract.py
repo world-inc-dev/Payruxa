@@ -91,7 +91,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-30"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-31"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")
@@ -145,7 +145,7 @@ class PublicLandingContractTests(unittest.TestCase):
         service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
         self.assertIn("request.mode === 'navigate'", service_worker)
         self.assertIn("fetch(request, { cache: 'no-store' })", service_worker)
-        self.assertIn("payruxa-shell-v126", service_worker)
+        self.assertIn("payruxa-shell-v127", service_worker)
 
 if __name__ == "__main__":
     unittest.main()

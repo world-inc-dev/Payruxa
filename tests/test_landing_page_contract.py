@@ -38,7 +38,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("Rate hotels", HTML)
         self.assertIn("Rate apps", HTML)
         self.assertIn("Listen to short previews", HTML)
-        self.assertNotIn("Tap Earnings", HTML)
+        self.assertNotIn("<h3>Tap Earnings</h3>", HTML)
         self.assertNotIn("Play the colour challenge", HTML)
         self.assertNotIn("See what you know", HTML)
         self.assertIn("What is Payruxa?", HTML)

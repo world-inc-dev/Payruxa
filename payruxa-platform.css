@@ -13358,7 +13358,7 @@ html body #authGate .auth-hidden-field,html body #authGate .auth-form-live .auth
 #publicLanding .landing-activity-list .landing-activity-row .landing-feature-link{grid-column:4!important;grid-row:2!important;justify-self:start!important;margin:4px 0 0!important;padding:0!important;border:0!important;background:transparent!important;color:#087451!important;font-size:11px!important;font-weight:800!important;text-align:left!important;cursor:pointer!important}
 #publicLanding .landing-activity-list .landing-activity-row .landing-feature-link:hover{text-decoration:underline!important}
 #publicLanding .landing-activity-list [id^="landingActivity"]{scroll-margin-top:22px}
-#publicLanding .landing-faq{width:min(100% - 40px,1080px)!important;margin:28px auto 38px!important;padding:28px 0!important}
+#publicLanding .landing-faq{width:min(calc(100% - 40px),1080px)!important;margin:28px auto 38px!important;padding:28px 0!important}
 #publicLanding .landing-faq .landing-section-heading{margin-bottom:14px!important}
 #publicLanding .landing-faq .landing-section-heading h2{margin:8px 0!important}
 #publicLanding .landing-faq .landing-section-heading p{margin:0!important;line-height:1.5!important}

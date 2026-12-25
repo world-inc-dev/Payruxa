@@ -33,12 +33,12 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn('class="landing-feature-image-grid"', HTML)
         self.assertIn('class="landing-activity-list"', HTML)
         self.assertNotIn("data-landing-filter=", HTML)
-        image_grid = re.search(r'<div class="landing-feature-image-grid"[\\s\\S]*?</div>', HTML)
+        image_grid = re.search(r'<div class="landing-feature-image-grid"[\s\\S]*?</div>', HTML)
         self.assertIsNotNone(image_grid)
         ordered = [image_grid.group(0).index(name) for name in ("Chat with members abroad", "AI training", "Rate hotels", "Rate apps", "Listen to short previews")]
         self.assertEqual(ordered, sorted(ordered))
         self.assertIn('href="#landingActivityReviews"', HTML)
-        app_review = re.search(r"<article[^>]*>[\\s\\S]*?<h3>Rate apps</h3>[\\s\\S]*?</article>", HTML)
+        app_review = re.search(r"<article[^>]*>[\s\\S]*?<h3>Rate apps</h3>[\s\\S]*?</article>", HTML)
         self.assertIsNotNone(app_review)
         self.assertIn('data-landing-auth="signup"', app_review.group(0))
         for name in ("Sarah", "Joel", "Shiba", "Francis", "Albert", "Sharon", "Kyle"):

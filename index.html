@@ -7806,6 +7806,93 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
 }
 </style>
 
+
+<style id="payruxa-public-landing-redesign-v1">
+/* Public landing page isolation and layout system. */
+html.genz-app-shell-hidden .topbar,
+html.genz-app-shell-hidden #sidebar,
+html.genz-app-shell-hidden #overlay{
+ display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+#publicLanding.public-landing{
+ position:fixed;inset:0;z-index:400;overflow-x:hidden;overflow-y:auto;
+ background:#f7faf8!important;color:#172b22!important;
+ font-family:Manrope,system-ui,-apple-system,sans-serif!important;
+}
+#publicLanding .landing-header{
+ position:sticky;top:0;z-index:30;display:grid;
+ grid-template-columns:minmax(180px,1fr) auto minmax(220px,1fr);
+ align-items:center;gap:24px;min-height:76px;padding:12px clamp(20px,5vw,72px);
+ background:#174b39!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important;
+ box-shadow:0 5px 20px rgba(13,42,29,.08)!important;backdrop-filter:blur(18px);
+}
+#publicLanding .landing-brand{display:grid;justify-items:start;gap:3px;min-width:0;color:#fff!important;text-decoration:none}
+#publicLanding .landing-wordmark{display:block;width:138px;max-width:100%;height:auto;max-height:34px;object-fit:contain;object-position:left center}
+#publicLanding .landing-brand-tagline{color:#e5c96f!important;font-size:9px!important;font-weight:750!important;letter-spacing:1.25px!important;line-height:1.3}
+#publicLanding .landing-nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,30px)}
+#publicLanding .landing-nav a{color:#eaf2ed!important;font-size:13px!important;font-weight:650!important;text-decoration:none}
+#publicLanding .landing-nav a:hover{color:#f0d77f!important}
+#publicLanding .landing-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+#publicLanding .landing-signin,#publicLanding .landing-cta-small{min-height:40px;padding:8px 14px!important;border-radius:9px!important;font-size:13px!important;font-weight:700!important}
+#publicLanding .landing-signin{background:transparent!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important}
+#publicLanding .landing-cta-small{background:#f0d77f!important;border:1px solid #f0d77f!important;color:#173b2d!important;box-shadow:none!important}
+#publicLanding .landing-menu-toggle{display:none}
+#publicLanding .landing-main{width:min(100%,1240px);padding:0 clamp(20px,5vw,64px)}
+#publicLanding .landing-hero{min-height:0;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:clamp(28px,5vw,64px);padding:76px 0 84px}
+#publicLanding .landing-hero-copy{max-width:680px}
+#publicLanding .landing-hero h1{max-width:680px;font-size:clamp(42px,5.2vw,68px);line-height:1.05;letter-spacing:-2.8px;font-weight:750;color:#152f23}
+#publicLanding .landing-hero h1 span{color:#287052}
+#publicLanding .landing-lead{max-width:620px;color:#53665a;font-size:16px;line-height:1.7}
+#publicLanding .landing-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#publicLanding .landing-hero-actions .landing-cta{min-height:48px;padding:8px 18px!important;background:#176342!important;border-color:#176342!important;font-size:14px!important}
+#publicLanding .landing-hero-actions .landing-secondary{min-height:46px;padding:8px 15px!important;background:#fff!important;border:1px solid #dce7df!important;color:#294d39!important;font-size:13px!important}
+#publicLanding .landing-disclaimer{font-size:12px;line-height:1.6}
+#publicLanding .landing-proof-points{gap:10px 16px}
+#publicLanding .landing-proof-points span{font-size:12px}
+#publicLanding .landing-visual{min-height:390px}
+#publicLanding .landing-section-heading{max-width:680px}
+#publicLanding .landing-section-heading h2,#publicLanding .landing-how h2{font-size:clamp(30px,3.5vw,42px);line-height:1.15;letter-spacing:-1.1px;color:#183a2a}
+#publicLanding .landing-footer{display:grid;grid-template-columns:1fr minmax(220px,1.5fr) auto;align-items:center;gap:24px;padding:28px 0 34px}
+#publicLanding .landing-footer-copy p{font-size:11px;line-height:1.6}
+#publicLanding .landing-footer-links{display:flex;justify-content:flex-end;gap:16px;flex-wrap:wrap}
+#publicLanding .landing-footer-links a{color:#53685a;font-size:12px;font-weight:650;text-decoration:none}
+#publicLanding .landing-footer-links a:hover{color:#176342;text-decoration:underline}
+#publicLanding .payruxa-tagline-reveal{padding:88px 0 96px;margin:10px 0 28px;border-top:1px solid #e3ece5;border-bottom:1px solid #e3ece5}
+#publicLanding .payruxa-tagline-reveal p{max-width:800px;margin:0 auto;text-align:center;font-size:clamp(32px,4.5vw,56px);font-weight:750;line-height:1.18;letter-spacing:-1.8px;text-wrap:balance;color:#183a2a}
+#publicLanding .payruxa-tagline-reveal span{display:inline-block;color:rgba(24,58,42,.3);transition:color .7s cubic-bezier(.32,.72,0,1),transform .7s cubic-bezier(.32,.72,0,1);transform:translateY(8px)}
+#publicLanding .payruxa-tagline-reveal span.is-visible{color:#183a2a;transform:translateY(0)}
+#publicLanding a:focus-visible,#publicLanding button:focus-visible{outline:3px solid #d4b95e!important;outline-offset:3px!important}
+@media(max-width:900px){
+ #publicLanding .landing-header{grid-template-columns:minmax(130px,1fr) auto auto;gap:12px;padding-inline:20px}
+ #publicLanding .landing-nav{grid-column:1/-1;grid-row:2;justify-content:center;flex-wrap:wrap;padding:4px 0 8px}
+ #publicLanding .landing-hero{grid-template-columns:1fr;padding:54px 0 64px}
+ #publicLanding .landing-visual{min-height:360px}
+}
+@media(max-width:620px){
+ #publicLanding .landing-header{grid-template-columns:minmax(0,1fr) auto auto;min-height:68px;padding:9px 14px;gap:8px}
+ #publicLanding .landing-brand-tagline{font-size:7px!important;letter-spacing:.7px!important}
+ #publicLanding .landing-wordmark{width:112px;max-height:28px}
+ #publicLanding .landing-menu-toggle{display:grid!important;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.3)!important;border-radius:9px;background:transparent!important;color:#fff!important;font-size:18px}
+ #publicLanding .landing-header-actions{gap:6px}
+ #publicLanding .landing-signin,#publicLanding .landing-cta-small{min-height:36px;padding:7px 9px!important;font-size:11px!important;white-space:nowrap}
+ #publicLanding .landing-nav{display:none;grid-column:1/-1;grid-row:2;align-items:stretch;gap:0;padding:8px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#123b2d}
+ #publicLanding .landing-nav.is-open{display:grid}
+ #publicLanding .landing-nav a{padding:12px 10px;border-radius:7px}
+ #publicLanding .landing-main{padding-inline:18px}
+ #publicLanding .landing-hero{padding:42px 0 48px;gap:12px}
+ #publicLanding .landing-hero h1{font-size:clamp(38px,10vw,52px);letter-spacing:-1.8px}
+ #publicLanding .landing-lead{font-size:14px}
+ #publicLanding .landing-hero-actions{display:grid;grid-template-columns:1fr}
+ #publicLanding .landing-hero-actions>*{width:100%;justify-content:center}
+ #publicLanding .landing-footer{grid-template-columns:1fr;gap:14px}
+ #publicLanding .landing-footer-links{justify-content:flex-start}
+ #publicLanding .payruxa-tagline-reveal{padding:58px 0 64px}
+ #publicLanding .payruxa-tagline-reveal p{font-size:34px;letter-spacing:-1px}
+}
+@media(prefers-reduced-motion:reduce){
+ #publicLanding .payruxa-tagline-reveal span{transition:none!important;transform:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -8024,6 +8111,10 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
    <p class="landing-reward-note" id="landingRewardOverview">Displayed amounts are platform reward credits, not guaranteed cash payments. Rewards depend on availability, eligibility, activity limits and completion; some tasks require review or are credited later. Read the current in-app instructions before participating.</p>
   </section>
 
+  <section class="payruxa-tagline-reveal" aria-label="What Payruxa makes possible">
+   <p><span>Small</span> <span>actions</span> <span>can</span> <span>build</span> <span>skills,</span> <span>connections</span> <span>and</span> <span>new</span> <span>opportunities.</span></p>
+  </section>
+
   <section class="landing-marketplace-section" id="landingMarketplace" aria-labelledby="landingMarketplaceTitle">
    <div class="landing-section-heading">
     <span class="landing-eyebrow">ALSO FEATURED ON GENZBAG</span>
@@ -8080,7 +8171,7 @@ html body #featureWorkspace.withdraw-mode [hidden]{display:none!important}
   <footer class="landing-footer">
    <a class="landing-brand" href="#landingTop"><img class="payruxa-signature landing-wordmark" src="./payruxa-wordmark.svg" alt="Payruxa" decoding="async"><span class="landing-brand-tagline">A HOME OF DIGITAL INCOME</span></a>
    <div class="landing-footer-copy"><p>© 2026 Payruxa. Marketplace listings, activation and member activities are subject to platform rules and availability.</p><small class="landing-footer-management"><strong>LIFETECH MANAGEMENT</strong></small></div>
-   <button type="button" data-landing-auth="login">Member sign in</button>
+   <nav class="landing-footer-links" aria-label="Footer navigation"><a href="#landingHowItWorks">How it works</a><a href="#landingFaq">FAQs</a><a href="#landingFeatures">Activities</a></nav>
   </footer>
  </main>
 </div>
@@ -9612,6 +9703,7 @@ async function showDashboard(){
   currentMember=member;
   if(activeDashboardUserId&&activeDashboardUserId!==member.id)clearDashboardMemberPresentation();
   activeDashboardUserId=member.id;
+  if(window.matchMedia('(min-width:900px)').matches)openMenu();else closeMenu();
   // Start member-scoped dashboard reads immediately after Auth verification.
   // Profile identity and activation access checks continue in parallel, so wallet/network
   // data can be ready by the time the dashboard is revealed.
@@ -10873,8 +10965,8 @@ function syncMenuState(){
 }
 function closeMenu(){sidebar.classList.remove('open');syncMenuState();}
 function openMenu(){sidebar.classList.add('open');syncMenuState();}
-if(window.matchMedia('(min-width:900px)').matches){sidebar.classList.add('open');}
-syncMenuState();
+/* Keep the member navigation closed until a verified member dashboard is shown. */
+closeMenu();
 menuButton.addEventListener('click',()=>sidebar.classList.contains('open')?closeMenu():openMenu());
 overlay.addEventListener('click',closeMenu);
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&sidebar.classList.contains('open'))closeMenu();});
@@ -11989,6 +12081,16 @@ if(!window.__genzbagAuthHandlersBound){
  document.getElementById(mode==='signup'?'authUsername':'authLoginEmail')?.focus();
  }));
 }
+/* Public landing page word by word tagline reveal. */
+const payruxaTaglineWords=document.querySelectorAll('.payruxa-tagline-reveal span');
+if('IntersectionObserver' in window&&payruxaTaglineWords.length){
+ const taglineObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-visible');taglineObserver.unobserve(entry.target);}
+  });
+ },{threshold:.55,rootMargin:'0px 0px -8% 0px'});
+ payruxaTaglineWords.forEach((word,index)=>{word.style.transitionDelay=(index*85)+'ms';taglineObserver.observe(word);});
+}else{payruxaTaglineWords.forEach(word=>word.classList.add('is-visible'));}
 const landingMenuToggle=document.getElementById('landingMenuToggle');
 const landingNavLinks=document.querySelector('#publicLanding .landing-nav');
 landingMenuToggle?.addEventListener('click',()=>{

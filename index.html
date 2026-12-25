@@ -1685,17 +1685,19 @@ async function launchSignupCelebration(){
  modal.appendChild(layer);
  modal.classList.add('open');
  modal.setAttribute('aria-hidden','false');
- const endsAt=Date.now()+10000;
+ const endsAt=Date.now()+1400;
  const timer=window.setInterval(()=>{
   const remaining=Math.max(0,Math.ceil((endsAt-Date.now())/1000));
   if(countdown)countdown.textContent=String(remaining);
  },200);
- await new Promise(resolve=>window.setTimeout(resolve,10000));
- window.clearInterval(timer);
- if(countdown)countdown.textContent='0';
- modal.classList.remove('open');
- modal.setAttribute('aria-hidden','true');
- layer.remove();
+ // Keep the celebration decorative and non-blocking: account navigation continues immediately.
+ window.setTimeout(()=>{
+  window.clearInterval(timer);
+  if(countdown)countdown.textContent='0';
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  layer.remove();
+ },1400);
 }
 function setAuthMode(mode){authMode=mode;authGate.dataset.authMode=mode;const s=mode==='signup';document.getElementById('authTitle').textContent=s?'Join Payruxa':'Welcome back';document.getElementById('authIntro').textContent=s?'Create your free account in less than a minute.':'Sign in to continue your digital income journey.';['usernameWrap','signupExtra','confirmWrap','termsWrap'].forEach(id=>document.getElementById(id).classList.toggle('auth-hidden-field',!s));document.getElementById('forgotPassword').classList.toggle('auth-hidden-field',s);document.getElementById('authUsername').required=s;document.getElementById('authPhone').required=s;document.getElementById('authConfirm').required=s;document.getElementById('authTerms').required=s;document.getElementById('loginIdentifierWrap').classList.toggle('auth-hidden-field',s);document.getElementById('authEmail').classList.toggle('auth-hidden-field',!s);document.getElementById('authPassword').autocomplete=s?'new-password':'current-password';document.getElementById('authPassword').placeholder=s?'Create password':'Enter your password';authSubmit.innerHTML=s?'Create my account <span>→</span>':'Sign in <span>→</span>';document.getElementById('switchAuthMode').textContent=s?'Sign in':'Create your free account';document.getElementById('authSwitchLine').firstElementChild.textContent=s?'Already have an account?':'New to Payruxa?';document.getElementById('togglePassword').textContent='Show';document.getElementById('authPassword').type='password';showAuthMessage('');updateSignupProgress();updateSignupReferralInvite();if(s)prepareSignupCountries();}
  window.genzbagSetAuthMode=setAuthMode;

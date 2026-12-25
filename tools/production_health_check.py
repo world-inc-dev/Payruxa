@@ -76,7 +76,7 @@ def check_preflight(name, url, origin, retries=3, delay=5):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--frontend", default="https://world-inc-dev.github.io/Payruxa/")
+    parser.add_argument("--frontend", default="https://payruxa.com/")
     parser.add_argument("--supabase", default="https://pihesnxftmrzmsoikvfz.supabase.co")
     parser.add_argument("--publishable-key", default="sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S")
     args = parser.parse_args()
@@ -85,32 +85,32 @@ def main():
     frontend_origin = f"{urlsplit(args.frontend).scheme}://{urlsplit(args.frontend).netloc}"
     checks = [
         lambda: check("member frontend", args.frontend + "index.html", marker="<html", retries=5),
-        check("canonical social metadata uses custom domain", args.frontend + "index.html", marker='<meta property="og:url" content="https://payruxa.com/">', absent_marker="https://world-inc-dev.github.io/Payruxa/", retries=5),
+        lambda: check("canonical social metadata uses custom domain", args.frontend + "index.html", marker='<meta property="og:url" content="https://payruxa.com/">', absent_marker="https://world-inc-dev.github.io/Payruxa/", retries=5),
         lambda: check_preflight("registration availability CORS", args.supabase + "/functions/v1/signup-availability", origin=frontend_origin),
-        check_preflight("activation checkout CORS", args.supabase + "/functions/v1/activation-checkout", origin=frontend_origin),
-        check_preflight("wallet top-up CORS", args.supabase + "/functions/v1/wallet-topup", origin=frontend_origin),
-        check_preflight("withdrawal payout CORS", args.supabase + "/functions/v1/withdrawal-payout", origin=frontend_origin),
-        check_preflight("Marketplace checkout CORS", args.supabase + "/functions/v1/marketplace-checkout", origin=frontend_origin),
-        check_preflight("Marketplace fulfilment CORS", args.supabase + "/functions/v1/marketplace-fulfilment", origin=frontend_origin),
-        check_preflight("launch notification signup CORS", args.supabase + "/functions/v1/launch-notify-signup", origin=frontend_origin),
-        check("public landing uses verified-session visibility", args.frontend + "index.html", marker="function showPublicLanding(){", absent_marker="payruxa-returning-session-hint", retries=5),
-        check("public landing keeps member shell hidden until authentication", args.frontend + "index.html", marker="html.genz-app-shell-hidden #sidebar", retries=5),
-        check("public landing includes conversion tagline reveal", args.frontend + "index.html", marker="payruxa-tagline-reveal", retries=5),
-        check("public landing footer has no duplicate member sign in", args.frontend + "index.html", marker="landing-footer-links", absent_marker="Member sign in", retries=5),
-        check("rank contrast override", args.frontend + "index.html", marker="payruxa-rank-solid-readable-v1", retries=5),
-        check("final readable text and referral layout overrides", args.frontend + "index.html", marker="payruxa-final-readable-text-and-referral-fit-v1", retries=5),
-        check("referral history has contained horizontal scrolling", args.frontend + "index.html", marker="#referralCommissionHistory", retries=5),
-        check("referral page does not clip its outer content", args.frontend + "index.html", marker="html body #dashboard #referrals {", absent_marker="html body #dashboard #referrals{overflow:hidden!important}", retries=5),
-        check("marketplace visibility isolation", args.frontend + "index.html", marker="html body #dashboard .page-view[hidden]", absent_marker="html body #dashboard #marketplacePage{display:block!important}", retries=5),
-        check("marketplace remains an initially hidden page", args.frontend + "index.html", marker='<section class="page-view" id="marketplacePage" hidden>', retries=5),
-        check("rank ceiling remains Diamond at 100+", args.frontend + "index.html", marker="const RANKS=[{name:'STARTER',min:0,symbol:'🌱'},{name:'BRONZE',min:5,symbol:'🥉'},{name:'SILVER',min:15,symbol:'🥈'},{name:'GOLD',min:30,symbol:'🥇'},{name:'PLATINUM',min:50,symbol:'💠'},{name:'DIAMOND',min:100,symbol:'💎'}];", retries=5),
-        check("rank selection remains capped at the final tier", args.frontend + "index.html", marker="function rankFor(n){let i=0;RANKS.forEach((r,k)=>{if(n>=r.min)i=k;});return {...RANKS[i],index:i};}", retries=5),
-        check("unified platform stylesheet", args.frontend + "payruxa-platform.css?v=20261225-3", marker="PAYRUXA PLATFORM CSS — consolidated in original cascade order", retries=5),
-        check("administrator frontend", args.frontend + "admin.html", marker="ADMINISTRATION CONSOLE", retries=5),
-        check("web manifest", args.frontend + "manifest.webmanifest", marker='"start_url"', retries=5),
-        check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v97", retries=5),
-        check("Supabase REST", args.supabase + "/rest/v1/", headers=headers, allowed_statuses=(200, 401), retries=5),
-        check("Supabase Auth", args.supabase + "/auth/v1/health", headers=headers, retries=5),
+        lambda: check_preflight("activation checkout CORS", args.supabase + "/functions/v1/activation-checkout", origin=frontend_origin),
+        lambda: check_preflight("wallet top-up CORS", args.supabase + "/functions/v1/wallet-topup", origin=frontend_origin),
+        lambda: check_preflight("withdrawal payout CORS", args.supabase + "/functions/v1/withdrawal-payout", origin=frontend_origin),
+        lambda: check_preflight("Marketplace checkout CORS", args.supabase + "/functions/v1/marketplace-checkout", origin=frontend_origin),
+        lambda: check_preflight("Marketplace fulfilment CORS", args.supabase + "/functions/v1/marketplace-fulfilment", origin=frontend_origin),
+        lambda: check_preflight("launch notification signup CORS", args.supabase + "/functions/v1/launch-notify-signup", origin=frontend_origin),
+        lambda: check("public landing uses verified-session visibility", args.frontend + "index.html", marker="function showPublicLanding(){", absent_marker="payruxa-returning-session-hint", retries=5),
+        lambda: check("public landing keeps member shell hidden until authentication", args.frontend + "index.html", marker="html.genz-app-shell-hidden #sidebar", retries=5),
+        lambda: check("public landing includes conversion tagline reveal", args.frontend + "index.html", marker="payruxa-tagline-reveal", retries=5),
+        lambda: check("public landing footer has no duplicate member sign in", args.frontend + "index.html", marker="landing-footer-links", absent_marker="Member sign in", retries=5),
+        lambda: check("rank contrast override", args.frontend + "index.html", marker="payruxa-rank-solid-readable-v1", retries=5),
+        lambda: check("final readable text and referral layout overrides", args.frontend + "index.html", marker="payruxa-final-readable-text-and-referral-fit-v1", retries=5),
+        lambda: check("referral history has contained horizontal scrolling", args.frontend + "index.html", marker="#referralCommissionHistory", retries=5),
+        lambda: check("referral page does not clip its outer content", args.frontend + "index.html", marker="html body #dashboard #referrals {", absent_marker="html body #dashboard #referrals{overflow:hidden!important}", retries=5),
+        lambda: check("marketplace visibility isolation", args.frontend + "index.html", marker="html body #dashboard .page-view[hidden]", absent_marker="html body #dashboard #marketplacePage{display:block!important}", retries=5),
+        lambda: check("marketplace remains an initially hidden page", args.frontend + "index.html", marker='<section class="page-view" id="marketplacePage" hidden>', retries=5),
+        lambda: check("rank ceiling remains Diamond at 100+", args.frontend + "index.html", marker="const RANKS=[{name:'STARTER',min:0,symbol:'🌱'},{name:'BRONZE',min:5,symbol:'🥉'},{name:'SILVER',min:15,symbol:'🥈'},{name:'GOLD',min:30,symbol:'🥇'},{name:'PLATINUM',min:50,symbol:'💠'},{name:'DIAMOND',min:100,symbol:'💎'}];", retries=5),
+        lambda: check("rank selection remains capped at the final tier", args.frontend + "index.html", marker="function rankFor(n){let i=0;RANKS.forEach((r,k)=>{if(n>=r.min)i=k;});return {...RANKS[i],index:i};}", retries=5),
+        lambda: check("unified platform stylesheet", args.frontend + "payruxa-platform.css?v=20261225-3", marker="PAYRUXA PLATFORM CSS — consolidated in original cascade order", retries=5),
+        lambda: check("administrator frontend", args.frontend + "admin.html", marker="ADMINISTRATION CONSOLE", retries=5),
+        lambda: check("web manifest", args.frontend + "manifest.webmanifest", marker='"start_url"', retries=5),
+        lambda: check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v97", retries=5),
+        lambda: check("Supabase REST", args.supabase + "/rest/v1/", headers=headers, allowed_statuses=(200, 401), retries=5),
+        lambda: check("Supabase Auth", args.supabase + "/auth/v1/health", headers=headers, retries=5),
     ]
     with ThreadPoolExecutor(max_workers=12) as executor:
         checks = list(executor.map(lambda task: task(), checks))

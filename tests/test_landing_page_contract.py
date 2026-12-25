@@ -25,7 +25,12 @@ class PublicLandingContractTests(unittest.TestCase):
     def test_foreign_chat_activity_uses_live_registered_member_presence(self):
         self.assertIn("Chat with members abroad", HTML)
         self.assertIn("Sign in to see live members", HTML)
-        self.assertEqual(HTML.count('class="landing-feature-image"'), 12)
+        self.assertEqual(HTML.count('class="landing-feature-image"'), 15)
+        for activity in ("AI training", "Rate hotels", "Rate apps"):
+            self.assertIn(activity, HTML)
+        self.assertNotIn("NOW PLAYING", HTML)
+        for name in ("Sarah", "Joel", "Shiba", "Francis", "Albert", "Sharon", "Kyle"):
+            self.assertIn(name, HTML)
         self.assertEqual(HTML.count('class="landing-testimonial-card"'), 5)
         self.assertEqual(HTML.count('<details><summary>'), 9)
         self.assertIn("These are scenarios, not verified customer reviews", HTML)
@@ -47,7 +52,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261225-7"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-8"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")

@@ -14607,3 +14607,7 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.car
  .public-landing *, .public-landing *:before, .public-landing *:after {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .public-landing [data-reveal] {opacity:1;transform:none}
 }
+
+.public-landing .px-tagline-word {display:inline-block;opacity:0;transform:translateY(7px);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--word-index)*90ms)}
+.public-landing .px-tagline-word.is-visible {opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){.public-landing .px-tagline-word{opacity:1;transform:none;transition:none}}

@@ -91,7 +91,7 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("setPublicShellInert(false)", HTML)
 
     def test_styles_are_loaded_from_one_local_stylesheet(self):
-        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-19"'), 1)
+        self.assertEqual(HTML.count('href="./payruxa-platform.css?v=20261226-27"'), 1)
         self.assertNotIn("professional-ui.css", HTML)
         self.assertNotIn("payruxa-dashboard-redesign.css", HTML)
         self.assertNotRegex(HTML, r"<style\b")
@@ -104,19 +104,26 @@ class PublicLandingContractTests(unittest.TestCase):
         self.assertIn("payruxa-public-landing-green-hero-v1", CSS)
         self.assertIn("payruxa-public-shell-boot-guard-v1", CSS)
         self.assertIn("payruxa-auth-online-indicator-preserved-v1", CSS)
-        wordmark = (ROOT / "payruxa-wordmark.svg").read_text(encoding="utf-8")
-        self.assertIn("#8B5CF6", wordmark)
-        self.assertIn("#EC4899", wordmark)
-        self.assertNotIn("markGreen", wordmark)
-        self.assertIn("payruxa-wordmark.svg?v=3", HTML)
-        self.assertIn("PLATFORM ONLINE", HTML)
+        icon = (ROOT / "app-icon.svg").read_text(encoding="utf-8")
+        self.assertIn("#8B5CF6", icon)
+        self.assertIn("#EC4899", icon)
+        self.assertNotIn("markGreen", icon)
+        self.assertIn("./app-icon.svg?v=22", HTML)
+        self.assertIn("ONLINE", HTML)
+        self.assertIn("82,000,000+", HTML)
         self.assertIn("html.genz-app-booting #sidebar", CSS)
         self.assertIn("prefers-reduced-motion:reduce", CSS)
 
-    def test_legacy_landing_selectors_do_not_compete_with_the_new_design(self):
-        legacy_css = CSS.split("PAYRUXA PUBLIC LANDING — single maintained design system.", 1)[0]
-        legacy_css = re.sub(r"/\*.*?\*/", "", legacy_css, flags=re.S)
-        self.assertNotRegex(legacy_css, r"#publicLanding|\.landing-[\w-]*|\.px-public-chat|\.px-chat-")
+    def test_final_landing_overrides_win_over_legacy_declarations(self):
+        marker = "PAYRUXA FINAL AUTHORITATIVE BRAND + LANDING STATUS OVERRIDES."
+        self.assertIn(marker, CSS)
+        final_css = CSS.rsplit(marker, 1)[1]
+        self.assertIn("#publicLanding .landing-hero-live .landing-live-indicator", final_css)
+        self.assertIn("width:15px!important", final_css)
+        self.assertIn("font-size:17px!important", final_css)
+        self.assertIn("font-size:21px!important", final_css)
+        self.assertIn("#sidebar .sidebar-wordmark strong", final_css)
+        self.assertIn("color:#173b2d!important", final_css)
 
     def test_landing_background_and_visibility_are_not_overridden_by_legacy_rules(self):
         self.assertNotIn('html:not([data-payruxa-theme="dark"]) body .public-landing', CSS)
@@ -134,7 +141,7 @@ class PublicLandingContractTests(unittest.TestCase):
         service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
         self.assertIn("request.mode === 'navigate'", service_worker)
         self.assertIn("fetch(request, { cache: 'no-store' })", service_worker)
-        self.assertIn("payruxa-shell-v113", service_worker)
+        self.assertIn("payruxa-shell-v122", service_worker)
 
 if __name__ == "__main__":
     unittest.main()

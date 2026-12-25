@@ -7,7 +7,7 @@ import {
 } from "./country.ts";
 
 const cors = {
-  "Access-Control-Allow-Origin": "https://world-inc-dev.github.io",
+  "Access-Control-Allow-Origin": "https://payruxa.com",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
@@ -316,7 +316,7 @@ Deno.serve(async (req: Request) => {
           reference: attempt.reference, currency: attempt.currency, amount: Number(attempt.amount),
           phone_number: payerPhone, customer_name: customerName, customer_email: customerEmail,
           callback_url: url.replace(/\/+$/, "") + "/functions/v1/obpay-africa-webhook",
-          redirect_url: "https://world-inc-dev.github.io/Payruxa/",
+          redirect_url: "https://payruxa.com/Payruxa/",
           description: "Payruxa account activation",
           metadata: { activation_attempt_id: attempt.attempt_id, user_id: caller.id, country_code: countryCode },
         }),

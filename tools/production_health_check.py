@@ -105,7 +105,7 @@ def main():
         check("dashboard stylesheet", args.frontend + "payruxa-dashboard-redesign.css?v=20261223-9", marker="background:#FFFFFF!important;background-color:#FFFFFF!important", retries=5),
         check("administrator frontend", args.frontend + "admin.html", marker="ADMINISTRATION CONSOLE", retries=5),
         check("web manifest", args.frontend + "manifest.webmanifest", marker='"start_url"', retries=5),
-        check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v90", retries=5),
+        check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v93", retries=5),
         check("Supabase REST", args.supabase + "/rest/v1/", headers=headers, allowed_statuses=(200, 401), retries=5),
         check("Supabase Auth", args.supabase + "/auth/v1/health", headers=headers, retries=5),
     ]

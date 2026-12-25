@@ -25,6 +25,13 @@ class ActivationStatusRecoveryTests(unittest.TestCase):
         self.assertIn("linear-gradient(100deg,#6534b5 0%,#963fc0 58%,#df4c9c 100%)", CSS)
         self.assertIn("@media(max-width:600px)", CSS)
 
+    def test_legacy_three_package_section_is_removed_and_hidden_is_enforced(self):
+        self.assertNotIn("const packageSection=document.querySelector('.genz-fast-package-section');", HTML)
+        self.assertNotIn("if(packageSection){", HTML)
+        self.assertIn("#genzActivationGate [hidden]", CSS)
+        self.assertIn(".genz-fast-package-section{", CSS)
+        self.assertNotIn("html body #genzActivationGate .genz-fast-package-section,", CSS)
+
     def test_no_separate_activation_frontend_file_is_referenced(self):
         self.assertNotIn("activation.html", HTML)
         self.assertNotIn("activation.js", HTML)

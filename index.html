@@ -7944,6 +7944,10 @@ html.genz-app-shell-hidden #overlay{
 @media(max-width:620px){#publicLanding .landing-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:8px!important;padding:10px 14px!important}#publicLanding .landing-nav{display:none!important;grid-column:1/-1!important;order:initial!important;flex-basis:auto!important;justify-content:stretch!important;gap:0!important;padding:8px!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important;background:#123F2E!important}#publicLanding .landing-nav.is-open{display:grid!important}#publicLanding .landing-nav a{padding:11px 9px!important}#publicLanding .landing-menu-toggle{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:9px!important;background:transparent!important;color:#fff!important}#publicLanding .landing-header-actions{gap:5px!important}#publicLanding .landing-signin,#publicLanding .landing-cta-small{min-height:37px!important;padding:7px 9px!important;font-size:11px!important}#publicLanding .landing-wordmark{width:108px!important}#publicLanding .landing-brand-tagline{font-size:7px!important}#publicLanding .landing-main{padding:0 18px!important}#publicLanding .landing-hero{padding:42px 0 48px!important;gap:28px!important}#publicLanding .landing-hero h1{font-size:clamp(38px,10vw,52px)!important;letter-spacing:-1.7px!important}#publicLanding .landing-lead{font-size:14px!important}#publicLanding .landing-hero-actions .landing-cta{width:100%!important}#publicLanding .landing-footer{grid-template-columns:1fr!important;gap:14px!important}#publicLanding .landing-footer-links{justify-content:flex-start!important}#publicLanding .payruxa-tagline-reveal{padding:58px 0 64px!important}#publicLanding .payruxa-tagline-reveal p{font-size:35px!important;letter-spacing:-.8px!important}#publicLanding .landing-final-cta{align-items:flex-start!important;flex-direction:column!important;padding:22px!important}#publicLanding .landing-final-cta .landing-cta{width:100%!important}}
 @media(prefers-reduced-motion:reduce){#publicLanding *,#publicLanding *::before,#publicLanding *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+<style id="payruxa-footer-terms-action-v1">
+#publicLanding .landing-footer-links [data-open-terms]{padding:0;border:0;background:none;color:#4D6657;font:600 12px Manrope,system-ui,sans-serif;cursor:pointer}
+#publicLanding .landing-footer-links [data-open-terms]:hover{color:#176342;text-decoration:underline}
+</style>
 </head>
 
 <body>
@@ -8224,7 +8228,7 @@ html.genz-app-shell-hidden #overlay{
   <footer class="landing-footer">
    <a class="landing-brand" href="#landingTop"><img class="payruxa-signature landing-wordmark" src="./payruxa-wordmark.svg" alt="Payruxa" decoding="async"><span class="landing-brand-tagline">A HOME OF DIGITAL INCOME</span></a>
    <div class="landing-footer-copy"><p>© 2026 Payruxa. Marketplace listings, activation and member activities are subject to platform rules and availability.</p><small class="landing-footer-management"><strong>LIFETECH MANAGEMENT</strong></small></div>
-   <nav class="landing-footer-links" aria-label="Footer navigation"><a href="#landingHowItWorks">How it works</a><a href="#landingFaq">FAQs</a><a href="#landingFeatures">Activities</a><a href="#termsPreview" data-open-terms>Terms</a></nav>
+   <nav class="landing-footer-links" aria-label="Footer navigation"><a href="#landingHowItWorks">How it works</a><a href="#landingFaq">FAQs</a><a href="#landingFeatures">Activities</a><button type="button" data-open-terms>Terms</button></nav>
   </footer>
  </main>
 </div>
@@ -12402,6 +12406,7 @@ const termsPreview=document.getElementById('termsPreview');
 function openTermsPreview(){termsPreview.classList.add('open');termsPreview.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('termsClose').focus();}
 function closeTermsPreview(){termsPreview.classList.remove('open');termsPreview.setAttribute('aria-hidden','true');document.body.style.overflow='';document.getElementById('termsLink').focus();}
 document.getElementById('termsLink').addEventListener('click',openTermsPreview);
+document.querySelectorAll('[data-open-terms]').forEach(link=>link.addEventListener('click',openTermsPreview));
 document.getElementById('termsClose').addEventListener('click',closeTermsPreview);
 document.getElementById('termsDone').addEventListener('click',closeTermsPreview);
 termsPreview.addEventListener('click',e=>{if(e.target===termsPreview)closeTermsPreview();});

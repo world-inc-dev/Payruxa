@@ -12995,3 +12995,117 @@ html body #dashboard.main:not([hidden]) #dashboardPage:not([hidden]) section.car
 @media(prefers-reduced-motion:reduce){
  .public-landing *,.public-landing *:before,.public-landing *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Payruxa public landing visual refinement: responsive image-led activity cards. */
+#publicLanding{--px-ink:#14251f;--px-muted:#5d7067;--px-green:#0d6048;--px-green-dark:#083e30;background:linear-gradient(135deg,#eef3f8 0%,#e9f0f6 42%,#f3edf5 100%)!important;color:var(--px-ink)!important}
+html body #publicLanding{width:100%;min-height:100vh;overflow:clip}
+#publicLanding .landing-header{position:sticky;top:0;z-index:900;display:flex;align-items:center;justify-content:space-between;min-height:82px;padding:12px max(22px,calc((100% - 1180px)/2));background:rgba(7,48,39,.96)!important;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(8,42,35,.14);backdrop-filter:blur(18px)}
+#publicLanding .landing-brand-tagline{color:#d4e8df!important;font-size:9px;letter-spacing:.13em}
+#publicLanding .landing-wordmark{width:148px;max-width:100%}
+#publicLanding .landing-nav a{color:#e7f3ed!important;font-size:13px;font-weight:700}
+#publicLanding .landing-nav a:hover{color:#f2c878!important}
+#publicLanding .landing-signin{color:#fff!important;font-size:13px;font-weight:750}
+#publicLanding .landing-cta{min-height:48px;padding:0 21px;border:0;border-radius:13px;background:linear-gradient(135deg,#0d7657,#0b5943);color:#fff;font-size:13px;font-weight:850;box-shadow:0 9px 22px rgba(13,96,72,.2)}
+#publicLanding .landing-secondary{min-height:48px;padding:0 20px;border:1px solid #d5e1da;border-radius:13px;background:rgba(255,255,255,.82);color:#174c3b;font-size:13px;font-weight:800}
+#publicLanding .landing-main{width:100%;max-width:none;margin:0;padding:0}
+#publicLanding .landing-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:490px;padding:76px max(24px,calc((100% - 1180px)/2)) 68px;background:radial-gradient(ellipse at 82% 22%,rgba(175,211,194,.62),transparent 34%),linear-gradient(118deg,#e7f0eb 0%,#edf3f7 54%,#e9e9f4 100%)!important}
+#publicLanding .landing-hero:after{content:"";position:absolute;z-index:-1;right:max(4%,calc((100% - 1280px)/2));top:12%;width:min(34vw,410px);aspect-ratio:1;border-radius:38% 62% 58% 42%/42% 38% 62% 58%;background:linear-gradient(145deg,rgba(13,96,72,.12),rgba(92,132,179,.12));box-shadow:inset 0 0 0 1px rgba(255,255,255,.72),0 28px 70px rgba(37,73,60,.08)}
+#publicLanding .landing-hero-copy{width:min(720px,100%);max-width:720px}
+#publicLanding .landing-eyebrow{font-size:11px;font-weight:850;letter-spacing:.13em;color:#0c7656}
+#publicLanding .landing-hero h1{max-width:760px;margin:17px 0 16px;color:#142b22;font-size:clamp(48px,6.4vw,76px);font-weight:850;line-height:1.03;letter-spacing:-.065em}
+#publicLanding .landing-hero h1 span{color:#0d7657}
+#publicLanding .landing-lead{max-width:650px;color:#52685e;font-size:17px;line-height:1.75}
+#publicLanding .landing-hero-actions{display:flex;gap:12px;margin-top:27px}
+#publicLanding .landing-stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:660px;margin-top:42px}
+#publicLanding .landing-stat-row>div{display:flex;flex-direction:column;gap:5px;padding:17px 18px;border:1px solid rgba(255,255,255,.9);border-radius:16px;background:rgba(255,255,255,.66);box-shadow:0 8px 26px rgba(28,57,45,.055)}
+#publicLanding .landing-stat-row strong{color:#0c6048;font-size:clamp(18px,2vw,24px);font-weight:900;letter-spacing:-.035em}
+#publicLanding .landing-stat-row span{color:#63766d;font-size:11px;font-weight:700}
+#publicLanding .landing-disclaimer{max-width:650px;margin-top:15px;color:#78877f;font-size:10px;line-height:1.6}
+#publicLanding .landing-features{padding:78px max(22px,calc((100% - 1180px)/2)) 82px;background:rgba(255,255,255,.68)!important}
+#publicLanding .landing-section-heading{max-width:760px;margin-bottom:30px}
+#publicLanding .landing-section-heading h2,#publicLanding .landing-how h2,#publicLanding .landing-faq h2{font-size:clamp(32px,4vw,46px);font-weight:850;letter-spacing:-.05em;line-height:1.1}
+#publicLanding .landing-section-heading p{margin-top:13px;color:#607269;font-size:15px;line-height:1.7}
+#publicLanding .landing-filter-row{gap:10px;flex-wrap:wrap;margin:0 0 22px;padding:0;border:0}
+#publicLanding .landing-filter{min-height:40px;padding:0 15px;border:1px solid #dce7e0;border-radius:999px;background:#fff;color:#50645a;font-size:12px;font-weight:800}
+#publicLanding .landing-filter.active,#publicLanding .landing-filter[aria-pressed="true"]{border-color:#0d7657;background:#0d6048;color:#fff}
+#publicLanding .landing-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#publicLanding .landing-feature-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:100%;margin:0;padding:0;overflow:hidden;border:1px solid #e0e9e3;border-radius:19px;background:#fff;box-shadow:0 12px 32px rgba(24,55,42,.07);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+#publicLanding .landing-feature-card:hover{transform:translateY(-4px);border-color:#c6d9ce;box-shadow:0 18px 38px rgba(24,55,42,.12)}
+#publicLanding .landing-feature-image{display:block!important;width:100%;height:168px;flex:0 0 168px;object-fit:cover;background:linear-gradient(135deg,#dfece4,#e7edf5)}
+#publicLanding .landing-feature-icon{display:none!important}
+#publicLanding .landing-feature-kicker{display:block;margin:16px 18px 7px;color:#0d7657;font-size:9px;font-weight:900;letter-spacing:.12em;line-height:1.5}
+#publicLanding .landing-reward-pill{display:inline-flex;align-self:flex-start;max-width:calc(100% - 36px);margin:0 18px 8px;padding:6px 9px;border:1px solid #e3ede6;border-radius:999px;background:#f2f8f4;color:#446b57;font-size:10px;font-weight:800;line-height:1.4}
+#publicLanding .landing-feature-card h3{margin:0 18px 8px;color:#172b22;font-size:19px;font-weight:850;line-height:1.25;letter-spacing:-.025em}
+#publicLanding .landing-feature-card p{flex:1;margin:0 18px 14px;color:#5e7067;font-size:13px;line-height:1.65}
+#publicLanding .landing-feature-link{display:inline-flex;align-items:center;align-self:flex-start;gap:7px;margin:0 18px 19px;padding:0;border:0;background:transparent;color:#0c6b4e;font-size:12px;font-weight:850;text-align:left;line-height:1.5;cursor:pointer}
+#publicLanding .landing-feature-link b{color:#0c6b4e}
+#publicLanding .landing-feature-card[data-landing-category="community"]{background:#f3faf6;border-color:#bcd9c8}
+#publicLanding .landing-feature-card[data-landing-category="community"] .landing-feature-image{object-position:center 42%}
+#publicLanding .landing-reward-note{max-width:920px;margin:24px 0 0;padding:14px 16px;border:1px solid #e1eae4;border-radius:12px;background:#f7faf8;color:#65766d;font-size:11px;line-height:1.7}
+#publicLanding .landing-marketplace-section,#publicLanding .landing-how,#publicLanding .landing-faq{width:min(1180px,calc(100% - 48px));padding:76px 0}
+#publicLanding .landing-market-benefits{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 24px}
+#publicLanding .landing-market-benefit{display:flex;gap:13px;padding:18px;border:1px solid #e0e9e3;border-radius:16px;background:rgba(255,255,255,.84);box-shadow:0 8px 22px rgba(24,55,42,.05)}
+#publicLanding .landing-market-benefit h3{font-size:16px;font-weight:850}
+#publicLanding .landing-market-benefit p{font-size:12px;line-height:1.65}
+#publicLanding .landing-market-categories-row{display:flex!important;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+#publicLanding .landing-market-categories-row>*{padding:7px 11px;border:1px solid #dfe9e2;border-radius:999px;background:#fff;color:#496357;font-size:10px}
+#publicLanding .landing-market-showcase{padding:22px;border:1px solid #e1eae4;border-radius:20px;background:rgba(255,255,255,.75);box-shadow:0 12px 32px rgba(24,55,42,.06)}
+#publicLanding .landing-market-product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+#publicLanding .landing-market-product{padding:10px;border-radius:14px}
+#publicLanding .landing-market-real-image{height:160px;border-radius:10px}
+#publicLanding .landing-how{gap:48px}
+#publicLanding .landing-steps{gap:14px}
+#publicLanding .landing-steps li{padding:17px;border:1px solid #e1eae4;border-radius:15px;background:rgba(255,255,255,.76)}
+#publicLanding .landing-steps li h3{font-size:15px}
+#publicLanding .landing-steps li p{font-size:12px}
+#publicLanding .landing-faq-list{max-width:none;padding:0 20px;border:1px solid #e1eae4;border-radius:16px;background:rgba(255,255,255,.78)}
+#publicLanding .landing-faq-list details p{font-size:13px}
+#publicLanding .landing-faq-list summary{font-size:15px}
+#publicLanding .landing-footer{padding:28px max(22px,calc((100% - 1180px)/2));background:#073d31;color:#fff;border:0}
+#publicLanding .landing-footer .landing-brand-tagline,#publicLanding .landing-footer-copy p,#publicLanding .landing-footer-links a{color:#d1e5dc}
+#publicLanding .landing-footer-management strong{color:#9dd6b7}
+@media(max-width:980px){#publicLanding .landing-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#publicLanding .landing-hero:after{right:2%;width:32vw}#publicLanding .landing-header{padding-inline:20px}}
+@media(max-width:680px){
+ #publicLanding .landing-header{min-height:68px;padding:10px 14px;gap:8px}
+ #publicLanding .landing-wordmark{width:112px}
+ #publicLanding .landing-brand-tagline{font-size:7px}
+ #publicLanding .landing-menu-toggle{border:1px solid rgba(255,255,255,.42);border-radius:10px;background:rgba(255,255,255,.08);color:#fff}
+ #publicLanding .landing-header-actions{gap:8px;margin-left:4px}
+ #publicLanding .landing-signin{font-size:11px}
+ #publicLanding .landing-cta-small{min-height:36px;padding:0 11px;font-size:10px}
+ #publicLanding .landing-hero{min-height:0;padding:54px 18px 38px}
+ #publicLanding .landing-hero:after{right:-12%;top:10%;width:48vw;opacity:.55}
+ #publicLanding .landing-hero-copy{position:relative;z-index:1}
+ #publicLanding .landing-hero h1{font-size:clamp(40px,10.8vw,54px)}
+ #publicLanding .landing-lead{font-size:14px;line-height:1.7}
+ #publicLanding .landing-stat-row{gap:7px;margin-top:28px}
+ #publicLanding .landing-stat-row>div{padding:12px 9px;border-radius:12px}
+ #publicLanding .landing-stat-row strong{font-size:clamp(13px,3.8vw,17px)}
+ #publicLanding .landing-stat-row span{font-size:9px}
+ #publicLanding .landing-features{padding:54px 16px 58px}
+ #publicLanding .landing-section-heading h2,#publicLanding .landing-how h2,#publicLanding .landing-faq h2{font-size:clamp(29px,8vw,36px)}
+ #publicLanding .landing-section-heading p{font-size:13px}
+ #publicLanding .landing-filter-row{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:6px}
+ #publicLanding .landing-filter{flex:0 0 auto;min-height:38px;padding:0 12px;font-size:10px}
+ #publicLanding .landing-feature-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ #publicLanding .landing-feature-card{width:100%;border-radius:16px}
+ #publicLanding .landing-feature-image{height:150px;flex-basis:150px}
+ #publicLanding .landing-feature-kicker{margin:14px 15px 6px;font-size:9px}
+ #publicLanding .landing-reward-pill{max-width:calc(100% - 30px);margin:0 15px 8px;font-size:10px;white-space:normal}
+ #publicLanding .landing-feature-card h3{margin:0 15px 7px;font-size:18px}
+ #publicLanding .landing-feature-card p{margin:0 15px 12px;font-size:13px}
+ #publicLanding .landing-feature-link{margin:0 15px 16px;font-size:12px}
+ #publicLanding .landing-marketplace-section,#publicLanding .landing-how,#publicLanding .landing-faq{width:calc(100% - 32px);padding:54px 0}
+ #publicLanding .landing-market-benefits{grid-template-columns:1fr;gap:10px}
+ #publicLanding .landing-market-categories-row{gap:6px}
+ #publicLanding .landing-market-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #publicLanding .landing-market-real-image{height:112px}
+ #publicLanding .landing-market-showcase{padding:13px;border-radius:15px}
+ #publicLanding .landing-market-section-label{align-items:flex-start;flex-direction:column;gap:4px}
+ #publicLanding .landing-how{grid-template-columns:1fr;gap:24px}
+ #publicLanding .landing-steps{grid-template-columns:1fr;gap:10px}
+ #publicLanding .landing-footer{padding:24px 18px}
+}
+@media(max-width:380px){#publicLanding .landing-header{padding-inline:10px}#publicLanding .landing-wordmark{width:100px}#publicLanding .landing-header-actions{gap:6px}#publicLanding .landing-signin{font-size:10px}#publicLanding .landing-cta-small{padding:0 8px;font-size:9px}#publicLanding .landing-hero{padding-inline:15px}#publicLanding .landing-stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}#publicLanding .landing-stat-row strong{font-size:12px}#publicLanding .landing-stat-row span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#publicLanding .landing-feature-card{transition:none}}

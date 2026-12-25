@@ -20,7 +20,7 @@
   ],
   "icons": [
     {
-      "src": "./app-icon.svg?v=18",
+      "src": "./app-icon.svg?v=19",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

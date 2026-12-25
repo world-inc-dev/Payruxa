@@ -33,7 +33,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./app-icon-512.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png?v=1">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-31">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-32">
 
 
 
@@ -417,6 +417,25 @@
   </footer>
  </main>
 </div>
+<script id="payruxa-independent-boot-recovery">
+(function(){
+  /* Never leave the entire site behind the boot overlay if Auth startup stalls. */
+  window.setTimeout(function(){
+    const root=document.documentElement;
+    if(!root.classList.contains('genz-app-booting'))return;
+    const landing=document.getElementById('publicLanding');
+    const dashboard=document.getElementById('dashboard');
+    const auth=document.getElementById('authGate');
+    const activation=document.getElementById('genzActivationGate');
+    if(dashboard && !dashboard.hidden)return;
+    if(landing)landing.hidden=false;
+    if(auth){auth.classList.add('hidden');auth.style.visibility='hidden';}
+    if(activation){activation.classList.remove('visible');activation.hidden=true;}
+    root.classList.remove('genz-app-booting');
+    console.warn('[Payruxa] Startup recovery displayed the public landing after a delayed session check.');
+  },7000);
+})();
+</script>
 <div class="landing-demo-modal" id="landingDemoModal" hidden role="dialog" aria-modal="true" aria-labelledby="landingDemoTitle">
  <div class="landing-demo-modal-backdrop" data-close-demo></div>
  <div class="landing-demo-modal-panel">

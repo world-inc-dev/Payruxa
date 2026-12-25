@@ -13267,3 +13267,76 @@ html body #publicLanding{background:#f7faf8!important;color:#18372b!important}
  #publicLanding .landing-hero h1{font-size:clamp(45px,11.8vw,55px)!important}
  #publicLanding .landing-hero .landing-lead{font-size:15px!important}
 }
+
+
+/* 2026-12-26 polish: full-bleed hero, compact activity list and clearer signup. */
+html body #publicLanding{
+ width:100vw!important;max-width:none!important;min-width:0!important;
+ margin-left:calc(50% - 50vw)!important;margin-right:0!important;
+}
+html body #publicLanding .landing-main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body #publicLanding .landing-hero{
+ width:100%!important;max-width:none!important;min-width:100%!important;flex:0 0 100%!important;
+ margin:0!important;box-sizing:border-box!important;background:linear-gradient(135deg,#07543f 0%,#087451 58%,#0b6349 100%)!important;
+}
+html body #publicLanding .landing-features{width:100%!important;max-width:none!important}
+#publicLanding .landing-feature-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:18px!important}
+#publicLanding .landing-feature-card{min-width:0!important}
+#publicLanding .landing-feature-card:not(.landing-activity-row){display:flex!important;flex-direction:column!important}
+#publicLanding .landing-feature-card:not(.landing-activity-row) .landing-feature-image{width:100%!important;height:176px!important;flex:0 0 176px!important;object-fit:cover!important}
+#publicLanding .landing-activity-row{
+ display:grid!important;grid-template-columns:54px minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;
+ column-gap:15px!important;row-gap:5px!important;align-content:start!important;
+ padding:20px!important;background:#f7faf8!important;border:0!important;border-radius:16px!important;
+}
+#publicLanding .landing-activity-row .landing-feature-icon{
+ grid-column:1!important;grid-row:1 / span 3!important;display:grid!important;place-items:center!important;
+ width:50px!important;height:50px!important;border-radius:15px!important;background:#e4f2e9!important;
+ color:#087451!important;font-size:25px!important;align-self:start!important;
+}
+#publicLanding .landing-activity-row .landing-feature-kicker{grid-column:2!important;grid-row:1!important;margin:0!important;color:#658071!important;font-size:10px!important;letter-spacing:.1em!important}
+#publicLanding .landing-activity-row h3{grid-column:2!important;grid-row:2!important;margin:0!important;font-size:18px!important;line-height:1.25!important}
+#publicLanding .landing-activity-row p{grid-column:2!important;grid-row:3!important;margin:2px 0 0!important;font-size:13px!important;line-height:1.55!important}
+#publicLanding .landing-activity-row .landing-reward-pill{grid-column:2!important;grid-row:4!important;justify-self:start!important;margin-top:8px!important;font-size:10px!important}
+#publicLanding .landing-activity-row .landing-feature-link{grid-column:2!important;grid-row:5!important;justify-self:start!important;margin-top:5px!important;font-size:12px!important}
+#publicLanding .landing-testimonial-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+#publicLanding .landing-testimonial-card{padding:20px!important}
+#publicLanding .landing-profile-head{display:flex!important;align-items:center!important;gap:13px!important;margin-bottom:14px!important}
+#publicLanding .landing-testimonial-avatar{display:block!important;width:68px!important;height:68px!important;flex:0 0 68px!important;border-radius:50%!important;object-fit:cover!important;background:#e4eee8!important}
+#publicLanding .landing-profile-head h3{margin:0 0 4px!important;font-size:18px!important}
+#publicLanding .landing-profile-head .landing-story-role{display:block!important;font-size:11px!important;line-height:1.4!important}
+#publicLanding .landing-testimonial-card>p{margin:0!important;font-size:14px!important;line-height:1.65!important}
+#publicLanding .landing-profile-caption{display:block!important;margin-top:13px!important;color:#8a9a90!important;font-size:10px!important;letter-spacing:.02em!important}
+#publicLanding .landing-section-heading p{max-width:700px!important}
+html body #authGate .auth-panel-live{
+ width:min(560px,calc(100vw - 32px))!important;max-width:560px!important;min-width:0!important;
+ padding:28px clamp(20px,4vw,38px)!important;border-radius:24px!important;
+ background:#fff!important;box-shadow:0 24px 80px rgba(16,43,31,.20)!important;
+}
+html body #authGate .auth-brand{display:flex!important;align-items:center!important;justify-content:space-between!important;margin-bottom:8px!important}
+html body #authGate .auth-wordmark{width:142px!important;height:auto!important;max-height:42px!important;object-fit:contain!important}
+html body #authGate .auth-welcome-art{width:76px!important;height:76px!important;margin:10px auto 14px!important;transform:scale(.82)!important}
+html body #authGate #authTitle{margin:8px 0 6px!important;text-align:center!important;font-size:clamp(25px,5vw,32px)!important;line-height:1.15!important}
+html body #authGate .auth-intro{max-width:390px!important;margin:0 auto 20px!important;text-align:center!important;font-size:14px!important;line-height:1.55!important;color:#64756b!important}
+html body #authGate .auth-form-live{display:flex!important;flex-direction:column!important;gap:13px!important;width:100%!important;max-width:100%!important}
+html body #authGate .auth-field,html body #authGate .genz-signup-group{display:flex!important;flex-direction:column!important;gap:7px!important;width:100%!important;margin:0!important}
+html body #authGate .auth-form-live input,html body #authGate .auth-form-live select{
+ width:100%!important;min-width:0!important;min-height:48px!important;padding:11px 13px!important;
+ border:1px solid #d8e3dc!important;border-radius:12px!important;background:#f8fbf9!important;
+ color:#18372b!important;font-size:14px!important;box-sizing:border-box!important;
+}
+html body #authGate .auth-form-live label,html body #authGate .auth-form-live .auth-field-label{font-size:13px!important;font-weight:700!important;color:#294b3b!important}
+html body #authGate .auth-phone-row{display:grid!important;grid-template-columns:minmax(105px,34%) minmax(0,1fr)!important;gap:8px!important;width:100%!important}
+html body #authGate .auth-form-live .auth-submit{width:100%!important;min-height:50px!important;margin-top:5px!important;border-radius:13px!important;font-size:15px!important;font-weight:800!important}
+html body #authGate .auth-hidden-field,html body #authGate .auth-form-live .auth-hidden-field[hidden],html body #authGate .auth-field[hidden]{display:none!important}
+@media(max-width:760px){
+ #publicLanding .landing-feature-grid{grid-template-columns:1fr!important}
+ #publicLanding .landing-testimonial-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #publicLanding .landing-feature-card:not(.landing-activity-row) .landing-feature-image{height:160px!important;flex-basis:160px!important}
+}
+@media(max-width:520px){
+ #publicLanding .landing-testimonial-grid{grid-template-columns:1fr!important}
+ #publicLanding .landing-testimonial-avatar{width:62px!important;height:62px!important;flex-basis:62px!important}
+ html body #authGate .auth-panel-live{padding:22px 16px!important}
+ html body #authGate .auth-welcome-art{display:none!important}
+}

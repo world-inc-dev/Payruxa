@@ -13217,7 +13217,7 @@ html body #publicLanding{background:linear-gradient(145deg,#edf2f5 0%,#e8eef3 48
 /* 2026-12-26 landing composition: full-screen green introduction, clean activity field. */
 html body #publicLanding{background:#f7faf8!important;color:#18372b!important}
 #publicLanding .landing-header{position:relative!important;top:auto!important;min-height:82px!important;padding:14px max(22px,calc((100% - 1240px)/2))!important;background:#07543f!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
-#publicLanding .landing-hero{min-height:calc(100svh - 82px)!important;min-height:calc(100vh - 82px)!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;margin:0!important;padding:clamp(38px,7vh,84px) max(24px,calc((100% - 1240px)/2))!important;background:linear-gradient(135deg,#07543f 0%,#087451 58%,#0b6349 100%)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#publicLanding .landing-hero{min-height:calc(100vh - 82px)!important;min-height:calc(100svh - 82px)!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;margin:0!important;padding:clamp(38px,7vh,84px) max(24px,calc((100% - 1240px)/2))!important;background:linear-gradient(135deg,#07543f 0%,#087451 58%,#0b6349 100%)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 #publicLanding .landing-hero:after{display:none!important}
 #publicLanding .landing-hero-copy{width:min(850px,100%)!important;max-width:850px!important}
 #publicLanding .landing-hero .landing-eyebrow{color:#c6ead8!important;font-size:clamp(12px,1.15vw,15px)!important;letter-spacing:.16em!important}
@@ -13247,7 +13247,7 @@ html body #publicLanding{background:#f7faf8!important;color:#18372b!important}
  #publicLanding .landing-wordmark{width:116px!important}
  #publicLanding .landing-nav{gap:10px!important}
  #publicLanding .landing-nav a{font-size:10px!important}
- #publicLanding .landing-hero{min-height:calc(100svh - 68px)!important;min-height:calc(100vh - 68px)!important;padding:38px 22px 44px!important;align-items:center!important}
+ #publicLanding .landing-hero{min-height:calc(100vh - 68px)!important;min-height:calc(100svh - 68px)!important;padding:38px 22px 44px!important;align-items:center!important}
  #publicLanding .landing-hero h1{font-size:clamp(48px,12.4vw,66px)!important;margin:17px 0!important;line-height:1.01!important}
  #publicLanding .landing-hero .landing-lead{font-size:17px!important;line-height:1.65!important}
  #publicLanding .landing-hero-actions{margin-top:25px!important;flex-wrap:wrap!important}

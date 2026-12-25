@@ -1,5 +1,6 @@
 from pathlib import Path
 import unittest
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -45,8 +46,8 @@ class PublicLandingContractTests(unittest.TestCase):
 
     def test_legacy_landing_selectors_do_not_compete_with_the_new_design(self):
         legacy_css = CSS.split("PAYRUXA PUBLIC LANDING — single maintained design system.", 1)[0]
-        legacy_css = re.sub(r"/\\*.*?\\*/", "", legacy_css, flags=re.S)
-        self.assertNotRegex(legacy_css, r"#publicLanding|\\.landing-[\\w-]*|\\.px-public-chat|\\.px-chat-")
+        legacy_css = re.sub(r"/\*.*?\*/", "", legacy_css, flags=re.S)
+        self.assertNotRegex(legacy_css, r"#publicLanding|\.landing-[\w-]*|\.px-public-chat|\.px-chat-")
 
     def test_rejected_redesign_benefit_cards_are_not_in_the_restored_page(self):
         self.assertNotIn("landing-benefit-card", HTML)

@@ -80,6 +80,14 @@
     .form-status{min-height:18px;margin:12px 0 0;font-size:11px;line-height:1.5;color:#b9c9e8}
     .form-status.success{color:#9df0c5}.form-status.error{color:#ffb0c8}
     .website-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
+    .share-section{max-width:620px;margin:20px auto 0;padding:23px 22px;text-align:center;border:1px solid rgba(255,255,255,.13);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));backdrop-filter:blur(14px)}
+    .share-kicker{margin:0 0 8px;color:#ffb2d2;font-size:9px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    .share-title{margin:0;color:#fff;font-size:clamp(19px,3.8vw,24px);font-weight:900;letter-spacing:-.5px}
+    .share-copy{max-width:440px;margin:9px auto 17px;color:#a9b9dc;font-size:12px;line-height:1.7}
+    .share-button{min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:linear-gradient(105deg,rgba(255,61,145,.2),rgba(71,123,231,.2));color:#fff;font:inherit;font-size:11px;font-weight:900;letter-spacing:.4px;cursor:pointer;transition:transform .2s,border-color .2s}
+    .share-button:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.4)}
+    .share-status{min-height:16px;margin:10px 0 0;color:#9df0c5;font-size:10px}
     .management{margin:42px auto 0;text-align:center}
     .management-name{color:#fff;font-size:11px;font-weight:950;letter-spacing:2.6px}
     .management-caption{margin-top:7px;color:#8fa3ca;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
@@ -156,6 +164,14 @@
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </section>
+
+      <section class="share-section" aria-labelledby="share-title">
+        <p class="share-kicker">Be part of the announcement</p>
+        <h2 class="share-title" id="share-title">Tell a friend. Tell a friend to tell a friend.</h2>
+        <p class="share-copy">Payruxa is on its way. Help spread the word by sharing this page with your friends, family and network. The more people who know, the bigger the welcome.</p>
+        <button class="share-button" id="share-payruxa" type="button">Share Payruxa <span aria-hidden="true">↗</span></button>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </section>
       <section class="management" aria-label="Management">
         <div class="management-name">LIFETECH MANAGEMENT</div>
         <div class="management-caption">PROUDLY PRESENTING PAYRUXA</div>
@@ -174,6 +190,31 @@
       const submit = document.getElementById("launch-submit");
       const status = document.getElementById("form-status");
 
+
+      const shareButton = document.getElementById("share-payruxa");
+      const shareStatus = document.getElementById("share-status");
+      shareButton.addEventListener("click", async () => {
+        const shareData = {
+          title: "Payruxa — Coming Soon",
+          text: "Lifetech Management proudly presents Payruxa. Tell a friend to tell a friend!",
+          url: window.location.href
+        };
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+            shareStatus.textContent = "Thanks for helping spread the word.";
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareData.text + " " + shareData.url);
+            shareStatus.textContent = "Share message and page link copied.";
+          } else {
+            shareStatus.textContent = "Copy this page link from your browser to share it with a friend.";
+          }
+        } catch (error) {
+          if (error && error.name !== "AbortError") {
+            shareStatus.textContent = "Sharing isn't available right now. You can still copy this page link.";
+          }
+        }
+      });
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         status.className = "form-status";

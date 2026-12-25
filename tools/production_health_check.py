@@ -94,7 +94,7 @@ def main():
         lambda: check_preflight("Marketplace fulfilment CORS", args.supabase + "/functions/v1/marketplace-fulfilment", origin=frontend_origin),
         lambda: check_preflight("launch notification signup CORS", args.supabase + "/functions/v1/launch-notify-signup", origin=frontend_origin),
         lambda: check("public landing uses verified-session visibility", args.frontend + "index.html", marker="function showPublicLanding(){", absent_marker="payruxa-returning-session-hint", retries=5),
-        lambda: check("public landing keeps member shell hidden until authentication", args.frontend + "payruxa-platform.css?v=20261225-5", marker="html.genz-app-shell-hidden #sidebar", retries=5),
+        lambda: check("public landing keeps member shell hidden until authentication", args.frontend + "payruxa-platform.css?v=20261226-9", marker="html.genz-app-shell-hidden #sidebar", retries=5),
         lambda: check("public landing includes conversion tagline reveal", args.frontend + "index.html", marker="payruxa-tagline-reveal", retries=5),
         lambda: check("public landing footer has no duplicate member sign in", args.frontend + "index.html", marker="landing-footer-links", absent_marker="Member sign in", retries=5),
         lambda: check("rank contrast override", args.frontend + "payruxa-platform.css?v=20261225-5", marker="payruxa-rank-solid-readable-v1", retries=5),
@@ -108,7 +108,7 @@ def main():
         lambda: check("unified platform stylesheet", args.frontend + "payruxa-platform.css?v=20261225-5", marker="PAYRUXA PLATFORM CSS — consolidated in original cascade order", retries=5),
         lambda: check("administrator frontend", args.frontend + "admin.html", marker="ADMINISTRATION CONSOLE", retries=5),
         lambda: check("web manifest", args.frontend + "manifest.webmanifest", marker='"start_url"', retries=5),
-        lambda: check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v99", retries=5),
+        lambda: check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v103", retries=5),
         lambda: check("Supabase REST", args.supabase + "/rest/v1/", headers=headers, allowed_statuses=(200, 401), retries=5),
         lambda: check("Supabase Auth", args.supabase + "/auth/v1/health", headers=headers, retries=5),
     ]

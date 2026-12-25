@@ -7,7 +7,7 @@ import {
 } from "./verification.ts";
 
 const cors = {
-  "Access-Control-Allow-Origin": "https://world-inc-dev.github.io",
+  "Access-Control-Allow-Origin": "https://payruxa.com",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };

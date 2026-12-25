@@ -6,7 +6,7 @@ Payruxa is a mobile-first activities and rewards platform built for Uganda, Nige
 
 ## Live project
 
-- **Website:** https://world-inc-dev.github.io/Payruxa/
+- **Website:** https://payruxa.com/
 - **Source repository:** https://github.com/world-inc-dev/Payruxa
 - **Frontend hosting:** GitHub Pages
 - **Backend:** Supabase project (PostgreSQL, Auth, RLS and Edge Functions)
@@ -149,7 +149,7 @@ The smoke workflow must not weaken launch gates, initiate payments or change Sup
 For a frontend regression, use an explicit and reviewed rollback: identify the bad commit, create a backup branch, revert only that commit with `git revert <bad-commit>`, push the revert to `main`, confirm the Pages and production health workflows pass, and then verify critical member/admin flows. For a Supabase Edge Function regression, redeploy the last reviewed function version only after comparing source and secrets; never infer rollback correctness from a build number alone. Database migrations are not automatically reversible. Use the verified schema/data backups and a separately reviewed restoration plan before any database rollback.
 
 In Supabase Authentication → URL Configuration, configure:
-- Site URL: `https://world-inc-dev.github.io/Payruxa/`
+- Site URL: `https://payruxa.com/`
 - Allowed redirect URLs: include the same live URL.
 
 Confirm email delivery, password reset and signup redirects after any environment transfer.

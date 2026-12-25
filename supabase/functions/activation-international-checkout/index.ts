@@ -11,7 +11,7 @@ import {
 type Admin = ReturnType<typeof createClient<any>>;
 
 const cors = {
-  "Access-Control-Allow-Origin": "https://world-inc-dev.github.io",
+  "Access-Control-Allow-Origin": "https://payruxa.com",
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -26,7 +26,7 @@ const json = (body: unknown, status = 200) =>
     },
   });
 const providerApi = "https://obpay.online/api/public/v1";
-const frontendUrl = "https://world-inc-dev.github.io/Payruxa/";
+const frontendUrl = "https://payruxa.com/Payruxa/";
 
 function isLiveCountry(country: any) {
   return country?.enabled === true &&

@@ -45,7 +45,7 @@ def check(name, url, headers=None, marker=None, absent_marker=None, allowed_stat
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--frontend", default="https://world-inc-dev.github.io/Payruxa/")
+    parser.add_argument("--frontend", default="https://payruxa.com/")
     parser.add_argument("--supabase", default="https://pihesnxftmrzmsoikvfz.supabase.co")
     parser.add_argument("--publishable-key", default="sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S")
     args = parser.parse_args()
@@ -53,6 +53,7 @@ def main():
     headers = {"apikey": args.publishable_key, "Accept": "application/json"}
     checks = [
         check("member frontend", args.frontend + "index.html", marker="<html", retries=5),
+        check("public landing uses verified-session visibility", args.frontend + "index.html", marker="function showPublicLanding(){", absent_marker="payruxa-returning-session-hint", retries=5),
         check("rank contrast override", args.frontend + "index.html", marker="payruxa-rank-solid-readable-v1", retries=5),
         check("final readable text and referral layout overrides", args.frontend + "index.html", marker="payruxa-final-readable-text-and-referral-fit-v1", retries=5),
         check("referral history has contained horizontal scrolling", args.frontend + "index.html", marker="#referralCommissionHistory", retries=5),
@@ -64,7 +65,7 @@ def main():
         check("dashboard stylesheet", args.frontend + "payruxa-dashboard-redesign.css?v=20261223-9", marker="background:#FFFFFF!important;background-color:#FFFFFF!important", retries=5),
         check("administrator frontend", args.frontend + "admin.html", marker="ADMINISTRATION CONSOLE", retries=5),
         check("web manifest", args.frontend + "manifest.webmanifest", marker='"start_url"', retries=5),
-        check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v87", retries=5),
+        check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v89", retries=5),
         check("Supabase REST", args.supabase + "/rest/v1/", headers=headers, allowed_statuses=(200, 401), retries=5),
         check("Supabase Auth", args.supabase + "/auth/v1/health", headers=headers, retries=5),
     ]

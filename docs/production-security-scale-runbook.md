@@ -50,11 +50,14 @@ Do not manually credit a member just because an upline was assigned after activa
 
 ## 4. Browser origin
 
-The Edge Functions currently allow the GitHub Pages origin:
+The production frontend is served from:
 
-`https://world-inc-dev.github.io`
+`https://payruxa.com`
 
-If the production site is accessed through a custom domain, update the CORS allow-origin value in all three Edge Functions to the exact production origin before deploying them. CORS is not authentication; server-side authorization and database permissions remain mandatory.
+All browser-invoked Edge Functions must return this exact CORS origin. The launch-notification signup endpoint also permits `https://www.payruxa.com` and the legacy GitHub Pages origin for compatibility. Webhook endpoints are server-to-server and should not add browser CORS unless they need browser invocation. CORS is not authentication; JWT validation, webhook signature checks, server-side authorization and database permissions remain mandatory.
+
+After updating function source, deploy the affected Edge Functions and verify their deployed versions and an OPTIONS preflight request from the production origin. GitHub Pages deployment alone does not update Supabase Edge Functions.
+
 
 ## 5. One-million-member readiness
 

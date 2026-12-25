@@ -1,7 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const BATCH_SIZE = 100;
-const PAYRUXA_URL = "https://world-inc-dev.github.io/Payruxa/";
+const PAYRUXA_URL = "https://payruxa.com/Payruxa/";
 
 function json(payload: Record<string, unknown>, status = 200) {
   return new Response(JSON.stringify(payload), {

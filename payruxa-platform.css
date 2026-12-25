@@ -13449,8 +13449,3 @@ html body #authGate .auth-switchline{margin:18px 0 0!important;padding:0!importa
 html body #authGate .auth-message{margin:4px 0!important}
 @media(max-width:520px){html body #authGate{min-height:100dvh!important;overflow-y:auto!important}html body #authGate .auth-panel-live{width:100%!important;max-width:none!important;min-height:calc(100dvh - 64px)!important;padding:36px 18px 26px!important;border-radius:0 0 34px 34px!important}html body #authGate .auth-brand{margin-bottom:24px!important}html body #authGate .auth-wordmark{width:132px!important;max-height:38px!important}html body #authGate .auth-form-live{gap:18px!important}html body #authGate .auth-form-live input:not([type=checkbox]),html body #authGate .auth-form-live select{min-height:58px!important;font-size:16px!important}html body #authGate #authSubmit{min-height:64px!important}}
 @media(prefers-reduced-motion:reduce){html body #authGate .auth-live-pill i{animation:none!important}}
-
-
-/* payruxa-geometric-brand-system-v1 — consistent geometric P signature */
-.profile-page-brand .profile-brand-mark{background:#edf7f1!important;color:#075c42!important}
-.profile-page-brand .profile-brand-mark svg{width:100%!important;height:100%!important;max-width:30px!important;max-height:30px!important}

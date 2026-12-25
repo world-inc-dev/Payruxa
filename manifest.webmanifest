@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "background_color": "#050806",
-  "theme_color": "#07150c",
+  "background_color": "#24134F",
+  "theme_color": "#24134F",
   "categories": [
     "finance",
     "social",
@@ -20,10 +20,16 @@
   ],
   "icons": [
     {
-      "src": "./app-icon.svg?v=19",
+      "src": "./app-icon-512.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./app-icon.svg?v=23",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

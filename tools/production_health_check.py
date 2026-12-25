@@ -43,6 +43,35 @@ def check(name, url, headers=None, marker=None, absent_marker=None, allowed_stat
     return {"name": name, "url": url, "status": "failed", "error": last_error}
 
 
+def check_preflight(name, url, origin="https://payruxa.com", retries=3, delay=5):
+    last_error = None
+    for attempt in range(1, retries + 1):
+        try:
+            request = urllib.request.Request(
+                url,
+                data=b"",
+                method="OPTIONS",
+                headers={
+                    "Origin": origin,
+                    "Access-Control-Request-Method": "POST",
+                    "Access-Control-Request-Headers": "authorization, apikey, content-type",
+                },
+            )
+            with urllib.request.urlopen(request, timeout=20) as response:
+                allowed_origin = response.headers.get("Access-Control-Allow-Origin", "")
+                allowed_methods = response.headers.get("Access-Control-Allow-Methods", "")
+                if allowed_origin != origin:
+                    raise RuntimeError(f"Unexpected Access-Control-Allow-Origin: {allowed_origin or '(missing)'}")
+                if "POST" not in allowed_methods:
+                    raise RuntimeError(f"POST is not allowed by CORS: {allowed_methods or '(missing)'}")
+                return {"name": name, "url": url, "status": "ok", "http_status": response.status}
+        except (urllib.error.URLError, TimeoutError, RuntimeError) as error:
+            last_error = str(error)
+            if attempt < retries:
+                time.sleep(delay)
+    return {"name": name, "url": url, "status": "failed", "error": last_error}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--frontend", default="https://payruxa.com/")
@@ -53,6 +82,14 @@ def main():
     headers = {"apikey": args.publishable_key, "Accept": "application/json"}
     checks = [
         check("member frontend", args.frontend + "index.html", marker="<html", retries=5),
+        check("canonical social metadata uses custom domain", args.frontend + "index.html", marker='<meta property="og:url" content="https://payruxa.com/">', absent_marker="https://world-inc-dev.github.io/Payruxa/", retries=5),
+        check_preflight("registration availability CORS", args.supabase + "/functions/v1/signup-availability"),
+        check_preflight("activation checkout CORS", args.supabase + "/functions/v1/activation-checkout"),
+        check_preflight("wallet top-up CORS", args.supabase + "/functions/v1/wallet-topup"),
+        check_preflight("withdrawal payout CORS", args.supabase + "/functions/v1/withdrawal-payout"),
+        check_preflight("Marketplace checkout CORS", args.supabase + "/functions/v1/marketplace-checkout"),
+        check_preflight("Marketplace fulfilment CORS", args.supabase + "/functions/v1/marketplace-fulfilment"),
+        check_preflight("launch notification signup CORS", args.supabase + "/functions/v1/launch-notify-signup"),
         check("public landing uses verified-session visibility", args.frontend + "index.html", marker="function showPublicLanding(){", absent_marker="payruxa-returning-session-hint", retries=5),
         check("rank contrast override", args.frontend + "index.html", marker="payruxa-rank-solid-readable-v1", retries=5),
         check("final readable text and referral layout overrides", args.frontend + "index.html", marker="payruxa-final-readable-text-and-referral-fit-v1", retries=5),

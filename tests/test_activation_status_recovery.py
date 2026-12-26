@@ -52,6 +52,12 @@ class ActivationStatusRecoveryTests(unittest.TestCase):
         self.assertIn("Independent activation fee display:", HTML)
         self.assertIn("if(member?.id&&status!=='verified')void loadActivationFeeDisplay(member);", HTML)
 
+    def test_activation_fee_requests_are_coalesced_and_cached_per_member(self):
+        self.assertIn("activationPricingCacheUserId", HTML)
+        self.assertIn("activationPricingPromiseUserId", HTML)
+        self.assertIn("if(activationPricingPromise&&activationPricingPromiseUserId===member.id)return activationPricingPromise;", HTML)
+        self.assertIn("activationPricingCache=data;", HTML)
+
     def test_dashboard_startup_errors_do_not_leave_initial_loading_screen(self):
         self.assertIn("Payruxa dashboard startup failed:", HTML)
         self.assertIn("We could not finish checking your account. Tap Retry connection", HTML)

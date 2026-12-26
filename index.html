@@ -6182,6 +6182,9 @@ async function initialiseMemberFeatures(session){
 authGate.style.visibility='hidden';
 setAuthMode('login');
 renderRankUnavailable('SIGN IN','🔒');
+/* Open referral visitors on signup immediately, before the async session lookup. */
+const directReferralCode=(new URLSearchParams(window.location.search).get('ref')||'').trim();
+if(directReferralCode){setAuthMode('signup');requireAuth();}
 if(supabaseClient){
   /* Resolve the persisted session directly. Do not send a returning member to the
      public landing page on a timer while Supabase is still restoring their session. */

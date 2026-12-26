@@ -191,3 +191,302 @@ html body #publicLanding > .px-top{
     radial-gradient(500px 350px at 90% 0%,rgba(201,162,39,.18),transparent 65%),
     linear-gradient(#0b1526,#070e1a)!important;
 }
+
+
+/* Payruxa clean professional palette — color-only landing-page refresh. */
+html body #publicLanding{
+  --px-bg:#ffffff;
+  --px-section:#f6f8fc;
+  --px-card:#ffffff;
+  --px-heading:#0f172a;
+  --px-copy:#475569;
+  --px-muted:#64748b;
+  --px-primary:#2563eb;
+  --px-border:#e2e8f0;
+  --px-star:#f59e0b;
+  --px-success:#22c55e;
+  background:var(--px-bg)!important;
+  color:var(--px-heading)!important;
+}
+html body #publicLanding,
+html body #publicLanding .landing-main{
+  background:#ffffff!important;
+  color:#0f172a!important;
+}
+html body #publicLanding .px-top,
+html body #publicLanding .px-hero,
+html body #publicLanding .payruxa-last{
+  background:#ffffff!important;
+  background-image:none!important;
+  color:#0f172a!important;
+}
+html body #publicLanding .px-top{
+  border-bottom:1px solid #e2e8f0!important;
+}
+html body #publicLanding .px-brand,
+html body #publicLanding .px-brand b,
+html body #publicLanding .px-hero h1,
+html body #publicLanding .payruxa-last h2{
+  color:#0f172a!important;
+}
+html body #publicLanding .px-brand small,
+html body #publicLanding .payruxa-last small,
+html body #publicLanding .payruxa-last nav a{
+  color:#64748b!important;
+}
+html body #publicLanding .px-top nav button{
+  color:#0f172a!important;
+}
+html body #publicLanding .px-create,
+html body #publicLanding .px-top nav button.px-create,
+html body #publicLanding .px-btns .blue,
+html body #publicLanding .payruxa-last .blue,
+html body #publicLanding .payruxa-last .up,
+html body #publicLanding .payruxa-last .payruxa-last-blue,
+html body #publicLanding .payruxa-last .payruxa-last-up,
+html body #publicLanding .px-btns button.blue{
+  background:#2563eb!important;
+  background-image:none!important;
+  border:1px solid #2563eb!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  box-shadow:0 6px 16px rgba(37,99,235,.16)!important;
+}
+html body #publicLanding .px-btns .outline,
+html body #publicLanding .payruxa-last-btns .payruxa-last-outline{
+  background:#ffffff!important;
+  background-image:none!important;
+  border:1px solid #cbd5e1!important;
+  color:#0f172a!important;
+  -webkit-text-fill-color:#0f172a!important;
+}
+html body #publicLanding .px-hero h1 em,
+html body #publicLanding .payruxa-last h2 span{
+  color:#2563eb!important;
+}
+html body #publicLanding .px-pill{
+  color:#475569!important;
+  background:#f6f8fc!important;
+  border:1px solid #e2e8f0!important;
+}
+html body #publicLanding .px-pill span{
+  background:#22c55e!important;
+}
+html body #publicLanding .px-learn{
+  color:#64748b!important;
+}
+html body #publicLanding .px-hero p,
+html body #publicLanding .payruxa-last p{
+  color:#475569!important;
+}
+
+/* Consistent light section surfaces and neutral typography. */
+html body #publicLanding .landing-features,
+html body #publicLanding .landing-marketplace-section,
+html body #publicLanding .landing-faq,
+html body #publicLanding .landing-process-section,
+html body #publicLanding .px-sample-showcase,
+html body #publicLanding .landing-info-blue-panel{
+  background:#f6f8fc!important;
+  background-image:none!important;
+  color:#0f172a!important;
+}
+html body #publicLanding .landing-section-heading h2,
+html body #publicLanding .landing-process-heading h2,
+html body #publicLanding .landing-faq .landing-section-heading h2,
+html body #publicLanding .px-sample-heading h2,
+html body #publicLanding .landing-market-empty h3,
+html body #publicLanding .landing-journey-list h3{
+  color:#0f172a!important;
+}
+html body #publicLanding .landing-section-heading p,
+html body #publicLanding .landing-process-heading p,
+html body #publicLanding .landing-faq .landing-section-heading p,
+html body #publicLanding .px-sample-heading p,
+html body #publicLanding .landing-market-empty p,
+html body #publicLanding .landing-journey-list p{
+  color:#475569!important;
+}
+html body #publicLanding .landing-eyebrow,
+html body #publicLanding .landing-section-heading .landing-eyebrow,
+html body #publicLanding .landing-process-heading .landing-eyebrow,
+html body #publicLanding .px-sample-heading>small{
+  color:#2563eb!important;
+}
+
+/* Activity feature cards. */
+html body #publicLanding .landing-feature-image-grid .landing-feature-card,
+html body #publicLanding .landing-explore-card,
+html body #publicLanding .landing-process-card,
+html body #publicLanding .landing-market-empty,
+html body #publicLanding .landing-faq-list,
+html body #publicLanding .landing-feature-card{
+  background:#ffffff!important;
+  background-image:none!important;
+  border:1px solid #e2e8f0!important;
+  color:#0f172a!important;
+  box-shadow:0 10px 30px rgba(15,23,42,.08)!important;
+}
+html body #publicLanding .landing-feature-card h3,
+html body #publicLanding .landing-explore-card h3,
+html body #publicLanding .landing-process-card h3,
+html body #publicLanding .landing-feature-card .landing-feature-kicker{
+  color:#0f172a!important;
+}
+html body #publicLanding .landing-feature-card p,
+html body #publicLanding .landing-explore-card p,
+html body #publicLanding .landing-process-card p{
+  color:#475569!important;
+}
+html body #publicLanding .landing-feature-icon,
+html body #publicLanding .landing-market-empty-mark,
+html body #publicLanding .landing-explore-card>span,
+html body #publicLanding .landing-process-number{
+  background:#eff6ff!important;
+  color:#2563eb!important;
+  border-color:#e2e8f0!important;
+}
+html body #publicLanding .landing-feature-link,
+html body #publicLanding .landing-process-foot{
+  color:#2563eb!important;
+}
+html body #publicLanding .landing-filter-row .landing-filter{
+  background:#ffffff!important;
+  color:#475569!important;
+  border-color:#e2e8f0!important;
+}
+html body #publicLanding .landing-filter-row .landing-filter.active,
+html body #publicLanding .landing-filter-row .landing-filter:hover,
+html body #publicLanding .landing-filter-row .landing-filter:focus-visible{
+  background:#eff6ff!important;
+  border-color:#2563eb!important;
+  color:#2563eb!important;
+}
+html body #publicLanding .landing-marketplace-section{
+  border:1px solid #e2e8f0!important;
+  box-shadow:0 10px 30px rgba(15,23,42,.05)!important;
+}
+html body #publicLanding .landing-market-empty{
+  border-style:solid!important;
+}
+
+/* Activity preview: white cards, soft shadows, blue controls, amber stars. */
+html body #publicLanding .px-sample-showcase{
+  background:#f6f8fc!important;
+  color:#0f172a!important;
+}
+html body #publicLanding .px-sample-heading>small{
+  color:#2563eb!important;
+}
+html body #publicLanding .px-sample-heading h2{
+  color:#0f172a!important;
+}
+html body #publicLanding .px-sample-heading p{
+  color:#475569!important;
+}
+html body #publicLanding .px-sample-carousel{
+  scrollbar-color:#2563eb #e2e8f0!important;
+}
+html body #publicLanding .px-sample-showcase .px-sample-carousel>.px-card,
+html body #publicLanding .px-sample-carousel article.px-card{
+  background:#ffffff!important;
+  background-image:none!important;
+  color:#0f172a!important;
+  border:1px solid #e2e8f0!important;
+  box-shadow:0 10px 30px rgba(15,23,42,.08)!important;
+}
+html body #publicLanding .px-sample-carousel .px-card h1,
+html body #publicLanding .px-sample-carousel .px-card h2,
+html body #publicLanding .px-sample-carousel .px-card h3,
+html body #publicLanding .px-sample-carousel .px-card h4{
+  color:#0f172a!important;
+}
+html body #publicLanding .px-sample-carousel .px-card p,
+html body #publicLanding .px-sample-carousel .px-card p *,
+html body #publicLanding .px-sample-carousel .px-card .px-sample-chat-left,
+html body #publicLanding .px-sample-carousel .px-card .px-sample-chat-right{
+  color:#475569!important;
+}
+html body #publicLanding .px-sample-carousel .px-card>small,
+html body #publicLanding .px-sample-carousel .px-card .px-sample-note{
+  color:#64748b!important;
+}
+html body #publicLanding .px-sample-carousel .px-card .px-sample-option,
+html body #publicLanding .px-sample-carousel .px-card .px-sample-chips span{
+  background:#ffffff!important;
+  color:#475569!important;
+  border:1px solid #e2e8f0!important;
+}
+html body #publicLanding .px-sample-carousel .px-card .px-sample-correct{
+  background:#f0fdf4!important;
+  border:1px solid #22c55e!important;
+  color:#166534!important;
+}
+html body #publicLanding .px-sample-carousel .px-sample-stars{
+  color:#f59e0b!important;
+}
+html body #publicLanding .px-sample-wave i{
+  background:#2563eb!important;
+}
+html body #publicLanding .px-sample-chat-left{
+  background:#f6f8fc!important;
+  border:1px solid #e2e8f0!important;
+}
+html body #publicLanding .px-sample-chat-right{
+  background:#eff6ff!important;
+  border:1px solid #bfdbfe!important;
+}
+html body #publicLanding .px-sample-swipe-hint{
+  color:#64748b!important;
+}
+
+/* FAQ and footer surfaces. */
+html body #publicLanding .landing-faq-list details+details,
+html body #publicLanding .landing-journey-list li{
+  border-color:#e2e8f0!important;
+}
+html body #publicLanding .landing-faq-list summary{
+  color:#0f172a!important;
+}
+html body #publicLanding .landing-faq-list details p{
+  color:#475569!important;
+}
+html body #publicLanding .payruxa-last{
+  border-top:1px solid #e2e8f0!important;
+}
+html body #publicLanding .payruxa-last nav a:hover{
+  color:#2563eb!important;
+}
+html body #publicLanding .payruxa-last-btns .payruxa-last-blue{
+  background:#2563eb!important;
+  border-color:#2563eb!important;
+  color:#ffffff!important;
+}
+html body #publicLanding .payruxa-last-btns .payruxa-last-outline{
+  background:#ffffff!important;
+  border-color:#cbd5e1!important;
+  color:#0f172a!important;
+}
+html body #publicLanding .payruxa-last-logo img{
+  border:1px solid #e2e8f0!important;
+  box-shadow:0 8px 24px rgba(15,23,42,.08)!important;
+}
+
+/* Keep the existing 390px mobile layout and carousel sizing intact. */
+@media(max-width:430px){
+  html body #publicLanding .px-top,
+  html body #publicLanding .px-hero,
+  html body #publicLanding .payruxa-last{
+    background:#ffffff!important;
+  }
+  html body #publicLanding .px-sample-showcase{
+    padding:36px 16px 30px!important;
+    background:#f6f8fc!important;
+  }
+  html body #publicLanding .px-sample-carousel .px-card{
+    flex-basis:88%!important;
+    width:88%!important;
+    min-width:88%!important;
+    padding:22px!important;
+  }
+}

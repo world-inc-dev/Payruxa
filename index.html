@@ -1919,7 +1919,7 @@ async function dispatchActivationEmails(activationId){
  }catch(error){console.warn('Activation notifications were not sent:',error);}
 }
 const activationGate=document.getElementById('genzActivationGate'),activationStatusEl=document.getElementById('genzActivationStatus'),activationForm=document.getElementById('genzActivationForm'),activationSubmit=document.getElementById('genzActivationSubmit');
-let activationCountry='',activationOptions=null,activationOptionsUserId='',selectedActivationPackage='',activationQuote=null,activationPendingAttempt=null,activationAttemptCheckUserId='',activationAttemptNotice='',activationPhoneEntryActive=false,activationSelectedMethod='',activationSelectedRouteId='';
+let activationCountry='',activationOptions=null,activationOptionsUserId='',activationPricingCache=null,activationPricingCacheUserId='',activationPricingPromise=null,activationPricingPromiseUserId='',selectedActivationPackage='',activationQuote=null,activationPendingAttempt=null,activationAttemptCheckUserId='',activationAttemptNotice='',activationPhoneEntryActive=false,activationSelectedMethod='',activationSelectedRouteId='';
 function updateActivationCountry(country){activationCountry=String(country||'').trim();const label=document.getElementById('genzActivationCountry');if(label)label.textContent=activationCountry||'Country not confirmed';}
 function formatActivationPrice(amount,currency){return String(currency||'')+' '+Number(amount||0).toLocaleString('en-US',{maximumFractionDigits:2});}
 async function callActivationCheckout(payload){
@@ -2273,17 +2273,36 @@ function hideActivationGate(){document.body.classList.remove('activation-screen-
 async function loadMemberActivationPricing(member=currentMember){
  if(!member?.id||!supabaseClient)return null;
  if(activationOptions&&activationOptionsUserId===member.id&&Array.isArray(activationOptions.packages)&&activationOptions.packages.length&&Array.isArray(activationOptions.channels))return activationOptions;
- // Read-only pricing endpoint: display the configured fee independently of payment-channel checkout.
- const {data,error}=await withPayruxaRequestTimeout(
-  supabaseClient.functions.invoke('activation-price-display',{body:{}}),
-  'Activation fee lookup timed out. Please retry.',
-  10000
- );
- if(error)throw Error(data?.error||error.message||'Activation prices are unavailable.');
- if(data?.error)throw Error(data.error);
- if(!Array.isArray(data?.packages)||!data.packages.length)throw Error('Activation prices are unavailable.');
- if(currentMember?.id===member.id)updateActivationCountry(data.country);
- return data;
+ // Cache the read-only fee response separately from payment-channel options. The activation
+ // gate can render several times during startup; all renders for one member must share one
+ // in-flight request instead of flooding the Edge Function and delaying account checks.
+ if(activationPricingCache&&activationPricingCacheUserId===member.id)return activationPricingCache;
+ if(activationPricingPromise&&activationPricingPromiseUserId===member.id)return activationPricingPromise;
+ const request=(async()=>{
+  const {data,error}=await withPayruxaRequestTimeout(
+   supabaseClient.functions.invoke('activation-price-display',{body:{}}),
+   'Activation fee lookup timed out. Please retry.',
+   10000
+  );
+  if(error)throw Error(data?.error||error.message||'Activation prices are unavailable.');
+  if(data?.error)throw Error(data.error);
+  if(!Array.isArray(data?.packages)||!data.packages.length)throw Error('Activation prices are unavailable.');
+  if(currentMember?.id===member.id){
+   activationPricingCache=data;
+   activationPricingCacheUserId=member.id;
+   updateActivationCountry(data.country);
+  }
+  return data;
+ })();
+ activationPricingPromise=request;
+ activationPricingPromiseUserId=member.id;
+ try{return await request;}
+ finally{
+  if(activationPricingPromise===request){
+   activationPricingPromise=null;
+   activationPricingPromiseUserId='';
+  }
+ }
 }
 async function loadActivationFeeDisplay(member=currentMember){
  if(!member?.id)return false;

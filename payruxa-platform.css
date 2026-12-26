@@ -14342,3 +14342,16 @@ html body #publicLanding .px-sample-showcase .px-sample-carousel > .px-card h1,
 html body #publicLanding .px-sample-showcase .px-sample-carousel > .px-card h2,
 html body #publicLanding .px-sample-showcase .px-sample-carousel > .px-card h3,
 html body #publicLanding .px-sample-showcase .px-sample-carousel > .px-card h4{color:#ffffff!important}
+
+
+/* Consolidated public-header account button styling */
+html body #publicLanding .px-top nav button.px-create{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:12px 18px!important;border:1px solid #e4c65a!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#e2c04f,#c9a227)!important;color:#071426!important;
+  font:700 13px Arial,sans-serif!important;line-height:1!important;text-decoration:none!important;
+  box-shadow:0 5px 16px rgba(201,162,39,.22)!important;cursor:pointer!important;
+}
+html body #publicLanding .px-top nav button.px-create:hover{
+  background:linear-gradient(135deg,#f0d777,#d4af37)!important;transform:translateY(-1px)!important;
+}

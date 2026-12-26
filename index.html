@@ -1844,6 +1844,7 @@ async function showDashboard(){
 
   }
   if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id){if(entryVersion===dashboardEntryVersion)hidePayruxaDashboardLoader();return false;}
+  window.__payruxaDashboardStartupRecoveryRequired=false;
   if(dashboard)dashboard.hidden=!ready;
   if(publicLanding)publicLanding.hidden=!!ready||!!member.id;
   hidePayruxaDashboardLoader();
@@ -1855,6 +1856,7 @@ async function showDashboard(){
  catch(error){
   hidePayruxaDashboardLoader();
   console.error('Payruxa dashboard startup failed:',error);
+  window.__payruxaDashboardStartupRecoveryRequired=true;
   document.documentElement.classList.remove('genz-app-booting');
   if(currentMember?.id){
    const status=document.getElementById('genzActivationStatus');
@@ -2852,7 +2854,14 @@ document.getElementById('genzActivationRefresh')?.addEventListener('click',async
  if(!button||button.disabled)return;
  button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Checking securely…';
  activationAttemptCheckUserId='';
- try{await refreshActivationGate();}
+ try{
+  if(window.__payruxaDashboardStartupRecoveryRequired){
+   await showDashboard();
+   if(window.__payruxaDashboardStartupRecoveryRequired)throw Error('Dashboard startup recovery is still pending.');
+  }else{
+   await refreshActivationGate();
+  }
+ }
  catch(error){
   console.warn('Activation status retry failed:',error);
   if(currentMember?.id){

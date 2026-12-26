@@ -14193,3 +14193,68 @@ html body #featureWorkspace .feature-table th{font-size:13px!important}
  #publicLanding .landing-process-card p{margin-bottom:17px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){#publicLanding .landing-process-card{transition:none}#publicLanding .landing-process-card:hover{transform:none}}
+
+
+/* Unified blue feature panel for the new How Payruxa Works cards and FAQ. */
+#publicLanding .landing-info-blue-panel{
+  width:min(1280px,calc(100% - 40px));
+  margin:34px auto 42px;
+  padding:clamp(24px,4vw,54px);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:32px;
+  background:
+    radial-gradient(ellipse at 4% 0%,rgba(255,255,255,.22),transparent 36%),
+    radial-gradient(ellipse at 100% 100%,rgba(117,174,239,.28),transparent 42%),
+    linear-gradient(135deg,#174d91 0%,#236bb4 48%,#174d91 100%);
+  box-shadow:0 24px 64px rgba(21,72,129,.20);
+}
+#publicLanding .landing-info-blue-panel .landing-process-section{
+  width:100%;margin:0;padding:12px 0 42px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+#publicLanding .landing-info-blue-panel .landing-process-heading h2,
+#publicLanding .landing-info-blue-panel .landing-faq .landing-section-heading h2{
+  color:#fff;
+}
+#publicLanding .landing-info-blue-panel .landing-process-heading p,
+#publicLanding .landing-info-blue-panel .landing-faq .landing-section-heading p{
+  color:rgba(255,255,255,.82);
+}
+#publicLanding .landing-info-blue-panel .landing-process-heading .landing-eyebrow,
+#publicLanding .landing-info-blue-panel .landing-faq .landing-eyebrow{
+  color:#d8eaff;
+}
+#publicLanding .landing-info-blue-panel .landing-process-heading .landing-eyebrow i{
+  background:#b9ddff;box-shadow:0 0 0 4px rgba(255,255,255,.15);
+}
+#publicLanding .landing-info-blue-panel .landing-faq{
+  width:100%;margin:0;padding:42px 0 12px;
+}
+#publicLanding .landing-info-blue-panel .landing-faq-list{
+  padding:0 22px;border:1px solid rgba(255,255,255,.58);
+  border-radius:20px;background:rgba(255,255,255,.96);
+  box-shadow:0 14px 34px rgba(8,38,77,.14);
+}
+#publicLanding .landing-info-blue-panel .landing-process-card{
+  border-color:rgba(255,255,255,.9);
+  box-shadow:0 14px 34px rgba(5,36,73,.16);
+}
+#publicLanding .landing-info-blue-panel .landing-process-card:before{
+  background:linear-gradient(90deg,#2879c8,#8bc7ff 58%,#d9edff);
+}
+#publicLanding .landing-info-blue-panel .landing-process-number{
+  border-color:#d3e7fb;background:linear-gradient(145deg,#e7f3ff,#f5faff);color:#1b65a7;
+}
+#publicLanding .landing-info-blue-panel .landing-process-foot{color:#1b65a7}
+#publicLanding .landing-info-blue-panel .landing-process-foot b{background:#eaf4ff;color:#1b65a7}
+@media(max-width:680px){
+  #publicLanding .landing-info-blue-panel{
+    width:calc(100% - 24px);margin:22px auto 30px;padding:20px 14px;
+    border-radius:24px;
+  }
+  #publicLanding .landing-info-blue-panel .landing-process-section{padding:12px 0 28px}
+  #publicLanding .landing-info-blue-panel .landing-process-heading{text-align:left}
+  #publicLanding .landing-info-blue-panel .landing-faq{padding:28px 0 8px}
+  #publicLanding .landing-info-blue-panel .landing-faq-list{padding:0 13px;border-radius:16px}
+}

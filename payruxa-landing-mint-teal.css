@@ -1,0 +1,455 @@
+/* Payruxa public landing page — single-source mint and teal theme. */
+html body #publicLanding{
+  --px-section:#ecfdf5;
+  --px-hero:#064e3b;
+  --px-highlight:#34d399;
+  --px-primary:#10b981;
+  --px-card:#ffffff;
+  --px-card-border:#a7f3d0;
+  --px-heading:#064e3b;
+  --px-copy:#475569;
+  --px-label:#047857;
+  display:block!important;
+  position:static!important;
+  inset:auto!important;
+  float:none!important;
+  clear:both!important;
+  align-self:stretch!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  background:#ffffff!important;
+  color:#064e3b!important;
+  font-family:Arial,sans-serif!important;
+}
+html body #publicLanding,
+html body #publicLanding *{box-sizing:border-box!important}
+html body #publicLanding > .px-top,
+html body #publicLanding > .landing-main,
+html body #publicLanding > .payruxa-last{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+html body #publicLanding > .px-top{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  flex:0 0 100%!important;
+}
+html body #publicLanding .px-top{
+  gap:14px!important;
+  padding:16px 18px!important;
+  background:#064e3b!important;
+  color:#ffffff!important;
+  border:0!important;
+  border-bottom:1px solid #a7f3d0!important;
+}
+html body #publicLanding .px-brand{
+  display:flex!important;
+  gap:10px!important;
+  align-items:center!important;
+  min-width:0!important;
+  color:#ffffff!important;
+  text-decoration:none!important;
+}
+html body #publicLanding .px-brand img{
+  width:42px!important;height:42px!important;border-radius:10px!important;object-fit:contain!important;
+}
+html body #publicLanding .px-brand b{
+  display:block!important;font-size:22px!important;color:#ffffff!important;
+}
+html body #publicLanding .px-brand small{
+  display:block!important;font-size:8px!important;letter-spacing:2px!important;color:#d1fae5!important;
+}
+html body #publicLanding .px-top nav{
+  display:flex!important;gap:14px!important;align-items:center!important;
+}
+html body #publicLanding .px-top nav button{
+  padding:10px 0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#ffffff!important;
+  text-decoration:none!important;
+  font:15px Arial,sans-serif!important;
+  cursor:pointer!important;
+}
+html body #publicLanding .px-create,
+html body #publicLanding .px-top nav button.px-create,
+html body #publicLanding .px-btns .blue,
+html body #publicLanding .payruxa-last .blue,
+html body #publicLanding .payruxa-last .up,
+html body #publicLanding .payruxa-last .payruxa-last-blue,
+html body #publicLanding .payruxa-last .payruxa-last-up,
+html body #publicLanding .px-btns button.blue,
+html body #publicLanding .payruxa-last-btns .payruxa-last-blue{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#10b981!important;
+  background-image:none!important;
+  border:1px solid #10b981!important;
+  border-radius:999px!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  font-weight:700!important;
+  box-shadow:0 6px 16px rgba(16,185,129,.18)!important;
+  cursor:pointer!important;
+}
+html body #publicLanding .px-top nav button.px-create{
+  padding:12px 18px!important;
+  font:700 13px Arial,sans-serif!important;
+  line-height:1!important;
+  text-decoration:none!important;
+}
+html body #publicLanding .px-top nav button.px-create:hover,
+html body #publicLanding .px-btns .blue:hover,
+html body #publicLanding .payruxa-last-btns .payruxa-last-blue:hover{
+  background:#059669!important;
+  border-color:#059669!important;
+}
+html body #publicLanding .px-hero{
+  width:100%!important;
+  padding:34px 22px 44px!important;
+  text-align:left!important;
+  background:#064e3b!important;
+  color:#ffffff!important;
+}
+html body #publicLanding .px-pill{
+  display:inline-flex!important;
+  gap:9px!important;
+  align-items:center!important;
+  padding:10px 16px!important;
+  border:1px solid rgba(167,243,208,.65)!important;
+  border-radius:999px!important;
+  background:rgba(236,253,245,.1)!important;
+  color:#d1fae5!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  letter-spacing:1px!important;
+}
+html body #publicLanding .px-pill span{
+  width:9px!important;height:9px!important;flex:0 0 9px!important;border-radius:50%!important;background:#34d399!important;
+}
+html body #publicLanding .px-learn{
+  margin:24px 4px 18px!important;
+  color:#d1fae5!important;
+  letter-spacing:3px!important;
+  font-size:12px!important;
+}
+html body #publicLanding .px-hero h1{
+  margin:0 0 22px!important;
+  color:#ffffff!important;
+  font-size:52px!important;
+  line-height:1.02!important;
+  letter-spacing:-2px!important;
+  font-weight:800!important;
+}
+html body #publicLanding .px-hero h1 em,
+html body #publicLanding .payruxa-last h2 span{color:#34d399!important;font-style:normal!important}
+html body #publicLanding .px-hero p,
+html body #publicLanding .payruxa-last p{
+  max-width:850px!important;
+  margin:0 0 30px!important;
+  color:#d1fae5!important;
+  font-size:18px!important;
+  line-height:1.55!important;
+}
+html body #publicLanding .px-btns{
+  display:flex!important;gap:12px!important;flex-wrap:wrap!important;
+}
+html body #publicLanding .px-btns button,
+html body #publicLanding .payruxa-last-btns button{
+  width:165px!important;
+  min-width:165px!important;
+  padding:16px 10px!important;
+  border-radius:999px!important;
+  color:#ffffff!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  font:16px Arial,sans-serif!important;
+  cursor:pointer!important;
+}
+html body #publicLanding .px-btns .outline,
+html body #publicLanding .payruxa-last-btns .payruxa-last-outline{
+  background:transparent!important;
+  border:1px solid #a7f3d0!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+html body #publicLanding .payruxa-last{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:44px 20px 36px!important;
+  overflow:hidden!important;
+  text-align:center!important;
+  background:#064e3b!important;
+  color:#ffffff!important;
+  border-top:1px solid #a7f3d0!important;
+}
+html body #publicLanding .payruxa-last-logo{
+  display:block!important;width:72px!important;height:72px!important;margin:0 auto!important;
+}
+html body #publicLanding .payruxa-last-logo img{
+  display:block!important;
+  width:72px!important;height:72px!important;
+  padding:5px!important;
+  border:1px solid #a7f3d0!important;
+  border-radius:50%!important;
+  background:#ffffff!important;
+  object-fit:contain!important;
+  box-shadow:0 8px 24px rgba(16,185,129,.18)!important;
+}
+html body #publicLanding .payruxa-last h2{
+  margin:14px 0!important;
+  color:#ffffff!important;
+  font-size:36px!important;
+  line-height:1.15!important;
+  font-weight:800!important;
+}
+html body #publicLanding .payruxa-last p{
+  max-width:560px!important;margin:0 auto!important;font-size:17px!important;
+}
+html body #publicLanding .payruxa-last-btns{
+  display:flex!important;
+  gap:12px!important;
+  justify-content:center!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  margin:30px 0 38px!important;
+}
+html body #publicLanding .payruxa-last nav{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:0!important;
+  margin:0 auto 26px!important;
+  padding:0!important;
+}
+html body #publicLanding .payruxa-last nav a{
+  margin:0 12px!important;
+  color:#d1fae5!important;
+  text-decoration:none!important;
+  font-size:15px!important;
+  font-weight:500!important;
+  white-space:nowrap!important;
+}
+html body #publicLanding .payruxa-last nav a:hover{color:#34d399!important}
+html body #publicLanding .payruxa-last small{color:#d1fae5!important;font-size:13px!important}
+
+/* Mint-tinted section surfaces and consistent landing-page typography. */
+html body #publicLanding .landing-main{background:#ffffff!important;color:#064e3b!important}
+html body #publicLanding .landing-features,
+html body #publicLanding .landing-marketplace-section,
+html body #publicLanding .landing-faq,
+html body #publicLanding .landing-process-section,
+html body #publicLanding .px-sample-showcase,
+html body #publicLanding .landing-info-blue-panel{
+  background:#ecfdf5!important;
+  background-image:none!important;
+  color:#064e3b!important;
+}
+html body #publicLanding .landing-section-heading h2,
+html body #publicLanding .landing-process-heading h2,
+html body #publicLanding .landing-faq .landing-section-heading h2,
+html body #publicLanding .landing-market-empty h3,
+html body #publicLanding .landing-journey-list h3{
+  color:#064e3b!important;
+}
+html body #publicLanding .landing-section-heading p,
+html body #publicLanding .landing-process-heading p,
+html body #publicLanding .landing-faq .landing-section-heading p,
+html body #publicLanding .landing-market-empty p,
+html body #publicLanding .landing-journey-list p{
+  color:#475569!important;
+}
+html body #publicLanding .landing-eyebrow,
+html body #publicLanding .landing-section-heading .landing-eyebrow,
+html body #publicLanding .landing-process-heading .landing-eyebrow{
+  color:#047857!important;
+}
+html body #publicLanding .landing-feature-image-grid .landing-feature-card,
+html body #publicLanding .landing-explore-card,
+html body #publicLanding .landing-process-card,
+html body #publicLanding .landing-market-empty,
+html body #publicLanding .landing-faq-list,
+html body #publicLanding .landing-feature-card{
+  background:#ffffff!important;
+  background-image:none!important;
+  border:1px solid #a7f3d0!important;
+  border-top:3px solid #10b981!important;
+  color:#064e3b!important;
+  box-shadow:0 10px 30px rgba(16,185,129,.18)!important;
+}
+html body #publicLanding .landing-feature-card h3,
+html body #publicLanding .landing-explore-card h3,
+html body #publicLanding .landing-process-card h3,
+html body #publicLanding .landing-feature-card .landing-feature-kicker{color:#064e3b!important}
+html body #publicLanding .landing-feature-card p,
+html body #publicLanding .landing-explore-card p,
+html body #publicLanding .landing-process-card p{color:#475569!important}
+html body #publicLanding .landing-feature-icon,
+html body #publicLanding .landing-market-empty-mark,
+html body #publicLanding .landing-explore-card>span,
+html body #publicLanding .landing-process-number{
+  background:#ecfdf5!important;
+  color:#047857!important;
+  border-color:#a7f3d0!important;
+}
+html body #publicLanding .landing-feature-link,
+html body #publicLanding .landing-process-foot{color:#047857!important}
+html body #publicLanding .landing-filter-row .landing-filter{
+  background:#ffffff!important;color:#475569!important;border-color:#a7f3d0!important;
+}
+html body #publicLanding .landing-filter-row .landing-filter.active,
+html body #publicLanding .landing-filter-row .landing-filter:hover,
+html body #publicLanding .landing-filter-row .landing-filter:focus-visible{
+  background:#ecfdf5!important;border-color:#10b981!important;color:#047857!important;
+}
+html body #publicLanding .landing-marketplace-section{
+  border:1px solid #a7f3d0!important;
+  box-shadow:0 10px 30px rgba(16,185,129,.12)!important;
+}
+html body #publicLanding .landing-market-empty{border-style:solid!important}
+html body #publicLanding .landing-faq-list details+details,
+html body #publicLanding .landing-journey-list li{border-color:#a7f3d0!important}
+html body #publicLanding .landing-faq-list summary{color:#064e3b!important}
+html body #publicLanding .landing-faq-list details p{color:#475569!important}
+
+/* Activity preview — one canonical set of card and carousel rules. */
+html body #publicLanding .px-sample-showcase{
+  padding:46px 22px 36px!important;
+  background:#ecfdf5!important;
+  color:#064e3b!important;
+  font-family:Arial,sans-serif!important;
+}
+html body #publicLanding .px-sample-heading{
+  max-width:1000px!important;margin:0 auto 24px!important;
+}
+html body #publicLanding .px-sample-heading>small{
+  color:#047857!important;font-size:11px!important;font-weight:800!important;letter-spacing:2px!important;
+}
+html body #publicLanding .px-sample-heading h2{
+  margin:12px 0!important;color:#064e3b!important;font-size:34px!important;line-height:1.15!important;font-weight:800!important;
+}
+html body #publicLanding .px-sample-heading p{
+  max-width:760px!important;margin:0!important;color:#475569!important;font-size:15px!important;line-height:1.6!important;
+}
+html body #publicLanding .px-sample-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;max-width:1000px!important;margin:0 auto!important;
+}
+html body #publicLanding .px-sample-grid .px-card{
+  box-sizing:border-box!important;min-width:0!important;padding:22px!important;
+  border:1px solid #a7f3d0!important;border-top:3px solid #10b981!important;border-radius:18px!important;
+  background:#ffffff!important;color:#064e3b!important;box-shadow:0 10px 30px rgba(16,185,129,.18)!important;
+}
+html body #publicLanding .px-sample-carousel{
+  display:flex!important;gap:14px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  scroll-snap-type:x mandatory!important;scrollbar-width:thin!important;
+  scrollbar-color:#10b981 #ecfdf5!important;
+  padding:6px 2px 18px!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;
+}
+html body #publicLanding .px-sample-carousel .px-card{
+  box-sizing:border-box!important;
+  flex:0 0 88%!important;
+  width:88%!important;
+  max-width:520px!important;
+  min-width:0!important;
+  padding:22px!important;
+  scroll-snap-align:start!important;scroll-snap-stop:always!important;
+  border:1px solid #a7f3d0!important;border-top:3px solid #10b981!important;border-radius:22px!important;
+  background:#ffffff!important;color:#064e3b!important;
+  box-shadow:0 10px 30px rgba(16,185,129,.18)!important;
+}
+html body #publicLanding .px-sample-carousel .px-card>small,
+html body #publicLanding .px-sample-carousel .px-card .px-sample-note{
+  display:block!important;color:#047857!important;font-size:12px!important;line-height:1.5!important;font-weight:700!important;
+}
+html body #publicLanding .px-sample-carousel .px-card h1,
+html body #publicLanding .px-sample-carousel .px-card h2,
+html body #publicLanding .px-sample-carousel .px-card h3,
+html body #publicLanding .px-sample-carousel .px-card h4{
+  margin:8px 0 14px!important;color:#064e3b!important;font-size:21px!important;line-height:1.3!important;
+}
+html body #publicLanding .px-sample-carousel .px-card p,
+html body #publicLanding .px-sample-carousel .px-card p *,
+html body #publicLanding .px-sample-carousel .px-card .px-sample-chat-left,
+html body #publicLanding .px-sample-carousel .px-card .px-sample-chat-right{
+  color:#475569!important;font-size:14px!important;line-height:1.55!important;
+}
+html body #publicLanding .px-sample-carousel .px-card .px-sample-option,
+html body #publicLanding .px-sample-carousel .px-card .px-sample-chips span{
+  padding:12px!important;
+  border:1px solid #a7f3d0!important;
+  border-radius:12px!important;
+  background:#ecfdf5!important;
+  color:#047857!important;
+}
+html body #publicLanding .px-sample-carousel .px-card .px-sample-correct{
+  padding:12px!important;border:1px solid #10b981!important;border-radius:12px!important;
+  background:#ecfdf5!important;color:#047857!important;font-weight:700!important;
+}
+html body #publicLanding .px-sample-carousel .px-sample-stars{
+  margin:8px 0!important;color:#10b981!important;font-size:26px!important;letter-spacing:3px!important;
+}
+html body #publicLanding .px-sample-wave{
+  display:flex!important;gap:6px!important;align-items:end!important;height:52px!important;
+  padding:0!important;border:0!important;background:transparent!important;overflow:hidden!important;
+}
+html body #publicLanding .px-sample-wave i{
+  display:block!important;flex:1!important;height:55%!important;border-radius:5px!important;background:#34d399!important;
+}
+html body #publicLanding .px-sample-wave i:nth-child(2){height:90%!important}
+html body #publicLanding .px-sample-wave i:nth-child(3){height:65%!important}
+html body #publicLanding .px-sample-wave i:nth-child(4){height:100%!important}
+html body #publicLanding .px-sample-wave i:nth-child(5){height:70%!important}
+html body #publicLanding .px-sample-wave i:nth-child(6){height:95%!important}
+html body #publicLanding .px-sample-wave i:nth-child(7){height:60%!important}
+html body #publicLanding .px-sample-wave i:nth-child(8){height:85%!important}
+html body #publicLanding .px-sample-chat-left{
+  padding:12px!important;border:1px solid #a7f3d0!important;border-radius:14px!important;background:#ecfdf5!important;color:#475569!important;
+}
+html body #publicLanding .px-sample-chat-right{
+  margin-left:12%!important;padding:12px!important;border:1px solid #a7f3d0!important;border-radius:14px!important;background:#ecfdf5!important;color:#047857!important;text-align:right!important;
+}
+html body #publicLanding .px-sample-chat-left b,
+html body #publicLanding .px-sample-chat-right b{color:#047857!important;font-size:11px!important}
+html body #publicLanding .px-sample-swipe-hint{
+  margin:4px auto 0!important;color:#047857!important;font-size:13px!important;text-align:center!important;
+}
+
+/* Mobile sizing retained for 390px screens; horizontal swipe remains enabled. */
+@media(max-width:600px){
+  html body #publicLanding .px-sample-showcase{padding:36px 16px 30px!important}
+  html body #publicLanding .px-sample-heading h2{font-size:28px!important}
+  html body #publicLanding .px-sample-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  html body #publicLanding .px-sample-grid .px-card{padding:18px!important}
+  html body #publicLanding .px-sample-carousel .px-card{flex-basis:88%!important;padding:22px!important}
+}
+@media(max-width:430px){
+  html body #publicLanding .px-hero h1{font-size:44px!important}
+  html body #publicLanding .px-top nav button:first-child{display:none!important}
+  html body #publicLanding .px-top{padding:14px 12px!important}
+  html body #publicLanding .px-brand small{letter-spacing:1px!important}
+  html body #publicLanding .px-hero{padding:30px 16px 38px!important}
+  html body #publicLanding .payruxa-last{padding:40px 16px 72px!important}
+  html body #publicLanding .payruxa-last h2{font-size:32px!important}
+  html body #publicLanding .payruxa-last nav{row-gap:12px!important;max-width:360px!important}
+  html body #publicLanding .payruxa-last nav a{font-size:13px!important;margin:0 9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #publicLanding *{scroll-behavior:auto!important;transition:none!important}
+}

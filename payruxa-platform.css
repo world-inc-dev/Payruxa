@@ -14283,3 +14283,24 @@ html body #featureWorkspace .feature-table th{font-size:13px!important}
  #publicLanding .landing-journey-list h3{font-size:15px}
  #publicLanding .landing-journey-list p{font-size:12px}
 }
+
+
+/* Payruxa activity preview carousel: override parent landing/grid layout rules. */
+html body #publicLanding .px-sample-showcase > .px-sample-carousel,
+html body #publicLanding .px-sample-showcase .px-sample-carousel{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  width:100%!important;
+  max-width:none!important;
+}
+html body #publicLanding .px-sample-showcase .px-sample-carousel > .px-card,
+html body #publicLanding .px-sample-carousel article.px-card{
+  flex:0 0 88%!important;
+  width:88%!important;
+  flex-shrink:0!important;
+  min-width:88%!important;
+  max-width:none!important;
+}

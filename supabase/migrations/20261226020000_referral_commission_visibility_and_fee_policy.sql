@@ -2,6 +2,15 @@
 -- Apply the agreed tiered fee to referral-wallet withdrawals only.
 -- Task withdrawal pricing is intentionally unchanged.
 
+-- Direct table reads must follow the same activation visibility rule as the RPCs.
+-- Commission accrual and ledger credits remain available to unactivated uplines.
+ALTER POLICY activation_commission_read_own_or_admin
+ON public.activation_commission_transactions
+USING (
+  (recipient_user_id = (SELECT auth.uid()) AND public.current_user_is_activated())
+  OR (((SELECT auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin')
+);
+
 CREATE OR REPLACE FUNCTION public.get_my_referral_commission_history()
  RETURNS TABLE(created_at timestamptz, amount numeric, direction text, note text, reference_id uuid)
  LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''

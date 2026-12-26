@@ -514,3 +514,51 @@ html body #publicLanding{
 html body #publicLanding .landing-main{
   background:transparent!important;
 }
+
+
+/* FINAL LANDING BACKGROUND CONTRACT:
+   Activities, Marketplace and FAQ are white. The dark-green background belongs
+   exclusively to the bottom call-to-action/footer (.payruxa-last). */
+html body #publicLanding{
+  background:#ffffff!important;
+  background-image:none!important;
+}
+html body #publicLanding .landing-main{
+  background:#ffffff!important;
+  background-image:none!important;
+}
+html body #publicLanding #landingFeatures,
+html body #publicLanding .landing-features,
+html body #publicLanding #landingMarketplace,
+html body #publicLanding .landing-marketplace-section,
+html body #publicLanding #landingFaq,
+html body #publicLanding .landing-faq{
+  background:#ffffff!important;
+  background-image:none!important;
+  border-color:#e5e7eb!important;
+  box-shadow:none!important;
+}
+html body #publicLanding .landing-feature-image-grid{
+  background:#ffffff!important;
+  background-image:none!important;
+}
+html body #publicLanding .landing-feature-card,
+html body #publicLanding .landing-feature-card:nth-child(n),
+html body #publicLanding .landing-feature-card:hover{
+  background:#ffffff!important;
+  background-image:none!important;
+  border:1px solid #e5e7eb!important;
+  box-shadow:0 8px 24px rgba(15,23,42,.05)!important;
+}
+html body #publicLanding .landing-market-empty,
+html body #publicLanding .landing-faq-list{
+  background:#ffffff!important;
+  background-image:none!important;
+  border-color:#e5e7eb!important;
+  box-shadow:none!important;
+}
+/* Preserve the approved green footer; no other landing section uses this fill. */
+html body #publicLanding > .landing-main > .payruxa-last{
+  background:#064e3b!important;
+  background-image:none!important;
+}

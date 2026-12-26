@@ -13789,3 +13789,6 @@ html body #genzActivationGate #genzActivationForm[hidden]{display:none!important
 html body #genzActivationGate .genz-fast-package-section{
  display:none!important;visibility:hidden!important;pointer-events:none!important
 }
+
+/* Permanently suppress the retired three-tier membership workspace. */
+#memberPlanPage,.member-plan-panel{display:none!important}

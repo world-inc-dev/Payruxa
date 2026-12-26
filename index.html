@@ -62,7 +62,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png?v=1">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
 <link rel="stylesheet" href="./payruxa-platform.css?v=20261226-46">
-<link rel="stylesheet" href="./payruxa-landing-footer.css?v=20261226-2">
+<link rel="stylesheet" href="./payruxa-landing-footer.css?v=20261226-3">
 
 
 
@@ -442,17 +442,29 @@
     <details><summary>How can I get help with my account or a task?<span aria-hidden="true">+</span></summary><p>Use the support or contact options provided inside Payruxa and include the relevant activity or transaction reference. Never share your password or one-time verification codes.</p></details>
    </div>
   </section>
-  <footer class="landing-footer">
-   <div class="landing-footer-card">
-    <div class="landing-footer-main">
-     <a class="landing-brand landing-footer-brand" href="#landingTop" aria-label="Payruxa home"><span class="payruxa-brand-lockup landing-wordmark"><img src="./app-icon.svg?v=22" alt="" width="38" height="38" decoding="async"><strong>Payruxa</strong></span><span class="landing-brand-tagline">A HOME OF DIGITAL INCOME</span></a>
-     <div class="landing-footer-message"><span class="landing-footer-eyebrow">YOUR NEXT STEP STARTS HERE</span><h2>Ready to explore Payruxa?</h2><p>Create your account, activate it, and get started. You can also sign in to continue to your member experience.</p></div>
-     <div class="landing-footer-actions"><button class="landing-footer-create" type="button" data-landing-auth="signup">Create account <span aria-hidden="true">↗</span></button><button class="landing-footer-signin" type="button" data-landing-auth="login">Sign in</button></div>
-    </div>
-    <nav class="landing-footer-links" aria-label="Footer navigation"><a href="#landingFeatures">Activities</a><a href="#landingMarketplace">Marketplace</a><a href="#landingFaq">FAQ</a></nav>
-    <div class="landing-footer-copy"><p>© 2026 Payruxa. All rights reserved.</p><small class="landing-footer-management"><strong>LIFETECH MANAGEMENT</strong></small></div>
-   </div>
-  </footer>
+  <section class="payruxa-last" aria-labelledby="payruxaLastTitle" aria-description="Create your account, activate it, and get started.">
+  <a class="payruxa-last-logo" href="#landingTop" aria-label="Payruxa home">
+    <img src="./app-icon.svg?v=22" alt="Payruxa">
+  </a>
+  <h2 id="payruxaLastTitle">Start with <span>one task</span></h2>
+  <p>Open an account, read today's<br class="payruxa-last-break"> instructions and try the first AI<br class="payruxa-last-break"> question. That's all it takes.</p>
+
+  <div class="payruxa-last-btns">
+    <button class="payruxa-last-blue" type="button" data-landing-auth="signup">Create account</button>
+    <button class="payruxa-last-outline" type="button" data-landing-auth="login">Sign in</button>
+  </div>
+
+  <nav aria-label="Footer navigation">
+    <a href="#landingMarketplace">Shop</a>
+    <a href="#landingFeatures" data-landing-demo>Full demo</a>
+    <a href="#landingFeatures">What you do</a>
+    <a href="#landingFeatures">Courses</a>
+    <a href="#landingFaq">Questions</a>
+  </nav>
+
+  <small>© 2026 Payruxa</small>
+  <a class="payruxa-last-up" href="#landingTop" aria-label="Back to top">↑</a>
+</section>
  </main>
 </div>
 <script id="payruxa-independent-boot-recovery">

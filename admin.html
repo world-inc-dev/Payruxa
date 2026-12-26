@@ -1781,6 +1781,21 @@ footer :is(p,span,small,strong,a),.side-footer :is(p,span,small,strong,a),.termi
 @media(prefers-reduced-transparency:reduce){.admin-login-mode .boot-brand-mark{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.92)!important}}
 </style>
 
+
+<script id="payruxa-admin-pull-refresh-and-back">
+(function(){
+ let sy=0,sx=0,active=false,ready=false;const limit=86;
+ const tip=document.createElement('div');tip.id='pxAdminPullTip';tip.textContent='↓  Pull to refresh';document.body.appendChild(tip);
+ const back=document.createElement('button');back.id='pxAdminBack';back.type='button';back.textContent='← Back';back.addEventListener('click',()=>{if(history.length>1)history.back();else location.href='./';});document.body.appendChild(back);
+ const css=document.createElement('style');css.textContent='#pxAdminPullTip{position:fixed;z-index:99999;top:10px;left:50%;transform:translate(-50%,-160%);opacity:0;padding:10px 16px;border:1px solid #45634d;border-radius:99px;background:#101914;color:#e8f5eb;font:700 12px Inter,system-ui;box-shadow:0 8px 24px #0005;transition:.15s}#pxAdminPullTip.on{transform:translate(-50%,0);opacity:1}#pxAdminBack{position:fixed;z-index:9998;left:14px;bottom:18px;padding:11px 16px;border:1px solid #536b58;border-radius:99px;background:#142119;color:#eaf5ec;font:700 13px Inter,system-ui;box-shadow:0 8px 24px #0005}';document.head.appendChild(css);
+ const top=()=>Math.max(window.scrollY||0,document.scrollingElement?.scrollTop||0)<=2;
+ const skip=t=>!!t?.closest('input,textarea,select,button,a,[contenteditable="true"],[role="dialog"]');
+ window.addEventListener('touchstart',e=>{if(e.touches.length!==1||!top()||skip(e.target))return;sy=e.touches[0].clientY;sx=e.touches[0].clientX;active=true;ready=false;},{passive:true});
+ window.addEventListener('touchmove',e=>{if(!active||e.touches.length!==1)return;const dy=e.touches[0].clientY-sy,dx=e.touches[0].clientX-sx;if(dx>Math.abs(dy)||dy<=0||!top()){active=false;tip.classList.remove('on');return;}if(dy>8){e.preventDefault();tip.classList.add('on');ready=dy>=limit;tip.textContent=ready?'Release to refresh':'↓  Pull to refresh';}},{passive:false});
+ window.addEventListener('touchend',()=>{if(active&&ready){tip.textContent='Refreshing…';location.reload();}else tip.classList.remove('on');active=false;ready=false;},{passive:true});
+ window.addEventListener('touchcancel',()=>{active=false;ready=false;tip.classList.remove('on');},{passive:true});
+})();
+</script>
 </body>
 </html>
 <!-- Pages deployment refresh: 2026-11-26 -->

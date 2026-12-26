@@ -200,16 +200,15 @@ $('marketAdminProductForm')?.addEventListener('submit',async event=>{
   const {error:uploadError}=await sb.storage.from('marketplace-product-images').upload(uploadedPath,file,{cacheControl:'3600',contentType:file.type,upsert:false});
   if(uploadError)throw uploadError;
   const {data:publicImage}=sb.storage.from('marketplace-product-images').getPublicUrl(uploadedPath);
-  setStatus('Publishing product to the Marketplace…');
-  const {data:createdListing,error:listingError}=await sb.from('marketplace_listings').insert({
-   seller_id:seller.user_id,category_id:category.id,listing_type:category.listing_type,title,description,
-   price_amount:price,currency:'UGX',stock_quantity:stock,delivery_type:delivery,
-   cover_image_url:publicImage.publicUrl,status:'approved',approved_at:new Date().toISOString(),approved_by:user.id
-  }).select('id').single();
-  if(listingError){
+  setStatus('Publishing product securely through the administrator service…');
+  const {data:createdListing,error:listingError}=await sb.functions.invoke('admin-management',{body:{
+   action:'create_admin_marketplace_listing',seller_id:seller.user_id,category_id:category.id,title,description,
+   price_amount:price,stock_quantity:stock,delivery_type:delivery,cover_image_url:publicImage.publicUrl
+  }});
+  if(listingError||createdListing?.error){
    await sb.storage.from('marketplace-product-images').remove([uploadedPath]);
    uploadedPath=null;
-   throw listingError;
+   throw listingError||Error(createdListing.error);
   }
   form.reset();
   $('marketAdminProductPreview').hidden=true;

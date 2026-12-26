@@ -42,6 +42,20 @@ class ActivationStatusRecoveryTests(unittest.TestCase):
         self.assertIn("const hasPendingActivation=initialStatus==='pending'||activationPendingAttempt?.userId===member.id;", HTML)
         self.assertIn("const shouldCheckProvider=hasPendingActivation", HTML)
 
+    def test_auth_session_restore_has_a_bounded_timeout(self):
+        self.assertIn("Your sign-in session is taking too long to verify.", HTML)
+        self.assertIn("return await withPayruxaRequestTimeout(", HTML)
+
+    def test_activation_fee_is_loaded_independently_from_checkout_and_status(self):
+        self.assertIn("async function loadActivationFeeDisplay(member=currentMember)", HTML)
+        self.assertIn("activation-price-display", HTML)
+        self.assertIn("Independent activation fee display:", HTML)
+        self.assertIn("if(member?.id&&status!=='verified')void loadActivationFeeDisplay(member);", HTML)
+
+    def test_dashboard_startup_errors_do_not_leave_initial_loading_screen(self):
+        self.assertIn("Payruxa dashboard startup failed:", HTML)
+        self.assertIn("We could not finish checking your account. Tap Retry connection", HTML)
+
     def test_no_separate_activation_frontend_file_is_referenced(self):
         self.assertNotIn("activation.html", HTML)
         self.assertNotIn("activation.js", HTML)

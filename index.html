@@ -62,8 +62,8 @@
 <link rel="icon" type="image/svg+xml" href="https://payruxa.com/app-icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png?v=1">
 <!-- The public landing page uses one authoritative mint-teal stylesheet. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-51">
-<link rel="stylesheet" href="./payruxa-landing-mint-teal.css?v=20261226-7"></head>
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-52">
+<link rel="stylesheet" href="./payruxa-landing-mint-teal.css?v=20261226-8"></head>
 
 <body>
 <div id="genzbagVideoIntro" hidden role="dialog" aria-modal="true" aria-labelledby="gbIntroTitle">
@@ -447,13 +447,18 @@
     <button class="brand-button">
       <span class="payruxa-brand-lockup dashboard-wordmark"><img src="./app-icon.svg?v=22" alt="" width="30" height="30" decoding="async"><strong>Payruxa</strong></span>
     </button>
+    <button class="dashboard-refresh-button" id="dashboardRefreshButton" type="button" aria-label="Refresh dashboard" title="Refresh dashboard">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg><span>Refresh</span>
+    </button>
     <div class="topbar-profile-wrap" id="topbarProfileWrap">
       <button class="topbar-profile" id="topbarProfileButton" type="button" aria-label="Open account menu" title="Account menu" aria-haspopup="menu" aria-expanded="false" aria-controls="topbarProfileDropdown">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.8-3.2 3.3-5 7.2-5s6.4 1.8 7.2 5"></path></svg>
+        <span class="topbar-profile-monogram" aria-hidden="true">P</span>
       </button>
       <div class="topbar-profile-dropdown" id="topbarProfileDropdown" role="menu" aria-labelledby="topbarProfileButton" hidden>
-        <button type="button" class="topbar-profile-menu-item" id="topbarProfileOpen" role="menuitem"><span aria-hidden="true">👤</span> Profile</button>
-        <button type="button" class="topbar-profile-menu-item is-logout" id="topbarProfileLogout" role="menuitem"><span aria-hidden="true">↪</span> Log out</button>
+        <div class="topbar-profile-heading"><span class="topbar-profile-heading-mark" aria-hidden="true">P</span><span><strong>Payruxa account</strong><small>Manage your account</small></span></div>
+        <button type="button" class="topbar-profile-menu-item" id="topbarProfileOpen" role="menuitem"><span class="topbar-profile-menu-icon" aria-hidden="true">◎</span><span>My account</span></button>
+        <button type="button" class="topbar-profile-menu-item" id="topbarProfileRefresh" role="menuitem"><span class="topbar-profile-menu-icon" aria-hidden="true">↻</span><span>Refresh dashboard</span></button>
+        <button type="button" class="topbar-profile-menu-item is-logout" id="topbarProfileLogout" role="menuitem"><span class="topbar-profile-menu-icon" aria-hidden="true">↪</span><span>Sign out</span></button>
       </div>
     </div>
   </div>
@@ -4255,6 +4260,15 @@ document.getElementById('topbarProfileOpen')?.addEventListener('click',()=>{
  target.scrollIntoView({behavior:'auto',block:'start'});
 });
 document.getElementById('topbarProfileLogout')?.addEventListener('click',()=>{closeTopbarProfileDropdown();document.getElementById('logoutButton')?.click();});
+function refreshPayruxaDashboard(){
+ const button=document.getElementById('dashboardRefreshButton');
+ if(button?.dataset.refreshing==='true')return;
+ if(button){button.dataset.refreshing='true';button.disabled=true;button.setAttribute('aria-busy','true');button.querySelector('span').textContent='Refreshing…';}
+ closeTopbarProfileDropdown();
+ window.setTimeout(()=>window.location.reload(),120);
+}
+document.getElementById('dashboardRefreshButton')?.addEventListener('click',refreshPayruxaDashboard);
+document.getElementById('topbarProfileRefresh')?.addEventListener('click',refreshPayruxaDashboard);
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeTopbarProfileDropdown();});
 document.getElementById('profileLogoutButton')?.addEventListener('click',()=>document.getElementById('logoutButton')?.click());
 document.getElementById('logoutButton').addEventListener('click',async e=>{e.preventDefault();closeMenu();const button=e.currentTarget;button.style.pointerEvents='none';try{if(!supabaseClient)throw new Error('Authentication service is unavailable. Please refresh and try again.');intentionalSignOut=true;lastAuthenticatedAt=0;try{sessionStorage.removeItem(LAST_AUTH_KEY);}catch(e){}const {error}=await supabaseClient.auth.signOut();if(error)throw error;currentMember=null;resetMemberWorkspaceToDashboard();currentAvailableBalance=0;currentDirectActiveReferrals=0;activityRows=[];activitySubmissionMap={};if(globalChatChannel){await supabaseClient.removeChannel(globalChatChannel);globalChatChannel=null;}if(globalChatPresence){await supabaseClient.removeChannel(globalChatPresence);globalChatPresence=null;}if(memberConversationChannel){await supabaseClient.removeChannel(memberConversationChannel);memberConversationChannel=null;}currentPrivateConversation=null;teamRows=[];teamCommissionLedger=[];teamCommissionLedgerLoaded=false;teamCommissionLedgerFailed=false;const legacyTeamList=document.getElementById('teamMembersList');if(legacyTeamList)legacyTeamList.innerHTML='<div class="activity-empty">Sign in to view your team.</div>';const teamTableBody=document.getElementById('teamTableBody');if(teamTableBody)teamTableBody.innerHTML='<tr><td colspan="8" class="team-table-message">Sign in to view your team.</td></tr>';renderRankUnavailable('SIGN IN','🔒');document.getElementById('networkMessage').textContent='You are signed out. Sign in to view your account.';setAuthMode('login');requireAuth();showAuthMessage('You have been signed out successfully.','success');}catch(error){console.error('Logout failed:',error);showAuthMessage(error.message||'Could not sign out. Please try again.','error');}finally{button.style.pointerEvents='';}});

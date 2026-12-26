@@ -1,4 +1,4 @@
-const CACHE_NAME = 'payruxa-shell-v153';
+const CACHE_NAME = 'payruxa-shell-v154';
 const BASE_URL = new URL('./', self.location.href);
 const SHELL_URLS = [
   BASE_URL.href,
@@ -38,24 +38,16 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  // Keep installed-app launches lightweight: serve cached shell assets immediately.
-  // The versioned precache is refreshed during service-worker installation, so the
-  // app receives each release without a network revalidation on every asset request.
-  // Always revalidate document navigations first. Stale cached HTML can flash old UI.
+  // HTML navigations must always come from the network. Never replay a cached
+  // homepage or countdown document: stale HTML could prevent the scheduled
+  // pre-launch gate from running or delay the post-launch landing page.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const fresh = await fetch(request, { cache: 'no-store' });
-        if (fresh && fresh.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put(request, fresh.clone()).catch(() => {});
-          await cache.put(BASE_URL.href, fresh.clone()).catch(() => {});
-        }
-        return fresh;
+        return await fetch(request, { cache: 'no-store' });
       } catch (error) {
-        console.warn('[Payruxa] Navigation refresh failed; using cached shell.', error);
-        const cached = await caches.match(request) || await caches.match(BASE_URL.href);
-        return cached || Response.error();
+        console.warn('[Payruxa] Navigation requires a network connection; stale HTML was not served.', error);
+        return Response.error();
       }
     })());
     return;

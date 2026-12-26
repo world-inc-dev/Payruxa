@@ -1806,6 +1806,9 @@ async function showDashboard(){
   const member=verifiedMember||(hasRecentAuthGrace()&&requestedUserId&&currentMember?.id===requestedUserId?currentMember:null);
   if(!member?.id||entryVersion!==dashboardEntryVersion||(requestedUserId&&member.id!==requestedUserId)){if(entryVersion===dashboardEntryVersion)hidePayruxaDashboardLoader();return false;}
   currentMember=member;
+  // Fetch the read-only activation fee independently so a slow account-status or
+  // checkout request cannot leave the fee label stuck on its initial placeholder.
+  if(activationGate?.classList.contains('visible'))void loadActivationFeeDisplay(member);
   if(activeDashboardUserId&&activeDashboardUserId!==member.id)clearDashboardMemberPresentation();
   activeDashboardUserId=member.id;
   if(window.matchMedia('(min-width:900px)').matches)openMenu();else closeMenu();
@@ -1849,7 +1852,24 @@ async function showDashboard(){
   return ready;
  })();
  try{return await dashboardEntryPromise;}
- catch(error){hidePayruxaDashboardLoader();throw error;}
+ catch(error){
+  hidePayruxaDashboardLoader();
+  console.error('Payruxa dashboard startup failed:',error);
+  document.documentElement.classList.remove('genz-app-booting');
+  if(currentMember?.id){
+   const status=document.getElementById('genzActivationStatus');
+   if(status)status.textContent='We could not finish checking your account. Tap Retry connection to try again.';
+   const retry=document.getElementById('genzActivationRefresh');
+   if(retry)retry.textContent='Retry connection';
+   if(activationGate){activationGate.classList.add('visible');activationGate.setAttribute('aria-hidden','false');}
+   if(publicLanding)publicLanding.hidden=true;
+   setPublicShellInert(true);
+  }else{
+   requireAuth();
+   showAuthMessage('We could not verify your sign-in session. Check your connection and sign in again.','error');
+  }
+  return false;
+ }
  finally{if(entryVersion===dashboardEntryVersion){dashboardEntryPromise=null;dashboardEntryUserId='';}}
 }
 function requireAuth(){hidePayruxaDashboardLoader();document.documentElement.classList.remove('payruxa-returning-member');try{sessionStorage.removeItem(LAST_AUTH_USER_KEY);}catch(_){}const dashboard=document.getElementById('dashboard');if(dashboard)dashboard.hidden=true;if(publicLanding)publicLanding.hidden=true;setPublicShellInert(true);hideActivationGate();document.documentElement.classList.remove('genz-app-booting');authGate.style.visibility='';authGate.classList.remove('hidden');}
@@ -2251,13 +2271,35 @@ function hideActivationGate(){document.body.classList.remove('activation-screen-
 async function loadMemberActivationPricing(member=currentMember){
  if(!member?.id||!supabaseClient)return null;
  if(activationOptions&&activationOptionsUserId===member.id&&Array.isArray(activationOptions.packages)&&activationOptions.packages.length&&Array.isArray(activationOptions.channels))return activationOptions;
- // Read-only pricing endpoint: keep display pricing separate from payment-channel checkout state.
- const {data,error}=await supabaseClient.functions.invoke('activation-price-display',{body:{}});
+ // Read-only pricing endpoint: display the configured fee independently of payment-channel checkout.
+ const {data,error}=await withPayruxaRequestTimeout(
+  supabaseClient.functions.invoke('activation-price-display',{body:{}}),
+  'Activation fee lookup timed out. Please retry.',
+  10000
+ );
  if(error)throw Error(data?.error||error.message||'Activation prices are unavailable.');
  if(data?.error)throw Error(data.error);
  if(!Array.isArray(data?.packages)||!data.packages.length)throw Error('Activation prices are unavailable.');
  if(currentMember?.id===member.id)updateActivationCountry(data.country);
  return data;
+}
+async function loadActivationFeeDisplay(member=currentMember){
+ if(!member?.id)return false;
+ const price=document.getElementById('genzActivationSelectedPrice');
+ if(!price)return false;
+ try{
+  const pricing=await loadMemberActivationPricing(member);
+  if(currentMember?.id!==member.id)return false;
+  const item=(pricing?.packages||[]).find(option=>String(option?.package_code||'').toLowerCase()==='activation');
+  const amount=Number(item?.fee_amount),currency=String(item?.fee_currency||'');
+  if(!item||!Number.isFinite(amount)||amount<=0||!currency)throw Error('The activation fee is not configured for your country.');
+  price.textContent=formatActivationPrice(amount,currency);
+  return true;
+ }catch(error){
+  if(currentMember?.id===member.id&&price.textContent==='Checking fee…')price.textContent='Fee temporarily unavailable';
+  console.warn('Independent activation fee display:',error);
+  return false;
+ }
 }
 function renderDashboardActivationStatus(record,error,country,pricing){
  const element=document.getElementById('dashboardActivationStatusValue');
@@ -2302,6 +2344,7 @@ function restoreActivationPhoneEntry(){
 function renderActivationGate(record,error,country){
  const member=currentMember;
  const status=String(record?.status||'not_submitted').toLowerCase();
+ if(member?.id&&status!=='verified')void loadActivationFeeDisplay(member);
  const paymentNumberEntry=document.getElementById('genzActivationPhoneEntry');
  if(paymentNumberEntry)paymentNumberEntry.hidden=status==='verified'||status==='pending'||
   (!activationPhoneEntryActive&&(!!error||(status==='not_submitted'&&activationPendingAttempt?.userId===member?.id)));
@@ -2957,7 +3000,13 @@ async function ensureMemberSession(){
   }
   return null; // Cached UI may remain visible during auth grace, but protected reads require a live session.
  })();
- try{return await memberSessionCheck;}finally{memberSessionCheck=null;}
+ try{
+  return await withPayruxaRequestTimeout(
+   memberSessionCheck,
+   'Your sign-in session is taking too long to verify. Check your connection and retry.',
+   12000
+  );
+ }finally{memberSessionCheck=null;}
 }
 function beginAuthGrace(){
  if(intentionalSignOut)return false;

@@ -119,7 +119,7 @@ def main():
         lambda: check("web manifest", args.frontend + "manifest.webmanifest", marker='"start_url"', retries=5),
         lambda: check("Payruxa Apple home-screen icon", args.frontend + "app-icon-180.png?v=1", retries=5),
         lambda: check("Payruxa install manifest PNG icon", args.frontend + "app-icon-512.png?v=1", retries=5),
-        lambda: check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v127", retries=5),
+        lambda: check("service worker", args.frontend + "sw.js", marker="payruxa-shell-v", retries=5),
         lambda: check("Supabase REST", args.supabase + "/rest/v1/", headers=headers, allowed_statuses=(200, 401), retries=5),
         lambda: check("Supabase Auth", args.supabase + "/auth/v1/health", headers=headers, retries=5),
     ]

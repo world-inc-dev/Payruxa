@@ -358,7 +358,7 @@
     <h2 id="pxSamplesTitle">A glimpse of what you can do.</h2>
     <p>Swipe through example screens. These are previews—not live tasks, verified reviews, real chat users or playable audio.</p>
    </div>
-   <div style="display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:14px!important;padding:10px 2px 20px!important;width:100%!important;box-sizing:border-box!important">
+   <div id="pxAuto" style="display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:14px!important;padding:10px 2px 20px!important;width:100%!important;box-sizing:border-box!important">
 
 <div style="flex:0 0 86%!important;width:86%!important;max-width:86%!important;background:#111e33!important;border:1px solid #8a6d1f!important;border-radius:22px!important;padding:22px!important;color:#fff!important;box-sizing:border-box!important">
 <small style="color:#cbd5e1!important">🤖 AI Training · choose the best reply</small>
@@ -8027,6 +8027,24 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
  }),{threshold:.5});
  root.querySelectorAll('.landing-brand-tagline').forEach(el=>taglineObserver.observe(el));
 })();
+<script>
+const px=document.getElementById('pxAuto');
+let pxPause=false;
+px.addEventListener('touchstart',()=>pxPause=true,{passive:true});
+px.addEventListener('touchend',()=>setTimeout(()=>pxPause=false,3000),{passive:true});
+
+setInterval(()=>{
+  if(pxPause) return;
+  const card=px.children[0];
+  const step=card.offsetWidth+14;
+  if(px.scrollLeft+px.clientWidth>=px.scrollWidth-10){
+    px.scrollTo({left:0,behavior:'smooth'});
+  }else{
+    px.scrollBy({left:step,behavior:'smooth'});
+  }
+},3000);
+</script>
+
 </script>
 
 </body>

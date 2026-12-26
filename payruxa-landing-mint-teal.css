@@ -494,3 +494,18 @@ html body #publicLanding .px-top nav button:first-child{color:#fff!important}
 @media(max-width:430px){
  html body #publicLanding .px-top nav button:first-child{border-color:#7f96b1!important;background:transparent!important;color:#fff!important}
 }
+
+
+/* User-approved soft mint, aqua and ice-blue ambient page background. */
+html body,
+html body #publicLanding{
+  background:
+    radial-gradient(circle at 15% 5%, rgba(0, 200, 150, 0.35), transparent 40%),
+    radial-gradient(circle at 90% 30%, rgba(0, 180, 255, 0.22), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(0, 200, 150, 0.25), transparent 45%),
+    linear-gradient(160deg, #eafff5, #f7fffb 45%, #e8f8ff)!important;
+  background-attachment:fixed!important;
+}
+html body #publicLanding .landing-main{
+  background:transparent!important;
+}

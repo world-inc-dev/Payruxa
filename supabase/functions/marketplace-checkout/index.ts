@@ -266,30 +266,24 @@ Deno.serve(async (req: Request) => {
   if (!listing || listing.status !== "approved" || listing.currency !== "UGX") {
     return json({ error: "This listing is not available for Uganda mobile-money checkout." }, 400);
   }
-  let shippingDetails: JsonRecord = {};
-  if (listing.listing_type === "physical") {
-    const rawShipping = isRecord(body.shipping_details) ? body.shipping_details : {};
-    const recipientName = typeof rawShipping.recipient_name === "string"
-      ? rawShipping.recipient_name.trim()
-      : "";
-    const address = typeof rawShipping.address === "string"
-      ? rawShipping.address.trim()
-      : "";
-    const district = typeof rawShipping.district === "string"
-      ? rawShipping.district.trim()
-      : "";
-    const deliveryPhone = normalizeUgandaMobileNumber(rawShipping.contact_phone);
-    if (recipientName.length < 2 || recipientName.length > 100 || address.length < 10 ||
-        address.length > 500 || district.length < 2 || district.length > 100 || !deliveryPhone) {
-      return json({ error: "Complete valid delivery details for this physical listing." }, 400);
-    }
-    shippingDetails = {
-      recipient_name: recipientName,
-      address,
-      district,
-      contact_phone: deliveryPhone,
-    };
+  const rawCustomerDetails = isRecord(body.shipping_details) ? body.shipping_details : {};
+  const recipientName = typeof rawCustomerDetails.recipient_name === "string"
+    ? rawCustomerDetails.recipient_name.trim()
+    : "";
+  const customerLocation = typeof rawCustomerDetails.location === "string"
+    ? rawCustomerDetails.location.trim()
+    : "";
+  const customerPhone = normalizeUgandaMobileNumber(rawCustomerDetails.contact_phone);
+  if (recipientName.length < 2 || recipientName.length > 100 ||
+      customerLocation.length < 2 || customerLocation.length > 200 ||
+      !customerPhone || customerPhone !== payerPhone) {
+    return json({ error: "Enter a valid name, phone number and location for this order." }, 400);
   }
+  const shippingDetails: JsonRecord = {
+    recipient_name: recipientName,
+    location: customerLocation,
+    contact_phone: customerPhone,
+  };
 
   const paymentReference = "GB-MP-" + crypto.randomUUID().toUpperCase();
   const { data: intent, error: intentError } = await admin.rpc("marketplace_create_checkout", {

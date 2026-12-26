@@ -1204,7 +1204,7 @@
         <div id="taskWithdrawalBalances" aria-live="polite"><p class="withdraw-status-line">Loading your task earnings…</p></div>
       </section>
       <div class="withdraw-info-card"><span>WALLET BALANCE</span><strong id="withdrawAvailableBalance">UGX 0</strong></div>
-      <div class="withdraw-info-grid"><div class="withdraw-info-card withdraw-minimum-card"><span>MINIMUM PAYOUT</span><strong>UGX 21,000</strong><small>Available balance must also cover the 0.5% service fee.</small></div></div>
+      <div class="withdraw-info-grid"><div class="withdraw-info-card withdraw-minimum-card"><span>MINIMUM PAYOUT</span><strong>UGX 21,000</strong><small>Available balance must also cover the tiered service fee (UGX 1,000 below UGX 50,000; UGX 1,500 plus 0.5% at or above UGX 50,000).</small></div></div>
       <div class="withdraw-safety-card" hidden><span class="withdraw-safety-icon">🔒</span><div><h3>Safety Note</h3><p>Payouts go to <strong id="withdrawSafetyPhone">the mobile-money number you enter above</strong>. Check the number carefully before submitting.</p></div></div>
       <section id="withdrawSuccessCard" class="withdraw-success-card" role="status" aria-live="polite" hidden>
         <div class="withdraw-success-heading"><span class="withdraw-success-check">✓</span><h3>Withdrawal Initiated Successfully</h3></div>
@@ -5275,7 +5275,7 @@ document.getElementById('withdrawRequestButton')?.addEventListener('click',async
   if(/at least \d+ active direct referrals?/i.test(detail)){
    msg.textContent='Your withdrawal request is not eligible yet. Please review your account requirements or contact support.';
   }else if(/insufficient.*balance|available balance/i.test(detail)){
-   msg.textContent=detail||'Your Available Balance must cover the requested payout and the separate 0.5% service fee.';
+   msg.textContent=detail||'Your Available Balance must cover the requested payout and the separate tiered service fee.';
   }else{
    msg.textContent=detail||'Your withdrawal request could not be submitted. Please check your eligibility and try again.';
   }

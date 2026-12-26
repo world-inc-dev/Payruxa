@@ -352,57 +352,6 @@
    </div>
   </section>
 
-  <section class="px-sample-showcase" aria-labelledby="pxSamplesTitle">
-   <div class="px-sample-heading">
-    <small>ACTIVITY PREVIEWS · SAMPLE CONTENT</small>
-    <h2 id="pxSamplesTitle">A glimpse of what you can do.</h2>
-    <p>Swipe through example screens. These are previews—not live tasks, verified reviews, real chat users or playable audio.</p>
-   </div>
-   <div id="pxAuto" style="display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:14px!important;padding:10px 2px 20px!important;width:100%!important;box-sizing:border-box!important">
-
-<div style="flex:0 0 86%!important;width:86%!important;max-width:86%!important;background:#111e33!important;border:1px solid #8a6d1f!important;border-radius:22px!important;padding:22px!important;color:#fff!important;box-sizing:border-box!important">
-<small style="color:#cbd5e1!important">🤖 AI Training · choose the best reply</small>
-<h3 style="color:#fff!important;margin:10px 0!important">Which reply is safer?</h3>
-<p style="color:#cbd5e1!important;border:1px solid #334155!important;border-radius:12px!important;padding:12px!important">A — “Send your password to verify your account.”</p>
-<p style="color:#fff!important;border:1px solid #22c55e!important;border-radius:12px!important;padding:12px!important">✓ B — “Keep your password private, always.”</p>
-</div>
-
-<div style="flex:0 0 86%!important;width:86%!important;max-width:86%!important;background:#111e33!important;border:1px solid #8a6d1f!important;border-radius:22px!important;padding:22px!important;color:#fff!important;box-sizing:border-box!important">
-<small style="color:#cbd5e1!important">🏨 Hotel Review · sample review layout</small>
-<h3 style="color:#fff!important;margin:10px 0!important">Kampala City Hotel</h3>
-<div style="color:#d4af37!important;font-size:28px!important">★★★★☆</div>
-<p style="color:#cbd5e1!important">Comfortable · Good service · Noisy road</p>
-<small style="color:#94a3b8!important">Illustrative only—submit reviews based on genuine stays.</small>
-</div>
-
-<div style="flex:0 0 86%!important;width:86%!important;max-width:86%!important;background:#111e33!important;border:1px solid #8a6d1f!important;border-radius:22px!important;padding:22px!important;color:#fff!important;box-sizing:border-box!important">
-<small style="color:#cbd5e1!important">📱 App Review · your experience</small>
-<h3 style="color:#fff!important;margin:10px 0!important">Was this app easy to use?</h3>
-<div style="color:#d4af37!important;font-size:28px!important">★★★★★</div>
-<p style="color:#cbd5e1!important">Simple · Quick · Useful</p>
-<small style="color:#94a3b8!important">Example feedback tags, not a real submitted review.</small>
-</div>
-
-<div style="flex:0 0 86%!important;width:86%!important;max-width:86%!important;background:#111e33!important;border:1px solid #8a6d1f!important;border-radius:22px!important;padding:22px!important;color:#fff!important;box-sizing:border-box!important">
-<small style="color:#cbd5e1!important">🎧 Audio Preview · listening activity</small>
-<h3 style="color:#fff!important;margin:10px 0!important">Preview clip — sample player</h3>
-<div style="color:#d4af37!important;font-size:34px!important;letter-spacing:4px!important">▂▅▃▇▅▆▂▅</div>
-<small style="color:#94a3b8!important">Waveform is decorative; no audio is playing.</small>
-</div>
-
-<div style="flex:0 0 86%!important;width:86%!important;max-width:86%!important;background:#111e33!important;border:1px solid #8a6d1f!important;border-radius:22px!important;padding:22px!important;color:#fff!important;box-sizing:border-box!important">
-<small style="color:#cbd5e1!important">💬 Global Chat · sample conversation</small>
-<h3 style="color:#fff!important;margin:10px 0!important">Emma · Berlin, Germany</h3>
-<p style="color:#cbd5e1!important;background:#1e293b!important;border-radius:14px!important;padding:12px!important">Hello! What do you enjoy doing in Uganda?</p>
-<p style="color:#0b1526!important;background:#d4af37!important;border-radius:14px!important;padding:12px!important;text-align:right!important">I enjoy music and meeting new people. And you?</p>
-<small style="color:#94a3b8!important">Fictional demo text—not a real member or live message.</small>
-</div>
-
-</div>
-
-   <p class="px-sample-swipe-hint" aria-hidden="true">← Swipe to preview activities →</p>
-  </section>
-
   <section class="landing-features" id="landingFeatures" aria-labelledby="landingFeaturesTitle">
    <div class="landing-section-heading">
     <span class="landing-eyebrow">EXPLORE PAYRUXA</span>
@@ -8027,23 +7976,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
  }),{threshold:.5});
  root.querySelectorAll('.landing-brand-tagline').forEach(el=>taglineObserver.observe(el));
 })();
-<script>
-const px=document.getElementById('pxAuto');
-let pxPause=false;
-px.addEventListener('touchstart',()=>pxPause=true,{passive:true});
-px.addEventListener('touchend',()=>setTimeout(()=>pxPause=false,3000),{passive:true});
-
-setInterval(()=>{
-  if(pxPause) return;
-  const card=px.children[0];
-  const step=card.offsetWidth+14;
-  if(px.scrollLeft+px.clientWidth>=px.scrollWidth-10){
-    px.scrollTo({left:0,behavior:'smooth'});
-  }else{
-    px.scrollBy({left:step,behavior:'smooth'});
-  }
-},3000);
-</script>
 
 </script>
 

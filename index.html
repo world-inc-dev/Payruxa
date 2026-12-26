@@ -33,7 +33,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./app-icon-512.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png?v=1">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-35">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-36">
 
 
 
@@ -583,7 +583,7 @@
 
 <header class="topbar">
   <div class="header-left">
-    <button class="icon-btn" id="menuButton" aria-label="Open menu" aria-expanded="false">
+    <button class="icon-btn" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
         <path d="M4 6h16M4 12h16M4 18h16"/>
       </svg>
@@ -591,6 +591,11 @@
 
   </div>
   <div class="header-right">
+    <button class="icon-btn desktop-fullscreen-btn" id="dashboardFullscreenButton" type="button" aria-label="Enter full screen" title="Enter full screen">
+      <svg id="dashboardFullscreenIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/>
+      </svg>
+    </button>
     <button class="icon-btn" id="notificationsButton" type="button" aria-label="Notifications" title="Notifications">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
@@ -3076,6 +3081,34 @@ window.addEventListener('resize',()=>{
  if(window.matchMedia('(max-width:899px)').matches)closeMenu();
  else syncMenuState();
 },{passive:true});
+
+// Keep a dependable way back to navigation on every dashboard activity.
+// The menu control remains available when a route closes the sidebar.
+const dashboardFullscreenButton=document.getElementById('dashboardFullscreenButton');
+const dashboardFullscreenIcon=document.getElementById('dashboardFullscreenIcon');
+function syncDashboardFullscreenControl(){
+ const active=Boolean(document.fullscreenElement);
+ const label=active?'Exit full screen':'Enter full screen';
+ if(dashboardFullscreenButton){
+  dashboardFullscreenButton.setAttribute('aria-label',label);
+  dashboardFullscreenButton.setAttribute('title',label);
+  dashboardFullscreenButton.setAttribute('aria-pressed',String(active));
+ }
+ if(dashboardFullscreenIcon){
+  dashboardFullscreenIcon.innerHTML=active
+   ?'<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>'
+   :'<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/>';
+ }
+}
+dashboardFullscreenButton?.addEventListener('click',async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
+ }catch(error){console.warn('Desktop full-screen mode is unavailable in this browser:',error);}
+ syncDashboardFullscreenControl();
+});
+document.addEventListener('fullscreenchange',syncDashboardFullscreenControl);
+syncDashboardFullscreenControl();
 function applyPayruxaTheme(theme){
  const selected=theme==='dark'?'dark':'light';
  document.documentElement.setAttribute('data-payruxa-theme',selected);

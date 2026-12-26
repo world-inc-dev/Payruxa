@@ -14283,27 +14283,3 @@ html body #featureWorkspace .feature-table th{font-size:13px!important}
  #publicLanding .landing-journey-list h3{font-size:15px}
  #publicLanding .landing-journey-list p{font-size:12px}
 }
-
-
-/* LANDING FOOTER — expanded blue conversion card */
-#publicLanding .landing-footer{display:block!important;width:100%;padding:54px max(18px,calc((100% - 1180px)/2)) 34px!important;background:transparent!important;border:0!important;border-radius:0!important;color:#fff!important}
-#publicLanding .landing-footer-card{width:100%;max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,58px);overflow:hidden;border:1px solid rgba(255,255,255,.24);border-radius:30px;background:linear-gradient(128deg,#102f68 0%,#174f91 48%,#246bb0 100%);box-shadow:0 24px 60px rgba(24,65,120,.2);color:#fff;text-align:left}
-#publicLanding .landing-footer-main{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(250px,1.5fr) auto;align-items:center;gap:30px}
-#publicLanding .landing-footer .landing-brand{align-items:flex-start}
-#publicLanding .landing-footer .landing-brand-tagline{color:#d5e7fb!important}
-#publicLanding .landing-footer-message{max-width:480px}
-#publicLanding .landing-footer-eyebrow{display:block;margin-bottom:10px;color:#b8d9ff;font-size:10px;font-weight:800;letter-spacing:.16em}
-#publicLanding .landing-footer-message h2{margin:0 0 10px;color:#fff;font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.12;letter-spacing:-.04em}
-#publicLanding .landing-footer-message p{margin:0;color:#e1edfb;font-size:14px;line-height:1.7}
-#publicLanding .landing-footer-actions{display:flex;flex-direction:column;gap:10px;min-width:170px}
-#publicLanding .landing-footer-actions button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 20px;border:1px solid rgba(255,255,255,.55);border-radius:13px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-#publicLanding .landing-footer-actions button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.16)}
-#publicLanding .landing-footer-create{background:#fff!important;color:#174f91!important;border-color:#fff!important}
-#publicLanding .landing-footer-signin{background:rgba(255,255,255,.1)!important;color:#fff!important}
-#publicLanding .landing-footer .landing-footer-links{justify-content:flex-start;margin-top:38px;padding-top:23px;border-top:1px solid rgba(255,255,255,.2)}
-#publicLanding .landing-footer .landing-footer-links a{color:#e2edfb!important;font-size:12px}
-#publicLanding .landing-footer .landing-footer-copy{align-items:flex-start;max-width:none;margin-top:18px}
-#publicLanding .landing-footer .landing-footer-copy p{color:#d3e4f7!important;font-size:11px}
-#publicLanding .landing-footer .landing-footer-management strong{color:#fff!important;font-size:10px}
-@media(max-width:760px){#publicLanding .landing-footer{padding:34px 16px 24px!important}#publicLanding .landing-footer-card{padding:28px 22px;border-radius:23px}#publicLanding .landing-footer-main{grid-template-columns:1fr;gap:24px}#publicLanding .landing-footer .landing-brand{align-items:flex-start}#publicLanding .landing-footer-actions{flex-direction:row;flex-wrap:wrap}#publicLanding .landing-footer-actions button{flex:1;min-width:130px}#publicLanding .landing-footer .landing-footer-links{margin-top:28px}}
-@media(prefers-reduced-motion:reduce){#publicLanding .landing-footer-actions button{transition:none}}

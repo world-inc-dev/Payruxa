@@ -92,3 +92,30 @@ html body #publicLanding .landing-footer .landing-footer-management strong{
   html body #publicLanding .landing-footer-actions button{transition:none!important}
   html body #publicLanding .landing-footer-actions button:hover{transform:none!important}
 }
+
+/* Single authoritative footer layer: prevent legacy shell clipping or visibility rules. */
+html body #publicLanding:not([hidden]),
+html body #publicLanding:not([hidden]) .landing-main{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+html body #publicLanding:not([hidden]) footer.landing-footer,
+html body #publicLanding:not([hidden]) footer.landing-footer .landing-footer-card{
+  display:block!important;
+  position:relative!important;
+  visibility:visible!important;
+  opacity:1!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  clip-path:none!important;
+  transform:none!important;
+}
+html body #publicLanding:not([hidden]) footer.landing-footer{
+  z-index:2!important;
+  clear:both!important;
+}
+html body #publicLanding:not([hidden]) footer.landing-footer .landing-footer-card{
+  isolation:isolate!important;
+}

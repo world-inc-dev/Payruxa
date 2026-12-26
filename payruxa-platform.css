@@ -14223,3 +14223,94 @@ html body #featureWorkspace .feature-table th{font-size:13px!important}
 /* Payruxa activity preview carousel: override parent landing/grid layout rules. */
 
 /* payruxa-marketplace-admin-curated-empty-state-v1 — legacy selector removed; retain contract marker only. */
+
+
+/* PAYRUXA DASHBOARD FINAL OVERRIDES — 2026-12-26.
+   Keep this block last so earlier legacy selectors cannot flatten controls. */
+html body .topbar .dashboard-refresh-button{
+  appearance:none!important;-webkit-appearance:none!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  min-width:94px!important;min-height:40px!important;padding:0 13px!important;
+  border:1px solid #d5e5df!important;border-radius:12px!important;
+  background:linear-gradient(135deg,#ffffff 0%,#f0fdf7 100%)!important;
+  color:#075b45!important;-webkit-text-fill-color:#075b45!important;
+  font:700 12px/1 Manrope,Arial,sans-serif!important;
+  box-shadow:0 3px 10px rgba(6,78,59,.08)!important;cursor:pointer!important;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
+}
+html body .topbar .dashboard-refresh-button svg{
+  display:block!important;width:17px!important;height:17px!important;flex:0 0 17px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body .topbar .dashboard-refresh-button:hover:not(:disabled){
+  background:#e8f8f0!important;border-color:#80c9a8!important;box-shadow:0 5px 14px rgba(6,78,59,.13)!important;transform:translateY(-1px)!important;
+}
+html body .topbar .dashboard-refresh-button:focus-visible{
+  outline:3px solid rgba(16,185,129,.25)!important;outline-offset:2px!important;
+}
+html body .topbar .dashboard-refresh-button:disabled{opacity:.72!important;cursor:wait!important}
+html body .topbar .topbar-profile{
+  display:grid!important;place-items:center!important;overflow:hidden!important;
+  width:42px!important;height:42px!important;min-width:42px!important;
+  border:1px solid #b7e2cf!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#087b5a 0%,#064e3b 100%)!important;
+  color:#ffffff!important;box-shadow:0 4px 12px rgba(6,78,59,.2)!important;
+}
+html body .topbar .topbar-profile:hover,
+html body .topbar .topbar-profile[aria-expanded="true"]{
+  background:linear-gradient(145deg,#09966b 0%,#075b45 100%)!important;
+  border-color:#80d2ae!important;box-shadow:0 6px 16px rgba(6,78,59,.25)!important;
+}
+html body .topbar .topbar-profile-monogram{
+  display:grid!important;place-items:center!important;width:100%!important;height:100%!important;
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+  font:800 16px/1 Manrope,Arial,sans-serif!important;letter-spacing:.3px!important;
+}
+html body .topbar .topbar-profile-dropdown{
+  width:238px!important;padding:9px!important;gap:4px!important;
+  border:1px solid #e0eae5!important;border-radius:16px!important;
+  background:#ffffff!important;box-shadow:0 18px 44px rgba(15,45,35,.18)!important;
+}
+html body .topbar .topbar-profile-dropdown[hidden]{display:none!important}
+html body .topbar .topbar-profile-heading{
+  display:flex!important;align-items:center!important;gap:11px!important;
+  padding:10px 9px 13px!important;margin-bottom:4px!important;
+  border-bottom:1px solid #edf2ef!important;
+}
+html body .topbar .topbar-profile-heading-mark{
+  display:grid!important;place-items:center!important;flex:0 0 36px!important;width:36px!important;height:36px!important;
+  border-radius:11px!important;background:#eaf7f0!important;color:#075b45!important;
+  font:800 14px/1 Manrope,Arial,sans-serif!important;
+}
+html body .topbar .topbar-profile-heading>span:last-child{display:grid!important;gap:3px!important}
+html body .topbar .topbar-profile-heading strong{
+  color:#12372b!important;font:800 12px/1.3 Manrope,Arial,sans-serif!important;
+}
+html body .topbar .topbar-profile-heading small{
+  color:#718078!important;font:500 10px/1.4 Manrope,Arial,sans-serif!important;
+}
+html body .topbar .topbar-profile-menu-item{
+  display:flex!important;align-items:center!important;gap:11px!important;
+  width:100%!important;min-height:43px!important;padding:9px 10px!important;
+  border:0!important;border-radius:10px!important;background:#ffffff!important;
+  color:#29483b!important;-webkit-text-fill-color:#29483b!important;
+  text-align:left!important;font:700 12px/1.2 Manrope,Arial,sans-serif!important;cursor:pointer!important;
+}
+html body .topbar .topbar-profile-menu-item:hover,
+html body .topbar .topbar-profile-menu-item:focus-visible{
+  background:#f0f8f3!important;color:#075b45!important;outline:none!important;
+}
+html body .topbar .topbar-profile-menu-icon{
+  display:grid!important;place-items:center!important;flex:0 0 28px!important;width:28px!important;height:28px!important;
+  border-radius:9px!important;background:#edf7f1!important;color:#087b5a!important;font-size:17px!important;
+}
+html body .topbar .topbar-profile-menu-item.is-logout{
+  margin-top:4px!important;border-top:1px solid #edf2ef!important;border-radius:0 0 10px 10px!important;
+  color:#b42332!important;-webkit-text-fill-color:#b42332!important;
+}
+@media(max-width:600px){
+ html body .topbar .dashboard-refresh-button{min-width:40px!important;width:40px!important;padding:0!important;border-radius:12px!important}
+ html body .topbar .dashboard-refresh-button span{display:none!important}
+ html body .topbar .topbar-profile{width:40px!important;height:40px!important;min-width:40px!important}
+ html body .topbar .topbar-profile-dropdown{width:226px!important;right:0!important}
+}

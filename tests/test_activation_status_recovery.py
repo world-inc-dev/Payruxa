@@ -56,6 +56,11 @@ class ActivationStatusRecoveryTests(unittest.TestCase):
         self.assertIn("Payruxa dashboard startup failed:", HTML)
         self.assertIn("We could not finish checking your account. Tap Retry connection", HTML)
 
+    def test_retry_restarts_dashboard_after_startup_failure(self):
+        self.assertIn("window.__payruxaDashboardStartupRecoveryRequired=true", HTML)
+        self.assertIn("window.__payruxaDashboardStartupRecoveryRequired=false", HTML)
+        self.assertIn("await showDashboard();", HTML)
+
     def test_no_separate_activation_frontend_file_is_referenced(self):
         self.assertNotIn("activation.html", HTML)
         self.assertNotIn("activation.js", HTML)

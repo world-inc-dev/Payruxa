@@ -56,7 +56,7 @@
     .timer-heading{margin:0 0 22px;color:#c5d2ee;font-size:10px;font-weight:900;letter-spacing:2.2px;text-transform:uppercase}
     .timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,16px)}
     .unit{min-width:0;padding:clamp(15px,3vw,24px) 8px 17px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(4,17,47,.42)}
-    .number{display:block;font-variant-numeric:tabular-nums;font-size:clamp(34px,8vw,66px);line-height:1;font-weight:900;letter-spacing:-2px;color:#fff}\n    #count-days{color:#ff75b0}\n    #count-hours{color:#ffb65f}\n    #count-minutes{color:#80aaff}\n    #count-seconds{color:#8ef0c1}
+    .number{display:block;font-variant-numeric:tabular-nums;font-size:clamp(34px,8vw,66px);line-height:1;font-weight:900;letter-spacing:-2px;color:#fff}\n    #count-days{color:#ff75b0!important;-webkit-text-fill-color:#ff75b0!important}\n    #count-hours{color:#ffb65f!important;-webkit-text-fill-color:#ffb65f!important}\n    #count-minutes{color:#80aaff!important;-webkit-text-fill-color:#80aaff!important}\n    #count-seconds{color:#8ef0c1!important;-webkit-text-fill-color:#8ef0c1!important}
     .unit-label{display:block;margin-top:12px;color:#aebfe2;font-size:9px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
     .state{display:inline-flex;align-items:center;gap:9px;margin-top:22px;color:#ffcf9e;font-size:10px;font-weight:900;letter-spacing:1.2px}
     .state-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px rgba(255,155,54,.6)}
@@ -129,10 +129,10 @@
       <section class="timer-wrap" aria-label="Launch countdown preview">
         <p class="timer-heading">The launch countdown</p>
         <div class="timer" id="launch-countdown" aria-label="Live countdown to the Payruxa launch">
-          <div class="unit"><span class="number" id="count-days">21</span><span class="unit-label">Days</span></div>
-          <div class="unit"><span class="number" id="count-hours">00</span><span class="unit-label">Hours</span></div>
-          <div class="unit"><span class="number" id="count-minutes">00</span><span class="unit-label">Minutes</span></div>
-          <div class="unit"><span class="number" id="count-seconds">00</span><span class="unit-label">Seconds</span></div>
+          <div class="unit"><span class="number" id="count-days" style="color:#ff75b0!important;-webkit-text-fill-color:#ff75b0!important">21</span><span class="unit-label">Days</span></div>
+          <div class="unit"><span class="number" id="count-hours" style="color:#ffb65f!important;-webkit-text-fill-color:#ffb65f!important">00</span><span class="unit-label">Hours</span></div>
+          <div class="unit"><span class="number" id="count-minutes" style="color:#80aaff!important;-webkit-text-fill-color:#80aaff!important">00</span><span class="unit-label">Minutes</span></div>
+          <div class="unit"><span class="number" id="count-seconds" style="color:#8ef0c1!important;-webkit-text-fill-color:#8ef0c1!important">00</span><span class="unit-label">Seconds</span></div>
         </div>
         <div class="state"><span class="state-dot" aria-hidden="true"></span> COUNTING DOWN TO THE PAYRUXA LAUNCH</div>
         <p class="note">When the countdown reaches zero, this page will automatically take you to the Payruxa landing page.</p>

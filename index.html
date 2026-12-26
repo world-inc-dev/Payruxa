@@ -2247,6 +2247,12 @@ function startActivationRealtime(member){
 function setActivationStep(step){
  if(step==='overview'||step==='packages')step='methods';
  if(!['methods','instructions'].includes(step))step='methods';
+ // Resolve activation-step elements inside this function. These names are not
+ // global variables; relying on implicit element globals throws ReferenceError
+ // in Safari and prevents the activation status check from completing.
+ const methodsSection=document.getElementById('genzActivationPaymentMethods');
+ const instructions=document.getElementById('genzActivationInstructions');
+ const activationForm=document.getElementById('genzActivationForm');
  if(methodsSection){
   methodsSection.hidden=step!=='methods';
   methodsSection.style.setProperty('width','100%','important');

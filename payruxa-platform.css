@@ -13906,3 +13906,14 @@ html body #menuButton{cursor:pointer!important}
 @media(max-width:899px){
  html body #dashboardFullscreenButton{display:none!important}
 }
+
+
+/* Final activation regression guard: package containers are retired and must never paint, even during async startup. */
+html body #genzActivationGate #genzActivationPackages,
+html body #genzActivationGate #genzActivationMethodPackageSummary,
+html body #genzActivationGate [class*="activation-package"],
+html body #genzActivationGate [class*="fast-package"],
+html body #genzActivationGate [id*="activation-package"],
+html body #genzActivationGate [id*="fast-package"]{
+ display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}

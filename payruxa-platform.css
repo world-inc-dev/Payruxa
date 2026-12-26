@@ -13917,3 +13917,183 @@ html body #genzActivationGate [id*="activation-package"],
 html body #genzActivationGate [id*="fast-package"]{
  display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
 }
+
+
+/* PAYRUXA ACTIVITY PAGES — clean, readable, spacious dashboard system */
+html body #featureWorkspace:not([hidden]){
+  box-sizing:border-box!important;width:min(100%,1320px)!important;max-width:1320px!important;
+  margin:0 auto!important;padding:clamp(18px,2.4vw,34px)!important;gap:22px!important;
+  color:#15251f!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+html body #featureWorkspace .feature-workspace-head{display:flex!important;align-items:center!important;gap:14px!important;margin:0 0 4px!important}
+html body #featureWorkspace .feature-icon{width:54px!important;height:54px!important;display:grid!important;place-items:center!important;border-radius:17px!important;font-size:26px!important;background:#e6f4ec!important;color:#07563e!important}
+html body #featureWorkspace .feature-workspace-head h2,
+html body #featureWorkspace #featureTitle{font-size:clamp(26px,3vw,34px)!important;line-height:1.15!important;letter-spacing:-.8px!important;font-weight:850!important;color:#102d22!important;margin:0!important}
+html body #featureWorkspace #featureDescription{font-size:16px!important;line-height:1.65!important;color:#68766f!important;margin:0 0 8px!important;max-width:760px!important}
+html body #featureWorkspace .feature-notice{font-size:14px!important;line-height:1.6!important;padding:14px 16px!important;border-radius:14px!important}
+html body #featureWorkspace .feature-detail-panel,
+html body #featureWorkspace .leaderboard-panel,
+html body #featureWorkspace #withdrawalRulesPanel{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0!important;
+  padding:clamp(20px,2.6vw,30px)!important;border:1px solid #e5ebe7!important;border-radius:22px!important;
+  background:#fff!important;color:#1a2b23!important;box-shadow:0 12px 36px rgba(20,45,32,.055)!important;
+}
+html body #featureWorkspace .feature-detail-panel h3{font-size:clamp(21px,2vw,25px)!important;line-height:1.25!important;font-weight:800!important;color:#153b2b!important;margin:0 0 10px!important}
+html body #featureWorkspace .feature-detail-panel p{font-size:15px!important;line-height:1.7!important;color:#68766f!important;margin:0 0 18px!important}
+html body #featureWorkspace .feature-stat-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:0 0 24px!important;
+}
+html body #featureWorkspace .feature-stat-grid>div{
+  min-width:0!important;padding:18px!important;border:1px solid #e5eee8!important;border-radius:16px!important;
+  background:linear-gradient(145deg,#f8fcf9,#f0f7f2)!important;
+}
+html body #featureWorkspace .feature-stat-grid small{display:block!important;font-size:11px!important;line-height:1.4!important;letter-spacing:.8px!important;font-weight:800!important;color:#6d7e73!important;margin-bottom:8px!important}
+html body #featureWorkspace .feature-stat-grid strong{display:block!important;font-size:clamp(20px,2.4vw,27px)!important;line-height:1.2!important;font-weight:850!important;color:#124a34!important;overflow-wrap:anywhere!important}
+html body #featureWorkspace .feature-field{display:grid!important;gap:8px!important;margin:16px 0!important;font-size:14px!important;font-weight:750!important;color:#334b3d!important}
+html body #featureWorkspace .feature-field input,
+html body #featureWorkspace .feature-field select,
+html body #featureWorkspace input:not([type=checkbox]):not([type=radio]),
+html body #featureWorkspace select{
+  box-sizing:border-box!important;min-height:52px!important;width:100%!important;padding:12px 15px!important;
+  border:1px solid #d8e3dc!important;border-radius:13px!important;background:#fff!important;color:#172b20!important;
+  font-size:16px!important;line-height:1.4!important;box-shadow:none!important;
+}
+html body #featureWorkspace .activity-btn{
+  min-height:50px!important;padding:13px 20px!important;border:0!important;border-radius:13px!important;
+  background:linear-gradient(110deg,#07583e,#0c7a58)!important;color:#fff!important;
+  font-size:15px!important;font-weight:800!important;letter-spacing:.1px!important;box-shadow:0 8px 18px rgba(7,88,62,.14)!important;
+}
+html body #featureWorkspace .activity-note,
+html body #featureWorkspace .activity-small-note{font-size:14px!important;line-height:1.65!important;color:#68766f!important}
+html body #featureWorkspace .feature-calculated{padding:16px 18px!important;border:1px solid #dcebe1!important;border-radius:14px!important;background:#f3faf5!important;color:#145238!important;font-size:16px!important;font-weight:750!important}
+html body #featureWorkspace .feature-table{width:100%!important;border-collapse:separate!important;border-spacing:0!important;font-size:14px!important}
+html body #featureWorkspace .feature-table th{padding:14px 13px!important;background:#f1f7f3!important;color:#506357!important;font-size:12px!important;font-weight:850!important;text-transform:uppercase!important;letter-spacing:.55px!important}
+html body #featureWorkspace .feature-table td{padding:15px 13px!important;border-bottom:1px solid #edf1ee!important;color:#34483b!important;font-size:14px!important;line-height:1.55!important}
+html body #featureWorkspace .table-responsive{width:100%!important;overflow-x:auto!important;border:1px solid #e7eee9!important;border-radius:15px!important}
+html body #featureWorkspace .voucher-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;width:100%!important;padding:8px!important;border:1px solid #e5ece7!important;border-radius:18px!important;background:#f4f8f5!important}
+html body #featureWorkspace .voucher-tab{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:54px!important;padding:12px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:#5d6d63!important;font-size:15px!important;font-weight:750!important}
+html body #featureWorkspace .voucher-tab span{font-size:20px!important}
+html body #featureWorkspace .voucher-tab.active{background:#fff!important;border-color:#dce9e0!important;color:#07583e!important;box-shadow:0 5px 14px rgba(22,65,42,.07)!important}
+html body #featureWorkspace .leaderboard-panel{display:block!important}
+html body #featureWorkspace .leaderboard-hero{padding:clamp(22px,3vw,34px)!important;border-radius:20px!important;background:linear-gradient(125deg,#063d2d,#087453)!important;color:#fff!important}
+html body #featureWorkspace .leaderboard-kicker{font-size:12px!important;letter-spacing:1.3px!important;font-weight:850!important}
+html body #featureWorkspace .leaderboard-hero h3{font-size:clamp(24px,3vw,32px)!important;line-height:1.2!important;margin:10px 0!important;color:#fff!important}
+html body #featureWorkspace .leaderboard-hero p{font-size:15px!important;line-height:1.65!important;color:#dcefe5!important;margin:0!important}
+html body #featureWorkspace .leaderboard-stat-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin:18px 0!important}
+html body #featureWorkspace .leaderboard-stat{padding:20px!important;border:1px solid #e3ece6!important;border-radius:17px!important;background:#f8fbf9!important}
+html body #featureWorkspace .leaderboard-stat small{font-size:12px!important;color:#64766b!important;font-weight:750!important}
+html body #featureWorkspace .leaderboard-stat strong{display:block!important;font-size:30px!important;line-height:1.2!important;margin:8px 0!important;color:#0b583d!important}
+html body #featureWorkspace .leaderboard-stat span{font-size:13px!important;line-height:1.5!important;color:#728078!important}
+html body #featureWorkspace .leaderboard-timer{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:14px!important;padding:18px 20px!important;border-radius:16px!important;background:#edf7f0!important;color:#225b3d!important;font-size:14px!important}
+html body #featureWorkspace .leaderboard-timer strong{font-size:19px!important}
+html body #featureWorkspace .leaderboard-window{margin:16px 0!important;padding:18px!important;border:1px solid #e6eee8!important;border-radius:16px!important;background:#fff!important}
+html body #featureWorkspace .leaderboard-window h4,
+html body #featureWorkspace .leaderboard-toolbar h4{font-size:16px!important;font-weight:800!important;color:#284a36!important;margin:0!important}
+html body #featureWorkspace .leaderboard-window-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-top:12px!important}
+html body #featureWorkspace .leaderboard-window-grid>div{padding:13px!important;border-radius:12px!important;background:#f5f8f6!important}
+html body #featureWorkspace .leaderboard-window-grid small{display:block!important;font-size:12px!important;color:#728078!important;margin-bottom:5px!important}
+html body #featureWorkspace .leaderboard-window-grid strong{font-size:15px!important;color:#1d4730!important}
+html body #featureWorkspace .leaderboard-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;margin:22px 0 12px!important}
+html body #featureWorkspace .leaderboard-refresh{min-height:42px!important;padding:9px 14px!important;border:1px solid #dce8df!important;border-radius:11px!important;background:#fff!important;color:#13543a!important;font-size:14px!important;font-weight:750!important}
+html body #featureWorkspace .leaderboard-table-wrap{overflow-x:auto!important;border:1px solid #e4ece7!important;border-radius:15px!important}
+html body #featureWorkspace .leaderboard-table{width:100%!important;border-collapse:separate!important;border-spacing:0!important;font-size:15px!important}
+html body #featureWorkspace .leaderboard-table th{padding:15px!important;background:#f1f7f3!important;color:#53675a!important;font-size:12px!important;font-weight:850!important}
+html body #featureWorkspace .leaderboard-table td{padding:16px 15px!important;border-bottom:1px solid #edf1ee!important;color:#2b4435!important;font-size:15px!important}
+html body #featureWorkspace .leaderboard-footnote{font-size:13px!important;line-height:1.65!important;color:#7a877f!important;margin:16px 0 0!important}
+html body #featureWorkspace #withdrawalRulesPanel{display:block!important;max-width:1000px!important;margin:0 auto!important;padding:clamp(18px,2.5vw,30px)!important;background:#fff!important}
+html body #featureWorkspace .withdraw-page-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;margin:0 0 22px!important;padding:0 0 20px!important;border-bottom:1px solid #e9efeb!important}
+html body #featureWorkspace .withdraw-page-heading h2{font-size:clamp(27px,3vw,34px)!important;line-height:1.15!important;font-weight:850!important;color:#123c2a!important;margin:5px 0 8px!important}
+html body #featureWorkspace .withdraw-page-heading p{font-size:15px!important;color:#6d7a72!important;margin:0!important}
+html body #featureWorkspace .withdraw-page-kicker{font-size:11px!important;font-weight:850!important;letter-spacing:1.3px!important;color:#0a7650!important}
+html body #featureWorkspace .withdraw-heading-icon{display:grid!important;place-items:center!important;width:52px!important;height:52px!important;border-radius:16px!important;background:#e9f5ed!important;color:#0b6a49!important;font-size:26px!important}
+html body #featureWorkspace .withdraw-warning,
+html body #featureWorkspace .withdraw-qualification,
+html body #featureWorkspace #withdrawEligibilityStatus,
+html body #featureWorkspace .withdraw-safety-card,
+html body #featureWorkspace #taskWithdrawalPanel{display:none!important}
+html body #featureWorkspace .withdraw-form-card{padding:clamp(18px,2.5vw,26px)!important;margin:0!important;border:1px solid #e3ece6!important;border-radius:19px!important;background:#fbfdfb!important;box-shadow:none!important}
+html body #featureWorkspace .withdraw-section-title{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0 0 18px!important}
+html body #featureWorkspace .withdraw-section-title h3{font-size:21px!important;font-weight:800!important;color:#173e2c!important;margin:5px 0 0!important}
+html body #featureWorkspace .withdraw-eyebrow{font-size:11px!important;font-weight:850!important;letter-spacing:1.1px!important;color:#728278!important}
+html body #featureWorkspace .withdraw-live-pill{padding:7px 11px!important;border-radius:999px!important;background:#eaf5ed!important;color:#17613f!important;font-size:11px!important;font-weight:850!important}
+html body #featureWorkspace .withdraw-amount-field{display:flex!important;align-items:center!important;gap:12px!important;min-height:68px!important;padding:8px 17px!important;border:1.5px solid #cfe0d5!important;border-radius:15px!important;background:#fff!important}
+html body #featureWorkspace .withdraw-amount-field input{min-width:0!important;width:100%!important;min-height:52px!important;border:0!important;outline:0!important;background:transparent!important;font-size:25px!important;font-weight:800!important;color:#17452f!important}
+html body #featureWorkspace .withdraw-currency-label{font-size:14px!important;font-weight:850!important;color:#617368!important}
+html body #featureWorkspace .withdraw-input-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin:12px 0 18px!important}
+html body #featureWorkspace .withdraw-input-row .feature-field{margin:0!important}
+html body #featureWorkspace .withdraw-quote{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 18px!important;padding:17px!important;border:1px solid #e3ece6!important;border-radius:16px!important;background:#fff!important}
+html body #featureWorkspace .withdraw-quote>div{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:12px 2px!important;border-bottom:1px solid #eff3f0!important}
+html body #featureWorkspace .withdraw-quote span{font-size:13px!important;line-height:1.4!important;color:#6c7a70!important}
+html body #featureWorkspace .withdraw-quote strong{font-size:15px!important;font-weight:800!important;color:#1b3f2d!important;text-align:right!important}
+html body #featureWorkspace .withdraw-quote .withdraw-net{grid-column:1/-1!important;padding:15px 14px!important;margin-top:10px!important;border:0!important;border-radius:13px!important;background:#eaf6ee!important}
+html body #featureWorkspace .withdraw-quote .withdraw-net span{font-weight:800!important;color:#245b3c!important}
+html body #featureWorkspace .withdraw-quote .withdraw-net strong{font-size:20px!important;color:#07583e!important}
+html body #featureWorkspace #withdrawRequestButton{width:100%!important;margin-top:18px!important;min-height:54px!important;font-size:16px!important}
+html body #featureWorkspace #withdrawRequestMessage{font-size:13px!important;line-height:1.6!important;margin:12px 0 0!important;color:#728078!important}
+html body #featureWorkspace .withdraw-info-card{padding:18px 20px!important;border:1px solid #e2ebe5!important;border-radius:16px!important;background:#f7faf8!important}
+html body #featureWorkspace .withdraw-info-card span{font-size:11px!important;font-weight:850!important;letter-spacing:.8px!important;color:#728078!important}
+html body #featureWorkspace .withdraw-info-card strong{display:block!important;font-size:24px!important;font-weight:850!important;color:#145239!important;margin-top:7px!important}
+html body #featureWorkspace .withdraw-info-grid{display:grid!important;grid-template-columns:1fr!important;margin-top:14px!important}
+html body #featureWorkspace .withdraw-minimum-card{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;background:linear-gradient(110deg,#edf7f0,#f7fbf8)!important;border-color:#dcebe1!important}
+html body #featureWorkspace .withdraw-minimum-card strong{font-size:22px!important;margin:0!important}
+html body #featureWorkspace .withdraw-minimum-card small{width:100%!important;font-size:13px!important;line-height:1.5!important;color:#728078!important}
+html body #chatPage:not([hidden]){width:100%!important;max-width:1320px!important;margin:0 auto!important;padding:clamp(12px,2.4vw,30px)!important}
+html body #chatPage #globalChat{box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding:clamp(18px,2.5vw,30px)!important;border:1px solid #e3ebe6!important;border-radius:23px!important;background:#fff!important;color:#183326!important;box-shadow:0 12px 36px rgba(20,45,32,.055)!important}
+html body #chatPage .chat-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;margin-bottom:18px!important}
+html body #chatPage .chat-header h2{font-size:clamp(25px,3vw,33px)!important;line-height:1.2!important;font-weight:850!important;color:#143c2a!important;margin:6px 0 8px!important}
+html body #chatPage .chat-header p{font-size:15px!important;line-height:1.6!important;color:#68776e!important;margin:0!important}
+html body #chatPage .global-chat-kicker{font-size:11px!important;font-weight:850!important;letter-spacing:1.25px!important;color:#0a7650!important}
+html body #chatPage .global-chat-guideline{padding:13px 15px!important;border:1px solid #e5eee8!important;border-radius:13px!important;background:#f7faf8!important;color:#637269!important;font-size:13px!important;line-height:1.6!important}
+html body #chatPage .gb-chat-reward{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:16px!important;margin:16px 0!important;padding:19px!important;border:1px solid #dcebe1!important;border-radius:17px!important;background:linear-gradient(110deg,#f0f8f2,#f9fcfa)!important}
+html body #chatPage .gb-chat-kicker{font-size:11px!important;letter-spacing:1px!important;font-weight:850!important;color:#0a7650!important}
+html body #chatPage .gb-chat-reward h3{font-size:19px!important;line-height:1.3!important;color:#15432f!important;margin:6px 0!important}
+html body #chatPage .gb-chat-reward p{font-size:14px!important;line-height:1.6!important;color:#65756a!important;margin:0!important}
+html body #chatPage .gb-chat-progress{display:grid!important;gap:4px!important;text-align:right!important}
+html body #chatPage .gb-chat-progress strong{font-size:25px!important;font-weight:850!important;color:#0a6a48!important}
+html body #chatPage .gb-chat-progress span{font-size:11px!important;color:#728078!important}
+html body #chatPage .gb-chat-claim{min-height:44px!important;padding:10px 15px!important;border:0!important;border-radius:11px!important;background:#0a704d!important;color:#fff!important;font-size:14px!important;font-weight:800!important}
+html body #chatPage #foreignChatRewardStatus{grid-column:1/-1!important;font-size:13px!important;line-height:1.55!important;color:#6d7b72!important}
+html body #chatPage .gb-chat-layout{display:grid!important;grid-template-columns:minmax(270px,.8fr) minmax(0,1.5fr)!important;gap:16px!important;align-items:stretch!important}
+html body #chatPage .gb-chat-directory,
+html body #chatPage .gb-chat-conversation{min-width:0!important;padding:18px!important;border:1px solid #e5ece7!important;border-radius:17px!important;background:#fff!important}
+html body #chatPage .gb-chat-section-head h3,
+html body #chatPage .gb-chat-convo-head h3{font-size:17px!important;line-height:1.35!important;font-weight:800!important;color:#1a4631!important;margin:0 0 5px!important}
+html body #chatPage .gb-chat-section-head p,
+html body #chatPage .gb-chat-convo-head p{font-size:13px!important;line-height:1.5!important;color:#738078!important;margin:0!important}
+html body #chatPage #gbOnlineCount{font-size:12px!important;font-weight:800!important;color:#0b7651!important}
+html body #chatPage .gb-chat-people{display:grid!important;gap:9px!important;margin-top:14px!important}
+html body #chatPage .gb-chat-person{display:flex!important;align-items:center!important;gap:12px!important;min-height:66px!important;padding:12px!important;border:1px solid #e8eee9!important;border-radius:13px!important;background:#fbfdfb!important;text-align:left!important}
+html body #chatPage .gb-chat-avatar{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:#e9f4ed!important;font-size:20px!important;flex:0 0 auto!important}
+html body #chatPage .gb-chat-person-copy strong{display:block!important;font-size:14px!important;font-weight:800!important;color:#244734!important}
+html body #chatPage .gb-chat-person-copy small{display:block!important;font-size:12px!important;color:#748078!important;margin-top:3px!important}
+html body #chatPage .gb-chat-online-dot{font-size:11px!important;color:#0a7952!important;font-weight:750!important;margin-left:auto!important}
+html body #chatPage .gb-chat-history{min-height:380px!important;max-height:58vh!important;padding:14px!important;border:1px solid #e6eee8!important;border-radius:14px!important;background:#f8fbf9!important}
+html body #chatPage .chat-compose textarea{box-sizing:border-box!important;width:100%!important;min-height:54px!important;padding:13px 15px!important;border:1px solid #dbe6df!important;border-radius:13px!important;font-size:16px!important;line-height:1.5!important;background:#fff!important;color:#183326!important}
+html body #chatPage .chat-send{min-height:48px!important;padding:11px 18px!important;border:0!important;border-radius:12px!important;background:#0a704d!important;color:#fff!important;font-size:14px!important;font-weight:800!important}
+html body #chatPage .chat-presence{font-size:12px!important;line-height:1.5!important;color:#78857d!important;margin-top:10px!important}
+@media(max-width:760px){
+ html body #featureWorkspace:not([hidden]){padding:14px!important;gap:15px!important}
+ html body #featureWorkspace .feature-stat-grid{grid-template-columns:1fr 1fr!important;gap:9px!important}
+ html body #featureWorkspace .feature-stat-grid>div{padding:14px!important}
+ html body #featureWorkspace .voucher-tabs{gap:5px!important;padding:5px!important}
+ html body #featureWorkspace .voucher-tab{flex-direction:column!important;gap:4px!important;min-height:65px!important;padding:8px 4px!important;font-size:12px!important}
+ html body #featureWorkspace .voucher-tab span{font-size:19px!important}
+ html body #featureWorkspace .withdraw-input-row{grid-template-columns:1fr!important}
+ html body #featureWorkspace .withdraw-quote{grid-template-columns:1fr!important}
+ html body #featureWorkspace .withdraw-quote .withdraw-net{grid-column:auto!important}
+ html body #featureWorkspace .leaderboard-stat-grid{grid-template-columns:1fr 1fr!important}
+ html body #chatPage:not([hidden]){padding:10px!important}
+ html body #chatPage #globalChat{padding:16px!important;border-radius:18px!important}
+ html body #chatPage .chat-header{align-items:flex-start!important}
+ html body #chatPage .gb-chat-reward{grid-template-columns:1fr!important}
+ html body #chatPage .gb-chat-progress{text-align:left!important}
+ html body #chatPage .gb-chat-layout{grid-template-columns:1fr!important}
+ html body #chatPage .gb-chat-history{min-height:300px!important;max-height:52vh!important}
+}
+@media(max-width:420px){
+ html body #featureWorkspace .feature-stat-grid{grid-template-columns:1fr!important}
+ html body #featureWorkspace .leaderboard-stat-grid{grid-template-columns:1fr!important}
+ html body #featureWorkspace .withdraw-page-heading h2{font-size:26px!important}
+ html body #featureWorkspace .withdraw-quote>div{align-items:flex-start!important;flex-direction:column!important}
+ html body #featureWorkspace .withdraw-quote strong{text-align:left!important}
+}

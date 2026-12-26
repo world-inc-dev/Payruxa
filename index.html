@@ -33,7 +33,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./app-icon-512.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png?v=1">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-36">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-37">
 
 
 
@@ -2148,13 +2148,9 @@ function renderActivationInstructions(quote){
  }
  const host=document.getElementById('genzActivationPackages');
  const unavailable=document.getElementById('genzActivationPaymentUnavailable');
- if(host){
-  host.hidden=false;
-  host.replaceChildren();
-  const loading=document.createElement('div');loading.className='genz-activation-loading';loading.setAttribute('role','status');
-  loading.innerHTML='<span></span><span></span><span></span><small>Loading activation and checking the current fee…</small>';
-  host.appendChild(loading);
- }
+ // The retired package-card container is never part of the current activation flow.
+ // Keep it empty and hidden throughout the asynchronous pricing request.
+ if(host){host.replaceChildren();host.hidden=true;}
  if(unavailable)unavailable.hidden=true;
  try{
   const result=await withPayruxaRequestTimeout(
@@ -2173,15 +2169,7 @@ function renderActivationInstructions(quote){
  }catch(error){
   if(currentMember?.id!==member.id)return;
   activationOptions=null;activationOptionsUserId='';
-  if(host){
-   host.hidden=false;
-   host.replaceChildren();
-   const panel=document.createElement('div');panel.className='genz-activation-load-error';
-   const heading=document.createElement('strong');heading.textContent='We couldn’t load activation';
-   const detail=document.createElement('p');detail.textContent=error.message||'The membership service is temporarily unavailable. Please try again.';
-   const retry=document.createElement('button');retry.type='button';retry.className='genz-activation-retry';retry.dataset.activationRetry='true';retry.textContent='Try again';
-   panel.append(heading,detail,retry);host.appendChild(panel);
-  }
+  if(host){host.replaceChildren();host.hidden=true;}
   if(unavailable){
    unavailable.hidden=true;
   }

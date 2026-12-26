@@ -6,7 +6,7 @@ let marketplaceAdminCategories=[];
 function renderMarketplaceProductCategories(){
  const select=$('marketAdminProductCategory');if(!select)return;
  const previous=select.value;
- select.innerHTML='<option value="">Select a product category</option>'+marketplaceAdminCategories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');
+ select.innerHTML=(marketplaceAdminCategories.length?'<option value="">Select a product category</option>':'<option value="">No active physical product categories available</option>')+marketplaceAdminCategories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');
  if(marketplaceAdminCategories.some(c=>c.id===previous))select.value=previous;
  syncMarketplaceProductDelivery();
 }
@@ -20,19 +20,21 @@ function table(headers,rows){return rows.length?'<div class="table-wrap"><table>
 async function requireAdmin(){const {data,error}=await sb.auth.getUser();if(error||data.user?.app_metadata?.role!=='admin')throw Error('Administrator authorization is required.');return data.user;}
 async function loadMarketplaceAdmin(){
  const user=await requireAdmin();
- const [sellersQ,listingsQ,catsQ,ordersQ,payoutsQ,disputesQ,refundsQ]=await Promise.all([
+ const catsQ=await sb.from('marketplace_categories').select('id,name,slug,commission_rate,is_active,listing_type').order('sort_order');
+ if(catsQ.error)throw Error('Product categories could not be loaded: '+catsQ.error.message);
+ const cats=catsQ.data||[];
+ marketplaceAdminCategories=cats.filter(x=>x.is_active&&x.listing_type==='physical');
+ renderMarketplaceProductCategories();
+ const [sellersQ,listingsQ,ordersQ,payoutsQ,disputesQ,refundsQ]=await Promise.all([
   sb.from('marketplace_sellers').select('user_id,store_name,store_description,country_code,status,created_at,review_note').order('created_at',{ascending:false}).limit(100),
   sb.from('marketplace_listings').select('id,seller_id,title,listing_type,price_amount,currency,status,created_at,rejection_note').order('created_at',{ascending:false}).limit(150),
-  sb.from('marketplace_categories').select('id,name,slug,commission_rate,is_active,listing_type').order('sort_order'),
   sb.from('marketplace_orders').select('id',{count:'exact',head:true}),
   sb.from('marketplace_withdrawals').select('id,seller_id,amount,currency,payout_method,payout_details,status,provider_reference,created_at').order('created_at',{ascending:false}).limit(100),
   sb.from('marketplace_disputes').select('id,order_id,order_item_id,opened_by,seller_id,reason,description,status,seller_response,resolution_note,created_at').order('created_at',{ascending:false}).limit(100),
   sb.from('marketplace_refunds').select('id,order_item_id,amount,currency,refund_method,external_reference,status,created_at').order('created_at',{ascending:false}).limit(100)
  ]);
- for(const q of [sellersQ,listingsQ,catsQ,ordersQ,payoutsQ,disputesQ,refundsQ])if(q.error)throw q.error;
- const sellers=sellersQ.data||[],listings=listingsQ.data||[],cats=catsQ.data||[],payouts=payoutsQ.data||[],disputes=disputesQ.data||[],refunds=refundsQ.data||[];
- marketplaceAdminCategories=cats.filter(x=>x.is_active&&x.listing_type==='physical');
- renderMarketplaceProductCategories();
+ for(const q of [sellersQ,listingsQ,ordersQ,payoutsQ,disputesQ,refundsQ])if(q.error)throw q.error;
+ const sellers=sellersQ.data||[],listings=listingsQ.data||[],payouts=payoutsQ.data||[],disputes=disputesQ.data||[],refunds=refundsQ.data||[];
  const {data:financeData,error:financeError}=await sb.functions.invoke('admin-management',{body:{action:'get_marketplace_financial_summary'}});
  const finance=financeData?.summary||null;
  const financeHost=$('marketAdminFinance');

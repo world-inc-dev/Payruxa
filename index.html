@@ -5764,6 +5764,10 @@ async function loadMemberWalletInternal(member=currentMember){
   const tasks=document.querySelectorAll('#tasks .task-row .task-amount');(snapshot.tasks||[]).forEach((value,index)=>put(tasks[index],value));
   currentAvailableBalance=Math.max(0,Number(snapshot.availableRaw)||0);currentWithdrawableBalance=Math.max(0,Number(snapshot.withdrawableRaw??snapshot.availableRaw)||0);
  };
+ // Restore this member's last confirmed figures immediately while fresh reads run.
+ if(currentMember?.id===member.id&&(!activeDashboardUserId||activeDashboardUserId===member.id)){
+  try{const cached=localStorage.getItem(walletCacheKey);if(cached)paintWalletSnapshot(JSON.parse(cached));}catch(cacheError){}
+ }
  const verifiedMember=await ensureMemberSession();
  if(!verifiedMember||verifiedMember.id!==member.id){
   console.warn('Wallet refresh paused: a valid signed-in session is unavailable.');
@@ -5771,7 +5775,6 @@ async function loadMemberWalletInternal(member=currentMember){
  }
  member=verifiedMember;
  if(currentMember?.id!==member.id||(activeDashboardUserId&&activeDashboardUserId!==member.id))return;
- try{const cached=localStorage.getItem(walletCacheKey);if(cached)paintWalletSnapshot(JSON.parse(cached));}catch(cacheError){}
  // Run scheduled task-credit maintenance in the background. Wallet totals must
  // refresh immediately and must never wait for this unrelated maintenance RPC.
  void supabaseClient.rpc('release_scheduled_task_credits')
@@ -5802,13 +5805,28 @@ async function loadMemberWalletInternal(member=currentMember){
  };
  const verifiedActivationRead=supabaseClient.from('activation_payment_submissions').select('amount,currency,accounting_amount_ugx,status').eq('user_id',member.id).eq('status','verified').order('created_at',{ascending:false}).limit(1).maybeSingle();
  void verifiedActivationRead.then(({data,error})=>{if(currentMember?.id===member.id&&(!activeDashboardUserId||activeDashboardUserId===member.id))renderDashboardActivationExpense(data,error,member.id);}).catch(error=>{if(currentMember?.id===member.id)renderDashboardActivationExpense(null,error,member.id);});
- const [withdrawProfile,activationPayment,initialLedgerRead,commissionSummaryResult,initialWithdrawalsRead]=await Promise.all([
+ // Earnings are read separately so their display does not wait for unrelated reads.
+ const ledgerPromise=readMemberLedger();
+ void ledgerPromise.then(({rows:earlyRows,error:earlyError})=>{
+  if(earlyError||!Array.isArray(earlyRows)||currentMember?.id!==member.id||
+     (activeDashboardUserId&&activeDashboardUserId!==member.id))return;
+  updateTaskEarningsFromLedger(earlyRows);
+  renderDashboardWalletInsights(earlyRows);
+  const earlyUGX=earlyRows.filter(x=>x.currency==='UGX');
+  const earlySigned=items=>items.reduce((n,x)=>n+(x.direction==='credit'?1:-1)*Number(x.amount||0),0);
+  const earlyProfitRows=earlyUGX.filter(x=>['task_reward','welcome_bonus','direct_referral_bonus','referral_commission','tap_reward','spin_reward','withdrawal_debit','withdrawal_reversal','task_withdrawal_debit','task_withdrawal_reversal'].includes(x.entry_type));
+  const earlyReferralRows=earlyUGX.filter(x=>x.entry_type==='referral_commission');
+  const earlyEarned=earlySigned(earlyProfitRows.filter(x=>x.entry_type!=='referral_commission'))+earlySigned(earlyReferralRows);
+  const earlyProfit=document.getElementById('dashboardNetProfitsValue');
+  if(earlyProfit)earlyProfit.textContent=(GENZBAG_PRELAUNCH_ZERO_DASHBOARD?'UGX 0':Math.max(0,earlyEarned).toLocaleString(undefined,{maximumFractionDigits:2})).toString();
+ }).catch(error=>console.warn('Early dashboard earnings refresh:',error));
+ const [withdrawProfile,activationPayment,commissionSummaryResult,initialWithdrawalsRead]=await Promise.all([
   supabaseClient.from('profiles').select('phone,country').eq('id',member.id).maybeSingle(),
   supabaseClient.from('activation_payment_submissions').select('amount,currency,accounting_amount_ugx,package_code,status').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle(),
-  readMemberLedger(),
   supabaseClient.rpc('get_my_referral_commission_summary'),
   readMemberWithdrawals()
  ]);
+ const initialLedgerRead=await ledgerPromise;
  if(currentMember?.id!==member.id||(activeDashboardUserId&&activeDashboardUserId!==member.id))return;
  let activationPricing=null;
  if(!activationPayment.error&&String(activationPayment.data?.status||'').toLowerCase()==='verified'){

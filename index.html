@@ -1348,7 +1348,7 @@
     </div>
     <div id="withdrawalRulesPanel" class="withdrawal-page" hidden>
       <header class="withdraw-page-heading"><div><span class="withdraw-page-kicker">GENZBAG WALLET</span><h2>Withdraw Funds</h2><p>Request a secure mobile-money payout.</p></div><span class="withdraw-heading-icon">↗</span></header>
-       <div class="withdraw-warning" id="withdrawBalanceWarning" role="status" hidden><span class="withdraw-warning-icon">!</span><p>Available balance (<strong id="withdrawWarningBalance">UGX 0</strong>) must cover your payout plus the 0.5% fee. Minimum payout: UGX 21,000 (UGX 21,525 total). Spend-only top-ups are not withdrawable.</p></div>
+       <div class="withdraw-warning" id="withdrawBalanceWarning" role="status" hidden><span class="withdraw-warning-icon">!</span><p>Available balance (<strong id="withdrawWarningBalance">UGX 0</strong>) must cover your payout plus the 0.5% fee. Minimum payout: UGX 21,000 (UGX 21,105 total). Spend-only top-ups are not withdrawable.</p></div>
       <div class="withdraw-form-card">
         <div class="withdraw-section-title"><div><span class="withdraw-eyebrow">MOBILE MONEY</span><h3>Amount to Withdraw (UGX)</h3></div><span class="withdraw-live-pill">SECURE</span></div>
         <label class="withdraw-amount-field"><span class="withdraw-currency-label">UGX</span><input id="withdrawAmountInput" type="number" min="21000" step="1" inputmode="numeric" placeholder="Enter amount.."></label>
@@ -5421,8 +5421,7 @@ document.getElementById('withdrawRequestButton')?.addEventListener('click',async
     else if(payload&&typeof payload.message==='string')detail=payload.message;
    }catch{}
   }
-  const referralMatch=detail.match(/at least (\\d+) active direct referrals?/i);
-  if(referralMatch){
+  if(/at least \d+ active direct referrals?/i.test(detail)){
    msg.textContent='Your withdrawal request is not eligible yet. Please review your account requirements or contact support.';
   }else if(/insufficient.*balance|available balance/i.test(detail)){
    msg.textContent=detail||'Your Available Balance must cover the requested payout and the separate 0.5% service fee.';

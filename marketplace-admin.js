@@ -13,8 +13,9 @@ function renderMarketplaceProductCategories(){
 function syncMarketplaceProductDelivery(){
  const category=marketplaceAdminCategories.find(c=>c.id===$('marketAdminProductCategory')?.value);
  const type=$('marketAdminProductType'),delivery=$('marketAdminProductDelivery');
- if(type)type.value=category?'Physical product':'Select a category first';
- if(delivery)delivery.disabled=!category;
+ const options=category?(category.listing_type==='physical'?[['shipping','Shipping'],['collection','Collection']]:(['digital','learning'].includes(category.listing_type)?[['download','Digital download']]:[['service_delivery','Service delivery'],['appointment','Appointment']])):[];
+ if(type)type.value=category?category.listing_type.charAt(0).toUpperCase()+category.listing_type.slice(1):'Select a category first';
+ if(delivery){const previous=delivery.value;delivery.innerHTML=options.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');delivery.disabled=!category;if(options.some(o=>o[0]===previous))delivery.value=previous;}
 }
 function table(headers,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'<div class="empty">No records found.</div>';}
 async function requireAdmin(){const {data,error}=await sb.auth.getUser();if(error||data.user?.app_metadata?.role!=='admin')throw Error('Administrator authorization is required.');return data.user;}

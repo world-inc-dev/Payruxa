@@ -227,7 +227,7 @@ $('marketListings')?.addEventListener('submit',async e=>{
  const customerName=form.elements.customer_name.value.trim();
  const customerLocation=form.elements.customer_location.value.trim();
  if(customerName.length<2||customerName.length>100){status.textContent='Enter your name.';return;}
- if(!/^(?:\\+?256|0)?[0-9]{9,12}$/.test(phone)){status.textContent='Enter a valid mobile-money number.';return;}
+ if(!/^(?:\+?256|0)?[0-9]{9,12}$/.test(phone)){status.textContent='Enter a valid mobile-money number.';return;}
  if(customerLocation.length<2||customerLocation.length>200){status.textContent='Enter your location.';return;}
  const shipping={recipient_name:customerName,location:customerLocation,contact_phone:phone};
  button.disabled=true;button.textContent='Starting secure checkout…';status.textContent='Creating your order securely…';

@@ -7814,7 +7814,9 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
  `;
  document.head.appendChild(style);
  const isAtTop=()=>Math.max(window.scrollY||0,document.scrollingElement?.scrollTop||0,document.getElementById('dashboardPage')?.scrollTop||0)<=2;
- const ignored=target=>!!target?.closest('input,textarea,select,button,a,[contenteditable="true"],[data-no-pull-refresh],.no-pull-refresh,[role="dialog"]');
+ // Allow a downward drag to begin on the landing header and its buttons/links.
+ // A normal tap remains a tap because refresh only fires after the full pull threshold.
+ const ignored=target=>!!target?.closest('input,textarea,select,[contenteditable="true"],[data-no-pull-refresh],.no-pull-refresh,[role="dialog"]');
  const show=(distance)=>{indicator.classList.add('is-visible');indicator.style.transform='translate(-50%,'+Math.min(0,Math.max(-150, -150+distance*1.05))+'%)';};
  const hide=()=>{indicator.classList.remove('is-visible','is-refreshing');indicator.style.transform='';indicator.querySelector('.px-pull-label').textContent='Pull to refresh';};
  window.addEventListener('touchstart',event=>{

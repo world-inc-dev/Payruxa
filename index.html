@@ -1005,22 +1005,6 @@
     </section>
   </section>
 
-  <section class="page-view" id="memberPlanPage" hidden>
-        <section class="member-plan-panel" id="memberPlanPanel" aria-labelledby="memberPlanTitle" data-plan="basic">
-        <div class="member-plan-heading">
-          <div><span class="member-plan-eyebrow">MEMBERSHIP WORKSPACE</span><h3 id="memberPlanTitle">Basic dashboard</h3><p id="memberPlanDescription">Your essential Payruxa account tools, organised in one place.</p></div>
-          <span class="member-plan-pill" id="memberPlanBadge">BASIC</span>
-        </div>
-        <div class="member-plan-grid" id="memberPlanFeatures" aria-live="polite">
-          <article class="member-plan-feature"><span class="member-plan-feature-icon">◫</span><strong>Account overview</strong><small>Your profile and account status.</small></article>
-          <article class="member-plan-feature"><span class="member-plan-feature-icon">↗</span><strong>Wallet activity</strong><small>Review your available balance and transaction history.</small></article>
-          <article class="member-plan-feature"><span class="member-plan-feature-icon">◎</span><strong>Team overview</strong><small>See your direct referral activity.</small></article>
-          <article class="member-plan-feature"><span class="member-plan-feature-icon">✓</span><strong>Tasks and activities</strong><small>Access available platform activities.</small></article>
-        </div>
-        <p class="member-plan-footnote" id="memberPlanFootnote">Your dashboard tools do not guarantee income or rewards. All account figures are subject to verified records.</p>
-      </section>
-  </section>
-
   <section class="page-view" id="activityPage" hidden>
   <!-- LIVE ACTIVITY PAGE -->  <section class="card" id="activityPageContent">
     <header class="section-heading activity-page-header">
@@ -5745,63 +5729,6 @@ function renderDashboardActivationExpense(record,error,memberId){
  node.textContent=Math.max(0,amount).toLocaleString(undefined,{maximumFractionDigits:2});
  try{localStorage.setItem(activationExpenseCacheKey(memberId),JSON.stringify({amount,updatedAt:Date.now()}));}catch(cacheError){}
 }
-function getActivationPackageCode(record){
- const code=String(record?.package_code||'').trim().toLowerCase();
- if(!code||code==='activation'||code==='starter'||code==='basic')return 'basic';
- if(code==='standard')return 'standard';
- if(code==='premium')return 'premium';
- return 'basic';
-}
-function renderMemberPlanDashboard(record){
- const panel=document.getElementById('memberPlanPanel');
- const title=document.getElementById('memberPlanTitle');
- const description=document.getElementById('memberPlanDescription');
- const badge=document.getElementById('memberPlanBadge');
- const features=document.getElementById('memberPlanFeatures');
- const footnote=document.getElementById('memberPlanFootnote');
- const navTag=document.getElementById('memberPlanNavTag');
- if(!panel||!features)return;
- const status=String(record?.status||'').toLowerCase();
- const plan=getActivationPackageCode(record);
- const plans={
-  basic:{name:'Basic dashboard',summary:'Your essential Payruxa account tools, organised in one place.',items:[
-   ['◫','Account overview','Your profile and verified account status.'],
-   ['↗','Wallet activity','Review balances and recorded transactions.'],
-   ['◎','Team overview','See your direct referral activity.'],
-   ['✓','Tasks and activities','Access available platform activities.']
-  ],note:'Basic includes the core member workspace and essential account tools.'},
-  standard:{name:'Standard dashboard',summary:'A broader workspace with additional progress and activity insights.',items:[
-   ['◫','Everything in Basic','All essential account, wallet and activity tools.'],
-   ['▥','Progress summaries','Review weekly and monthly activity summaries.'],
-   ['◎','Expanded team view','See a broader overview of your team activity.'],
-   ['✦','Achievement tracking','Review milestones and completed activities.'],
-   ['◷','Activity history','Follow your recent platform activity in one place.']
-  ],note:'Standard adds expanded progress views. Figures reflect recorded activity and are not earnings promises.'},
-  premium:{name:'Premium dashboard',summary:'The most comprehensive Payruxa workspace, with expanded reporting views.',items:[
-   ['◫','Everything in Standard','All core tools and Standard dashboard views.'],
-   ['▥','Advanced insights','A more detailed view of recorded account activity.'],
-   ['◎','Team analytics','Expanded team activity and growth summaries.'],
-   ['▤','Detailed reports','A consolidated view of available account records.'],
-   ['✦','Achievement insights','A broader view of milestones and progress.'],
-   ['⌁','Premium workspace','A refined dashboard layout with more information at a glance.']
-  ],note:'Premium adds the broadest reporting presentation. It does not guarantee referrals, income or rewards.'}
- };
- const selected=plans[plan];
- panel.dataset.plan=plan;
- if(navTag)navTag.textContent=plan.toUpperCase();
- if(title)title.textContent=selected.name;
- if(description)description.textContent=selected.summary;
- if(badge)badge.textContent=plan.toUpperCase();
- features.replaceChildren();
- selected.items.forEach(([icon,label,detail])=>{
-  const card=document.createElement('article');card.className='member-plan-feature';
-  const symbol=document.createElement('span');symbol.className='member-plan-feature-icon';symbol.textContent=icon;
-  const heading=document.createElement('strong');heading.textContent=label;
-  const copy=document.createElement('small');copy.textContent=detail;
-  card.append(symbol,heading,copy);features.appendChild(card);
- });
- if(footnote)footnote.textContent=status==='verified'?selected.note+' Dashboard access is based on your verified activation record.':selected.note;
-}
 async function loadTaskWithdrawalBalances(member=currentMember,options={}){
  const hostId=options.hostId||'taskWithdrawalBalances';
  const host=document.getElementById(hostId);
@@ -5929,7 +5856,7 @@ async function loadMemberWalletInternal(member=currentMember){
   catch(priceError){console.warn('Activation package price could not be refreshed:',priceError);}
  }
  renderDashboardActivationStatus(activationPayment.data,activationPayment.error,withdrawProfile.data?.country,activationPricing);
- renderMemberPlanDashboard(activationPayment.data);
+
  const savedPhone=withdrawProfile.data?.phone||member.user_metadata?.phone||member.phone||'';
  if(payoutEl)payoutEl.textContent=savedPhone||'No phone number saved';
  const phoneInput=document.getElementById('withdrawMobileNumber');if(phoneInput&&!phoneInput.value&&savedPhone)phoneInput.value=savedPhone;

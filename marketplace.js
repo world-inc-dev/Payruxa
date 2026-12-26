@@ -223,19 +223,13 @@ $('marketListings')?.addEventListener('submit',async e=>{
  const form=e.target.closest('[data-market-checkout-form]');if(!form)return;
  e.preventDefault();
  const button=form.querySelector('button[type="submit"]'),status=form.querySelector('[data-market-checkout-status]'),checkButton=form.querySelector('[data-market-check]');
- const phone=form.elements.payer_phone.value.trim(),quantity=Number(form.elements.quantity.value);
- if(!/^(?:\+?256|0)?[0-9]{9,12}$/.test(phone)){status.textContent='Enter a valid mobile-money number.';return;}
- if(!Number.isInteger(quantity)||quantity<1||quantity>20){status.textContent='Quantity must be between 1 and 20.';return;}
- const shipping={};
- if(form.elements.recipient_name){
-  shipping.recipient_name=form.elements.recipient_name.value.trim();
-  shipping.address=form.elements.address.value.trim();
-  shipping.district=form.elements.district.value.trim();
-  shipping.contact_phone=form.elements.contact_phone.value.trim();
-  if(shipping.recipient_name.length<2||shipping.address.length<10||shipping.district.length<2||!/^(?:\\+?256|0)?[0-9]{9,12}$/.test(shipping.contact_phone)){
-   status.textContent='Complete the recipient, full address, district/city and valid delivery phone.';return;
-  }
- }
+ const phone=form.elements.payer_phone.value.trim();
+ const customerName=form.elements.customer_name.value.trim();
+ const customerLocation=form.elements.customer_location.value.trim();
+ if(customerName.length<2||customerName.length>100){status.textContent='Enter your name.';return;}
+ if(!/^(?:\\+?256|0)?[0-9]{9,12}$/.test(phone)){status.textContent='Enter a valid mobile-money number.';return;}
+ if(customerLocation.length<2||customerLocation.length>200){status.textContent='Enter your location.';return;}
+ const shipping={recipient_name:customerName,location:customerLocation,contact_phone:phone};
  button.disabled=true;button.textContent='Starting secure checkout…';status.textContent='Creating your order securely…';
  saveCheckoutState(form);
  try{
@@ -318,7 +312,7 @@ $('marketMyListings')?.addEventListener('click',async e=>{
    const {data,error}=await sb.functions.invoke('marketplace-fulfilment',{body:{action:'get_shipping_details',order_item_id:shippingButton.dataset.marketShipping}});
    if(error)throw error;if(!data?.ok)throw Error(data?.error||'Delivery details could not be loaded.');
    const d=data.shipping_details||{};
-   alert('Delivery details\\nRecipient: '+(d.recipient_name||'—')+'\\nAddress: '+(d.address||'—')+'\\nDistrict / city: '+(d.district||'—')+'\\nContact: '+(d.contact_phone||'—'));
+   alert('Customer details\\nName: '+(d.recipient_name||'—')+'\\nLocation: '+(d.location||d.address||d.district||'—')+'\\nPhone: '+(d.contact_phone||'—'));
   }else if(downloadButton){
    const {data,error}=await sb.functions.invoke('marketplace-download',{body:{order_item_id:downloadButton.dataset.marketDownload}});
    if(error)throw error;if(!data?.ok||!data?.url)throw Error(data?.error||'Secure download could not be created.');

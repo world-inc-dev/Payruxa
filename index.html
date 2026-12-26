@@ -5423,9 +5423,7 @@ document.getElementById('withdrawRequestButton')?.addEventListener('click',async
   }
   const referralMatch=detail.match(/at least (\\d+) active direct referrals?/i);
   if(referralMatch){
-   const required=Number(referralMatch[1]);
-   const shown=Number(document.getElementById('withdrawDirectActiveCount')?.textContent.match(/\d+/)?.[0]||0);
-   msg.textContent='You need '+required+' active direct referrals to withdraw. Your account currently has '+shown+'. You need '+Math.max(0,required-shown)+' more qualified direct referral'+(required-shown===1?'':'s')+'.';
+   msg.textContent='Your withdrawal request is not eligible yet. Please review your account requirements or contact support.';
   }else if(/insufficient.*balance|available balance/i.test(detail)){
    msg.textContent=detail||'Your Available Balance must cover the requested payout and the separate 0.5% service fee.';
   }else{

@@ -32,6 +32,13 @@ class ActivationStatusRecoveryTests(unittest.TestCase):
         self.assertIn(".genz-fast-package-section{", CSS)
         self.assertNotIn("html body #genzActivationGate .genz-fast-package-section,", CSS)
 
+
+    def test_service_worker_purges_legacy_payruxa_and_genzbag_shell_caches(self):
+        service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("payruxa-shell-v133", service_worker)
+        self.assertIn("key.startsWith('genzbag-') || key.startsWith('payruxa-')", service_worker)
+        self.assertIn("key !== CACHE_NAME", service_worker)
+
     def test_activation_status_and_pricing_requests_have_timeouts(self):
         self.assertIn("function withPayruxaRequestTimeout(", HTML)
         self.assertIn("Activation pricing is taking too long to load.", HTML)

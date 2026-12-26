@@ -33,7 +33,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./app-icon-512.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png?v=1">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
-<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-37">
+<link rel="stylesheet" href="./payruxa-platform.css?v=20261226-38">
 
 
 
@@ -1285,7 +1285,7 @@
     <div class="feature-notice" id="featureNotice">This section is being prepared. No balance changes or payments are made from this preview.</div>
     <section class="feature-detail-panel" id="taskWithdrawalFeaturePanel" hidden style="margin-top:14px;padding:18px;border-radius:16px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);color:#171717">
       <h3 style="margin:0 0 8px;color:#171717">Approved task earnings</h3>
-      <p style="margin:0 0 12px;color:#454545;font-size:12px;line-height:1.55">Each task has its own balance and withdrawal request. Minimum UGX 230,000 per task. The 2.5% Payruxa service fee is charged separately from Available Balance, not deducted from the task payout amount. Any ObPay provider fee is separate.</p>
+      <p style="margin:0 0 12px;color:#454545;font-size:12px;line-height:1.55">Each task has its own balance and withdrawal request. Minimum UGX 230,000 per task. The 0.5% Payruxa service fee is charged separately from Available Balance, not deducted from the task payout amount. Any ObPay provider fee is separate.</p>
       <div id="taskWithdrawalFeatureBalances" aria-live="polite"><p class="withdraw-status-line">Loading approved task balances…</p></div>
     </section>
     <section class="feature-detail-panel wallet-topup-panel" id="walletTopupPanel" hidden>
@@ -1348,7 +1348,7 @@
     </div>
     <div id="withdrawalRulesPanel" class="withdrawal-page" hidden>
       <header class="withdraw-page-heading"><div><span class="withdraw-page-kicker">GENZBAG WALLET</span><h2>Withdraw Funds</h2><p>Request a secure mobile-money payout.</p></div><span class="withdraw-heading-icon">↗</span></header>
-       <div class="withdraw-warning" id="withdrawBalanceWarning" role="status"><span class="withdraw-warning-icon">!</span><p>Available balance (<strong id="withdrawWarningBalance">UGX 0</strong>) must cover your payout plus the 2.5% fee. Minimum payout: UGX 21,000 (UGX 21,525 total). Spend-only top-ups are not withdrawable.</p></div>
+       <div class="withdraw-warning" id="withdrawBalanceWarning" role="status" hidden><span class="withdraw-warning-icon">!</span><p>Available balance (<strong id="withdrawWarningBalance">UGX 0</strong>) must cover your payout plus the 0.5% fee. Minimum payout: UGX 21,000 (UGX 21,525 total). Spend-only top-ups are not withdrawable.</p></div>
       <div class="withdraw-form-card">
         <div class="withdraw-section-title"><div><span class="withdraw-eyebrow">MOBILE MONEY</span><h3>Amount to Withdraw (UGX)</h3></div><span class="withdraw-live-pill">SECURE</span></div>
         <label class="withdraw-amount-field"><span class="withdraw-currency-label">UGX</span><input id="withdrawAmountInput" type="number" min="21000" step="1" inputmode="numeric" placeholder="Enter amount.."></label>
@@ -1359,24 +1359,24 @@
         <div class="withdraw-quote">
           <div><span>Current Balance</span><strong id="withdrawQuoteBalance">UGX 0</strong></div>
           <div><span>Requested Amount</span><strong id="withdrawRequestedAmount">—</strong></div>
-          <div class="withdraw-fee-row"><span>Service Fee (2.5%)</span><strong id="withdrawServiceFee">—</strong></div>
+          <div class="withdraw-fee-row"><span>Service Fee (0.5%)</span><strong id="withdrawServiceFee">—</strong></div>
           <div class="withdraw-total-row"><span>Total Deducted from Balance</span><strong id="withdrawTotalDeducted">—</strong></div>
           <div class="withdraw-net"><span>Exact amount you will receive</span><strong id="withdrawNetReceive">—</strong></div>
 
         </div>
-        <p id="withdrawEligibilityStatus" class="withdraw-status-line">Sign in to check eligibility.</p>
-        <div class="withdraw-qualification"><span>Active direct referrals</span><strong id="withdrawDirectActiveCount">0 / 3</strong><small>3 active direct referrals are required.</small></div>
+        <p id="withdrawEligibilityStatus" class="withdraw-status-line" hidden>Sign in to check eligibility.</p>
+        <div class="withdraw-qualification" hidden aria-hidden="true"><span>Active direct referrals</span><strong id="withdrawDirectActiveCount">0 / 3</strong><small>3 active direct referrals are required.</small></div>
         <button class="activity-btn" id="withdrawRequestButton" type="button" disabled>➤ &nbsp; Submit Withdrawal Request</button>
-        <p id="withdrawRequestMessage" class="withdraw-small-note" role="status">The 2.5% fee is charged separately. Requests are checked automatically, then reviewed and paid manually by an administrator.</p>
+        <p id="withdrawRequestMessage" class="withdraw-small-note" role="status">A 0.5% service fee applies. Withdrawal requests are reviewed before payout.</p>
       </div>
-      <section class="withdraw-form-card" id="taskWithdrawalPanel" style="margin-top:18px">
+      <section class="withdraw-form-card" id="taskWithdrawalPanel" hidden style="margin-top:18px">
         <div class="withdraw-section-title"><div><span class="withdraw-eyebrow">TASK EARNINGS · SEPARATE PAYOUTS</span><h3>Withdraw by Task</h3></div><span class="withdraw-live-pill">UGX 230,000 MINIMUM</span></div>
-        <p class="withdraw-small-note">Task earnings are withdrawn separately. Each task needs at least UGX 230,000. The 2.5% fee is charged separately from your available balance.</p>
+        <p class="withdraw-small-note">Task earnings are withdrawn separately. Each task needs at least UGX 230,000. A 0.5% service fee is charged separately from your available balance.</p>
         <div id="taskWithdrawalBalances" aria-live="polite"><p class="withdraw-status-line">Loading your task earnings…</p></div>
       </section>
       <div class="withdraw-info-card"><span>WALLET BALANCE</span><strong id="withdrawAvailableBalance">UGX 0</strong></div>
-      <div class="withdraw-info-grid"><div class="withdraw-info-card"><span>MINIMUM PAYOUT</span><strong>UGX 21,000</strong></div><div class="withdraw-info-card"><span>SEPARATE BALANCE FEE</span><strong>2.5%</strong></div></div>
-      <div class="withdraw-safety-card"><span class="withdraw-safety-icon">🔒</span><div><h3>Safety Note</h3><p>Payouts go to <strong id="withdrawSafetyPhone">the mobile-money number you enter above</strong>. Check the number carefully before submitting.</p></div></div>
+      <div class="withdraw-info-grid"><div class="withdraw-info-card withdraw-minimum-card"><span>MINIMUM PAYOUT</span><strong>UGX 21,000</strong><small>Available balance must also cover the 0.5% service fee.</small></div></div>
+      <div class="withdraw-safety-card" hidden><span class="withdraw-safety-icon">🔒</span><div><h3>Safety Note</h3><p>Payouts go to <strong id="withdrawSafetyPhone">the mobile-money number you enter above</strong>. Check the number carefully before submitting.</p></div></div>
       <section id="withdrawSuccessCard" class="withdraw-success-card" role="status" aria-live="polite" hidden>
         <div class="withdraw-success-heading"><span class="withdraw-success-check">✓</span><h3>Withdrawal Initiated Successfully</h3></div>
         <p>Your request for <strong id="withdrawSuccessAmount">UGX 0</strong> has been queued for processing.</p>
@@ -3384,11 +3384,6 @@ document.addEventListener('click',event=>{
   const tabs=document.getElementById('voucherTabs');if(tabs)tabs.hidden=true;
   if(typeof closeMenu==='function')closeMenu();
   if(typeof renderWithdrawalQuote==='function')renderWithdrawalQuote();
-  // Load the task-specific balances independently so a slow RPC cannot block
-  // navigation or make the main withdrawal form appear frozen.
-  if(currentMember?.id&&typeof loadTaskWithdrawalBalances==='function'){
-   void loadTaskWithdrawalBalances(currentMember).catch(error=>console.warn('Task withdrawal panel refresh failed:',error));
-  }
   workspace.scrollIntoView({behavior:'auto',block:'start'});
  }catch(error){
   console.error('Withdraw navigation failed:',error);
@@ -5260,7 +5255,7 @@ activityListEl.addEventListener('submit',async e=>{
  form.reset();form.classList.remove('open');await loadActivities();await loadMemberWallet();
 });
 function renderWithdrawalQuote(){
- const amount=Number(document.getElementById('withdrawAmountInput')?.value||0),balance=Number(currentWithdrawableBalance||0),fee=amount>0?Math.round(amount*0.025):0,total=amount+fee,net=amount,minimumTotal=21525,valid=Number.isSafeInteger(amount)&&amount>=21000&&total<=balance;
+ const amount=Number(document.getElementById('withdrawAmountInput')?.value||0),balance=Number(currentWithdrawableBalance||0),fee=amount>0?Math.round(amount*0.005):0,total=amount+fee,net=amount,minimumTotal=21105,valid=Number.isSafeInteger(amount)&&amount>=21000&&total<=balance;
  const money=n=>'UGX '+Math.max(0,n).toLocaleString();
  const fields={withdrawQuoteBalance:money(balance),withdrawRequestedAmount:amount>0?money(amount):'—',withdrawServiceFee:amount>0?money(fee):'—',withdrawTotalDeducted:amount>0?money(total):'—',withdrawNetReceive:amount>0?money(net):'—',withdrawWarningBalance:money(balance)};
  Object.entries(fields).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v;});
@@ -5268,12 +5263,11 @@ function renderWithdrawalQuote(){
  const safetyPhone=document.getElementById('withdrawSafetyPhone'),enteredPhone=String(document.getElementById('withdrawMobileNumber')?.value||'').trim();if(safetyPhone)safetyPhone.textContent=enteredPhone||'the mobile-money number you enter above';
  const status=document.getElementById('withdrawEligibilityStatus'),button=document.getElementById('withdrawRequestButton');
  const mobile=String(document.getElementById('withdrawMobileNumber')?.value||'').replace(/[^0-9+]/g,'');
- let message='Enter an amount to continue.';
- if(currentDirectActiveReferrals<3)message='You need '+(3-currentDirectActiveReferrals)+' more active direct referral(s).';
- else if(balance<minimumTotal)message='Available Balance must cover the minimum withdrawal plus its 2.5% service fee.';
- else if(amount>0&&!valid)message='Available Balance must cover the requested payout plus its 2.5% fee: UGX '+total.toLocaleString()+'.';
+ let message='Enter an amount and your mobile-money details.';
+ if(balance<minimumTotal)message='Your referral balance must cover the minimum payout and its 0.5% service fee.';
+ else if(amount>0&&!valid)message='Your referral balance must cover the payout plus the 0.5% fee: UGX '+total.toLocaleString()+'.';
  else if(mobile.length<9||mobile.length>16)message='Enter a valid MTN or Airtel number.';
- else if(valid)message='Eligible. You will receive UGX '+net.toLocaleString()+'. The separate 2.5% fee is UGX '+fee.toLocaleString()+'. Total Available Balance deduction: UGX '+total.toLocaleString()+'.';
+ else if(valid)message='Ready to submit. Payout: UGX '+net.toLocaleString()+'. Service fee: UGX '+fee.toLocaleString()+'. Total balance deduction: UGX '+total.toLocaleString()+'.';
  if(status)status.textContent=message;
  if(button)button.disabled=!(!!currentMember&&valid&&mobile.length>=9&&mobile.length<=16);
 }
@@ -5388,8 +5382,8 @@ document.getElementById('withdrawRequestButton')?.addEventListener('click',async
  renderWithdrawalQuote();
  if(!Number.isSafeInteger(amount)||amount<21000){msg.textContent='Enter a whole amount of at least UGX 21,000.';return;}
  if(!['mtn','airtel'].includes(network)||mobile.replace(/[^0-9]/g,'').length<9||mobile.replace(/[^0-9]/g,'').length>12){msg.textContent='Enter a valid MTN or Airtel mobile money number.';return;}
- const fee=Math.round(amount*0.025),net=amount,total=amount+fee;
- if(total>Number(currentWithdrawableBalance||0)){msg.textContent='Available Balance must cover the requested payout plus the 2.5% fee (UGX '+total.toLocaleString()+').';return;}
+ const fee=Math.round(amount*0.005),net=amount,total=amount+fee;
+ if(total>Number(currentWithdrawableBalance||0)){msg.textContent='Available Balance must cover the requested payout plus the 0.5% fee (UGX '+total.toLocaleString()+').';return;}
  button.disabled=true;button.textContent='Submitting…';msg.textContent='Securing your request…';
  try{
   const {data,error}=await supabaseClient.functions.invoke('withdrawal-payout',{body:{action:'submit',amount,network,mobile_number:mobile}});
@@ -5433,7 +5427,7 @@ document.getElementById('withdrawRequestButton')?.addEventListener('click',async
    const shown=Number(document.getElementById('withdrawDirectActiveCount')?.textContent.match(/\d+/)?.[0]||0);
    msg.textContent='You need '+required+' active direct referrals to withdraw. Your account currently has '+shown+'. You need '+Math.max(0,required-shown)+' more qualified direct referral'+(required-shown===1?'':'s')+'.';
   }else if(/insufficient.*balance|available balance/i.test(detail)){
-   msg.textContent=detail||'Your Available Balance must cover the requested payout and the separate 2.5% service fee.';
+   msg.textContent=detail||'Your Available Balance must cover the requested payout and the separate 0.5% service fee.';
   }else{
    msg.textContent=detail||'Your withdrawal request could not be submitted. Please check your eligibility and try again.';
   }
@@ -5735,7 +5729,7 @@ async function loadTaskWithdrawalBalances(member=currentMember,options={}){
  const rows=Array.isArray(rpc.data)?rpc.data:[];
  if(!rows.length){host.textContent='No approved and funded task earnings are available in this category yet. Completed submissions appear here after admin approval and reward credit.';return;}
  const availableBalance=Math.max(0,Number(currentWithdrawableBalance)||0);
- const feeAtMinimum=Math.round(230000*0.025);
+ const feeAtMinimum=Math.round(230000*0.005);
  host.innerHTML=rows.map(task=>{
   const balance=Math.max(0,Number(task.withdrawable_amount)||0),eligible=task.currency==='UGX'&&balance>=230000,feeReady=availableBalance>=feeAtMinimum;
   const safeTitle=escapeText(task.task_title||'Task');
@@ -5759,9 +5753,9 @@ async function loadTaskWithdrawalBalances(member=currentMember,options={}){
    const taskBalance=Number(row.dataset.taskBalance||0);
    if(!Number.isSafeInteger(amount)||amount<230000||amount>taskBalance){alert('Enter a whole-number amount from UGX 230,000 up to this task’s available balance.');return;}
    if(!phone||phone.replace(/[^0-9]/g,'').length<9||phone.replace(/[^0-9]/g,'').length>12){alert('Enter a valid MTN or Airtel mobile-money number.');return;}
-   const taskFee=Math.round(amount*0.025),available=Number(currentWithdrawableBalance||0);
+   const taskFee=Math.round(amount*0.005),available=Number(currentWithdrawableBalance||0);
    if(taskFee>available){alert('Your Available Balance needs UGX '+taskFee.toLocaleString()+' to cover this task withdrawal service fee. The task payout amount will not be reduced.');return;}
-   if(!confirm('Request the full UGX '+amount.toLocaleString()+' from this task only? Task balance deduction: UGX '+amount.toLocaleString()+'. Separate 2.5% service fee from Available Balance: UGX '+taskFee.toLocaleString()+'. The exact requested amount of UGX '+amount.toLocaleString()+' is paid manually by the administrator.'))return;
+   if(!confirm('Request the full UGX '+amount.toLocaleString()+' from this task only? Task balance deduction: UGX '+amount.toLocaleString()+'. Separate 0.5% service fee from Available Balance: UGX '+taskFee.toLocaleString()+'. The exact requested amount of UGX '+amount.toLocaleString()+' is paid manually by the administrator.'))return;
    button.disabled=true;button.textContent='Submitting…';
    try{
     const {data,error}=await supabaseClient.rpc('create_task_withdrawal_request',{p_task_id:button.dataset.taskWithdraw,p_amount:amount,p_network:network,p_mobile_number:phone});

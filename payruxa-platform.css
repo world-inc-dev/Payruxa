@@ -14195,32 +14195,6 @@ html body #featureWorkspace .feature-table th{font-size:13px!important}
 @media(prefers-reduced-motion:reduce){#publicLanding .landing-process-card{transition:none}#publicLanding .landing-process-card:hover{transform:none}}
 
 
-/* Unified blue feature panel for the new How Payruxa Works cards and FAQ. */
-#publicLanding .landing-info-blue-panel{}
-#publicLanding .landing-info-blue-panel .landing-process-section{}
-#publicLanding .landing-info-blue-panel .landing-process-heading h2,
-#publicLanding .landing-info-blue-panel .landing-faq .landing-section-heading h2{}
-#publicLanding .landing-info-blue-panel .landing-process-heading p,
-#publicLanding .landing-info-blue-panel .landing-faq .landing-section-heading p{}
-#publicLanding .landing-info-blue-panel .landing-process-heading .landing-eyebrow,
-#publicLanding .landing-info-blue-panel .landing-faq .landing-eyebrow{}
-#publicLanding .landing-info-blue-panel .landing-process-heading .landing-eyebrow i{}
-#publicLanding .landing-info-blue-panel .landing-faq{}
-#publicLanding .landing-info-blue-panel .landing-faq-list{}
-#publicLanding .landing-info-blue-panel .landing-process-card{}
-#publicLanding .landing-info-blue-panel .landing-process-card:before{}
-#publicLanding .landing-info-blue-panel .landing-process-number{}
-#publicLanding .landing-info-blue-panel .landing-process-foot{}
-#publicLanding .landing-info-blue-panel .landing-process-foot b{}
-@media(max-width:680px){
-  #publicLanding .landing-info-blue-panel{}
-  #publicLanding .landing-info-blue-panel .landing-process-section{}
-  #publicLanding .landing-info-blue-panel .landing-process-heading{}
-  #publicLanding .landing-info-blue-panel .landing-faq{}
-  #publicLanding .landing-info-blue-panel .landing-faq-list{}
-}
-
-
 /* Simple numbered journey list — no oversized cards or enclosing blue panel. */
 #publicLanding .landing-process-section.landing-process-simple{
  width:min(980px,calc(100% - 48px));margin:42px auto 34px;padding:0;

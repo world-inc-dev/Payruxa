@@ -156,7 +156,6 @@ html body #publicLanding .px-sample-swipe-hint{text-align:center!important;color
 /* Single authoritative navy-and-gold landing width rules. */
 html body #publicLanding{
   box-sizing:border-box!important;
-  display:block!important;
   width:100vw!important;
   max-width:none!important;
   min-width:100vw!important;

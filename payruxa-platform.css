@@ -13798,3 +13798,111 @@ html body #genzActivationGate .genz-fast-package-section{
 html body :is(.genz-activation-package-list,.genz-activation-package,.genz-fast-package-section,#memberPlanPage,.member-plan-panel){
  display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
 }
+
+
+/* 2026-12-26 dashboard navigation, desktop full-screen and white sidebar refresh. */
+html body #sidebar.sidebar,
+html body #sidebar.sidebar.open{
+ background:#FFFFFF!important;
+ background-image:none!important;
+ background-color:#FFFFFF!important;
+ color:#171923!important;
+ border:1px solid #E7EAF0!important;
+ border-left:0!important;
+ box-shadow:10px 0 34px rgba(18,28,45,.10)!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
+html body #sidebar .sidebar-brand,
+html body #sidebar .sidebar-wordmark,
+html body #sidebar .sidebar-wordmark strong,
+html body #sidebar .payruxa-brand-lockup,
+html body #sidebar .payruxa-brand-lockup strong,
+html body #sidebar .nav-link,
+html body #sidebar .nav-dropdown-toggle,
+html body #sidebar .sidebar-footer{
+ color:#171923!important;
+ -webkit-text-fill-color:#171923!important;
+}
+html body #sidebar .nav-label{
+ color:#737B8B!important;
+ border-top-color:#E9ECF2!important;
+}
+html body #sidebar .nav-link,
+html body #sidebar .nav-dropdown-toggle{
+ background:transparent!important;
+ border-color:transparent!important;
+}
+html body #sidebar .nav-link:hover,
+html body #sidebar .nav-dropdown-toggle:hover,
+html body #sidebar .nav-dropdown-toggle.open{
+ background:#F3F6FA!important;
+ color:#171923!important;
+}
+html body #sidebar .nav-link.active{
+ background:#EAF5EF!important;
+ border-left:3px solid #0B7A5C!important;
+ color:#064E3B!important;
+ -webkit-text-fill-color:#064E3B!important;
+}
+html body #sidebar .nav-icon{
+ background:#F0F3F7!important;
+ color:#0B7A5C!important;
+}
+html body #sidebar .nav-link.active .nav-icon{
+ background:#D5EBDD!important;
+ color:#064E3B!important;
+}
+html body #sidebar .nav-chevron{color:#737B8B!important}
+html body #sidebar .nav-submenu{
+ background:#F7F8FA!important;
+ border-left-color:#E2E6EC!important;
+}
+html body #sidebar .sidebar-footer{
+ border-top-color:#E7EAF0!important;
+ color:#737B8B!important;
+}
+html body #menuButton{cursor:pointer!important}
+@media(min-width:900px){
+ html body.px-sidebar-collapsed #sidebar.sidebar,
+ html body.px-sidebar-collapsed #sidebar.sidebar:not(.open),
+ html body.px-sidebar-collapsed #sidebar.sidebar.open{
+  transform:translate3d(-105%,0,0)!important;
+  -webkit-transform:translate3d(-105%,0,0)!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+ }
+ html body:not(.px-sidebar-collapsed) #sidebar.sidebar{
+  transform:translate3d(0,0,0)!important;
+  -webkit-transform:translate3d(0,0,0)!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+ }
+ html body #dashboard.main:not([hidden]){
+  box-sizing:border-box!important;
+  margin-left:260px!important;
+  width:calc(100% - 260px)!important;
+  max-width:none!important;
+  padding-left:20px!important;
+ }
+ html body.px-sidebar-collapsed #dashboard.main:not([hidden]){
+  margin-left:0!important;
+  width:100%!important;
+  max-width:none!important;
+  padding-left:20px!important;
+ }
+ html body #menuButton{
+  position:fixed!important;
+  top:78px!important;
+  left:18px!important;
+  z-index:1501!important;
+  box-shadow:0 4px 16px rgba(20,30,50,.12)!important;
+ }
+ html body:not(.px-sidebar-collapsed) #menuButton{left:274px!important}
+ html body #dashboardFullscreenButton{display:grid!important}
+}
+@media(max-width:899px){
+ html body #dashboardFullscreenButton{display:none!important}
+}

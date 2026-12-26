@@ -128,14 +128,14 @@
 
       <section class="timer-wrap" aria-label="Launch countdown preview">
         <p class="timer-heading">The launch countdown</p>
-        <div class="timer" aria-label="Twenty-one days prepared, countdown scheduled to start 27 December 2026 at 1 PM East Africa Time">
-          <div class="unit"><span class="number">21</span><span class="unit-label">Days</span></div>
-          <div class="unit"><span class="number">00</span><span class="unit-label">Hours</span></div>
-          <div class="unit"><span class="number">00</span><span class="unit-label">Minutes</span></div>
-          <div class="unit"><span class="number">00</span><span class="unit-label">Seconds</span></div>
+        <div class="timer" id="launch-countdown" aria-label="Live countdown to the Payruxa launch">
+          <div class="unit"><span class="number" id="count-days">21</span><span class="unit-label">Days</span></div>
+          <div class="unit"><span class="number" id="count-hours">00</span><span class="unit-label">Hours</span></div>
+          <div class="unit"><span class="number" id="count-minutes">00</span><span class="unit-label">Minutes</span></div>
+          <div class="unit"><span class="number" id="count-seconds">00</span><span class="unit-label">Seconds</span></div>
         </div>
-        <div class="state"><span class="state-dot" aria-hidden="true"></span> SCHEDULED TO START 27 DECEMBER 2026 · 1:00 PM EAT</div>
-        <p class="note">The 21-day launch timer is prepared and scheduled to begin on 27 December 2026 at 1:00 PM East Africa Time. The public homepage will remain unchanged until the scheduled switch is approved.</p>
+        <div class="state"><span class="state-dot" aria-hidden="true"></span> COUNTING DOWN TO THE PAYRUXA LAUNCH</div>
+        <p class="note">When the countdown reaches zero, this page will automatically take you to the Payruxa landing page.</p>
       </section>
 
       <section class="subscribe" aria-labelledby="subscribe-title">
@@ -165,6 +165,33 @@
   </div>
   <script>
     (() => {
+      // 21 days after the scheduled countdown start: 17 January 2027, 1:00 PM East Africa Time.
+      const LAUNCH_AT = new Date("2027-01-17T13:00:00+03:00").getTime();
+      const LANDING_PAGE = "https://payruxa.com/";
+      const countdownEls = {
+        days: document.getElementById("count-days"),
+        hours: document.getElementById("count-hours"),
+        minutes: document.getElementById("count-minutes"),
+        seconds: document.getElementById("count-seconds")
+      };
+      let redirected = false;
+      function updateCountdown() {
+        const remaining = Math.max(0, LAUNCH_AT - Date.now());
+        const totalSeconds = Math.floor(remaining / 1000);
+        countdownEls.days.textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, "0");
+        countdownEls.hours.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0");
+        countdownEls.minutes.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+        countdownEls.seconds.textContent = String(totalSeconds % 60).padStart(2, "0");
+        if (remaining <= 0 && !redirected) {
+          redirected = true;
+          document.querySelector(".timer-heading").textContent = "Payruxa is now live";
+          document.querySelector(".note").textContent = "Taking you to the Payruxa landing page…";
+          window.location.replace(LANDING_PAGE);
+        }
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
       const SUPABASE_URL = "https://pihesnxftmrzmsoikvfz.supabase.co";
       const SUPABASE_ANON_KEY = "sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S";
       const form = document.getElementById("launch-form");

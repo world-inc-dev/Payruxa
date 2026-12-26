@@ -174,7 +174,8 @@ $('marketAdminProductForm')?.addEventListener('submit',async event=>{
   if(!category)throw Error('Choose an active product category.');
   if(!Number.isSafeInteger(price)||price<=0)throw Error('Enter a valid whole-number price in UGX.');
   if(stock!==null&&(!Number.isSafeInteger(stock)||stock<0))throw Error('Stock quantity must be zero or a positive whole number.');
-  const validDelivery=category.listing_type==='physical'?['shipping','collection']:(['digital','learning'].includes(category.listing_type)?['download']:['service_delivery','appointment']);\n  if(!validDelivery.includes(delivery))throw Error('Choose a delivery method supported by this listing category.');
+  const validDelivery=category.listing_type==='physical'?['shipping','collection']:(['digital','learning'].includes(category.listing_type)?['download']:['service_delivery','appointment']);
+  if(!validDelivery.includes(delivery))throw Error('Choose a delivery method supported by this listing category.');
   if(!file)throw Error('Choose a product image.');
   if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Use a JPEG, PNG or WebP image.');
   if(file.size>5*1024*1024)throw Error('The product image must be 5 MB or smaller.');

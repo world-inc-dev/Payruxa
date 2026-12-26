@@ -236,7 +236,7 @@
 </div>
 <script id="payruxa-independent-boot-recovery">
 (function(){
-  /* Never leave the entire site behind the boot overlay if Auth startup stalls. */
+  /* Recover a stalled startup without breaking direct referral-to-signup links. */
   window.setTimeout(function(){
     const root=document.documentElement;
     if(!root.classList.contains('genz-app-booting'))return;
@@ -245,9 +245,21 @@
     const auth=document.getElementById('authGate');
     const activation=document.getElementById('genzActivationGate');
     if(dashboard && !dashboard.hidden)return;
+    if(activation){activation.classList.remove('visible');activation.hidden=true;}
+    const referralCode=(new URLSearchParams(window.location.search).get('ref')||'').trim();
+    if(referralCode && auth){
+      if(landing)landing.hidden=true;
+      auth.style.visibility='visible';
+      auth.classList.remove('hidden');
+      auth.setAttribute('aria-hidden','false');
+      if(typeof window.genzbagSetAuthMode==='function')window.genzbagSetAuthMode('signup');
+      auth.dataset.authMode='signup';
+      root.classList.remove('genz-app-booting');
+      console.warn('[Payruxa] Startup recovery preserved direct referral signup.');
+      return;
+    }
     if(landing)landing.hidden=false;
     if(auth){auth.classList.add('hidden');auth.style.visibility='hidden';}
-    if(activation){activation.classList.remove('visible');activation.hidden=true;}
     root.classList.remove('genz-app-booting');
     console.warn('[Payruxa] Startup recovery displayed the public landing after a delayed session check.');
   },7000);

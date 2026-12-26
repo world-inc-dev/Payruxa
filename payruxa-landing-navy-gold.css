@@ -153,17 +153,23 @@ html body #publicLanding .px-sample-chat-right{background:#0b1526!important;bord
 html body #publicLanding .px-sample-swipe-hint{text-align:center!important;color:#94a3b8!important;font-size:13px!important;margin:4px auto 0!important}
 @media(max-width:600px){html body #publicLanding .px-sample-showcase{padding:36px 16px 30px!important}html body #publicLanding .px-sample-heading h2{font-size:28px!important}html body #publicLanding .px-sample-carousel .px-card{flex-basis:88%!important;padding:22px!important}}
 
-
-/* Desktop header must span the full viewport, not a centred content column. */
-html body #publicLanding > .px-top{
+/* Single authoritative navy-and-gold landing width rules. */
+html body #publicLanding{
   box-sizing:border-box!important;
-  display:flex!important;
   width:100vw!important;
   max-width:none!important;
   min-width:100vw!important;
   margin-left:calc(50% - 50vw)!important;
   margin-right:0!important;
-  flex:0 0 100vw!important;
+}
+html body #publicLanding > .px-top{
+  box-sizing:border-box!important;
+  display:flex!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  flex:0 0 100%!important;
   background:
     radial-gradient(500px 350px at 90% 0%,rgba(201,162,39,.18),transparent 65%),
     linear-gradient(#0b1526,#070e1a)!important;

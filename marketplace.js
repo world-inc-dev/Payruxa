@@ -6,6 +6,19 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(v,c)=>new Intl.NumberFormat('en-UG',{maximumFractionDigits:0}).format(Number(v||0))+' '+(c||'UGX');
 let user=null,categories=[],allListings=[],seller=null,activeCategory='all',activeListingType='all';
+async function loadLandingMarketplace(){
+ const host=$('landingMarketplaceProducts');if(!host||!sb)return;
+ try{
+  const {data:listings,error}=await sb.from('marketplace_listings').select('id,seller_id,listing_type,title,description,price_amount,currency,cover_image_url,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(6);
+  if(error)throw error;
+  const rows=listings||[];
+  if(!rows.length){host.innerHTML='<div class="landing-market-empty" role="status"><span class="landing-market-empty-mark" aria-hidden="true">▦</span><h3>New listings are on the way</h3><p>Products and services will appear here as they are added through the Payruxa admin dashboard.</p></div>';return;}
+  const sellerIds=[...new Set(rows.map(x=>x.seller_id))];let sellerNames={};
+  if(sellerIds.length){const {data:sellers}=await sb.from('marketplace_sellers').select('user_id,store_name').in('user_id',sellerIds);(sellers||[]).forEach(x=>sellerNames[x.user_id]=x.store_name);}
+  host.innerHTML=rows.map(x=>'<article class="market-card landing-market-card">'+(x.cover_image_url?'<img loading="lazy" src="'+esc(x.cover_image_url)+'" alt="'+esc(x.title)+'">':'<div class="landing-market-product-placeholder" aria-hidden="true">▦</div>')+'<span class="market-tag">'+esc(x.listing_type)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.description.slice(0,115))+(x.description.length>115?'…':'')+'</p><strong class="market-price">'+money(x.price_amount,x.currency)+'</strong><p>Seller: '+esc(sellerNames[x.seller_id]||'Payruxa seller')+'</p></article>').join('');
+ }catch(error){host.innerHTML='<div class="landing-market-empty" role="status">Marketplace listings are temporarily unavailable. Please try again later.</div>';console.warn('Landing Marketplace listings failed to load:',error);}
+}
+
 function readCheckoutState(key){
  try{
   const state=JSON.parse(sessionStorage.getItem(key)||'null');
@@ -364,4 +377,5 @@ $('marketListingForm')?.addEventListener('submit',async e=>{
 });
 document.querySelector('[data-marketplace-nav]')?.addEventListener('click',()=>{loadMarketplacePage().catch(error=>msg('marketSellerStatus',error.message||'Marketplace could not load.',true));});
 window.addEventListener('genzbag-marketplace-refresh',()=>loadMarketplacePage());
+loadLandingMarketplace();
 })();

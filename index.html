@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" class="genz-app-booting genz-app-shell-hidden">
 <head>
+<!-- Temporary pre-launch gate: show the launch countdown until Jan 17, 2027 at 1:00 PM East Africa Time. After launch, the normal Payruxa landing page loads. -->
+<script>
+(function(){
+  var launchAt = new Date('2027-01-17T13:00:00+03:00').getTime();
+  if (Date.now() < launchAt) {
+    window.location.replace('/launch-countdown/');
+  }
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">

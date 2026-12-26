@@ -203,7 +203,6 @@ $('marketListings')?.addEventListener('click',e=>{
  const card=button.closest('.market-card');
  const existing=card.querySelector('[data-market-checkout-form]');
  if(existing){existing.remove();button.textContent='Buy now';return;}
- const isPhysical=button.dataset.marketType==='physical';
  const storageKey='genzbag.market-checkout.'+button.dataset.marketBuy;
  const pendingCheckout=readCheckoutState(storageKey);
  const form=document.createElement('form');
@@ -213,8 +212,7 @@ $('marketListings')?.addEventListener('click',e=>{
  form.dataset.marketIdempotencyKey=pendingCheckout?.idempotencyKey||crypto.randomUUID();
  form.dataset.marketOrderId=pendingCheckout?.orderId||'';
  form.style.cssText='display:grid;gap:10px;margin-top:12px;padding:14px;border:1px solid #dce5de;border-radius:14px;background:rgba(255,255,255,.94)';
- const shippingFields=isPhysical?'<fieldset style="display:grid;gap:9px;border:1px solid #dce5de;border-radius:10px;padding:10px"><legend style="font-size:12px;font-weight:800">Delivery details</legend><label style="display:grid;gap:5px;font-size:12px">Recipient name<input name="recipient_name" required maxlength="100" style="padding:10px;border:1px solid #cbd5e1;border-radius:9px;color:#171717"></label><label style="display:grid;gap:5px;font-size:12px">Full delivery address<textarea name="address" required minlength="10" maxlength="500" rows="2" style="padding:10px;border:1px solid #cbd5e1;border-radius:9px;color:#171717"></textarea></label><label style="display:grid;gap:5px;font-size:12px">District / city<input name="district" required minlength="2" maxlength="100" style="padding:10px;border:1px solid #cbd5e1;border-radius:9px;color:#171717"></label><label style="display:grid;gap:5px;font-size:12px">Delivery contact number<input name="contact_phone" type="tel" required placeholder="07XXXXXXXX or +2567XXXXXXXX" style="padding:10px;border:1px solid #cbd5e1;border-radius:9px;color:#171717"></label></fieldset>':'';
- form.innerHTML='<strong>Secure checkout</strong><label style="display:grid;gap:5px;font-size:12px">Mobile-money number<input name="payer_phone" type="tel" autocomplete="tel" required placeholder="07XXXXXXXX or +2567XXXXXXXX" style="padding:11px;border:1px solid #cbd5e1;border-radius:9px;color:#171717"></label><label style="display:grid;gap:5px;font-size:12px">Quantity<input name="quantity" type="number" min="1" max="20" step="1" value="1" required style="padding:11px;border:1px solid #cbd5e1;border-radius:9px;color:#171717"></label>'+shippingFields+'<button class="market-button" type="submit">Continue</button><div class="market-muted" data-market-checkout-status role="status">Payment is confirmed only after provider verification. Do not retry an unconfirmed request.</div><button class="market-button" type="button" data-market-check hidden>Check payment status</button>';
+ form.innerHTML='<strong>Secure checkout</strong><label style="display:grid;gap:5px;font-size:12px">Name<input name="customer_name" type="text" autocomplete="name" required minlength="2" maxlength="100" style="padding:11px;border:1px solid #cbd5e1;border-radius:9px;color:#171717"></label><label style="display:grid;gap:5px;font-size:12px">Phone number<input name="payer_phone" type="tel" autocomplete="tel" required placeholder="07XXXXXXXX or +2567XXXXXXXX" style="padding:11px;border:1px solid #cbd5e1;border-radius:9px;color:#171717"></label><label style="display:grid;gap:5px;font-size:12px">Location<input name="customer_location" type="text" autocomplete="street-address" required minlength="2" maxlength="200" placeholder="Area, town or delivery location" style="padding:11px;border:1px solid #cbd5e1;border-radius:9px;color:#171717"></label><button class="market-button" type="submit">Continue</button><div class="market-muted" data-market-checkout-status role="status">Payment is confirmed only after provider verification. Do not retry an unconfirmed request.</div><button class="market-button" type="button" data-market-check hidden>Check payment status</button>';
  if(pendingCheckout?.orderId){
   form.querySelector('[data-market-check]').hidden=false;
   form.querySelector('[data-market-checkout-status]').textContent='An order is already pending. Check its payment status before starting another payment.';
@@ -225,24 +223,18 @@ $('marketListings')?.addEventListener('submit',async e=>{
  const form=e.target.closest('[data-market-checkout-form]');if(!form)return;
  e.preventDefault();
  const button=form.querySelector('button[type="submit"]'),status=form.querySelector('[data-market-checkout-status]'),checkButton=form.querySelector('[data-market-check]');
- const phone=form.elements.payer_phone.value.trim(),quantity=Number(form.elements.quantity.value);
+ const phone=form.elements.payer_phone.value.trim();
+ const customerName=form.elements.customer_name.value.trim();
+ const customerLocation=form.elements.customer_location.value.trim();
+ if(customerName.length<2||customerName.length>100){status.textContent='Enter your name.';return;}
  if(!/^(?:\+?256|0)?[0-9]{9,12}$/.test(phone)){status.textContent='Enter a valid mobile-money number.';return;}
- if(!Number.isInteger(quantity)||quantity<1||quantity>20){status.textContent='Quantity must be between 1 and 20.';return;}
- const shipping={};
- if(form.elements.recipient_name){
-  shipping.recipient_name=form.elements.recipient_name.value.trim();
-  shipping.address=form.elements.address.value.trim();
-  shipping.district=form.elements.district.value.trim();
-  shipping.contact_phone=form.elements.contact_phone.value.trim();
-  if(shipping.recipient_name.length<2||shipping.address.length<10||shipping.district.length<2||!/^(?:\\+?256|0)?[0-9]{9,12}$/.test(shipping.contact_phone)){
-   status.textContent='Complete the recipient, full address, district/city and valid delivery phone.';return;
-  }
- }
+ if(customerLocation.length<2||customerLocation.length>200){status.textContent='Enter your location.';return;}
+ const shipping={recipient_name:customerName,location:customerLocation,contact_phone:phone};
  button.disabled=true;button.textContent='Starting secure checkout…';status.textContent='Creating your order securely…';
  saveCheckoutState(form);
  try{
   const {data,error}=await sb.functions.invoke('marketplace-checkout',{body:{
-   action:'collect',listing_id:form.dataset.marketCheckoutForm,quantity,payer_phone:phone,shipping_details:shipping,
+   action:'collect',listing_id:form.dataset.marketCheckoutForm,quantity:1,payer_phone:phone,shipping_details:shipping,
    idempotency_key:form.dataset.marketIdempotencyKey||crypto.randomUUID()
   }});
   if(error)throw error;
@@ -320,7 +312,7 @@ $('marketMyListings')?.addEventListener('click',async e=>{
    const {data,error}=await sb.functions.invoke('marketplace-fulfilment',{body:{action:'get_shipping_details',order_item_id:shippingButton.dataset.marketShipping}});
    if(error)throw error;if(!data?.ok)throw Error(data?.error||'Delivery details could not be loaded.');
    const d=data.shipping_details||{};
-   alert('Delivery details\\nRecipient: '+(d.recipient_name||'—')+'\\nAddress: '+(d.address||'—')+'\\nDistrict / city: '+(d.district||'—')+'\\nContact: '+(d.contact_phone||'—'));
+   alert('Customer details\\nName: '+(d.recipient_name||'—')+'\\nLocation: '+(d.location||d.address||d.district||'—')+'\\nPhone: '+(d.contact_phone||'—'));
   }else if(downloadButton){
    const {data,error}=await sb.functions.invoke('marketplace-download',{body:{order_item_id:downloadButton.dataset.marketDownload}});
    if(error)throw error;if(!data?.ok||!data?.url)throw Error(data?.error||'Secure download could not be created.');

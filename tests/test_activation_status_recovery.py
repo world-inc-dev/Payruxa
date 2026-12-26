@@ -39,6 +39,15 @@ class ActivationStatusRecoveryTests(unittest.TestCase):
         self.assertIn("key.startsWith('genzbag-') || key.startsWith('payruxa-')", service_worker)
         self.assertIn("key !== CACHE_NAME", service_worker)
 
+
+    def test_legacy_basic_standard_premium_membership_workspace_is_removed(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        styles = (ROOT / "payruxa-platform.css").read_text(encoding="utf-8")
+        self.assertNotIn('id="memberPlanPage"', page)
+        self.assertNotIn("renderMemberPlanDashboard", page)
+        self.assertNotIn("getActivationPackageCode", page)
+        self.assertIn("#memberPlanPage,.member-plan-panel{display:none!important}", styles)
+
     def test_activation_status_and_pricing_requests_have_timeouts(self):
         self.assertIn("function withPayruxaRequestTimeout(", HTML)
         self.assertIn("Activation pricing is taking too long to load.", HTML)

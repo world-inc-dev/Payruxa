@@ -109,6 +109,49 @@ Deno.serve(async (req: Request) => {
     const action = String(body?.action || "");
     const now = new Date().toISOString();
 
+    if (action === "create_admin_marketplace_listing") {
+      const sellerId = String(body.seller_id || "");
+      const categoryId = String(body.category_id || "");
+      const title = String(body.title || "").trim();
+      const description = String(body.description || "").trim();
+      const price = Number(body.price_amount);
+      const stock = body.stock_quantity === null || body.stock_quantity === undefined || body.stock_quantity === ""
+        ? null : Number(body.stock_quantity);
+      const delivery = String(body.delivery_type || "");
+      const imageUrl = String(body.cover_image_url || "").trim();
+      if (!/^[0-9a-f-]{36}$/i.test(sellerId) || sellerId !== caller.id ||
+          !/^[0-9a-f-]{36}$/i.test(categoryId) || title.length < 3 || title.length > 140 ||
+          description.length < 10 || description.length > 5000 || !Number.isSafeInteger(price) || price <= 0 ||
+          (stock !== null && (!Number.isSafeInteger(stock) || stock < 0)) ||
+          !["shipping", "collection", "download", "service_delivery", "appointment"].includes(delivery) ||
+          !imageUrl.startsWith("https://pihesnxftmrzmsoikvfz.supabase.co/storage/v1/object/public/marketplace-product-images/")) {
+        return json({ error: "Enter valid listing details and an image uploaded to the Marketplace image bucket." }, 400);
+      }
+      const { data: seller, error: sellerError } = await admin.from("marketplace_sellers")
+        .select("user_id,store_name,status").eq("user_id", sellerId).maybeSingle();
+      if (sellerError || !seller || seller.status !== "approved") {
+        return json({ error: "Your administrator Marketplace store must be approved before publishing." }, 403);
+      }
+      const { data: category, error: categoryError } = await admin.from("marketplace_categories")
+        .select("id,name,listing_type,is_active").eq("id", categoryId).maybeSingle();
+      if (categoryError || !category || category.is_active !== true) return json({ error: "Choose an active Marketplace category." }, 400);
+      const allowedDelivery = category.listing_type === "physical" ? ["shipping", "collection"]
+        : ["digital", "learning"].includes(category.listing_type) ? ["download"] : ["service_delivery", "appointment"];
+      if (!allowedDelivery.includes(delivery)) return json({ error: "Delivery method does not match the selected category." }, 400);
+      const { data: listing, error: insertError } = await admin.from("marketplace_listings").insert({
+        seller_id: sellerId, category_id: categoryId, listing_type: category.listing_type, title, description,
+        price_amount: price, currency: "UGX", stock_quantity: stock, delivery_type: delivery,
+        cover_image_url: imageUrl, status: "approved", approved_by: caller.id, approved_at: now,
+      }).select("id,title,status").single();
+      if (insertError || !listing) return json({ error: "Marketplace listing could not be published: " + (insertError?.message || "Unknown database error.") }, 400);
+      const { error: auditError } = await admin.from("admin_audit_logs").insert({
+        admin_id: caller.id, action: "marketplace_admin_listing_published", target_type: "marketplace_listing",
+        target_id: listing.id, details: { listing_id: listing.id, title, seller_id: sellerId, category_id: categoryId, category: category.name, listing_type: category.listing_type, price_amount: price },
+      });
+      if (auditError) return json({ error: "Listing was published, but its audit record failed: " + auditError.message }, 503);
+      return json({ ok: true, listing, message: "Marketplace listing published and audited." });
+    }
+
     if (action === "test_email") {
       const apiKey = Deno.env.get("RESEND_API_KEY");
       // Resend's shared testing sender is restricted to the email address on the Resend account.

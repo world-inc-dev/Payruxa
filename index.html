@@ -661,7 +661,7 @@
     </div>
   </section>
   <section class="card dashboard-profile-card">
-    <div class="profile-header"><div class="avatar" id="dashboardProfileAvatar">G</div><div style="flex:1;min-width:0"><h2 id="dashboardProfileName">Your Profile</h2><p>Account overview</p></div><span class="active-badge">Member</span></div>
+    <div class="profile-header"><div class="avatar" id="dashboardProfileAvatar">P</div><div style="flex:1;min-width:0"><h2 id="dashboardProfileName">Your Profile</h2><p>Account overview</p></div><span class="active-badge">Member</span></div>
     <div class="profile-details">
       <div class="profile-row"><span>Email</span><strong id="dashboardProfileEmail">Sign in to view</strong></div>
       <div class="profile-row"><span>Phone</span><strong id="dashboardProfilePhone">—</strong></div>
@@ -3559,7 +3559,7 @@ function renderAccountActivationStatus(record,error,country){
  if(note){note.classList.add('visible');title.textContent='Activation required';message.textContent='Your account is created, but the dashboard is locked until your activation payment is approved.';detail.textContent='Enter your MTN or Airtel Mobile Money number on the activation page and approve the payment prompt on your phone.';}
  setProfileState('inactive','Activation required','Your account is registered, but no verified activation is recorded yet.','○',submittedAt);
 }
-function setMemberName(name){const fullName=String(name||'').trim(),hasVerifiedName=!!fullName&&fullName.toLowerCase()!=='member',displayName=hasVerifiedName?fullName:'Member',first=displayName.split(/[._\s-]/)[0]||'Member',initial=first.charAt(0).toUpperCase();const greeting=document.getElementById('dashboardWelcomeGreeting'),welcomeName=document.getElementById('dashboardWelcomeName'),p=document.querySelector('#profile .profile-header h2'),a=document.querySelector('.welcome-top .avatar'),b=document.querySelector('#profile .profile-header .avatar'),dn=document.getElementById('dashboardProfileName'),da=document.getElementById('dashboardProfileAvatar');if(greeting)greeting.hidden=!hasVerifiedName;if(welcomeName)welcomeName.textContent=hasVerifiedName?first:'';if(p)p.textContent=displayName;if(a)a.textContent=initial;if(b)b.textContent=initial;if(dn)dn.textContent=displayName;if(da)da.textContent=initial;}
+function setMemberName(name){const fullName=String(name||'').trim(),hasVerifiedName=!!fullName&&fullName.toLowerCase()!=='member',displayName=hasVerifiedName?fullName:'Member',first=displayName.split(/[._\s-]/)[0]||'Member';const greeting=document.getElementById('dashboardWelcomeGreeting'),welcomeName=document.getElementById('dashboardWelcomeName'),p=document.querySelector('#profile .profile-header h2'),a=document.querySelector('.welcome-top .avatar'),b=document.querySelector('#profile .profile-header .avatar'),dn=document.getElementById('dashboardProfileName'),da=document.getElementById('dashboardProfileAvatar');if(greeting)greeting.hidden=!hasVerifiedName;if(welcomeName)welcomeName.textContent=hasVerifiedName?first:'';if(p)p.textContent=displayName;if(a)a.textContent='P';if(b)b.textContent='P';if(dn)dn.textContent=displayName;if(da)da.textContent='P';}
 function clearDashboardMemberPresentation(){
  setMemberName('Member');
  document.querySelectorAll('.balance-grid .balance-value,#dashboardNetProfitsValue,#dashboardExpensesValue,#tasks .task-row .task-amount').forEach(el=>{el.textContent='—';});
@@ -3742,7 +3742,7 @@ async function loadMemberNetwork() {
 
  const memberName = String(profile.username || '').trim() || 'Member';
  setText('profileMemberName', memberName);
- setText('profileMemberAvatar', memberName.charAt(0).toUpperCase());
+ setText('profileMemberAvatar', 'P');
  setText('profileMemberRole', 'Payruxa Member · ' + (profile.country || 'Country not set'));
  const whatsAppInput = document.getElementById('profileWhatsAppInput');
  if (whatsAppInput) whatsAppInput.value = '+' + String(profile.phone || user.user_metadata?.phone || '').replace(/[^0-9]/g, '');

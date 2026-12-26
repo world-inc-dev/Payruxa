@@ -2,6 +2,20 @@
 const sb=window.__genzbagAdminClient||(window.__genzbagAdminClient=window.supabase?.createClient('https://pihesnxftmrzmsoikvfz.supabase.co','sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'genzbag-admin-auth-v1'}})||null);
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(v,c)=>new Intl.NumberFormat('en-UG',{maximumFractionDigits:0}).format(Number(v||0))+' '+(c||'UGX');
+let marketplaceAdminCategories=[];
+function renderMarketplaceProductCategories(){
+ const select=$('marketAdminProductCategory');if(!select)return;
+ const previous=select.value;
+ select.innerHTML='<option value="">Select a product category</option>'+marketplaceAdminCategories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');
+ if(marketplaceAdminCategories.some(c=>c.id===previous))select.value=previous;
+ syncMarketplaceProductDelivery();
+}
+function syncMarketplaceProductDelivery(){
+ const category=marketplaceAdminCategories.find(c=>c.id===$('marketAdminProductCategory')?.value);
+ const type=$('marketAdminProductType'),delivery=$('marketAdminProductDelivery');
+ if(type)type.value=category?'Physical product':'Select a category first';
+ if(delivery)delivery.disabled=!category;
+}
 function table(headers,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'<div class="empty">No records found.</div>';}
 async function requireAdmin(){const {data,error}=await sb.auth.getUser();if(error||data.user?.app_metadata?.role!=='admin')throw Error('Administrator authorization is required.');return data.user;}
 async function loadMarketplaceAdmin(){
@@ -17,6 +31,8 @@ async function loadMarketplaceAdmin(){
  ]);
  for(const q of [sellersQ,listingsQ,catsQ,ordersQ,payoutsQ,disputesQ,refundsQ])if(q.error)throw q.error;
  const sellers=sellersQ.data||[],listings=listingsQ.data||[],cats=catsQ.data||[],payouts=payoutsQ.data||[],disputes=disputesQ.data||[],refunds=refundsQ.data||[];
+ marketplaceAdminCategories=cats.filter(x=>x.is_active&&x.listing_type==='physical');
+ renderMarketplaceProductCategories();
  const {data:financeData,error:financeError}=await sb.functions.invoke('admin-management',{body:{action:'get_marketplace_financial_summary'}});
  const finance=financeData?.summary||null;
  const financeHost=$('marketAdminFinance');
@@ -125,6 +141,85 @@ document.addEventListener('click',async e=>{
   }
  }catch(error){alert('Marketplace action failed: '+(error.message||'Please try again.'));}
 });
+
+$('marketAdminProductCategory')?.addEventListener('change',syncMarketplaceProductDelivery);
+$('marketAdminProductImage')?.addEventListener('change',()=>{
+ const file=$('marketAdminProductImage').files?.[0],preview=$('marketAdminProductPreview');
+ if(!preview)return;
+ if(!file){preview.hidden=true;preview.removeAttribute('src');return;}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){preview.hidden=true;preview.removeAttribute('src');return;}
+ preview.src=URL.createObjectURL(file);preview.hidden=false;
+});
+$('marketAdminProductForm')?.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget,button=$('marketAdminProductSubmit'),status=$('marketAdminProductStatus');
+ const setStatus=(message,isError=false)=>{if(status){status.textContent=message;status.style.color=isError?'#a12e36':'#315b45';}};
+ button.disabled=true;button.textContent='Publishing…';setStatus('Checking administrator access and preparing your product…');
+ let uploadedPath=null;
+ try{
+  const user=await requireAdmin();
+  const title=$('marketAdminProductTitle').value.trim();
+  const description=$('marketAdminProductDescription').value.trim();
+  const category=marketplaceAdminCategories.find(c=>c.id===$('marketAdminProductCategory').value);
+  const price=Number($('marketAdminProductPrice').value);
+  const stockValue=$('marketAdminProductStock').value.trim();
+  const stock=stockValue===''?null:Number(stockValue);
+  const delivery=$('marketAdminProductDelivery').value;
+  const file=$('marketAdminProductImage').files?.[0];
+  if(title.length<3||title.length>140)throw Error('Product name must contain 3 to 140 characters.');
+  if(description.length<10||description.length>5000)throw Error('Description must contain 10 to 5,000 characters.');
+  if(!category)throw Error('Choose an active product category.');
+  if(!Number.isSafeInteger(price)||price<=0)throw Error('Enter a valid whole-number price in UGX.');
+  if(stock!==null&&(!Number.isSafeInteger(stock)||stock<0))throw Error('Stock quantity must be zero or a positive whole number.');
+  if(!['shipping','collection'].includes(delivery))throw Error('Choose shipping or collection.');
+  if(!file)throw Error('Choose a product image.');
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Use a JPEG, PNG or WebP image.');
+  if(file.size>5*1024*1024)throw Error('The product image must be 5 MB or smaller.');
+  setStatus('Checking your Marketplace store…');
+  const {data:existingSeller,error:sellerError}=await sb.from('marketplace_sellers').select('user_id,store_name,status').eq('user_id',user.id).maybeSingle();
+  if(sellerError)throw sellerError;
+  let seller=existingSeller;
+  if(!seller){
+   const {data:newSeller,error:createSellerError}=await sb.from('marketplace_sellers').insert({
+    user_id:user.id,store_name:'Payruxa Official Store',store_description:'Official Payruxa Marketplace store.',
+    country_code:'UG',contact_email:user.email||null,status:'approved',reviewed_by:user.id,
+    reviewed_at:new Date().toISOString(),review_note:'Administrator-managed official store.'
+   }).select('user_id,store_name,status').single();
+   if(createSellerError)throw createSellerError;
+   seller=newSeller;
+  }
+  if(seller.status!=='approved')throw Error('Your Marketplace store "'+seller.store_name+'" is '+seller.status.replace(/_/g,' ')+'. Approve it in Seller applications before publishing products.');
+  const extension=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  const randomPart=window.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  uploadedPath=user.id+'/'+Date.now()+'-'+randomPart+'.'+extension;
+  setStatus('Uploading product image…');
+  const {error:uploadError}=await sb.storage.from('marketplace-product-images').upload(uploadedPath,file,{cacheControl:'3600',contentType:file.type,upsert:false});
+  if(uploadError)throw uploadError;
+  const {data:publicImage}=sb.storage.from('marketplace-product-images').getPublicUrl(uploadedPath);
+  setStatus('Publishing product to the Marketplace…');
+  const {data:createdListing,error:listingError}=await sb.from('marketplace_listings').insert({
+   seller_id:seller.user_id,category_id:category.id,listing_type:'physical',title,description,
+   price_amount:price,currency:'UGX',stock_quantity:stock,delivery_type:delivery,
+   cover_image_url:publicImage.publicUrl,status:'approved',approved_at:new Date().toISOString(),approved_by:user.id
+  }).select('id').single();
+  if(listingError){
+   await sb.storage.from('marketplace-product-images').remove([uploadedPath]);
+   uploadedPath=null;
+   throw listingError;
+  }
+  form.reset();
+  $('marketAdminProductPreview').hidden=true;
+  $('marketAdminProductPreview').removeAttribute('src');
+  syncMarketplaceProductDelivery();
+  setStatus('Product published successfully. Listing ID: '+createdListing.id);
+  await loadMarketplaceAdmin();
+ }catch(error){
+  setStatus(error.message||'Product could not be published. Please try again.',true);
+ }finally{
+  button.disabled=false;button.textContent='Publish product';
+ }
+});
+
 $('refreshMarketplaceAdmin')?.addEventListener('click',()=>loadMarketplaceAdmin().catch(e=>alert(e.message)));
 window.__genzbagLoadMarketplaceAdmin=loadMarketplaceAdmin;
 })();

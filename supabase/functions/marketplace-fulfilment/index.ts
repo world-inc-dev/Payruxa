@@ -57,6 +57,7 @@ Deno.serve(async (req: Request) => {
       const details = order.shipping_details && typeof order.shipping_details === "object" ? order.shipping_details : {};
       return json({ ok: true, shipping_details: {
         recipient_name: String(details.recipient_name || ""),
+        location: String(details.location || details.address || details.district || ""),
         address: String(details.address || ""),
         district: String(details.district || ""),
         contact_phone: String(details.contact_phone || ""),

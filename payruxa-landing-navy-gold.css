@@ -32,7 +32,16 @@ html body #publicLanding .payruxa-last .payruxa-last-blue,
 html body #publicLanding .payruxa-last .payruxa-last-up{
   background:#c9a227!important;color:#0b1526!important;font-weight:700!important;
 }
-html body #publicLanding .px-top nav .px-create{padding:12px 16px!important;border-radius:999px!important}
+html body #publicLanding .px-top nav button.px-create{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:12px 18px!important;border:1px solid #e4c65a!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#e2c04f,#c9a227)!important;color:#071426!important;
+  font:700 13px Arial,sans-serif!important;line-height:1!important;text-decoration:none!important;
+  box-shadow:0 5px 16px rgba(201,162,39,.22)!important;cursor:pointer!important;
+}
+html body #publicLanding .px-top nav button.px-create:hover{
+  background:linear-gradient(135deg,#f0d777,#d4af37)!important;transform:translateY(-1px)!important;
+}
 html body #publicLanding .px-hero{padding:34px 22px 44px!important;text-align:left!important;width:100%!important}
 html body #publicLanding .px-pill{
   display:inline-flex!important;gap:9px!important;align-items:center!important;

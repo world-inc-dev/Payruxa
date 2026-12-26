@@ -374,7 +374,17 @@ html body #publicLanding .px-sample-carousel .px-card{
   background:#ffffff!important;color:#064e3b!important;
   box-shadow:0 10px 30px rgba(16,185,129,.18)!important;
 }
-html body #publicLanding .px-sample-carousel .px-card>small,
+html body #publicLanding .px-sample-carousel .px-card>small{
+  display:inline-block!important;
+  margin:0 0 8px!important;
+  padding:6px 10px!important;
+  border-radius:999px!important;
+  background:#ecfdf5!important;
+  color:#047857!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+  font-weight:700!important;
+}
 html body #publicLanding .px-sample-carousel .px-card .px-sample-note{
   display:block!important;color:#047857!important;font-size:12px!important;line-height:1.5!important;font-weight:700!important;
 }

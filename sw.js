@@ -1,4 +1,4 @@
-const CACHE_NAME = 'payruxa-shell-v132';
+const CACHE_NAME = 'payruxa-shell-v133';
 const BASE_URL = new URL('./', self.location.href);
 const SHELL_URLS = [
   BASE_URL.href,
@@ -25,7 +25,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(key => (key.startsWith('genzbag-shell-') || key.startsWith('payruxa-shell-')) && key !== CACHE_NAME)
+        keys.filter(key => key !== CACHE_NAME && (key.startsWith('genzbag-') || key.startsWith('payruxa-')))
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())

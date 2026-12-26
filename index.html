@@ -1794,6 +1794,7 @@ async function showDashboard(){
  if(dashboardEntryPromise&&dashboardEntryUserId===requestedUserId)return dashboardEntryPromise;
  const entryVersion=++dashboardEntryVersion;
  dashboardEntryUserId=requestedUserId;
+ let startupStage='preparing account check';
  dashboardEntryPromise=(async()=>{
   const dashboard=document.getElementById('dashboard');
   if(dashboard)dashboard.hidden=true;
@@ -1802,6 +1803,7 @@ async function showDashboard(){
   removeSessionNotice();
   authGate.classList.add('hidden');
   // getSession() supplies the stored session; ensureMemberSession() verifies its user with Auth.
+  startupStage='verifying your sign-in session';
   const verifiedMember=await ensureMemberSession();
   const member=verifiedMember||(hasRecentAuthGrace()&&requestedUserId&&currentMember?.id===requestedUserId?currentMember:null);
   if(!member?.id||entryVersion!==dashboardEntryVersion||(requestedUserId&&member.id!==requestedUserId)){if(entryVersion===dashboardEntryVersion)hidePayruxaDashboardLoader();return false;}
@@ -1815,12 +1817,14 @@ async function showDashboard(){
   // Start member-scoped dashboard reads immediately after Auth verification.
   // Profile identity and activation access checks continue in parallel, so wallet/network
   // data can be ready by the time the dashboard is revealed.
+  startupStage='starting secure dashboard data';
   void startDashboardDataLoads({user:member});
   // Fetch identity and activation access in parallel. This avoids serial round-trips
   // and prevents the dashboard's old cards from flashing before an unactivated member
   // is routed to the activation screen.
   let profile=null,profileError=null,prefetchedActivationResults=null;
   if(verifiedMember){
+   startupStage='loading your profile and activation record';
    const [profileResult,initialActivationResult]=await withPayruxaRequestTimeout(Promise.all([
     supabaseClient.from('profiles').select('username,country,country_code').eq('id',member.id).maybeSingle(),
     supabaseClient.from('activation_payment_submissions').select('status,admin_note,created_at,reviewed_at,activated_at,package_code,amount,currency,payment_method,payment_reference,payment_provider,provider_transaction_id').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1).maybeSingle()
@@ -1836,6 +1840,7 @@ async function showDashboard(){
   // Cached figures are user-keyed and are restored only after the Auth identity is verified.
   restoreCachedWalletSnapshot(member.id);
   let ready=false;
+  startupStage='checking your activation status';
   if(member.app_metadata?.role==='admin'){
    hideActivationGate();
    ready=true;
@@ -1844,6 +1849,7 @@ async function showDashboard(){
 
   }
   if(entryVersion!==dashboardEntryVersion||currentMember?.id!==member.id){if(entryVersion===dashboardEntryVersion)hidePayruxaDashboardLoader();return false;}
+  startupStage='finishing account access';
   window.__payruxaDashboardStartupRecoveryRequired=false;
   if(dashboard)dashboard.hidden=!ready;
   if(publicLanding)publicLanding.hidden=!!ready||!!member.id;
@@ -1855,12 +1861,13 @@ async function showDashboard(){
  try{return await dashboardEntryPromise;}
  catch(error){
   hidePayruxaDashboardLoader();
-  console.error('Payruxa dashboard startup failed:',error);
+  console.error('Payruxa dashboard startup failed at '+startupStage+':',error);
+  window.__payruxaLastStartupFailure={stage:startupStage,name:String(error?.name||'Error'),message:String(error?.message||error||'Unknown startup error').slice(0,240),time:new Date().toISOString()};
   window.__payruxaDashboardStartupRecoveryRequired=true;
   document.documentElement.classList.remove('genz-app-booting');
   if(currentMember?.id){
    const status=document.getElementById('genzActivationStatus');
-   if(status)status.textContent='We could not finish checking your account. Tap Retry connection to try again.';
+   if(status)status.textContent='Account check failed while '+startupStage+': '+String(error?.message||'Unexpected application error').slice(0,180)+'. Tap Retry connection to try again.';
    const retry=document.getElementById('genzActivationRefresh');
    if(retry)retry.textContent='Retry connection';
    if(activationGate){activationGate.classList.add('visible');activationGate.setAttribute('aria-hidden','false');}

@@ -1556,6 +1556,14 @@ function showPublicLanding(){
     return;
    }
   }
+  // Referral visitors should land directly on account creation, not the public landing page.
+  // Keep the ref query parameter intact so submitAuth() saves the inviter on signup.
+  const referralCode=(new URLSearchParams(location.search).get('ref')||'').trim();
+  if(referralCode){
+   setAuthMode('signup');
+   requireAuth();
+   return;
+  }
   const dashboard=document.getElementById('dashboard');if(dashboard)dashboard.hidden=true;
   hideActivationGate();authGate.classList.add('hidden');authGate.style.visibility='hidden';
   setPublicShellInert(true);if(publicLanding)publicLanding.hidden=false;

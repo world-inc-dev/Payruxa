@@ -465,3 +465,32 @@ html body #publicLanding .px-sample-swipe-hint{
 @media(prefers-reduced-motion:reduce){
   html body #publicLanding *{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* User-approved navy and electric-blue landing hero design. Keep existing
+   authentication/demo controls wired to Payruxa's handlers; presentation only. */
+html body #publicLanding .px-top,
+html body #publicLanding .px-hero{
+  background:radial-gradient(500px 350px at 90% 0%,rgba(25,92,170,.65),transparent 65%),linear-gradient(#071d38,#061a33)!important;
+  color:#fff!important;
+}
+html body #publicLanding .px-top{border-bottom:1px solid #244566!important}
+html body #publicLanding .px-brand small,
+html body #publicLanding .px-learn,
+html body #publicLanding .px-hero p{color:#c7d2e2!important}
+html body #publicLanding .px-pill{border-color:#35597f!important;background:rgba(255,255,255,.035)!important;color:#fff!important}
+html body #publicLanding .px-pill span{background:#20c997!important}
+html body #publicLanding .px-hero h1 em{color:#1e88e5!important}
+html body #publicLanding .px-create,
+html body #publicLanding .px-top nav button.px-create,
+html body #publicLanding .px-btns .blue,
+html body #publicLanding .px-btns button.blue{
+  background:#1e88e5!important;border-color:#1e88e5!important;box-shadow:0 6px 18px rgba(30,136,229,.22)!important;
+}
+html body #publicLanding .px-top nav button.px-create:hover,
+html body #publicLanding .px-btns .blue:hover{background:#1976d2!important;border-color:#1976d2!important}
+html body #publicLanding .px-btns .outline{border-color:#7f96b1!important;background:transparent!important}
+html body #publicLanding .px-top nav button:first-child{color:#fff!important}
+@media(max-width:430px){
+ html body #publicLanding .px-top nav button:first-child{border-color:#7f96b1!important;background:transparent!important;color:#fff!important}
+}

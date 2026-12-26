@@ -14258,3 +14258,28 @@ html body #featureWorkspace .feature-table th{font-size:13px!important}
   #publicLanding .landing-info-blue-panel .landing-faq{padding:28px 0 8px}
   #publicLanding .landing-info-blue-panel .landing-faq-list{padding:0 13px;border-radius:16px}
 }
+
+
+/* Simple numbered journey list — no oversized cards or enclosing blue panel. */
+#publicLanding .landing-process-section.landing-process-simple{
+ width:min(980px,calc(100% - 48px));margin:42px auto 34px;padding:0;
+ border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+#publicLanding .landing-process-simple .landing-process-heading{margin:0 auto 24px;text-align:left}
+#publicLanding .landing-process-simple .landing-process-heading .landing-eyebrow{justify-content:flex-start}
+#publicLanding .landing-journey-list{list-style:none;display:grid;gap:0;max-width:850px;margin:0 auto;padding:0}
+#publicLanding .landing-journey-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:16px;align-items:start;padding:17px 0;border-bottom:1px solid #e3e9e5}
+#publicLanding .landing-journey-list li:first-child{border-top:1px solid #e3e9e5}
+#publicLanding .landing-journey-number{padding-top:2px;color:#16815b;font-size:14px;font-weight:850;letter-spacing:.04em}
+#publicLanding .landing-journey-list h3{margin:0 0 5px;color:#173b2b;font-size:16px;font-weight:800;line-height:1.4}
+#publicLanding .landing-journey-list p{margin:0;color:#66766d;font-size:13px;line-height:1.65}
+#publicLanding .landing-faq{width:min(980px,calc(100% - 48px));margin:36px auto 52px;padding:0}
+#publicLanding .landing-faq .landing-section-heading{margin-bottom:20px;text-align:left}
+#publicLanding .landing-faq-list{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+@media(max-width:680px){
+ #publicLanding .landing-process-section.landing-process-simple,#publicLanding .landing-faq{width:calc(100% - 32px);margin:28px auto}
+ #publicLanding .landing-process-simple .landing-process-heading{text-align:left}
+ #publicLanding .landing-journey-list li{grid-template-columns:34px minmax(0,1fr);gap:12px;padding:15px 0}
+ #publicLanding .landing-journey-list h3{font-size:15px}
+ #publicLanding .landing-journey-list p{font-size:12px}
+}

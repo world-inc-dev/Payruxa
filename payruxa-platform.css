@@ -14097,3 +14097,9 @@ html body #chatPage .chat-presence{font-size:12px!important;line-height:1.5!impo
  html body #featureWorkspace .withdraw-quote>div{align-items:flex-start!important;flex-direction:column!important}
  html body #featureWorkspace .withdraw-quote strong{text-align:left!important}
 }
+
+
+/* Ensure hidden activity panels never override their route state. */
+html body #featureWorkspace .leaderboard-panel[hidden],
+html body #featureWorkspace #withdrawalRulesPanel[hidden],
+html body #featureWorkspace #taskWithdrawalPanel[hidden]{display:none!important;}

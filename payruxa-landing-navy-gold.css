@@ -152,3 +152,19 @@ html body #publicLanding .px-sample-chat-left{background:#f1f5f9!important;borde
 html body #publicLanding .px-sample-chat-right{background:#0b1526!important;border-radius:14px!important;padding:12px!important;color:#fff!important;text-align:right!important;margin-left:12%!important}
 html body #publicLanding .px-sample-swipe-hint{text-align:center!important;color:#94a3b8!important;font-size:13px!important;margin:4px auto 0!important}
 @media(max-width:600px){html body #publicLanding .px-sample-showcase{padding:36px 16px 30px!important}html body #publicLanding .px-sample-heading h2{font-size:28px!important}html body #publicLanding .px-sample-carousel .px-card{flex-basis:88%!important;padding:22px!important}}
+
+
+/* Desktop header must span the full viewport, not a centred content column. */
+html body #publicLanding > .px-top{
+  box-sizing:border-box!important;
+  display:flex!important;
+  width:100vw!important;
+  max-width:none!important;
+  min-width:100vw!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:0!important;
+  flex:0 0 100vw!important;
+  background:
+    radial-gradient(500px 350px at 90% 0%,rgba(201,162,39,.18),transparent 65%),
+    linear-gradient(#0b1526,#070e1a)!important;
+}

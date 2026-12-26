@@ -14103,3 +14103,41 @@ html body #chatPage .chat-presence{font-size:12px!important;line-height:1.5!impo
 html body #featureWorkspace .leaderboard-panel[hidden],
 html body #featureWorkspace #withdrawalRulesPanel[hidden],
 html body #featureWorkspace #taskWithdrawalPanel[hidden]{display:none!important;}
+
+
+/* Final readability overrides for the live private-chat conversation area. */
+html body #dashboard #chatPage #globalChat .gb-chat-section-head h3,
+html body #dashboard #chatPage #globalChat .gb-chat-convo-head h3{
+  font-size:18px!important;line-height:1.35!important;font-weight:850!important;color:#17442f!important;
+}
+html body #dashboard #chatPage #globalChat .gb-chat-section-head p,
+html body #dashboard #chatPage #globalChat .gb-chat-convo-head p,
+html body #dashboard #chatPage #globalChat .gb-chat-person-copy small{
+  font-size:13px!important;line-height:1.5!important;color:#718077!important;
+}
+html body #dashboard #chatPage #globalChat .gb-chat-person{
+  min-height:68px!important;padding:13px!important;border-radius:14px!important;
+}
+html body #dashboard #chatPage #globalChat .gb-chat-history{
+  min-height:380px!important;height:clamp(320px,48vh,560px)!important;max-height:560px!important;
+  padding:16px!important;border-radius:15px!important;background:#f7faf8!important;
+}
+html body #dashboard #chatPage #globalChat .gb-chat-bubble{padding:12px 15px!important;margin:9px 0!important;border-radius:15px!important}
+html body #dashboard #chatPage #globalChat .gb-chat-bubble p{
+  font-size:15px!important;line-height:1.65!important;color:#173b2d!important;margin:0!important;overflow-wrap:anywhere!important;
+}
+html body #dashboard #chatPage #globalChat .gb-chat-bubble small{
+  display:block!important;margin-top:7px!important;font-size:11px!important;line-height:1.4!important;color:#738078!important;
+}
+html body #dashboard #chatPage #globalChat .gb-chat-bubble.mine p,
+html body #dashboard #chatPage #globalChat .gb-chat-bubble.mine small{color:#fff!important}
+html body #dashboard #chatPage #globalChat .gb-chat-compose textarea{
+  min-height:56px!important;padding:13px 15px!important;font-size:16px!important;line-height:1.5!important;
+}
+html body #dashboard #chatPage #globalChat :is(.gb-chat-send,.chat-send){
+  min-height:48px!important;padding:11px 18px!important;font-size:15px!important;font-weight:800!important;
+}
+html body #dashboard #chatPage #globalChat .chat-presence{font-size:12px!important;line-height:1.55!important}
+html body #featureWorkspace .feature-stat-grid small{font-size:12px!important}
+html body #featureWorkspace .leaderboard-stat small{font-size:13px!important}
+html body #featureWorkspace .feature-table th{font-size:13px!important}

@@ -13792,3 +13792,9 @@ html body #genzActivationGate .genz-fast-package-section{
 
 /* Permanently suppress the retired three-tier membership workspace. */
 #memberPlanPage,.member-plan-panel{display:none!important}
+
+
+/* Hard block for retired three-card activation packages, including stale injected markup. */
+html body :is(.genz-activation-package-list,.genz-activation-package,.genz-fast-package-section,#memberPlanPage,.member-plan-panel){
+ display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}

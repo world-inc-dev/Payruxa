@@ -7811,7 +7811,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
  #payruxaGlobalBackButton.is-visible{display:inline-flex}
  #payruxaGlobalBackButton:active{transform:translateY(1px)}
  @media(prefers-reduced-motion:reduce){#payruxaPullRefreshIndicator{transition:none}.px-pull-spinner{animation:none!important}}
- \`;
+ `;
  document.head.appendChild(style);
  const isAtTop=()=>Math.max(window.scrollY||0,document.scrollingElement?.scrollTop||0,document.getElementById('dashboardPage')?.scrollTop||0)<=2;
  const ignored=target=>!!target?.closest('input,textarea,select,button,a,[contenteditable="true"],[data-no-pull-refresh],.no-pull-refresh,[role="dialog"]');

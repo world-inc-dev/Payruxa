@@ -62,7 +62,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png?v=1">
 <!-- Public landing styles are maintained in the consolidated platform stylesheet; legacy landing overrides were removed. -->
 <link rel="stylesheet" href="./payruxa-platform.css?v=20261226-46">
-<link rel="stylesheet" href="./payruxa-landing-footer.css?v=20261226-3">
+<link rel="stylesheet" href="./payruxa-landing-footer.css?v=20261226-5">
 
 
 
@@ -324,33 +324,31 @@
  </div>
 </div>
 <div class="public-landing" id="publicLanding" hidden>
- <header class="landing-header">
-  <a class="landing-brand" href="#landingTop" aria-label="Payruxa home">
-   <span class="payruxa-brand-lockup landing-wordmark"><img src="./app-icon.svg?v=22" alt="" width="38" height="38" decoding="async"><strong>Payruxa</strong></span><span class="landing-brand-tagline">A HOME OF DIGITAL INCOME</span>
+ <header class="px-top">
+  <a class="px-brand" href="#landingTop" aria-label="Payruxa home">
+    <img src="./app-icon.svg?v=22" alt="Payruxa">
+    <div><b>Payruxa</b><small>A HOME OF DIGITAL INCOME</small></div>
   </a>
-  <nav class="landing-nav" aria-label="Main navigation">
-   <a href="#landingFeatures">Activities</a>
-   <a href="#landingProcess">How it works</a>
-   <a href="#landingMarketplace">Marketplace</a>
-   <a href="#landingFaq">FAQ</a>
+  <nav aria-label="Account actions">
+    <button type="button" data-landing-auth="login">Sign in</button>
+    <button class="px-create" type="button" data-landing-auth="signup">Create account</button>
   </nav>
-  <button class="landing-menu-toggle" id="landingMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-  <div class="landing-header-actions">
-   <button class="landing-signin" type="button" data-landing-auth="login">Sign in</button>
-   <button class="landing-cta landing-cta-small" type="button" data-landing-auth="signup">Create account</button>
-  </div>
  </header>
  <main class="landing-main" id="landingTop">
-  <section class="landing-hero" aria-labelledby="landingHeroTitle">
-   <div class="landing-hero-copy">
-    <div class="landing-live-count landing-hero-live" role="status" aria-label="Over 82 million plus people online"><i class="landing-live-indicator" aria-hidden="true"></i><span>OVER 82 MILLION+ PEOPLE ONLINE</span></div>
-    <span class="landing-eyebrow"><i aria-hidden="true"></i> LEARN · PERFORM TASKS · EARN</span>
-    <h1 id="landingHeroTitle">Smaller steps.<br><span>Bigger possibilities.</span></h1>
-    <p class="landing-lead">Payruxa is a digital platform where you can learn, perform eligible tasks and earn platform rewards through activities such as AI training, hotel and app reviews, listening to short previews, and chatting with registered members abroad. Availability and reward terms are shown before you begin.</p>
-    <div class="landing-hero-actions">
-     <button class="landing-cta" type="button" data-landing-auth="signup">Create account <span aria-hidden="true">↗</span></button>
-     <button class="landing-secondary" type="button" data-landing-demo>Explore demo <span aria-hidden="true">▶</span></button>
-    </div>
+  <section class="px-hero" aria-labelledby="landingHeroTitle">
+   <div class="px-pill" role="status" aria-label="Over 82 million plus people online"><span aria-hidden="true"></span> OVER 82 MILLION+ PEOPLE ONLINE</div>
+   <div class="px-learn">LEARN · PERFORM TASKS · EARN</div>
+   <h1 id="landingHeroTitle">Smaller steps.<br><em>Bigger possibilities.</em></h1>
+   <p>Payruxa is a digital platform where you can learn, perform eligible tasks and earn platform rewards through activities such as AI training, hotel and app reviews, listening to short previews, and chatting with registered members abroad. Availability and reward terms are shown before you begin.</p>
+   <div class="px-btns">
+    <button class="blue" type="button" data-landing-auth="signup">Create account</button>
+    <button class="outline" type="button" data-landing-demo>Explore demo ▸</button>
+   </div>
+   <div class="px-activities" aria-label="Payruxa activities">
+    <div><b>AI</b><small>AI training</small></div>
+    <div><b>Reviews</b><small>Hotel &amp; app reviews</small></div>
+    <div><b>Listen</b><small>Short previews</small></div>
+    <div><b>Chat</b><small>Members abroad</small></div>
    </div>
   </section>
 

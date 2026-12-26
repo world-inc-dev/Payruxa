@@ -6,7 +6,7 @@ let marketplaceAdminCategories=[];
 function renderMarketplaceProductCategories(){
  const select=$('marketAdminProductCategory');if(!select)return;
  const previous=select.value;
- select.innerHTML=(marketplaceAdminCategories.length?'<option value="">Select a product category</option>':'<option value="">No active physical product categories available</option>')+marketplaceAdminCategories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');
+ select.innerHTML=(marketplaceAdminCategories.length?'<option value="">Select a Marketplace category</option>':'<option value="">No active Marketplace categories available</option>')+marketplaceAdminCategories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+' ('+esc(c.listing_type)+')</option>').join('');
  if(marketplaceAdminCategories.some(c=>c.id===previous))select.value=previous;
  syncMarketplaceProductDelivery();
 }
@@ -23,7 +23,7 @@ async function loadMarketplaceAdmin(){
  const catsQ=await sb.from('marketplace_categories').select('id,name,slug,commission_rate,is_active,listing_type').order('sort_order');
  if(catsQ.error)throw Error('Product categories could not be loaded: '+catsQ.error.message);
  const cats=catsQ.data||[];
- marketplaceAdminCategories=cats.filter(x=>x.is_active&&x.listing_type==='physical');
+ marketplaceAdminCategories=cats.filter(x=>x.is_active);
  renderMarketplaceProductCategories();
  const [sellersQ,listingsQ,ordersQ,payoutsQ,disputesQ,refundsQ]=await Promise.all([
   sb.from('marketplace_sellers').select('user_id,store_name,store_description,country_code,status,created_at,review_note').order('created_at',{ascending:false}).limit(100),
@@ -173,7 +173,7 @@ $('marketAdminProductForm')?.addEventListener('submit',async event=>{
   if(!category)throw Error('Choose an active product category.');
   if(!Number.isSafeInteger(price)||price<=0)throw Error('Enter a valid whole-number price in UGX.');
   if(stock!==null&&(!Number.isSafeInteger(stock)||stock<0))throw Error('Stock quantity must be zero or a positive whole number.');
-  if(!['shipping','collection'].includes(delivery))throw Error('Choose shipping or collection.');
+  const validDelivery=category.listing_type==='physical'?['shipping','collection']:(['digital','learning'].includes(category.listing_type)?['download']:['service_delivery','appointment']);\n  if(!validDelivery.includes(delivery))throw Error('Choose a delivery method supported by this listing category.');
   if(!file)throw Error('Choose a product image.');
   if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Use a JPEG, PNG or WebP image.');
   if(file.size>5*1024*1024)throw Error('The product image must be 5 MB or smaller.');
@@ -200,7 +200,7 @@ $('marketAdminProductForm')?.addEventListener('submit',async event=>{
   const {data:publicImage}=sb.storage.from('marketplace-product-images').getPublicUrl(uploadedPath);
   setStatus('Publishing product to the Marketplace…');
   const {data:createdListing,error:listingError}=await sb.from('marketplace_listings').insert({
-   seller_id:seller.user_id,category_id:category.id,listing_type:'physical',title,description,
+   seller_id:seller.user_id,category_id:category.id,listing_type:category.listing_type,title,description,
    price_amount:price,currency:'UGX',stock_quantity:stock,delivery_type:delivery,
    cover_image_url:publicImage.publicUrl,status:'approved',approved_at:new Date().toISOString(),approved_by:user.id
   }).select('id').single();

@@ -1,0 +1,94 @@
+/* Payruxa public landing footer — dedicated final layer.
+   Loaded after payruxa-platform.css so legacy footer rules cannot override this layout. */
+html body #publicLanding footer.landing-footer{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  padding:58px max(18px,calc((100% - 1180px)/2)) 42px!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  color:#fff!important;
+  text-align:left!important;
+}
+html body #publicLanding footer.landing-footer .landing-footer-card{
+  display:block!important;
+  width:100%!important;
+  max-width:1180px!important;
+  margin:0 auto!important;
+  padding:clamp(32px,5vw,64px)!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.25)!important;
+  border-radius:32px!important;
+  background:linear-gradient(128deg,#102f68 0%,#174f91 48%,#246bb0 100%)!important;
+  box-shadow:0 24px 60px rgba(24,65,120,.22)!important;
+  color:#fff!important;
+}
+html body #publicLanding .landing-footer-main{
+  display:grid!important;
+  grid-template-columns:minmax(150px,.8fr) minmax(250px,1.5fr) auto!important;
+  align-items:center!important;
+  gap:clamp(22px,3vw,38px)!important;
+}
+html body #publicLanding .landing-footer .landing-brand{align-items:flex-start!important}
+html body #publicLanding .landing-footer .landing-brand-tagline{color:#d5e7fb!important}
+html body #publicLanding .landing-footer-message{max-width:480px!important}
+html body #publicLanding .landing-footer-eyebrow{
+  display:block!important;margin:0 0 12px!important;color:#b8d9ff!important;
+  font-size:11px!important;font-weight:800!important;letter-spacing:.16em!important;
+}
+html body #publicLanding .landing-footer-message h2{
+  margin:0 0 12px!important;color:#fff!important;
+  font-size:clamp(26px,3.2vw,40px)!important;font-weight:800!important;
+  line-height:1.12!important;letter-spacing:-.04em!important;
+}
+html body #publicLanding .landing-footer-message p{
+  margin:0!important;color:#e1edfb!important;font-size:15px!important;line-height:1.75!important;
+}
+html body #publicLanding .landing-footer-actions{
+  display:flex!important;flex-direction:column!important;gap:12px!important;min-width:180px!important;
+}
+html body #publicLanding .landing-footer-actions button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;
+  min-height:52px!important;padding:0 22px!important;border:1px solid rgba(255,255,255,.6)!important;
+  border-radius:14px!important;font:inherit!important;font-size:14px!important;font-weight:800!important;
+  cursor:pointer!important;transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important;
+}
+html body #publicLanding .landing-footer-actions button:hover{
+  transform:translateY(-2px)!important;box-shadow:0 10px 24px rgba(0,0,0,.16)!important;
+}
+html body #publicLanding .landing-footer-create{
+  background:#fff!important;color:#174f91!important;border-color:#fff!important;
+}
+html body #publicLanding .landing-footer-signin{
+  background:rgba(255,255,255,.1)!important;color:#fff!important;
+}
+html body #publicLanding .landing-footer .landing-footer-links{
+  display:flex!important;justify-content:flex-start!important;gap:18px!important;flex-wrap:wrap!important;
+  margin:40px 0 0!important;padding:25px 0 0!important;border-top:1px solid rgba(255,255,255,.22)!important;
+}
+html body #publicLanding .landing-footer .landing-footer-links a{
+  color:#e2edfb!important;font-size:13px!important;font-weight:700!important;
+}
+html body #publicLanding .landing-footer .landing-footer-copy{
+  display:flex!important;align-items:flex-start!important;flex-direction:column!important;gap:8px!important;
+  max-width:none!important;margin:20px 0 0!important;
+}
+html body #publicLanding .landing-footer .landing-footer-copy p{
+  margin:0!important;color:#d3e4f7!important;font-size:12px!important;line-height:1.6!important;
+}
+html body #publicLanding .landing-footer .landing-footer-management strong{
+  color:#fff!important;font-size:11px!important;letter-spacing:.12em!important;
+}
+@media(max-width:760px){
+  html body #publicLanding footer.landing-footer{padding:36px 16px 26px!important}
+  html body #publicLanding footer.landing-footer .landing-footer-card{padding:30px 22px!important;border-radius:24px!important}
+  html body #publicLanding .landing-footer-main{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+  html body #publicLanding .landing-footer-actions{flex-direction:row!important;flex-wrap:wrap!important;min-width:0!important}
+  html body #publicLanding .landing-footer-actions button{flex:1 1 135px!important}
+  html body #publicLanding .landing-footer .landing-footer-links{margin-top:30px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #publicLanding .landing-footer-actions button{transition:none!important}
+  html body #publicLanding .landing-footer-actions button:hover{transform:none!important}
+}

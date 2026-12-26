@@ -192,6 +192,18 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
+      // Keep installed Payruxa apps current while visitors are on the countdown.
+      // The root-scoped worker uses network-only document navigation, so an old
+      // cached homepage cannot override the launch-time routing decision.
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        navigator.serviceWorker.register('../sw.js', {
+          scope: '../',
+          updateViaCache: 'none'
+        }).then(registration => registration.update()).catch(error => {
+          console.warn('[Payruxa] Service worker refresh check failed.', error);
+        });
+      }
+
       const SUPABASE_URL = "https://pihesnxftmrzmsoikvfz.supabase.co";
       const SUPABASE_ANON_KEY = "sb_publishable_r14npkqDg7b8nthhvljX3A_HugjXL1S";
       const form = document.getElementById("launch-form");

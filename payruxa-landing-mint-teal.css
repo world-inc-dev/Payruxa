@@ -660,3 +660,44 @@ html body #publicLanding .landing-marketplace-action-arrow{
     min-height:72px!important;
   }
 }
+
+
+/* FINAL landing Marketplace CTA styling — cache version 8. */
+html body #publicLanding .landing-marketplace-actions{
+ display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch!important;
+ gap:14px!important;width:100%!important;max-width:780px!important;margin:28px auto 4px!important;
+}
+html body #publicLanding .landing-marketplace-actions button.landing-marketplace-action{
+ appearance:none!important;-webkit-appearance:none!important;
+ display:flex!important;flex:1 1 290px!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;
+ min-height:78px!important;box-sizing:border-box!important;padding:15px 18px!important;
+ border:1px solid #cfe3d8!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#ffffff 0%,#f5fbf7 100%)!important;
+ color:#064e3b!important;-webkit-text-fill-color:#064e3b!important;
+ text-align:left!important;font:700 13px/1.3 Manrope,Arial,sans-serif!important;
+ cursor:pointer!important;box-shadow:0 7px 20px rgba(6,78,59,.1)!important;
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+}
+html body #publicLanding .landing-marketplace-actions button.landing-marketplace-action:hover{
+ transform:translateY(-2px)!important;border-color:#48b88b!important;
+ background:linear-gradient(145deg,#ffffff 0%,#eaf8f0 100%)!important;
+ box-shadow:0 12px 26px rgba(6,78,59,.16)!important;
+}
+html body #publicLanding .landing-marketplace-actions button.landing-marketplace-action:focus-visible{
+ outline:3px solid rgba(16,185,129,.28)!important;outline-offset:3px!important;
+}
+html body #publicLanding .landing-marketplace-action-icon{
+ display:grid!important;place-items:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;
+ border-radius:13px!important;background:#e7f6ed!important;color:#087b5a!important;font-size:20px!important;
+}
+html body #publicLanding .landing-marketplace-action>span:nth-child(2){display:grid!important;flex:1 1 auto!important;gap:4px!important;min-width:0!important}
+html body #publicLanding .landing-marketplace-action strong{display:block!important;color:#064e3b!important;-webkit-text-fill-color:#064e3b!important;font:800 14px/1.3 Manrope,Arial,sans-serif!important}
+html body #publicLanding .landing-marketplace-action small{display:block!important;color:#62766c!important;-webkit-text-fill-color:#62766c!important;font:500 11px/1.45 Manrope,Arial,sans-serif!important}
+html body #publicLanding .landing-marketplace-action-arrow{
+ display:grid!important;place-items:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important;
+ border-radius:50%!important;background:#e7f6ed!important;color:#087b5a!important;font-size:18px!important;font-weight:800!important;
+}
+@media(max-width:600px){
+ html body #publicLanding .landing-marketplace-actions{flex-direction:column!important;gap:11px!important;margin-top:22px!important}
+ html body #publicLanding .landing-marketplace-actions button.landing-marketplace-action{flex:1 1 auto!important;width:100%!important;min-height:74px!important}
+}

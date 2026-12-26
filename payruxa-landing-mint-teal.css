@@ -256,9 +256,12 @@ html body #publicLanding .landing-faq,
 html body #publicLanding .landing-process-section,
 html body #publicLanding .px-sample-showcase,
 html body #publicLanding .landing-info-blue-panel{
-  background:#ecfdf5!important;
+  background:#ffffff!important;
+  background-color:#ffffff!important;
   background-image:none!important;
   color:#064e3b!important;
+  border-color:#e5e7eb!important;
+  box-shadow:none!important;
 }
 html body #publicLanding .landing-section-heading h2,
 html body #publicLanding .landing-process-heading h2,
@@ -330,7 +333,9 @@ html body #publicLanding .landing-faq-list details p{color:#475569!important}
 /* Activity preview — one canonical set of card and carousel rules. */
 html body #publicLanding .px-sample-showcase{
   padding:46px 22px 36px!important;
-  background:#ecfdf5!important;
+  background:#ffffff!important;
+  background-color:#ffffff!important;
+  background-image:none!important;
   color:#064e3b!important;
   font-family:Arial,sans-serif!important;
 }

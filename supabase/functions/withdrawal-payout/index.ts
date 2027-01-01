@@ -170,6 +170,10 @@ Deno.serve(async (req: Request) => {
     status: "pending",
     auto_payout: false,
     request_id: request.request_id,
+    amount: request.amount,
+    service_fee: request.service_fee,
+    net_receive: request.net_receive,
+    total_deducted: request.total_deducted,
     message: "Your withdrawal request is queued for manual review. A staff member must approve and send the payout.",
   });
 });
